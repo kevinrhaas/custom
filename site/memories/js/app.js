@@ -138,6 +138,12 @@ function showChrome() {
   $('#brandSub').textContent = CONFIG.honorees.map((h) => h.name.split(' ')[0]).join(' & ');
   $('.brand-mark').innerHTML = icon('heart', 20);
   const keeperUrl = SESSION.album ? `admin/#album=${encodeURIComponent(SESSION.album.id)}` : 'admin/';
+  // Keepers (the owner and admins) get the Keeper's page in the top bar too.
+  if (SESSION.isAdmin) {
+    const btn = $('#keeperBtn');
+    btn.href = isKeeper ? keeperUrl : 'admin/';
+    btn.hidden = false;
+  }
   $('#footKeeper').innerHTML = [
     isKeeper ? `<a href="${keeperUrl}">Keeper's page</a>` : '',
     SESSION.isAdmin && !isKeeper ? '<a href="admin/">Keeper\'s page</a>' : '',

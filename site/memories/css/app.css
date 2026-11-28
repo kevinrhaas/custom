@@ -70,7 +70,11 @@ h1, h2, h3, .display {
 .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
 .brand-text b { font-family: var(--font-display); font-weight: var(--display-weight); font-style: var(--display-style); font-size: 1.08rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-text small { color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-right { display: flex; align-items: center; gap: .3rem; flex: none; }
 .topnav { display: flex; gap: .3rem; }
+.navbtn.keeper-btn { border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line)); color: var(--accent); }
+.navbtn.keeper-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.keeper-btn[hidden] { display: none; }
 .navbtn {
   display: inline-flex; align-items: center; gap: .45rem; min-height: 2.7rem; padding: .3rem .95rem;
   border-radius: 999px; color: var(--text); text-decoration: none; border: 0; background: transparent;
@@ -97,6 +101,7 @@ h1, h2, h3, .display {
 
 @media (max-width: 760px) {
   .topnav { display: none; }
+  .navbtn.keeper-btn { padding-inline: .75rem; font-size: .88rem; }
   .tabbar:not([hidden]) { display: grid; }
   body.has-tabbar main { padding-bottom: 6.5rem; }
   body.has-tabbar .foot { padding-bottom: 6rem; }

@@ -1,5 +1,7 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 5, ts: '', date: '', title: "Keeper's page in the top bar", kind: 'improvement',
+    items: ["The owner and admins see a Keeper's page button at the top of the album, on phones and computers. Viewers don't see it."] },
   { v: 4, ts: '', date: '', title: 'Easier to connect your photos', kind: 'improvement',
     items: ['Album settings show four short steps for sharing a Google Drive folder, with a link straight to Drive.',
       'Pasting the folder link checks it right away and says how many chapters and photos it found, or exactly what to fix.',
