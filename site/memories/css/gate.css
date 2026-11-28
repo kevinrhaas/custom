@@ -186,6 +186,19 @@
   text-wrap: pretty;
 }
 
+.gate-inapp {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--g-line);
+  border-radius: var(--g-radius);
+  background: var(--g-surface-2);
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.gate-inapp[hidden] { display: none; }
+.gate-inapp p { margin: 0 0 8px; text-wrap: pretty; }
+
 .gate-form { text-align: left; }
 .gate-label {
   display: block;

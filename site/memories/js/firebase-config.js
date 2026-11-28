@@ -40,6 +40,19 @@ export const EMULATOR = Object.freeze({
 });
 export const EMULATOR_TAB_KEY = 'memories.emulator';
 
+// Sign-in pages served from the album's own address (custom.polecat.live/__/auth/…),
+// copied from Firebase at every deploy (.github/workflows/deploy.yml). Google and
+// Microsoft come back to the same site the album is on, so sign-in works in Safari,
+// on iPhones and in other browsers that keep each site's storage apart. The
+// firebaseapp.com address (FIREBASE.authDomain) is still used everywhere else
+// (localhost, the emulator). See memories/FIREBASE.md § Sign-in on the album's address.
+export const SAME_SITE_AUTH_HOSTS = Object.freeze(['custom.polecat.live']);
+
+/** The sign-in address a page on this host uses. Pure, so tests can hold it. */
+export function authDomainFor(hostname = '', firebase = {}, hosts = SAME_SITE_AUTH_HOSTS) {
+  return hosts.includes(hostname) ? hostname : firebase.authDomain;
+}
+
 export const ENV_KEY = 'memories.env';
 export const DEMO_TAB_KEY = 'memories.demo';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
@@ -89,5 +102,6 @@ export function pickEnvironment({ hostname = '', search = '', storage = null, ta
     if (!envs[name]) name = Object.keys(envs).find((key) => envs[key].hosts.includes(hostname)) || 'dev';
   }
   const env = envs[name];
-  return { name, label: env.label, root: env.root, firebase: env.firebase, demo, ready: !!demo || configured(env.firebase) };
+  const firebase = env.firebase?.authDomain ? { ...env.firebase, authDomain: authDomainFor(hostname, env.firebase) } : env.firebase;
+  return { name, label: env.label, root: env.root, firebase, demo, ready: !!demo || configured(firebase) };
 }

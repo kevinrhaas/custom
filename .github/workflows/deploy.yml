@@ -63,9 +63,42 @@ jobs:
           done
           [ "$fail" -eq 0 ] || exit 1
           echo "JS OK"
+      # Family album sign-in (site/memories): serve Firebase's sign-in helper pages
+      # from this site, at /__/auth/…, so Google and Microsoft return to the same
+      # address the album is on. Without this, sign-in breaks in Safari, on iPhones and
+      # in any browser that keeps each site's storage apart ("missing initial state").
+      # Firebase's documented "self-host helper code" option; fetched fresh at each
+      # deploy so it never goes stale. memories/FIREBASE.md § Sign-in on the album's address.
+      - name: Copy Firebase sign-in helper pages
+        env:
+          FIREBASE_AUTH_HOST: favorable-beach-192305.firebaseapp.com
+        run: |
+          set -euo pipefail
+          mkdir -p site/__/auth site/__/firebase
+          get() { curl -fsSL --retry 4 --retry-delay 5 -o "$2" "https://$FIREBASE_AUTH_HOST/$1"; }
+          # handler and iframe are HTML with no extension; Pages serves x.html at /x.
+          get __/auth/handler        site/__/auth/handler.html
+          get __/auth/handler.js     site/__/auth/handler.js
+          get __/auth/experiments.js site/__/auth/experiments.js
+          get __/auth/iframe         site/__/auth/iframe.html
+          get __/auth/iframe.js      site/__/auth/iframe.js
+          get __/firebase/init.json  site/__/firebase/init.json
+          for f in site/__/auth/handler.html site/__/auth/iframe.html; do grep -qi '<script' "$f" || { echo "::error::$f is not the sign-in page"; exit 1; }; done
+          for f in site/__/auth/handler.js site/__/auth/iframe.js; do [ "$(wc -c < "$f")" -gt 10000 ] || { echo "::error::$f looks too small"; exit 1; }; done
+          ls -l site/__/auth site/__/firebase
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+      # The album signs in through these addresses; say loudly if they are not pages.
+      - name: Check sign-in helper pages are live
+        run: |
+          set -u
+          sleep 20
+          for p in __/auth/handler __/auth/iframe; do
+            type=$(curl -fsS --retry 6 --retry-delay 10 -o /dev/null -w '%{content_type}' "https://custom.polecat.live/$p" || echo none)
+            echo "$p → $type"
+            case "$type" in text/html*) ;; *) echo "::error::https://custom.polecat.live/$p is not serving the sign-in page ($type). Album Google/Microsoft sign-in is broken."; exit 1;; esac
+          done

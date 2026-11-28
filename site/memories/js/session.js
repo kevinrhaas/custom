@@ -17,6 +17,7 @@
 // -----------------------------------------------------------------------
 
 import { pickEnvironment } from './firebase-config.js';
+import { inAppBrowser } from './auth.js';
 import { createFirestore } from './firestore.js';
 import { createStore, notifyAdmins, requestEmail } from './store.js';
 import { openGate } from './gate.js';
@@ -225,6 +226,7 @@ async function demoBackend(role, defaults, loc) {
     db,
     auth: {
       linkError: null,
+      inApp: inAppBrowser(globalThis.navigator?.userAgent || ''),
       person,
       google: async () => become('guest'),
       microsoft: async () => become('guest'),
