@@ -98,6 +98,11 @@ export function openGate(mountEl, CONFIG) {
       const { q, say, attempt } = screen(`
         <p class="gate-lead">These albums are just for family.</p>
         <p class="gate-sub">Sign in so we know it's you. The first time, the person who shared the album lets you in.</p>
+        <div class="gate-inapp" hidden>
+          <p><b>This page is open inside another app.</b> Google and Microsoft sign-in often fail here.
+            Open it in Safari or Chrome instead (tap <b>⋯</b> or the share button, then <b>Open in browser</b>), or use your email below.</p>
+          <button type="button" class="gate-link" data-act="copy">Copy the album's link</button>
+        </div>
         <div class="gate-ways">
           <button type="button" class="gate-btn gate-way" data-way="google">${GOOGLE_G}<span>Continue with Google</span></button>
           <button type="button" class="gate-btn gate-way" data-way="microsoft">${MICROSOFT_LOGO}<span>Continue with Microsoft</span></button>
@@ -138,6 +143,18 @@ export function openGate(mountEl, CONFIG) {
         }
       };
       paint();
+      if (handlers.inApp) {
+        // Inside another app's browser: say so, and open the email way, which works anywhere.
+        q('.gate-inapp').hidden = false;
+        form.hidden = false;
+        q('[data-act="email"]').hidden = true;
+        q('[data-act="email"]').setAttribute('aria-expanded', 'true');
+        q('[data-act="copy"]').addEventListener('click', async () => {
+          const href = doc.defaultView?.location?.href || '';
+          try { await doc.defaultView.navigator.clipboard.writeText(href); say('Link copied. Paste it into Safari or Chrome.', true); }
+          catch { say(`Copy this link into Safari or Chrome: ${href}`, true); }
+        });
+      }
       try { q('[data-way="google"]').focus({ preventScroll: true }); } catch {}
       return new Promise((resolve) => {
         const go = async (fn) => { if (await attempt(fn) === true) resolve(true); };

@@ -62,6 +62,24 @@ export const AUTH_ERRORS = {
 };
 export const said = (err, fallback) => new Error(AUTH_ERRORS[err?.code] || fallback);
 
+/**
+ * Is this page open inside another app's built-in browser (Facebook, Instagram,
+ * Messenger, TikTok, Snapchat, LINE, an Android app's web view…)? Google refuses
+ * to sign anyone in there, and those views often drop the sign-in halfway. Pure, so
+ * tests can hold it. iPhone apps that open Safari's own sheet (Kindle, Mail…) look
+ * exactly like Safari and are not caught here; same-site sign-in covers them.
+ */
+export function inAppBrowser(ua = '') {
+  const s = String(ua || '');
+  if (/\bFBAN\/|\bFBAV\/|\bFB_IAB\b|FBIOS|Instagram|\bLine\/|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp|Pinterest|MicroMessenger|KAKAOTALK/i.test(s)) return true;
+  // Android System WebView marks itself "; wv)".
+  if (/Android/.test(s) && /;\s*wv\)/.test(s)) return true;
+  // An iPhone/iPad web view inside an app has no "Safari/" token (Safari, Chrome,
+  // Firefox and Edge for iOS all carry one).
+  if (/iPhone|iPad|iPod/.test(s) && /AppleWebKit/.test(s) && !/Safari\//.test(s)) return true;
+  return false;
+}
+
 const read = (s, k) => { try { return s?.getItem(k) || ''; } catch { return ''; } };
 const write = (s, k, v) => { try { s?.setItem(k, v); } catch {} };
 const forget = (s, k) => { try { s?.removeItem(k); } catch {} };
@@ -84,8 +102,13 @@ export async function startAuth(cfg, {
   let lastMethod = '';
   let linkError = null;
 
-  // Back from a redirect sign-in (a blocked popup): settle it before reading the user.
-  await timeout(authMod.getRedirectResult(auth).catch(() => null), 8000, 'redirect').catch(() => null);
+  // Back from a redirect sign-in (a blocked popup): settle it before reading the user,
+  // and say so if it failed, rather than showing the sign-in page as if nothing happened.
+  await timeout(authMod.getRedirectResult(auth).catch((err) => {
+    console.warn('[memories] sign-in: redirect', err?.code || err);
+    linkError = said(err, 'Sign-in did not finish on this browser. Try again, or use your email below.');
+    return null;
+  }), 8000, 'redirect').catch(() => null);
   await timeout(auth.authStateReady(), 8000, 'sign-in state');
 
   // Back from an emailed sign-in link: finish it, then tidy the address bar.
@@ -125,6 +148,7 @@ export async function startAuth(cfg, {
 
   return {
     linkError,
+    inApp: inAppBrowser(globalThis.navigator?.userAgent || ''),
     /** The signed-in person, or null. */
     person() {
       const user = auth.currentUser;

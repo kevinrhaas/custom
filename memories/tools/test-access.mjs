@@ -3,7 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { pickEnvironment, configured, ENVIRONMENTS, FIREBASE } from '../../site/memories/js/firebase-config.js';
+import { pickEnvironment, configured, ENVIRONMENTS, FIREBASE, authDomainFor } from '../../site/memories/js/firebase-config.js';
+import { inAppBrowser } from '../../site/memories/js/auth.js';
 import { encode, decode, encodeFields, decodeFields, createFirestore } from '../../site/memories/js/firestore.js';
 import { createStore, memberFields, requestFields, memberId, slugify, checkSlug, checkName } from '../../site/memories/js/store.js';
 import { createDemoDb, demoSeed } from '../../site/memories/js/demo-db.js';
@@ -41,6 +42,34 @@ test('an unfilled project is not ready (the page says "almost ready" instead of 
   const blank = { prod: { ...envs.prod, firebase: {} }, dev: envs.dev };
   assert.equal(pickEnvironment({ hostname: 'custom.polecat.live', envs: blank }).ready, false);
   for (const env of Object.values(ENVIRONMENTS)) assert.ok(Array.isArray(env.hosts) && env.firebase === FIREBASE && /^envs\/(prod|dev)$/.test(env.root));
+});
+
+test('the live album signs in on its own address; everywhere else uses firebaseapp.com', () => {
+  assert.equal(authDomainFor('custom.polecat.live', FIREBASE), 'custom.polecat.live');
+  assert.equal(authDomainFor('localhost', FIREBASE), FIREBASE.authDomain);
+  assert.equal(pickEnvironment({ hostname: 'custom.polecat.live', envs }).firebase.authDomain, 'custom.polecat.live');
+  assert.equal(pickEnvironment({ hostname: 'custom.polecat.live', search: '?env=dev', envs }).firebase.authDomain, 'custom.polecat.live', 'dev data, same page host');
+  assert.equal(pickEnvironment({ hostname: 'localhost', envs }).firebase.authDomain, full.authDomain);
+  assert.equal(FIREBASE.authDomain, 'favorable-beach-192305.firebaseapp.com', 'the helper pages are copied from here at deploy');
+});
+
+test('other apps\' built-in browsers are spotted; real browsers are not', () => {
+  const yes = [
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/490.0.0.0]',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 350.0.0',
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0 Mobile Safari/537.36',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+  ];
+  const no = [
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+    '',
+  ];
+  for (const ua of yes) assert.equal(inAppBrowser(ua), true, ua);
+  for (const ua of no) assert.equal(inAppBrowser(ua), false, ua);
 });
 
 test('Firestore values round-trip', () => {
