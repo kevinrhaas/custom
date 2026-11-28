@@ -30,6 +30,16 @@ export const ENVIRONMENTS = Object.freeze({
   dev: { label: 'Dev', hosts: ['localhost', '127.0.0.1'], root: 'envs/dev', firebase: FIREBASE },
 });
 
+// Local Firebase emulators (firebase emulators:start, memories/firebase/): the real
+// page, sign-in SDK, REST calls and security rules, with nothing in the cloud.
+// localhost only, with ?emulator=1 (or ?emulator=off to stop); for the browser tests.
+export const EMULATOR = Object.freeze({
+  label: 'Emulator', hosts: [], root: 'envs/dev',
+  firebase: Object.freeze({ apiKey: 'demo-key', authDomain: 'demo-memories.firebaseapp.com', projectId: 'demo-memories', appId: 'demo' }),
+  emulator: Object.freeze({ auth: 'http://127.0.0.1:9099', firestore: 'http://127.0.0.1:8080' }),
+});
+export const EMULATOR_TAB_KEY = 'memories.emulator';
+
 export const ENV_KEY = 'memories.env';
 export const DEMO_TAB_KEY = 'memories.demo';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
@@ -58,6 +68,17 @@ export function pickEnvironment({ hostname = '', search = '', storage = null, ta
       else if (demo) tabStorage?.setItem(DEMO_TAB_KEY, demo);
       else demo = tabStorage?.getItem(DEMO_TAB_KEY) || '';
     } catch {}
+  }
+  if (LOCAL_HOSTS.has(hostname)) {
+    let emu = params.get('emulator') || '';
+    try {
+      if (emu === 'off') { tabStorage?.removeItem(EMULATOR_TAB_KEY); emu = ''; }
+      else if (emu) tabStorage?.setItem(EMULATOR_TAB_KEY, '1');
+      else emu = tabStorage?.getItem(EMULATOR_TAB_KEY) || '';
+    } catch {}
+    if (emu && !demo) {
+      return { name: 'emulator', label: EMULATOR.label, root: EMULATOR.root, firebase: EMULATOR.firebase, emulator: EMULATOR.emulator, demo: '', ready: true };
+    }
   }
   let name = params.get('env');
   if (name && envs[name]) {

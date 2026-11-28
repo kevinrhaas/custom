@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pickEnvironment, configured, ENVIRONMENTS, FIREBASE } from '../../site/memories/js/firebase-config.js';
 import { encode, decode, encodeFields, decodeFields, createFirestore } from '../../site/memories/js/firestore.js';
-import { createStore, memberFields, requestFields, memberId } from '../../site/memories/js/store.js';
+import { createStore, memberFields, requestFields, memberId, slugify, checkSlug, checkName } from '../../site/memories/js/store.js';
 import { createDemoDb, demoSeed } from '../../site/memories/js/demo-db.js';
 import { methodOf, trustedEmail } from '../../site/memories/js/auth.js';
 
@@ -70,15 +70,38 @@ test('REST calls carry the token, 404 reads as missing, errors carry the code', 
   assert.match(calls[2].url, /documents:commit$/);
 });
 
-test('member and request documents hold exactly the fields the rules allow', async () => {
+test('member, album and request documents hold exactly the fields the rules allow', async () => {
   const rules = await readFile(new URL('../firebase/firestore.rules', import.meta.url), 'utf8');
   const allowed = (match) => JSON.parse(rules.split(`match /${match}/{`)[1].match(/hasOnly\((\[[^\]]*\])\)/)[1].replace(/'/g, '"'));
   assert.deepEqual(Object.keys(memberFields({ email: 'A@B.co' })).concat('addedAt').sort(), allowed('members').sort());
   assert.deepEqual(Object.keys(requestFields({ uid: 'u', email: 'a@b.co' })).concat('at').sort(), allowed('requests').sort());
   assert.equal(memberId(' Amber@Example.COM '), 'amber@example.com');
   assert.throws(() => memberFields({ email: 'not an email' }));
-  assert.throws(() => memberFields({ email: 'a@b.co', role: 'owner' }));
-  assert.equal(memberFields({ email: 'a@b.co', role: 'member', notify: true }).notify, false, 'only admins are emailed');
+  assert.throws(() => memberFields({ email: 'a@b.co', role: 'member' }), /owner or admin/);
+  assert.equal(memberFields({ email: 'a@b.co' }).role, 'admin');
+});
+
+test('album link names', () => {
+  assert.equal(slugify('Kevin & Lee'), 'kevin-and-lee');
+  assert.equal(slugify('  Grandma Rosé’s 90th!  '), 'grandma-rose-s-90th');
+  assert.equal(slugify('x'), 'x-album');
+  assert.equal(slugify('***'), 'album');
+  assert.ok(slugify('a'.repeat(200)).length <= 60);
+  for (const ok of ['ab', 'our-family', '1990s']) assert.equal(checkSlug(ok), ok);
+  for (const bad of ['a', '-ab', 'has space', 'ÄB', 'a'.repeat(61), '../x']) assert.throws(() => checkSlug(bad));
+  assert.equal(checkName('  Summers   at the Lake '), 'Summers at the Lake');
+  assert.throws(() => checkName('   '));
+});
+
+test('the emulator is only for localhost and stays on for the tab', () => {
+  const tab = mem();
+  assert.notEqual(pickEnvironment({ hostname: 'custom.polecat.live', search: '?emulator=1', tabStorage: tab, envs }).name, 'emulator');
+  const emu = pickEnvironment({ hostname: 'localhost', search: '?emulator=1', tabStorage: tab, envs });
+  assert.equal(emu.name, 'emulator');
+  assert.equal(emu.root, 'envs/dev');
+  assert.match(emu.emulator.firestore, /^http:\/\/127\.0\.0\.1:/);
+  assert.equal(pickEnvironment({ hostname: 'localhost', tabStorage: tab, envs }).name, 'emulator', 'remembered');
+  assert.equal(pickEnvironment({ hostname: 'localhost', search: '?emulator=off', tabStorage: tab, envs }).name, 'dev');
 });
 
 test('who counts as owning their email', () => {
@@ -90,19 +113,48 @@ test('who counts as owning their email', () => {
   assert.equal(methodOf({ providerData: [{ providerId: 'password' }] }, 'emailLink'), 'link');
 });
 
-test('the demo database: request, approve, conflict-checked tag saves', async () => {
-  const settings = { version: 1, revision: 'r', settings: { title: 'T', honorees: [{ name: 'A', years: '' }], dedication: '', keeper: 'K', helper: 'H', people: [], sample: true, source: 'manifest', drive: { apiKey: '', folderId: '' }, defaultSkin: 'heirloom' } };
+test('the demo database: albums, people, requests, rename, archive, delete', async () => {
+  const settings = { version: 1, revision: 'r', settings: { title: 'T', honorees: [{ name: 'A', years: '' }], dedication: '', people: [], sample: true, source: 'manifest', drive: { apiKey: '', folderId: '' }, defaultSkin: 'heirloom' } };
   const tab = mem();
   const store = createStore(createDemoDb({ storage: tab, seed: demoSeed(settings) }));
-  assert.equal((await store.readSettings()).document.settings.title, 'T');
-  const req = await store.sendRequest({ uid: 'u1', email: 'New@Example.com', name: 'New' });
-  assert.equal((await store.listRequests()).length, 2);
-  await store.approveRequest(req, { addedBy: 'admin@example.com' });
-  assert.equal((await store.readMember('new@example.com')).role, 'member');
-  assert.equal((await store.listRequests()).length, 1);
-  const first = await store.saveApproved({ version: 1, photos: {} });
-  await assert.rejects(store.saveApproved({ version: 1, photos: {} }), e => e.conflict);
-  await store.saveApproved({ version: 1, photos: {} }, { ifUpdateTime: first.updateTime });
+  assert.deepEqual((await store.listAlbums({ role: 'owner' })).map((a) => a.id).sort(), ['family', 'lake']);
+  assert.deepEqual((await store.listAlbums({ role: 'admin', email: 'admin@example.com' })).map((a) => a.id), ['lake']);
+  assert.deepEqual((await store.listAlbums({ email: 'viewer@example.com' })).map((a) => a.id), ['family']);
+  assert.deepEqual(await store.listAlbums({ email: 'guest@example.com' }), []);
+  assert.equal((await store.readSlug('our-family')).albumId, 'family');
+
+  const made = await store.createAlbum({ name: 'Rose turns 90', slug: '', by: 'Owner@Example.com', settings });
+  assert.equal(made.slug, 'rose-turns-90');
+  assert.equal(made.createdBy, 'owner@example.com');
+  assert.equal((await store.album(made.id).readSettings()).document.settings.title, 'T');
+  await assert.rejects(store.createAlbum({ name: 'Again', slug: 'rose-turns-90', by: 'owner@example.com', settings }), /taken/);
+
+  const one = store.album('family');
+  const req = await one.sendRequest({ uid: 'u1', email: 'New@Example.com', name: 'New' });
+  assert.equal((await one.listRequests()).length, 2);
+  let family = await store.getAlbum('family');
+  family = await store.addViewer(family, { email: req.email, name: req.name }, { requestUid: req.uid });
+  assert.ok(family.viewers.includes('new@example.com'));
+  assert.equal(family.names['new@example.com'], 'New');
+  assert.equal((await one.listRequests()).length, 1);
+  await assert.rejects(store.addViewer(family, { email: 'nope' }));
+  family = await store.removeViewer(family, 'NEW@example.com');
+  assert.ok(!family.viewers.includes('new@example.com'));
+
+  const renamed = await store.renameAlbum(made, { name: 'Rose at 90', slug: 'rose-90' });
+  assert.equal(renamed.slug, 'rose-90');
+  assert.equal(await store.readSlug('rose-turns-90'), null, 'the old link stops working');
+  assert.equal((await store.readSlug('rose-90')).name, 'Rose at 90');
+  await assert.rejects(store.renameAlbum(renamed, { slug: 'our-family' }), /taken/);
+  assert.equal((await store.setAlbumStatus(renamed, 'archived')).status, 'archived');
+  await store.deleteAlbum(await store.getAlbum(made.id));
+  assert.equal(await store.getAlbum(made.id), null);
+  assert.equal(await store.readSlug('rose-90'), null);
+  assert.equal(await store.album(made.id).readSettings(), null);
+
+  const first = await one.saveApproved({ version: 1, photos: {} });
+  await assert.rejects(one.saveApproved({ version: 1, photos: {} }), e => e.conflict);
+  await one.saveApproved({ version: 1, photos: {} }, { ifUpdateTime: first.updateTime });
   const again = createStore(createDemoDb({ storage: tab }));
-  assert.equal((await again.readMember('new@example.com')).name, 'New', 'kept across a reload');
+  assert.equal((await again.getAlbum('family')).name, 'Our family', 'kept across a reload');
 });

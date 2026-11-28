@@ -1,5 +1,12 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 3, ts: '', date: '', title: 'Many albums, each with its own link and people', kind: 'feature',
+    items: ['Make as many albums as you like, each with its own name, its own link (…/memories/?a=your-name) and its own settings and tags.',
+      'Choose exactly who can see each album by email; someone with the link who is not on the list can ask, and the album\'s keepers let them in.',
+      'Rename an album or its link, archive it for a while and restore it, or delete it for good.',
+      'The owner sees every album and adds admins; each admin makes and shares their own albums.',
+      'A cleaner Keeper\'s page in tabs: Albums, People, Settings, Tag photos, Admins and Help.',
+      'Adding a person no longer fails on some phones and browsers.'] },
   { v: 2, ts: '', date: '', title: 'Sign in, and admins decide who comes in', kind: 'feature',
     items: ['Sign in with Google, Microsoft, or your email (a sign-in link, or a password you confirm), instead of invite links.',
       'Admins add family by email, make other admins, and remove people on the admin page.',

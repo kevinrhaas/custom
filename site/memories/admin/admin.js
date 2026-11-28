@@ -1,17 +1,20 @@
 // -----------------------------------------------------------------------
-// admin.js — the admin page (/memories/admin/). config.js has already signed
-// the person in and checked they are an admin (js/session.js); everyone else
-// sees the sign-in page or a "this page is for the album's admins" note.
+// admin.js — the Keeper's page (/memories/admin/). config.js has already signed
+// the person in and checked they are the owner or an admin (js/session.js).
 //
-//   •  Asking to come in: people who signed in and asked; let them in or decline.
-//   1. Who can see the album: add someone by email (member or admin), change a
-//      role, remove someone, and choose to be emailed about new requests.
-//   2. Album settings, saved to Firestore for everyone (settings.js).
-//   3. Tag photos, saved to Firestore for everyone (tagging.js).
+// Tabs (#tab=<name>, and #album=<id> for the album the middle three are about):
+//   Albums     make an album; rename it or change its link name; archive, restore, delete
+//   People     who can see the selected album, requests to see it, its link to share
+//   Settings   the selected album's title, names, photos and look (settings.js)
+//   Tag photos the selected album's tags (tagging.js)
+//   Admins     the owner only: who else can make albums
+//   Help       how to add photos
+// The owner sees every album; an admin sees the albums they made.
 // -----------------------------------------------------------------------
 
-import { CONFIG, SETTINGS_STATE, SESSION } from '../js/config.js';
-import { validEmail, memberId } from '../js/store.js';
+import { SESSION } from '../js/config.js';
+import { newAlbumSettings } from '../js/config.js';
+import { validEmail, memberId, slugify, SLUG_RE } from '../js/store.js';
 import { icon, registerIcons } from '../vendor/polecat-shell/icons.js';
 import qrcode from '../vendor/qrcode/qrcode.mjs';
 
@@ -21,43 +24,37 @@ registerIcons({
 });
 
 const ALBUM_ROOT = new URL('../', location.href).href.split('?')[0].split('#')[0];
-const { store, person } = SESSION;
-let KEEPER = CONFIG.keeper || 'the family';
+const { store, person, isOwner } = SESSION;
+const me = memberId(person.email);
+const TABS = ['albums', 'people', 'settings', 'tags', 'admins', 'help'];
+const ALBUM_TABS = new Set(['people', 'settings', 'tags']);
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const albumLink = (album) => `${ALBUM_ROOT}?a=${encodeURIComponent(album.slug)}`;
+const canManage = (album) => isOwner || album.createdBy === me;
 
 // ---- chrome --------------------------------------------------------------
 
-if (CONFIG.defaultSkin) {
-  const prefsKey = 'memories.prefs';
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(prefsKey) || '{}') || {}; } catch {}
-  // A newly saved album look applies once; later Text & look choices stay the visitor's.
-  const newLook = SETTINGS_STATE.source === 'firebase' && saved.settingsRevision !== SETTINGS_STATE.document.revision;
-  if (newLook || !saved.skin) document.documentElement.dataset.skin = CONFIG.defaultSkin;
-  if (newLook) {
-    try { localStorage.setItem(prefsKey, JSON.stringify({ ...saved, skin: CONFIG.defaultSkin, settingsRevision: SETTINGS_STATE.document.revision })); } catch {}
-  }
-}
 paintIcons(document);
-$('#albumName').textContent = CONFIG.title || 'Family album';
-document.title = `Care for the album · ${CONFIG.title || 'Family album'}`;
-$$('.helperName').forEach((el) => { el.textContent = CONFIG.helper || 'Kevin'; });
-$('#whoami').hidden = false;
 $('#whoEmail').textContent = person.email;
-if (SESSION.env && SESSION.env.name !== 'prod') $('#whoEnv').textContent = ` · ${SESSION.env.label} album`;
+$('#whoRole').textContent = isOwner ? 'Owner' : 'Admin';
+if (SESSION.env && SESSION.env.name !== 'prod') $('#whoEnv').textContent = ` · ${SESSION.env.label}`;
 $('#signOut').addEventListener('click', async (e) => { e.currentTarget.disabled = true; await SESSION.signOut(); });
+$('#tab-admins').hidden = !isOwner;
+$$('[data-link-base]').forEach((el) => { el.textContent = `${ALBUM_ROOT.replace(/^https?:\/\//, '')}?a=`; });
 $('#main').hidden = false;
 
 function paintIcons(root) {
   $$('[data-icon]', root).forEach((el) => {
-    if (!el.firstChild) el.innerHTML = icon(el.dataset.icon, 22);
+    if (!el.firstChild) el.innerHTML = icon(el.dataset.icon, 20);
   });
 }
 
 let toastTimer = 0;
-function toast(msg, ms = 2600) {
+function toast(msg, ms = 2800) {
   const t = $('#toast');
   t.textContent = msg;
   t.hidden = false;
@@ -69,7 +66,6 @@ async function copyText(text, el) {
   try {
     await navigator.clipboard.writeText(text);
   } catch {
-    // Older browsers / insecure contexts: copy from a selected field.
     const ta = el || Object.assign(document.createElement('textarea'), { value: text });
     if (!el) { ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); }
     ta.select();
@@ -83,214 +79,417 @@ const fmtDate = (iso) => {
   const d = new Date(iso);
   return Number.isNaN(+d) ? '' : d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 };
-const possessive = (name) => (/s$/i.test(name) ? `${name}'` : `${name}'s`);
 const firstName = (s) => String(s || '').trim().split(/\s+/)[0] || '';
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const friendly = (err, fallback) => (err?.denied
-  ? 'Firebase said no. Check that you are still an admin, then reload this page.'
-  : err?.message && !/fetch|network/i.test(err.message) ? err.message : fallback);
+  ? "Firebase said no. Check that you still look after this album, then reload this page."
+  : err?.message && !/fetch|network|failed \(/i.test(err.message) ? err.message : fallback);
+const NET = 'That did not save. Check the connection and try again.';
 
-// ---- requests ------------------------------------------------------------------
-
-async function renderRequests() {
-  let list = [];
-  try { list = await store.listRequests(); } catch (err) { console.warn('[memories] requests', err); }
-  $('#requestsCard').hidden = list.length === 0;
-  $('#requestsTitle').textContent = list.length ? `Asking to come in (${list.length})` : 'Asking to come in';
-  $('#requests').replaceChildren(...list.map((req) => {
-    const li = document.createElement('li');
-    li.className = 'adm-item';
-    li.innerHTML = `
-      <div class="adm-item-main">
-        <p class="adm-item-name"></p>
-        <p class="adm-item-email"></p>
-        <p class="adm-item-meta"></p>
-        ${req.note ? '<p class="adm-item-note"></p>' : ''}
-      </div>
-      <div class="adm-item-actions">
-        <button class="adm-btn adm-primary adm-small-btn" type="button" data-do="yes">${icon('check', 20)}<span>Let them in</span></button>
-        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="no">${icon('close', 20)}<span>Decline</span></button>
-      </div>`;
-    $('.adm-item-name', li).textContent = req.name || req.email;
-    $('.adm-item-email', li).textContent = req.email;
-    $('.adm-item-meta', li).textContent = [req.method ? `Signed in with ${req.method[0].toUpperCase()}${req.method.slice(1)}` : '', req.at ? `asked ${fmtDate(req.at)}` : ''].filter(Boolean).join(', ');
-    if (req.note) $('.adm-item-note', li).textContent = `“${req.note}”`;
-    li.addEventListener('click', async (e) => {
-      const what = e.target.closest('[data-do]')?.dataset.do;
-      if (!what) return;
-      const buttons = $$('button', li);
-      buttons.forEach((b) => { b.disabled = true; });
-      try {
-        if (what === 'yes') {
-          await store.approveRequest(req, { addedBy: person.email });
-          toast(`${req.name || req.email} can open the album now.`);
-        } else {
-          if (!confirm(`Decline ${req.name || req.email}? They can ask again later.`)) { buttons.forEach((b) => { b.disabled = false; }); return; }
-          await store.declineRequest(req.uid);
-          toast('Declined.');
-        }
-        await Promise.all([renderRequests(), renderPeople()]);
-      } catch (err) {
-        buttons.forEach((b) => { b.disabled = false; });
-        toast(friendly(err, 'That did not save. Check the connection and try again.'), 4500);
-      }
-    });
-    return li;
-  }));
+/** Run a button's action once at a time, with errors as a toast. */
+async function busy(button, fn) {
+  if (button?.disabled) return undefined;
+  if (button) button.disabled = true;
+  try { return await fn(); }
+  catch (err) { toast(friendly(err, NET), 5000); return undefined; }
+  finally { if (button) button.disabled = false; }
 }
 
-// ---- people ----------------------------------------------------------------------
+// ---- state: albums, the selected album, the open tab -------------------------------
 
-async function renderPeople() {
-  let list;
-  try {
-    list = await store.listMembers();
-  } catch (err) {
-    $('#peopleStatus').textContent = friendly(err, 'The list could not be loaded. Check the connection, then reload this page.');
+let albums = [];
+let selectedId = '';
+let tab = 'albums';
+const selected = () => albums.find((a) => a.id === selectedId) || null;
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  return { album: h.get('album') || '', tab: TABS.includes(h.get('tab')) ? h.get('tab') : '' };
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  if (selectedId) h.set('album', selectedId);
+  h.set('tab', tab);
+  history.replaceState(null, '', `#${h}`);
+}
+
+async function loadAlbums() {
+  albums = await store.listAlbums({ role: SESSION.role, email: person.email });
+  albums = albums.filter(canManage);
+  if (!albums.some((a) => a.id === selectedId)) selectedId = albums.find((a) => a.status === 'active')?.id || albums[0]?.id || '';
+  renderAlbumPick();
+}
+
+function renderAlbumPick() {
+  const pick = $('#albumPick');
+  pick.replaceChildren(...albums.map((a) => {
+    const o = document.createElement('option');
+    o.value = a.id;
+    o.textContent = a.status === 'archived' ? `${a.name} (archived)` : a.name;
+    return o;
+  }));
+  pick.value = selectedId;
+  const album = selected();
+  $('#albumStatus').hidden = !album || album.status !== 'archived';
+}
+
+$('#albumPick').addEventListener('change', (e) => { selectAlbum(e.target.value); });
+
+function selectAlbum(id, nextTab = tab) {
+  if (id !== selectedId) {
+    selectedId = id;
+    mounted.settings = mounted.tags = '';
+  }
+  renderAlbumPick();
+  showTab(nextTab);
+}
+
+const mounted = { settings: '', tags: '' };
+function showTab(name) {
+  tab = TABS.includes(name) && !(name === 'admins' && !isOwner) ? name : 'albums';
+  for (const t of TABS) {
+    const b = $(`#tab-${t}`);
+    const on = t === tab;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+    $(`#panel-${t}`).hidden = !on;
+  }
+  const needsAlbum = ALBUM_TABS.has(tab);
+  $('#albumBar').hidden = !needsAlbum || !albums.length;
+  writeHash();
+  if (needsAlbum && !selected()) {
+    $(`#panel-${tab}`).hidden = true;
+    $('#panel-albums').hidden = false;
+    $('#albumsStatus').textContent = 'Make an album first.';
     return;
   }
-  const admins = list.filter((m) => m.role === 'admin').length;
-  $('#peopleCount').textContent = `${plural(list.length, 'person', 'people')} can see the album`;
-  $('#peopleStatus').textContent = '';
-  $('#people').replaceChildren(...list.map((m) => {
-    const me = m.email === memberId(person.email);
-    const li = document.createElement('li');
-    li.className = 'adm-item';
-    li.dataset.email = m.email;
-    li.innerHTML = `
-      <div class="adm-item-main">
-        <p class="adm-item-name"><span></span>${m.role === 'admin' ? '<span class="adm-role">Admin</span>' : ''}</p>
-        <p class="adm-item-email"></p>
-        <p class="adm-item-meta"></p>
-        ${m.role === 'admin' && me ? `<label class="adm-check"><input type="checkbox" data-do="notify"${m.notify ? ' checked' : ''}><span>Email me when someone asks to come in</span></label>` : ''}
-      </div>
-      <div class="adm-item-actions">
-        ${me ? '' : `<button class="adm-btn adm-small-btn" type="button" data-do="role">${icon('users', 20)}<span>${m.role === 'admin' ? 'Make a member' : 'Make an admin'}</span></button>
-        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 20)}<span>Remove</span></button>`}
-      </div>`;
-    $('.adm-item-name span', li).textContent = (m.name || m.email) + (me ? ' (you)' : '');
-    $('.adm-item-email', li).textContent = m.email;
-    $('.adm-item-meta', li).textContent = m.addedAt ? `Added ${fmtDate(m.addedAt)}${m.addedBy ? ` by ${m.addedBy}` : ''}` : '';
-    li.addEventListener('change', async (e) => {
-      if (e.target.dataset.do !== 'notify') return;
-      try {
-        await store.saveMember({ ...m, notify: e.target.checked, addedBy: m.addedBy });
-        toast(e.target.checked ? "We'll email you when someone asks." : "We won't email you about requests.");
-      } catch (err) {
-        e.target.checked = !e.target.checked;
-        toast(friendly(err, 'That did not save. Try again.'), 4500);
-      }
-    });
-    li.addEventListener('click', async (e) => {
-      const what = e.target.closest('button[data-do]')?.dataset.do;
-      if (!what) return;
-      const who = m.name || m.email;
-      try {
-        if (what === 'role') {
-          const role = m.role === 'admin' ? 'member' : 'admin';
-          if (role === 'member' && admins <= 1) { toast('The album needs at least one admin.'); return; }
-          await store.saveMember({ ...m, role, notify: role === 'admin' ? m.notify : false });
-          toast(role === 'admin' ? `${who} is an admin now.` : `${who} can see the album, but not this page.`);
-        } else if (what === 'remove') {
-          if (!confirm(`Remove ${who}? They won't be able to open the album until someone adds them again.`)) return;
-          await store.removeMember(m.email);
-          toast(`${who} was removed.`);
-        }
-        await renderPeople();
-      } catch (err) {
-        toast(friendly(err, 'That did not save. Check the connection and try again.'), 4500);
-      }
-    });
-    return li;
-  }));
+  if (tab === 'albums') renderAlbums();
+  if (tab === 'people') renderPeople();
+  if (tab === 'settings' && mounted.settings !== selectedId) mountSettingsTab();
+  if (tab === 'tags' && mounted.tags !== selectedId) mountTagsTab();
+  if (tab === 'admins') renderAdmins();
 }
 
-let current = null;
-
-$('#addForm').addEventListener('submit', async (e) => {
+// Tabs: click, and arrow keys between them (WAI-ARIA tabs pattern).
+$('.adm-tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) showTab(b.dataset.tab);
+});
+$('.adm-tabs').addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const tabs = $$('.adm-tab').filter((b) => !b.hidden);
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
   e.preventDefault();
-  const err = $('#addError');
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[next].focus();
+  showTab(tabs[next].dataset.tab);
+});
+
+// ---- Albums tab ----------------------------------------------------------------
+
+function renderAlbums() {
+  const active = albums.filter((a) => a.status === 'active');
+  const archived = albums.filter((a) => a.status === 'archived');
+  $('#albumsStatus').textContent = albums.length ? '' : (isOwner ? 'No albums yet. Make the first one.' : 'You have not made an album yet. Make your first one.');
+  $('#albums').replaceChildren(...active.map(albumCard));
+  $('#archived').replaceChildren(...archived.map(albumCard));
+  for (const id of ['#archivedHead', '#archivedNote', '#archived']) $(id).hidden = !archived.length;
+}
+
+function albumCard(album) {
+  const li = document.createElement('li');
+  li.className = `adm-album${album.status === 'archived' ? ' is-archived' : ''}`;
+  li.dataset.id = album.id;
+  const by = album.createdBy === me ? 'you' : (album.createdBy || 'someone');
+  li.innerHTML = `
+    <div class="adm-album-main">
+      <h3 class="adm-album-name"></h3>
+      <p class="adm-album-link"><a target="_blank" rel="noopener"></a></p>
+      <p class="adm-album-meta"></p>
+    </div>
+    <div class="adm-album-actions">
+      <button class="adm-btn adm-small-btn" type="button" data-do="people">${icon('users', 18)}<span>People</span></button>
+      <button class="adm-btn adm-small-btn" type="button" data-do="settings">${icon('sliders', 18)}<span>Settings</span></button>
+      <button class="adm-btn adm-small-btn" type="button" data-do="copy">${icon('copy', 18)}<span>Copy link</span></button>
+      <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="edit" aria-expanded="false">${icon('edit', 18)}<span>Rename</span></button>
+      <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="archive">${icon('archive', 18)}<span>${album.status === 'archived' ? 'Restore' : 'Archive'}</span></button>
+      <button class="adm-btn adm-small-btn adm-quiet adm-danger" type="button" data-do="delete">${icon('trash', 18)}<span>Delete</span></button>
+    </div>
+    <form class="adm-album-edit" novalidate hidden>
+      <label class="adm-label">Album name<input class="adm-field" name="name" type="text" maxlength="120" autocomplete="off"></label>
+      <label class="adm-label">Link name<span class="adm-slug"><span class="adm-slug-base"></span><input class="adm-field" name="slug" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"></span></label>
+      <p class="adm-small adm-muted">Changing the link name stops the old link from working.</p>
+      <p class="adm-error" role="alert"></p>
+      <div class="adm-actions">
+        <button class="adm-btn adm-primary" type="submit">Save</button>
+        <button class="adm-btn adm-quiet" type="button" data-do="cancel">Cancel</button>
+      </div>
+    </form>`;
+  $('.adm-album-name', li).textContent = album.name;
+  const a = $('.adm-album-link a', li);
+  a.href = albumLink(album);
+  a.textContent = albumLink(album).replace(/^https?:\/\//, '');
+  $('.adm-album-meta', li).textContent = [
+    plural(album.viewers.length, 'person', 'people'),
+    `made by ${by}`,
+    album.createdAt ? fmtDate(album.createdAt) : '',
+  ].filter(Boolean).join(' · ');
+  $('.adm-slug-base', li).textContent = '?a=';
+  const form = $('.adm-album-edit', li);
+  form.name.value = album.name;
+  form.slug.value = album.slug;
+
+  li.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-do]');
+    if (!b) return;
+    const act = b.dataset.do;
+    if (act === 'people' || act === 'settings') { selectAlbum(album.id, act); return; }
+    if (act === 'copy') { copyText(albumLink(album)); return; }
+    if (act === 'edit' || act === 'cancel') {
+      form.hidden = act === 'cancel' ? true : !form.hidden;
+      $('[data-do="edit"]', li).setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) form.name.focus();
+      return;
+    }
+    if (act === 'archive') {
+      const to = album.status === 'archived' ? 'active' : 'archived';
+      if (to === 'archived' && !confirm(`Archive ${album.name}? The ${plural(album.viewers.length, 'person', 'people')} it's shared with won't be able to open it until you restore it.`)) return;
+      await busy(b, async () => {
+        await store.setAlbumStatus(album, to);
+        await loadAlbums();
+        renderAlbums();
+        toast(to === 'archived' ? `${album.name} is archived.` : `${album.name} is back.`);
+      });
+      return;
+    }
+    if (act === 'delete') {
+      const typed = prompt(`Delete ${album.name} for good? Its settings, tags and list of people are removed and its link stops working. The photos in Google Drive are not touched.\n\nType the album's name to delete it:`);
+      if (typed === null) return;
+      if (typed.trim().toLowerCase() !== album.name.trim().toLowerCase()) { toast('The name did not match, so nothing was deleted.', 4000); return; }
+      await busy(b, async () => {
+        await store.deleteAlbum(album);
+        if (selectedId === album.id) selectedId = '';
+        await loadAlbums();
+        renderAlbums();
+        toast(`${album.name} was deleted.`);
+      });
+    }
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('.adm-error', form);
+    err.textContent = '';
+    const slug = form.slug.value.trim().toLowerCase();
+    if (!SLUG_RE.test(slug)) { err.textContent = 'Use 2 to 60 lower-case letters, numbers or dashes for the link name.'; return; }
+    if (slug !== album.slug && !confirm(`Change the link to …?a=${slug}? The old link will stop working.`)) return;
+    const button = $('button[type="submit"]', form);
+    button.disabled = true;
+    try {
+      await store.renameAlbum(album, { name: form.name.value, slug });
+      await loadAlbums();
+      renderAlbums();
+      toast('Saved.');
+    } catch (error) {
+      err.textContent = friendly(error, NET);
+    } finally {
+      button.disabled = false;
+    }
+  });
+  return li;
+}
+
+// New album
+const newForm = $('#newAlbumForm');
+let slugTouched = false;
+$('#newAlbumBtn').addEventListener('click', () => {
+  newForm.hidden = !newForm.hidden;
+  $('#newAlbumBtn').setAttribute('aria-expanded', String(!newForm.hidden));
+  if (!newForm.hidden) $('#newName').focus();
+});
+$('[data-act="cancel"]', newForm).addEventListener('click', () => {
+  newForm.hidden = true; newForm.reset(); slugTouched = false; $('#newError').textContent = '';
+  $('#newAlbumBtn').setAttribute('aria-expanded', 'false');
+});
+$('#newName').addEventListener('input', () => { if (!slugTouched) $('#newSlug').value = slugify($('#newName').value); });
+$('#newSlug').addEventListener('input', () => { slugTouched = true; });
+newForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('#newError');
   err.textContent = '';
-  const email = $('#addEmail').value.trim();
-  const name = $('#addName').value.trim().replace(/\s+/g, ' ').slice(0, 120);
-  const role = $('input[name="role"]:checked')?.value || 'member';
-  if (!validEmail(email)) { err.textContent = 'Type their whole email, like amber@example.com.'; $('#addEmail').focus(); return; }
-  const button = $('button[type="submit"]', e.currentTarget);
+  const name = $('#newName').value.trim();
+  const slug = ($('#newSlug').value.trim() || slugify(name)).toLowerCase();
+  if (!name) { err.textContent = 'Give the album a name.'; $('#newName').focus(); return; }
+  if (!SLUG_RE.test(slug)) { err.textContent = 'Use 2 to 60 lower-case letters, numbers or dashes for the link name.'; $('#newSlug').focus(); return; }
+  const button = $('button[type="submit"]', newForm);
   button.disabled = true;
   try {
-    const existing = await store.readMember(email);
-    if (existing && !confirm(`${existing.name || existing.email} is already on the list. Update them?`)) return;
-    current = await store.saveMember({ email, name: name || existing?.name || '', role, notify: role === 'admin', addedBy: existing?.addedBy || person.email, addedAt: existing?.addedAt });
-    // Someone who already asked does not need to wait any longer.
-    const waiting = (await store.listRequests().catch(() => [])).find((r) => r.email === current.email);
-    if (waiting) await store.declineRequest(waiting.uid).catch(() => {});
-    $('#addEmail').value = ''; $('#addName').value = '';
-    showResult(current);
-    await Promise.all([renderPeople(), renderRequests()]);
+    const album = await store.createAlbum({ name, slug, by: person.email, settings: { version: 1, revision: `new-${Date.now()}`, settings: newAlbumSettings(name) } });
+    newForm.reset(); newForm.hidden = true; slugTouched = false;
+    $('#newAlbumBtn').setAttribute('aria-expanded', 'false');
+    await loadAlbums();
+    selectedId = album.id;
+    renderAlbumPick();
+    renderAlbums();
+    toast(`${album.name} is ready. Add people, then choose its photos in Settings.`, 4500);
   } catch (error) {
-    err.textContent = friendly(error, 'That did not save. Check the connection and try again.');
+    err.textContent = friendly(error, NET);
   } finally {
     button.disabled = false;
   }
 });
 
-function firstNames() {
-  const names = (CONFIG.honorees || []).map((h) => firstName(h.name)).filter(Boolean);
-  if (names.length < 2) return names.join('');
-  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+// ---- People tab ------------------------------------------------------------------
+
+async function renderPeople() {
+  const album = selected();
+  if (!album) return;
+  $('#shareTitle').textContent = `Share ${album.name}`;
+  drawShare(album);
+  const names = album.names || {};
+  $('#peopleCount').textContent = album.viewers.length ? `Who can see it (${album.viewers.length})` : 'Who can see it';
+  $('#peopleStatus').textContent = album.viewers.length ? '' : 'Nobody yet. Add someone above, then send them the link.';
+  $('#people').replaceChildren(...album.viewers.map((email) => {
+    const li = document.createElement('li');
+    li.className = 'adm-item';
+    li.innerHTML = `
+      <div class="adm-item-main"><p class="adm-item-name"></p><p class="adm-item-email"></p></div>
+      <div class="adm-item-actions"><button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button></div>`;
+    $('.adm-item-name', li).textContent = names[email] || email;
+    $('.adm-item-email', li).textContent = names[email] ? email : '';
+    $('[data-do="remove"]', li).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      if (!confirm(`Remove ${names[email] || email} from ${album.name}? They won't be able to open it until someone adds them again.`)) return;
+      replaceAlbum(await store.removeViewer(album, email));
+      toast(`${names[email] || email} was removed.`);
+      renderPeople();
+    }));
+    return li;
+  }));
+  renderRequests(album);
 }
 
+async function renderRequests(album) {
+  let list = [];
+  try { list = await store.album(album.id).listRequests(); } catch (err) { console.warn('[memories] requests', err); }
+  if (album.id !== selectedId) return;
+  $('#requestsCard').hidden = list.length === 0;
+  $('#requestBadge').hidden = list.length === 0;
+  $('#requestBadge').textContent = String(list.length);
+  $('#requestsTitle').textContent = `Asking to see it (${list.length})`;
+  $('#requests').replaceChildren(...list.map((req) => {
+    const li = document.createElement('li');
+    li.className = 'adm-item';
+    li.innerHTML = `
+      <div class="adm-item-main">
+        <p class="adm-item-name"></p><p class="adm-item-email"></p><p class="adm-item-meta"></p>
+        ${req.note ? '<p class="adm-item-note"></p>' : ''}
+      </div>
+      <div class="adm-item-actions">
+        <button class="adm-btn adm-primary adm-small-btn" type="button" data-do="yes">${icon('check', 18)}<span>Let them in</span></button>
+        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="no">${icon('close', 18)}<span>Decline</span></button>
+      </div>`;
+    $('.adm-item-name', li).textContent = req.name || req.email;
+    $('.adm-item-email', li).textContent = req.email;
+    $('.adm-item-meta', li).textContent = req.at ? `Asked ${fmtDate(req.at)}` : '';
+    if (req.note) $('.adm-item-note', li).textContent = `"${req.note}"`;
+    li.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-do]');
+      if (!b) return;
+      busy(b, async () => {
+        if (b.dataset.do === 'yes') {
+          replaceAlbum(await store.addViewer(album, { email: req.email, name: req.name }, { requestUid: req.uid }));
+          toast(`${req.name || req.email} can open ${album.name} now.`);
+        } else {
+          if (!confirm(`Decline ${req.name || req.email}? They can ask again later.`)) return;
+          await store.album(album.id).declineRequest(req.uid);
+          toast('Declined.');
+        }
+        renderPeople();
+      });
+    });
+    return li;
+  }));
+}
+
+function replaceAlbum(fresh) {
+  if (!fresh) return;
+  albums = albums.map((a) => (a.id === fresh.id ? fresh : a));
+}
+
+$('#addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const album = selected();
+  const err = $('#addError');
+  err.textContent = '';
+  const email = $('#addEmail').value.trim();
+  const name = $('#addName').value.trim().replace(/\s+/g, ' ').slice(0, 120);
+  if (!validEmail(email)) { err.textContent = 'Type their whole email, like amber@example.com.'; $('#addEmail').focus(); return; }
+  const button = $('button[type="submit"]', e.currentTarget);
+  button.disabled = true;
+  try {
+    const id = memberId(email);
+    const waiting = (await store.album(album.id).listRequests().catch(() => [])).find((r) => r.email === id);
+    replaceAlbum(await store.addViewer(album, { email: id, name }, { requestUid: waiting?.uid || '' }));
+    $('#addEmail').value = ''; $('#addName').value = '';
+    toast(`${name || id} can open ${album.name} now. Send them the link.`, 4500);
+    await renderPeople();
+    drawShare(selected(), { email: id, name });
+    $('#share').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  } catch (error) {
+    err.textContent = friendly(error, NET);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 /** The note to send someone who was just added. */
-export function messages(rec, link = ALBUM_ROOT) {
+export function messages(album, rec = {}) {
+  const link = albumLink(album);
   const hi = rec.name ? `Hi ${firstName(rec.name)}` : 'Hi';
-  const who = firstNames();
-  const about = who ? ` (all the photos of ${who})` : '';
-  const how = `Open it and sign in with Google, Microsoft, or your email, ${rec.email}.`;
-  const sms = `${hi}, you're invited to the family album${about}. ${how} ${link}`;
-  const subject = `You're invited to ${CONFIG.title || 'the family album'}`;
+  const how = rec.email ? `Open it and sign in with Google, Microsoft, or your email, ${rec.email}.` : 'Open it and sign in with Google, Microsoft, or your email.';
+  const sms = `${hi}, you're invited to see ${album.name}. ${how} ${link}`;
+  const subject = `You're invited to see ${album.name}`;
   const body = [
-    `${hi}, you're invited to the family album${about}.`,
+    `${hi}, you're invited to see ${album.name}.`,
     '',
     link,
     '',
     `${how} If you choose email, we'll send you a link to tap, so there's no password to remember. It remembers your phone or computer, so next time it opens straight away.`,
     '',
-    'You can look through the photos, read the stories and save copies of any you like.',
-    '',
-    'With love,',
-    KEEPER,
-  ].join('\n');
-  return { sms, subject, body };
+    firstName(person.name) || '',
+  ].join('\n').trim();
+  return { sms, subject, body, link };
 }
 
-function showResult(rec) {
-  const box = $('#result');
-  box.hidden = false;
-  const who = rec.name || rec.email;
-  $('#resultTitle').textContent = `${who} is on the list`;
-  $('#resultWhen').textContent = `Send them the album's address. They sign in with ${rec.email}${rec.role === 'admin' ? ', and can use this page too' : ''}.`;
-  const field = $('#resultLink');
-  field.value = ALBUM_ROOT;
-  const m = messages(rec);
+let shareFor = {};
+function drawShare(album, rec = {}) {
+  shareFor = rec;
+  const m = messages(album, rec);
+  const box = $('#share');
+  $('#shareLink').value = m.link;
+  $('#shareWhen').textContent = rec.email
+    ? `Send ${rec.name ? firstName(rec.name) : rec.email} this link. They sign in with ${rec.email}.`
+    : 'Send them this link. They sign in with Google, Microsoft or the email you added.';
   $('[data-act="sms"]', box).href = `sms:?&body=${encodeURIComponent(m.sms)}`;
-  $('[data-act="mail"]', box).href = `mailto:${encodeURIComponent(rec.email)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  $('[data-act="mail"]', box).href = `mailto:${rec.email ? encodeURIComponent(rec.email) : ''}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
   $('[data-act="share"]', box).hidden = !navigator.share;
-  $('#qr').innerHTML = qrSvg(ALBUM_ROOT);
-  $('#qr').setAttribute('aria-label', `QR code for the album's address, for ${possessive(who)} phone`);
-  box.focus({ preventScroll: true });
-  box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (!$('#qrWrap').hidden) $('#qr').innerHTML = qrSvg(m.link);
 }
-
-$('#result').addEventListener('click', async (e) => {
+$('#share').addEventListener('click', async (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;
-  if (!act || !current) return;
-  if (act === 'copy') copyText(ALBUM_ROOT, $('#resultLink'));
-  if (act === 'share') {
-    const m = messages(current);
-    try { await navigator.share({ title: m.subject, text: m.sms.replace(ALBUM_ROOT, '').trim(), url: ALBUM_ROOT }); } catch {}
+  const album = selected();
+  if (!act || !album) return;
+  const m = messages(album, shareFor);
+  if (act === 'copy') copyText(m.link, $('#shareLink'));
+  if (act === 'share') { try { await navigator.share({ title: m.subject, text: m.sms.replace(m.link, '').trim(), url: m.link }); } catch {} }
+  if (act === 'qr') {
+    const wrap = $('#qrWrap');
+    wrap.hidden = !wrap.hidden;
+    e.target.closest('[data-act]').setAttribute('aria-expanded', String(!wrap.hidden));
+    if (!wrap.hidden) $('#qr').innerHTML = qrSvg(m.link);
   }
 });
-$('#resultLink').addEventListener('focus', (e) => e.target.select());
+$('#shareLink').addEventListener('focus', (e) => e.target.select());
 
 function qrSvg(text) {
   const qr = qrcode(0, 'L');
@@ -303,52 +502,161 @@ function qrSvg(text) {
     for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
   }
   const s = n + q * 2;
-  return `<svg viewBox="0 0 ${s} ${s}" role="img" aria-hidden="true" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  return `<svg viewBox="0 0 ${s} ${s}" role="img" aria-label="QR code for the album's link" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
 
-// ---- settings and tags ---------------------------------------------------------------
+// ---- Settings and Tag photos tabs -------------------------------------------------------
+
+let settingsController;
+async function mountSettingsTab() {
+  const album = selected();
+  const host = $('#settingsTools');
+  mounted.settings = album.id;
+  settingsController?.destroy?.();
+  host.textContent = 'Opening the settings…';
+  try {
+    const albumStore = store.album(album.id);
+    const [{ mountSettings }, initial] = await Promise.all([import('./settings.js'), albumStore.readSettings().catch(() => null)]);
+    if (selectedId !== album.id) return;
+    host.replaceChildren();
+    const box = document.createElement('div');
+    host.append(box);
+    settingsController = mountSettings(box, {
+      store: albumStore,
+      person,
+      initial: initial?.document || null,
+      albumUrl: albumLink(album),
+      onSave: (_saved, { libraryChanged }) => { if (libraryChanged) mounted.tags = ''; },
+    });
+  } catch (error) {
+    mounted.settings = '';
+    host.textContent = `The settings could not open. Reload this page to try again. ${error.message || ''}`;
+  }
+}
 
 let taggingController;
-async function mountTags() {
+async function mountTagsTab() {
+  const album = selected();
   const host = $('#tagTools');
+  mounted.tags = album.id;
   taggingController?.destroy?.();
   host.replaceChildren();
   const box = document.createElement('div');
   box.textContent = 'Opening photo tags…';
   host.append(box);
   try {
-    const { mountTagging } = await import('./tagging.js');
-    taggingController = await mountTagging(box, { store, person });
+    const albumStore = store.album(album.id);
+    const [{ mountTagging }, saved] = await Promise.all([import('./tagging.js'), albumStore.readSettings().catch(() => null)]);
+    if (selectedId !== album.id) return;
+    taggingController = await mountTagging(box, { store: albumStore, person, settings: saved?.document?.settings || newAlbumSettings(album.name) });
   } catch (error) {
-    box.textContent = `Photo tagging could not open. Reload this page to try again. ${error.message}`;
+    mounted.tags = '';
+    box.textContent = `Photo tagging could not open. Reload this page to try again. ${error.message || ''}`;
   }
 }
 
-async function mountSettingsCard() {
-  const host = $('#settingsTools');
-  host.textContent = 'Opening album settings…';
+// ---- Admins tab (the owner) ---------------------------------------------------------------
+
+async function renderAdmins() {
+  let list;
   try {
-    const { mountSettings } = await import('./settings.js');
-    host.replaceChildren();
-    const box = document.createElement('div');
-    host.append(box);
-    mountSettings(box, {
-      store,
-      person,
-      onSave: (saved, { libraryChanged }) => {
-        KEEPER = saved.settings.keeper;
-        $('#albumName').textContent = saved.settings.title;
-        document.title = `Care for the album · ${saved.settings.title}`;
-        $$('.helperName').forEach((el) => { el.textContent = saved.settings.helper; });
-        if (libraryChanged) mountTags();
-      },
-    });
-  } catch {
-    host.textContent = 'Album settings could not open. Reload this page to try again.';
+    list = await store.listMembers();
+  } catch (err) {
+    $('#adminsStatus').textContent = friendly(err, 'The list could not be loaded. Check the connection, then reload this page.');
+    return;
   }
+  const mine = list.find((m) => m.email === me);
+  $('#ownerNotify').checked = !!mine?.notify;
+  $('#adminsStatus').textContent = list.some((m) => m.role === 'admin') ? '' : 'No other admins yet.';
+  $('#admins').replaceChildren(...list.map((m) => {
+    const isMe = m.email === me;
+    const li = document.createElement('li');
+    li.className = 'adm-item';
+    li.innerHTML = `
+      <div class="adm-item-main">
+        <p class="adm-item-name"><span></span> <span class="adm-role">${m.role === 'owner' ? 'Owner' : 'Admin'}</span></p>
+        <p class="adm-item-email"></p><p class="adm-item-meta"></p>
+      </div>
+      <div class="adm-item-actions">${isMe || m.role === 'owner' ? '' : `<button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button>`}</div>`;
+    $('.adm-item-name span', li).textContent = (m.name || m.email) + (isMe ? ' (you)' : '');
+    $('.adm-item-email', li).textContent = m.email;
+    $('.adm-item-meta', li).textContent = m.addedAt ? `Added ${fmtDate(m.addedAt)}${m.addedBy ? ` by ${m.addedBy}` : ''}` : '';
+    $('[data-do="remove"]', li)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      if (!confirm(`Remove ${m.name || m.email} as an admin? Their albums stay, and you can still manage them.`)) return;
+      await store.removeMember(m.email);
+      toast(`${m.name || m.email} is no longer an admin.`);
+      renderAdmins();
+    }));
+    return li;
+  }));
 }
 
-renderRequests();
-renderPeople();
-mountSettingsCard();
-mountTags();
+$('#adminForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('#adminError');
+  err.textContent = '';
+  const email = $('#adminEmail').value.trim();
+  const name = $('#adminName').value.trim().replace(/\s+/g, ' ').slice(0, 120);
+  if (!validEmail(email)) { err.textContent = 'Type their whole email, like lauren@example.com.'; $('#adminEmail').focus(); return; }
+  if (memberId(email) === me) { err.textContent = "That's you. You're the owner already."; return; }
+  const button = $('button[type="submit"]', e.currentTarget);
+  button.disabled = true;
+  try {
+    const existing = await store.readMember(email);
+    if (existing?.role === 'owner') { err.textContent = 'They are an owner already.'; return; }
+    await store.saveMember({ email, name: name || existing?.name || '', role: 'admin', notify: false, addedBy: existing?.addedBy || person.email, addedAt: existing?.addedAt });
+    $('#adminEmail').value = ''; $('#adminName').value = '';
+    toast(`${name || email} is an admin. Send them ${ALBUM_ROOT.replace(/^https?:\/\//, '')}admin/ to start.`, 5000);
+    renderAdmins();
+  } catch (error) {
+    err.textContent = friendly(error, NET);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('#ownerNotify').addEventListener('change', async (e) => {
+  const box = e.currentTarget;
+  box.disabled = true;
+  try {
+    const mine = await store.readMember(person.email);
+    await store.setOwnerNotify(mine, box.checked);
+    toast(box.checked ? "We'll email you when anyone asks to see an album." : "We won't email you about requests.");
+  } catch (err) {
+    box.checked = !box.checked;
+    toast(friendly(err, NET), 4500);
+  } finally {
+    box.disabled = false;
+  }
+});
+
+// ---- start --------------------------------------------------------------------------------
+
+/** The first single album (before albums existed) becomes the owner's first album. */
+async function importLegacy() {
+  if (!isOwner || albums.length) return false;
+  const legacy = await store.readLegacy().catch(() => null);
+  if (!legacy) return false;
+  const names = legacy.settings.settings.honorees.map((h) => h.name).filter(Boolean);
+  const name = names.length && names.length <= 3 ? names.join(' & ') : legacy.settings.settings.title;
+  let slug = slugify(name);
+  for (let i = 2; await store.readSlug(slug).catch(() => null); i++) slug = `${slugify(name).slice(0, 56)}-${i}`;
+  await store.createAlbum({ name, slug, by: person.email, settings: legacy.settings, approved: legacy.approved });
+  toast(`Your album is now "${name}", with its own link. Share it from People.`, 6000);
+  return true;
+}
+
+(async () => {
+  const want = readHash();
+  try {
+    await loadAlbums();
+    if (await importLegacy()) await loadAlbums();
+  } catch (err) {
+    $('#albumsStatus').textContent = friendly(err, 'Your albums could not be loaded. Check the connection, then reload this page.');
+  }
+  if (want.album && albums.some((a) => a.id === want.album)) selectedId = want.album;
+  renderAlbumPick();
+  showTab(want.tab || (want.album ? 'people' : 'albums'));
+  // Requests waiting on any album show as a number on the People tab.
+  if (selectedId) renderRequests(selected());
+})();

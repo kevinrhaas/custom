@@ -131,7 +131,7 @@ try {
       console.log('Testing tagging');
       // Suggestions are unapproved until explicitly reviewed; exports contain
       // approved additions only and never AI provenance or face descriptors.
-      await page.goto(new URL('admin/',base).href,{waitUntil:'networkidle'});
+      await page.goto(new URL('admin/#album=lake&tab=tags',base).href,{waitUntil:'networkidle'});
       await visible(page,'[data-tag-controls]');
       await noOverflow(page,'Tagging admin');
       const draftId='walter-frank-fence-1930';

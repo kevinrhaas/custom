@@ -1,6 +1,6 @@
 # Memories: a family photo album
 
-A private-feeling, static photo album for a family's old photos, letters and keepsakes. Lauren scans the boxes into a Google Drive folder. Relatives, grandparents included, sign in with Google, Microsoft or their email, and can look through the photos, read the stories and save copies. Admins decide who is on the list; anyone else who signs in can ask, and an admin approves. Everything the album keeps lives in Firebase, one project with separate dev and prod data: see [FIREBASE.md](FIREBASE.md).
+A private-feeling, static photo album for a family's old photos, letters and keepsakes. A keeper scans the boxes into a Google Drive folder. Relatives, grandparents included, sign in with Google, Microsoft or their email, and can look through the photos, read the stories and save copies. There can be many albums, each with its own link, settings and list of people. The owner sees every album and chooses the admins; admins make and share their own albums; anyone else who opens a link can ask, and the album's keepers let them in. Everything the album keeps lives in Firebase, one project with separate dev and prod data: see [FIREBASE.md](FIREBASE.md).
 
 Live at **https://custom.polecat.live/memories/** (GitHub Pages, served from this repo's `site/` folder).
 
@@ -27,7 +27,7 @@ site/memories/
   css/skins.css         looks (skins): tokens for light and dark
   css/app.css           app layout
   css/gate.css          gate styles (.gate-*), reads only skin tokens
-  admin/                people and requests, settings, and photo review (admins only, noindex)
+  admin/                the Keeper's page: albums, people, settings, tagging, admins (keepers only, noindex)
   vendor/firebase-13.3.0/ Firebase app + auth (Apache-2.0), byte-for-byte as kevinrhaas/chicago vendors them
   vendor/polecat-shell/ icons.js, fonts
   vendor/qrcode/        qrcode-generator 2.0.4 (MIT, Kazuhiko Arase), ESM build
@@ -35,21 +35,22 @@ site/memories/
 memories/               (outside site/, not published)
   README.md             this file
   FIREBASE.md           sign-in, access, data layout, and setting up the Firebase project
-  LAUREN-GUIDE.md       one-page guide for Lauren
+  KEEPER-GUIDE.md       one-page guide for the owner and admins
   firebase/             firestore.rules, firebase.json, .firebaserc
   tools/                tests (see Validation) and the AI caption tool
 ```
 
-## Edit and save in the admin page
+## Edit and save on the Keeper's page
 
-Sign in at `/memories/admin/` with an admin account, then use **Album settings**.
-Change the names, welcome message, photos, or look and press **Save**. Settings are
-saved to Firestore (`album/settings`) and everyone sees them the next time they
-open the album. Connection details and less-used choices are folded away.
+Sign in at `/memories/admin/` as the owner or an admin, choose the album in the bar,
+then open **Settings**. Change the names, welcome message, photos, or look and press
+**Save**. Settings are saved to Firestore (`albums/<id>/data/settings`) and everyone
+sees them the next time they open that album. Connection details and less-used
+choices are folded away.
 
-Until an admin first saves, the album uses the defaults in `js/config.js`. Settings
-are validated by `js/settings.js` before they are saved and again when they are read,
-and the security rules allow only admins to write them.
+A new album starts from `newAlbumSettings()` in `js/config.js` (sample photos).
+Settings are validated by `js/settings.js` before they are saved and again when they
+are read, and the security rules allow only that album's keepers to write them.
 
 ## Public settings and technical defaults
 
@@ -58,7 +59,6 @@ and the security rules allow only admins to write them.
 | `title` | Album name: welcome page, browser tab, gate. |
 | `honorees` | `[{ name, years }]`, names on the album with optional dates or notes. |
 | `dedication` | One or two sentences under the names. |
-| `keeper` | Who lets people in ("Lauren or another admin will let you in"). |
 | `people` | Names to spot in titles and captions automatically. |
 | `sample` | `true` shows a small "Sample photos" note. Set to `false` for real photos. |
 | `source` | `'manifest'` (data/library.json) or `'drive'`. |
@@ -95,7 +95,7 @@ Run the tests: `node memories/tools/test-drive-parse.mjs`
 
 ## Drive setup, step by step
 
-1. **Make the folder.** In Lauren's Google Drive, create one folder for the album (for example "Family album"). Subfolders inside it are the chapters.
+1. **Make the folder.** In your Google Drive, create one folder for the album (for example "Family album"). Subfolders inside it are the chapters.
 2. **Share it.** Right-click the folder, choose **Share**, and under *General access* pick **Anyone with the link** with the **Viewer** role. Copy the link. The folder ID is the long part after `/folders/`.
 3. **Open the Google Cloud console** (console.cloud.google.com) with any Google account and create a project (for example "family-album").
 4. **Enable the Drive API:** APIs & Services → Library → "Google Drive API" → **Enable**.
@@ -105,17 +105,18 @@ Run the tests: `node memories/tools/test-drive-parse.mjs`
      `https://custom.polecat.live/*`. Use a separate development key with localhost referrers if local testing is needed.
    - *API restrictions:* **Restrict key** → only **Google Drive API**.
    - Save. Restrictions can take a few minutes to take effect.
-7. **Enter it:** sign in to `/memories/admin/` and choose Google Drive photos in **Album settings**. Paste the folder link, then enter the key under **Connection details**. **Check the folder** can show its chapters and photo counts.
+7. **Enter it:** sign in to `/memories/admin/`, choose the album, and pick Google Drive photos on its **Settings** tab. Paste the folder link, then enter the key under **Connection details**. **Check the folder** can show its chapters and photo counts.
 8. **Save.** Everyone gets these settings the next time they open the album. No file editing or publishing is needed.
 
 A referrer-restricted, Drive-only key is designed to be public in browser code. It can only read files that are already shared publicly.
 
 ## Who can open the album
 
-Sign-in and the people list replaced invite links on 2026-11-28. See
-[FIREBASE.md](FIREBASE.md) for how access works and the data layout. In short:
-admins add people by email on the admin page, anyone else who signs in can ask for
-access, and admins approve or decline. The Firestore security rules enforce it.
+Sign-in and per-album lists replaced invite links on 2026-11-28. See
+[FIREBASE.md](FIREBASE.md) for how access works and the data layout. In short: each
+album has its own link (`?a=<link name>`) and its own list of emails; keepers add
+people on the **People** tab, anyone else with the link can ask, and the album's
+keepers let them in. The Firestore security rules enforce it.
 
 ### Be honest about what this is
 
@@ -144,8 +145,8 @@ cd site && python3 -m http.server 8765
 The Drive API key must allow `localhost/*` for Drive mode to work locally.
 
 On localhost the album uses the dev environment (`envs/dev`). To look around with no
-Firebase at all, add `?demo=admin` (or `member`, `guest`, `signin`; `?demo=off` ends
-it): an in-memory album with the sample photos, kept in that browser tab.
+Firebase at all, add `?demo=owner` (or `admin`, `viewer`, `guest`, `signin`; `?demo=off`
+ends it): two in-memory albums with the sample photos, kept in that browser tab.
 
 End-to-end tests (need Playwright, and the server above running from `site/`):
 
@@ -153,9 +154,10 @@ End-to-end tests (need Playwright, and the server above running from `site/`):
 CHROMIUM_PATH=/path/to/chromium node memories/tools/test-access-e2e.mjs
 ```
 
-It drives the demo: sign in, ask for access, the admin approving and declining,
-adding, promoting and removing someone, saving settings, a member's view, and signing
-out, at 390x780 and 1280x800 with zero page errors.
+It drives the demo: sign in, ask to see an album, the owner letting them in and
+declining, adding and removing someone, making, renaming, archiving, restoring and
+deleting an album, its settings, adding an admin, an admin seeing only their albums,
+picking between albums, and signing out, at 390x780 and 1280x800 with zero page errors.
 
 ## Known caveats
 

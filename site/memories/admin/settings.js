@@ -1,4 +1,4 @@
-import { CONFIG, SETTINGS_STATE } from '../js/config.js';
+import { DEFAULT_SETTINGS } from '../js/config.js';
 import { settingsFromConfig, validateSettings, normalizeFolderId, settingsDocument } from '../js/settings.js';
 import { SKINS } from '../js/skins.js';
 import { loadDrive } from '../js/sources/drive.js';
@@ -6,15 +6,15 @@ import { loadDrive } from '../js/sources/drive.js';
 const labels = text => text.split(/[,;\n]+/).map(value => value.trim()).filter(Boolean);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Album settings, saved to Firestore (album/settings) for everyone who opens the album. */
-export function mountSettings(container, { store, person, onSave = () => {} } = {}) {
+/**
+ * One album's settings, saved to Firestore (albums/<id>/data/settings) for everyone
+ * who opens it. `store` is that album's store; `initial` its saved settings document.
+ */
+export function mountSettings(container, { store, person, initial = null, albumUrl = '../', onSave = () => {} } = {}) {
   let disposed = false, busy = false, rowNumber = 0;
-  let savedSettings = settingsFromConfig(CONFIG);
-  const currentSkin = document.documentElement.dataset.skin;
-  if (SKINS.some(skin => skin.id === currentSkin)) savedSettings.defaultSkin = currentSkin;
+  let savedSettings = settingsFromConfig(initial?.settings || DEFAULT_SETTINGS);
   container.innerHTML = `
-    <p>Make the album your own.</p>
-    <p class="adm-small adm-muted" data-settings-where>These settings are saved for everyone who opens the album.</p>
+    <p class="adm-small adm-muted" data-settings-where>Saved for everyone who opens this album.</p>
     <form id="albumSettingsForm" novalidate>
       <fieldset class="settings-fields">
         <legend class="sr">Album settings</legend>
@@ -44,10 +44,6 @@ export function mountSettings(container, { store, person, onSave = () => {} } = 
         <select class="adm-field" id="albumSkinInput"></select>
         <details class="settings-help">
           <summary>More settings</summary>
-          <div class="settings-pair">
-            <div><label class="adm-label" for="albumKeeperInput">Album keeper</label><input class="adm-field" id="albumKeeperInput" type="text" maxlength="120" required></div>
-            <div><label class="adm-label" for="albumHelperInput">Person who helps with the album</label><input class="adm-field" id="albumHelperInput" type="text" maxlength="120" required></div>
-          </div>
           <label class="adm-label" for="albumPeopleInput">Names to find in captions</label>
           <textarea class="adm-field" id="albumPeopleInput" rows="3" aria-describedby="albumPeopleHelp"></textarea>
           <p class="adm-small adm-muted" id="albumPeopleHelp">Separate names with commas or put one on each line.</p>
@@ -104,8 +100,6 @@ export function mountSettings(container, { store, person, onSave = () => {} } = 
   function fill(settings) {
     $('#albumTitleInput').value = settings.title;
     $('#albumDedicationInput').value = settings.dedication;
-    $('#albumKeeperInput').value = settings.keeper;
-    $('#albumHelperInput').value = settings.helper;
     $('#albumPeopleInput').value = settings.people.join('\n');
     $('#albumSourceInput').value = settings.source;
     $('#albumApiKeyInput').value = settings.drive.apiKey;
@@ -118,7 +112,6 @@ export function mountSettings(container, { store, person, onSave = () => {} } = 
     const source = $('#albumSourceInput').value;
     return validateSettings({
       title: $('#albumTitleInput').value, dedication: $('#albumDedicationInput').value,
-      keeper: $('#albumKeeperInput').value, helper: $('#albumHelperInput').value,
       honorees: [...container.querySelectorAll('[data-settings-person]')].map(row => ({ name: row.querySelector('[data-honoree-name]').value, years: row.querySelector('[data-honoree-years]').value })),
       people: labels($('#albumPeopleInput').value), source, sample: source === 'manifest',
       drive: { apiKey: $('#albumApiKeyInput').value.trim(), folderId: normalizeFolderId($('#albumFolderInput').value) },
@@ -174,7 +167,6 @@ export function mountSettings(container, { store, person, onSave = () => {} } = 
       if (disposed) return;
       const libraryChanged = settings.source !== savedSettings.source || !same(settings.drive, savedSettings.drive) || !same(settings.people, savedSettings.people);
       savedSettings = saved.settings;
-      Object.assign(CONFIG, saved.settings);
       applyLook(saved);
       fill(saved.settings);
       status('Saved. Everyone sees these settings the next time they open the album.');
@@ -184,7 +176,8 @@ export function mountSettings(container, { store, person, onSave = () => {} } = 
       status(error?.denied ? 'Firebase said no. Check that you are still an admin, then reload this page.' : /fetch|network/i.test(error?.message || '') ? 'No connection just now. Your changes are still here; try Save again.' : friendly(error), true);
     } finally { if (!disposed) setBusy(false); }
   });
+  $('#settingsOpenAlbum').href = albumUrl;
   fill(savedSettings);
-  if (SETTINGS_STATE.source !== 'firebase') status('These are the starting settings. Press Save to keep them for everyone.');
+  if (!initial) status('These are the starting settings. Press Save to keep them for everyone.');
   return { destroy() { if (disposed) return; disposed = true; container.replaceChildren(); } };
 }

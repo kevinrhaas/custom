@@ -1,6 +1,6 @@
 // skins.js — the style picker's catalogue. Each id has a matching block in
 // css/skins.css. `swatch` is [page, card, accent, print] for the preview tile.
-// To add Lauren's own look: copy a block in skins.css, rename it, add it here.
+// To add a new look: copy a block in skins.css, rename it, add it here.
 
 export const SKINS = [
   { id: 'heirloom', name: 'Heirloom', note: 'Linen paper, old prints, ink-brown type', swatch: ['#f3ece0', '#fbf7f0', '#8a4b2a', '#fffdf8'], font: 'serif' },

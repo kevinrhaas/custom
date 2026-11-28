@@ -9,6 +9,7 @@
 //   await db.get('album/settings')       → { id, path, data, updateTime } | null
 //   await db.list('members')              → [{ id, path, data, updateTime }]
 //   await db.commit([db.set('members/a@b.c', {...}), db.remove('requests/x')])
+//   await db.query('albums', { where: [['viewers', 'array-contains', 'a@b.c']] })
 // -----------------------------------------------------------------------
 
 /** Firestore Value ⇄ plain JS. Only the shapes the album stores. */
@@ -64,11 +65,12 @@ export function createFirestore({ projectId, getToken, fetchImpl = (...a) => fet
     updateTime: doc.updateTime || '',
   });
 
-  async function request(url, init = {}) {
+  async function request(url, { keepalive = false, ...init } = {}) {
     const token = await getToken();
     const res = await fetchImpl(url, {
-      // A small write still lands if the page is closing (keepalive caps the body at 64 KB).
-      keepalive: !!init.body && init.body.length < 60000,
+      // Only for a save made while the page is closing: some browsers refuse a
+      // keepalive request that needs a CORS preflight, so it is never the default.
+      ...(keepalive && init.body && init.body.length < 60000 ? { keepalive: true } : {}),
       ...init,
       cache: 'no-store',
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(init.headers || {}) },
@@ -103,12 +105,15 @@ export function createFirestore({ projectId, getToken, fetchImpl = (...a) => fet
       return out;
     },
     /**
-     * A write that replaces the document. `stamp` names fields set to the server's time.
+     * A write that replaces the document (or, with `fields`, only those fields).
+     * `stamp` names fields set to the server's time.
      * `ifUpdateTime` makes the write fail (FirestoreError.conflict) if someone else saved
      * since; `ifMissing` makes it fail if the document already exists.
      */
-    set(path, data, { stamp = [], ifUpdateTime = '', ifMissing = false } = {}) {
+    set(path, data, { stamp = [], ifUpdateTime = '', ifMissing = false, fields = null } = {}) {
       const write = { update: { name: `${root}/${path}`, fields: encodeFields(data) } };
+      // `fields`: change only these fields and keep the rest of the document.
+      if (fields) write.updateMask = { fieldPaths: fields };
       if (stamp.length) write.updateTransforms = stamp.map((fieldPath) => ({ fieldPath, setToServerValue: 'REQUEST_TIME' }));
       if (ifUpdateTime) write.currentDocument = { updateTime: ifUpdateTime };
       else if (ifMissing) write.currentDocument = { exists: false };
@@ -117,9 +122,22 @@ export function createFirestore({ projectId, getToken, fetchImpl = (...a) => fet
     remove(path) {
       return { delete: `${root}/${path}` };
     },
-    /** Apply writes atomically: all of them or none. */
-    async commit(writes) {
-      return request(`${origin}/v1/${docs}:commit`, { method: 'POST', body: JSON.stringify({ writes }) });
+    /**
+     * Documents in one collection (directly under `prefix`) that match every
+     * [field, op, value] in `where`. op: '==', 'array-contains'.
+     */
+    async query(collection, { where = [] } = {}) {
+      const OPS = { '==': 'EQUAL', 'array-contains': 'ARRAY_CONTAINS' };
+      const filters = where.map(([field, op, value]) => ({ fieldFilter: { field: { fieldPath: field }, op: OPS[op], value: encode(value) } }));
+      const structuredQuery = { from: [{ collectionId: collection }] };
+      if (filters.length === 1) structuredQuery.where = filters[0];
+      else if (filters.length > 1) structuredQuery.where = { compositeFilter: { op: 'AND', filters } };
+      const rows = await request(`${base}:runQuery`, { method: 'POST', body: JSON.stringify({ structuredQuery }) });
+      return (Array.isArray(rows) ? rows : []).filter((r) => r.document).map((r) => fromDoc(r.document));
+    },
+    /** Apply writes atomically: all of them or none. `keepalive` for a save while the page closes. */
+    async commit(writes, { keepalive = false } = {}) {
+      return request(`${origin}/v1/${docs}:commit`, { method: 'POST', body: JSON.stringify({ writes }), keepalive });
     },
   };
 }

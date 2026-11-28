@@ -1,5 +1,5 @@
 /* -----------------------------------------------------------------------
-   admin.css — the "Make invite links" page. Stands on its own: every skin
+   admin.css — the Keeper's page. Stands on its own: every skin
    variable is read through a local --a-* alias with a warm fallback, so the
    page looks finished even without ../css/skins.css. Classes: .adm-*
    ----------------------------------------------------------------------- */
@@ -60,7 +60,7 @@ body.adm {
 .adm-ic { display: inline-flex; flex: none; }
 
 .adm-wrap {
-  max-width: 40rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: max(16px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
 }
@@ -454,3 +454,165 @@ textarea.adm-field { resize: vertical; line-height: 1.4; }
 .adm-check { display: flex; gap: 10px; align-items: center; margin-top: 10px; font-size: 16px; min-height: 44px; }
 .adm-check input { width: 22px; height: 22px; accent-color: var(--a-accent); }
 .adm-danger { color: var(--a-error); }
+
+
+/* ---- Keeper's page: tabs, album bar, panels ------------------------------- */
+.adm-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  margin: 0 -16px 16px;
+  padding: 8px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--a-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--a-line);
+}
+.adm-tabs::-webkit-scrollbar { display: none; }
+.adm-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 46px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--a-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.adm-tab[hidden] { display: none; }
+.adm-tab:hover { color: var(--a-text); background: var(--a-surface-2); }
+.adm-tab[aria-selected="true"] { color: var(--a-accent-ink); background: var(--a-accent); }
+.adm-tab:focus-visible { outline: 3px solid var(--a-focus); outline-offset: 2px; }
+.adm-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--a-error);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.adm-badge[hidden] { display: none; }
+.adm-tab[aria-selected="true"] .adm-badge { background: var(--a-accent-ink); color: var(--a-accent); }
+
+.adm-albumbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+}
+.adm-albumbar[hidden] { display: none; }
+.adm-albumbar-label { font-weight: 700; color: var(--a-muted); font-size: 16px; }
+.adm-albumbar-pick { flex: 1; min-width: 0; margin: 0 !important; min-height: 46px; }
+.adm-chip {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--a-line);
+  background: var(--a-surface-2);
+  color: var(--a-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.adm-chip[hidden] { display: none; }
+
+.adm-panel[hidden] { display: none; }
+.adm-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 14px;
+}
+.adm-panel-head h2, .adm-card-title {
+  margin: 0 0 10px;
+  font-family: var(--a-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.adm-panel-head h2 { margin: 0; }
+.adm-panel-head .adm-btn { min-height: 48px; padding: 8px 16px; }
+.adm-card-title + .adm-small { margin-top: 0; }
+
+/* Inline forms: fields side by side on wide screens */
+.adm-inline-fields { display: grid; gap: 0 14px; }
+@media (min-width: 640px) { .adm-inline-fields { grid-template-columns: 3fr 2fr; } }
+.adm-inline-form .adm-btn[type="submit"] { width: 100%; margin-top: 14px; }
+@media (min-width: 640px) { .adm-inline-form .adm-btn[type="submit"] { width: auto; } }
+.adm-form .adm-actions { grid-template-columns: auto auto; justify-content: start; }
+.adm-form .adm-actions > :first-child { grid-column: auto; }
+
+/* Link name: the fixed start of the address, then the editable part */
+.adm-slug {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--a-line);
+  border-radius: var(--a-radius);
+  background: var(--a-surface);
+  overflow: hidden;
+}
+.adm-slug:focus-within { border-color: var(--a-focus); }
+.adm-slug-base {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 12px;
+  color: var(--a-muted);
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+.adm-slug .adm-field { border: 0 !important; margin: 0 !important; min-width: 0; flex: 1; outline: none; box-shadow: none; padding-left: 2px; }
+.adm-album-edit .adm-label { display: grid; gap: 6px; }
+.adm-album-edit .adm-label .adm-field { margin: 0; }
+
+/* Album cards */
+.adm-albums { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 12px; }
+.adm-albums[hidden] { display: none; }
+.adm-album {
+  padding: 18px 18px 16px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius-lg);
+  box-shadow: var(--a-shadow);
+}
+.adm-album.is-archived { box-shadow: none; background: var(--a-surface-2); }
+.adm-album-main > * { margin: 0; }
+.adm-album-name { font-family: var(--a-display); font-weight: 500; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+.adm-album-link { font-size: 15px; margin-top: 2px !important; overflow-wrap: anywhere; }
+.adm-album-link a { color: var(--a-accent); }
+.adm-album-meta { color: var(--a-muted); font-size: 15px; margin-top: 2px !important; }
+.adm-album-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.adm-album-actions .adm-small-btn, .adm-item-actions .adm-small-btn { flex: 0 1 auto; min-height: 44px; padding: 6px 12px; font-size: 16px; gap: 6px; border-width: 1px; }
+.adm-album-edit { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--a-line); }
+.adm-album-edit[hidden], .adm-form[hidden] { display: none; }
+.adm-danger:hover { border-color: var(--a-error); }
+
+/* Share */
+.adm-share { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--a-line); }
+.adm-share .adm-link { font-size: 16px; margin-top: 6px; }
+.adm-share .adm-actions { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.adm-share .adm-actions > :first-child { grid-column: auto; }
+.adm-share .adm-btn { min-height: 48px; padding: 8px 12px; font-size: 16px; border-width: 1px; }
+.adm-qr-wrap[hidden] { display: none; }
+.adm-whoami .adm-role { vertical-align: 1px; }
+.adm-prose .adm-card h3 { margin: 22px 0 6px; font-size: 19px; }

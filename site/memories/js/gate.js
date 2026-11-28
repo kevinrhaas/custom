@@ -4,7 +4,8 @@
 //   const gate = openGate(mountEl, CONFIG);
 //   await gate.signIn(handlers)     the ways in: Google, Microsoft, email
 //   await gate.verify(handlers)     a password account confirms its email
-//   await gate.request(opts)        signed in but not on the list: ask for access
+//   await gate.request(opts)        signed in but not on an album's list: ask to see it
+//   await gate.pick(albums)         more than one album: choose one
 //   gate.notice({ lead, sub, ... }) a calm message (not set up, offline, admins only)
 //   await gate.close()
 //
@@ -89,15 +90,13 @@ export function openGate(mountEl, CONFIG) {
     return { q, say, attempt };
   }
 
-  const keeper = CONFIG.keeper || 'the family';
-
   return {
     root,
     /** Resolves once someone has signed in (true from a handler). */
     signIn(handlers, { error = '' } = {}) {
       const { q, say, attempt } = screen(`
-        <p class="gate-lead">This album is just for family.</p>
-        <p class="gate-sub">Sign in so we know it's you. The first time, ${esc(keeper)} or another admin lets you in.</p>
+        <p class="gate-lead">These albums are just for family.</p>
+        <p class="gate-sub">Sign in so we know it's you. The first time, the person who shared the album lets you in.</p>
         <div class="gate-ways">
           <button type="button" class="gate-btn gate-way" data-way="google">${GOOGLE_G}<span>Continue with Google</span></button>
           <button type="button" class="gate-btn gate-way" data-way="microsoft">${MICROSOFT_LOGO}<span>Continue with Microsoft</span></button>
@@ -198,16 +197,17 @@ export function openGate(mountEl, CONFIG) {
      * request is waiting. Never resolves: an admin's yes takes effect on the next visit
      * (the "Check again" button reloads).
      */
-    request({ person, pending, send, signOut, recheck }) {
+    request({ person, pending, send, signOut, recheck, albumName = '' }) {
+      const what = albumName ? `<b class="gate-album"></b>` : 'the album';
       const draw = (waiting) => {
         const { q, attempt } = screen(waiting ? `
           <p class="gate-lead">Your request is in</p>
-          <p class="gate-sub">We let the album's admins know that <b class="gate-who"></b> would like to see it. Once one of them says yes, this page opens the album.</p>
+          <p class="gate-sub">We let the people who look after ${what} know that <b class="gate-who"></b> would like to see it. Once one of them says yes, this page opens it.</p>
           <button class="gate-btn" type="button" data-act="recheck">Check again</button>
           <p class="gate-links"><button type="button" class="gate-link" data-act="out">Use a different account</button></p>
           <p class="gate-msg" role="status" aria-live="polite"></p>` : `
           <p class="gate-lead">You're signed in, but not on the list yet</p>
-          <p class="gate-sub">You're signed in as <b class="gate-who"></b>. Ask to see the album, and ${esc(keeper)} or another admin will let you in.</p>
+          <p class="gate-sub">You're signed in as <b class="gate-who"></b>. Ask to see ${what}, and the person who looks after it will let you in.</p>
           <form class="gate-form" novalidate>
             <label class="gate-label" for="gate-note">A note for them (optional)</label>
             <textarea class="gate-input gate-note" id="gate-note" rows="2" maxlength="500" placeholder="For example: It's Amber, Lee's niece"></textarea>
@@ -216,6 +216,7 @@ export function openGate(mountEl, CONFIG) {
           <p class="gate-links"><button type="button" class="gate-link" data-act="out">Use a different account</button></p>
           <p class="gate-msg" role="status" aria-live="polite"></p>`, waiting ? 'pending' : 'request');
         q('.gate-who').textContent = person.email;
+        if (q('.gate-album')) q('.gate-album').textContent = albumName;
         q('[data-act="out"]').addEventListener('click', () => attempt(signOut));
         q('[data-act="recheck"]')?.addEventListener('click', () => attempt(recheck));
         q('.gate-form')?.addEventListener('submit', async (e) => {
@@ -227,6 +228,34 @@ export function openGate(mountEl, CONFIG) {
       };
       draw(!!pending);
       return new Promise(() => {});
+    },
+
+    /** Several albums: resolves with the one chosen ({ name, slug, status, ... }). */
+    pick(albums, { person, signOut } = {}) {
+      return new Promise((resolve) => {
+        const { q, attempt } = screen(`
+          <p class="gate-lead">Your albums</p>
+          <p class="gate-sub">Choose one to open. You're signed in as <b class="gate-who"></b>.</p>
+          <ul class="gate-albums"></ul>
+          <p class="gate-links"><button type="button" class="gate-link" data-act="out">Use a different account</button></p>
+          <p class="gate-msg" role="status" aria-live="polite"></p>`, 'pick');
+        q('.gate-who').textContent = person?.email || '';
+        for (const album of albums) {
+          const li = doc.createElement('li');
+          const b = doc.createElement('button');
+          b.type = 'button';
+          b.className = 'gate-album-btn';
+          b.dataset.slug = album.slug;
+          b.innerHTML = '<span class="gate-album-name"></span><span class="gate-album-meta"></span>';
+          b.querySelector('.gate-album-name').textContent = album.name;
+          b.querySelector('.gate-album-meta').textContent = album.status === 'archived' ? 'Archived' : '';
+          b.addEventListener('click', () => resolve(album));
+          li.append(b);
+          q('.gate-albums').append(li);
+        }
+        q('[data-act="out"]').addEventListener('click', () => attempt(signOut));
+        try { q('.gate-album-btn')?.focus({ preventScroll: true }); } catch {}
+      });
     },
 
     /** A calm message with optional buttons [{ label, run, quiet }]. */

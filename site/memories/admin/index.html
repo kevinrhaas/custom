@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Care for the album</title>
+  <title>Keeper's page</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>
@@ -36,75 +36,125 @@
   <div id="gate-root"></div>
   <main class="adm-wrap" id="main" hidden>
     <header class="adm-head">
-      <a class="adm-back" href="../"><span class="adm-ic" data-icon="back"></span><span>Back to the album</span></a>
-      <p class="adm-kicker" id="albumName">Our Family Album</p>
-      <h1 class="adm-title">Care for the album</h1>
-      <p class="adm-intro">Let the family in, make the album your own, and add names and stories.</p>
-      <p class="adm-whoami" id="whoami" hidden>Signed in as <b id="whoEmail"></b><span id="whoEnv"></span> · <button class="adm-linkbtn" type="button" id="signOut">Sign out</button></p>
+      <a class="adm-back" href="../?pick=1"><span class="adm-ic" data-icon="back"></span><span>My albums</span></a>
+      <h1 class="adm-title">Keeper's page</h1>
+      <p class="adm-whoami" id="whoami">Signed in as <b id="whoEmail"></b> <span class="adm-role" id="whoRole"></span><span id="whoEnv"></span> · <button class="adm-linkbtn" type="button" id="signOut">Sign out</button></p>
     </header>
 
-    <!-- Requests waiting for an admin -->
-    <section class="adm-card" id="requestsCard" aria-labelledby="requestsTitle" hidden>
-      <div class="adm-step"><span class="adm-num adm-num-ic" aria-hidden="true"><span class="adm-ic" data-icon="bell"></span></span><h2 id="requestsTitle">Asking to come in</h2></div>
-      <p class="adm-muted">These people signed in and asked to see the album. Let them in, or decline.</p>
-      <ul class="adm-list" id="requests"></ul>
-    </section>
+    <nav class="adm-tabs" role="tablist" aria-label="Keeper's page">
+      <button class="adm-tab" role="tab" type="button" id="tab-albums" data-tab="albums" aria-controls="panel-albums"><span class="adm-ic" data-icon="layers"></span><span>Albums</span></button>
+      <button class="adm-tab" role="tab" type="button" id="tab-people" data-tab="people" aria-controls="panel-people"><span class="adm-ic" data-icon="users"></span><span>People</span><span class="adm-badge" id="requestBadge" hidden></span></button>
+      <button class="adm-tab" role="tab" type="button" id="tab-settings" data-tab="settings" aria-controls="panel-settings"><span class="adm-ic" data-icon="sliders"></span><span>Settings</span></button>
+      <button class="adm-tab" role="tab" type="button" id="tab-tags" data-tab="tags" aria-controls="panel-tags"><span class="adm-ic" data-icon="tag"></span><span>Tag photos</span></button>
+      <button class="adm-tab" role="tab" type="button" id="tab-admins" data-tab="admins" aria-controls="panel-admins" hidden><span class="adm-ic" data-icon="shield"></span><span>Admins</span></button>
+      <button class="adm-tab" role="tab" type="button" id="tab-help" data-tab="help" aria-controls="panel-help"><span class="adm-ic" data-icon="info"></span><span>Help</span></button>
+    </nav>
 
-    <!-- People -->
-    <section class="adm-card" id="peopleCard" aria-labelledby="peopleTitle">
-      <div class="adm-step"><span class="adm-num" aria-hidden="true">1</span><h2 id="peopleTitle">Who can see the album</h2></div>
-      <p>Add someone by their email. They sign in with Google, Microsoft, or that email, and the album opens.</p>
-      <form id="addForm" novalidate>
-        <label class="adm-label" for="addEmail">Their email</label>
-        <input class="adm-field" id="addEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="amber@example.com" required>
-        <label class="adm-label" for="addName">Their name (optional)</label>
-        <input class="adm-field" id="addName" type="text" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="For example, Amber">
-        <fieldset class="adm-fieldset">
-          <legend class="adm-label">What can they do?</legend>
-          <div class="adm-seg">
-            <label><input type="radio" name="role" value="member" checked><span>See the album</span></label>
-            <label><input type="radio" name="role" value="admin"><span>Also an admin</span></label>
-          </div>
-        </fieldset>
-        <p class="adm-error" id="addError" role="alert"></p>
-        <button class="adm-btn adm-primary" type="submit"><span class="adm-ic" data-icon="plus"></span><span>Add to the album</span></button>
-      </form>
+    <!-- Which album the People, Settings and Tag photos tabs are about -->
+    <div class="adm-albumbar" id="albumBar" hidden>
+      <label class="adm-albumbar-label" for="albumPick">Album</label>
+      <select class="adm-field adm-albumbar-pick" id="albumPick"></select>
+      <span class="adm-chip" id="albumStatus" hidden>Archived</span>
+    </div>
 
-      <div class="adm-result" id="result" hidden tabindex="-1">
-        <h3 class="adm-result-title" id="resultTitle"></h3>
-        <p class="adm-muted" id="resultWhen"></p>
-        <textarea class="adm-field adm-link" id="resultLink" rows="2" readonly aria-label="The album's address"></textarea>
-        <div class="adm-actions">
-          <button class="adm-btn adm-primary" type="button" data-act="copy"><span class="adm-ic" data-icon="copy"></span><span>Copy the address</span></button>
-          <button class="adm-btn" type="button" data-act="share" hidden><span class="adm-ic" data-icon="share"></span><span>Share…</span></button>
-          <a class="adm-btn" data-act="sms"><span class="adm-ic" data-icon="chat"></span><span>Text it</span></a>
-          <a class="adm-btn" data-act="mail"><span class="adm-ic" data-icon="mail"></span><span>Email it</span></a>
-        </div>
-        <figure class="adm-qr-wrap">
-          <div class="adm-qr" id="qr"></div>
-          <figcaption>Sitting together? They can point their phone's camera at this square to open the album.</figcaption>
-        </figure>
+    <section class="adm-panel" role="tabpanel" id="panel-albums" aria-labelledby="tab-albums" hidden>
+      <div class="adm-panel-head">
+        <h2>Albums</h2>
+        <button class="adm-btn adm-primary" type="button" id="newAlbumBtn" aria-expanded="false" aria-controls="newAlbumForm"><span class="adm-ic" data-icon="plus"></span><span>New album</span></button>
       </div>
-
-      <h3 class="adm-subhead" id="peopleCount">People</h3>
-      <p class="adm-muted" id="peopleStatus" role="status" aria-live="polite">Loading…</p>
-      <ul class="adm-list" id="people"></ul>
+      <form class="adm-card adm-form" id="newAlbumForm" novalidate hidden>
+        <h3 class="adm-card-title">New album</h3>
+        <label class="adm-label" for="newName">Album name</label>
+        <input class="adm-field" id="newName" type="text" maxlength="120" autocomplete="off" placeholder="For example, Kevin &amp; Lee">
+        <label class="adm-label" for="newSlug">Link name</label>
+        <div class="adm-slug"><span class="adm-slug-base" data-link-base></span><input class="adm-field" id="newSlug" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kevin-and-lee"></div>
+        <p class="adm-small adm-muted">It starts with sample photos. Choose its Google Drive folder in Settings.</p>
+        <p class="adm-error" id="newError" role="alert"></p>
+        <div class="adm-actions">
+          <button class="adm-btn adm-primary" type="submit"><span class="adm-ic" data-icon="plus"></span><span>Create album</span></button>
+          <button class="adm-btn adm-quiet" type="button" data-act="cancel">Cancel</button>
+        </div>
+      </form>
+      <p class="adm-muted" id="albumsStatus" role="status" aria-live="polite">Loading…</p>
+      <ul class="adm-albums" id="albums"></ul>
+      <h3 class="adm-subhead" id="archivedHead" hidden>Archived</h3>
+      <p class="adm-small adm-muted" id="archivedNote" hidden>Archived albums are hidden from the people they're shared with. Restore one to share it again.</p>
+      <ul class="adm-albums" id="archived" hidden></ul>
     </section>
 
-    <section class="adm-card" id="settingsCard" aria-labelledby="settingsHeading">
-      <div class="adm-step"><span class="adm-num" aria-hidden="true">2</span><h2 id="settingsHeading">Album settings</h2></div>
-      <div id="settingsTools"></div>
+    <section class="adm-panel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
+      <section class="adm-card" id="requestsCard" aria-labelledby="requestsTitle" hidden>
+        <h2 class="adm-card-title" id="requestsTitle">Asking to see it</h2>
+        <p class="adm-muted adm-small">They signed in with the album's link and asked to come in.</p>
+        <ul class="adm-list" id="requests"></ul>
+      </section>
+      <section class="adm-card" aria-labelledby="shareTitle">
+        <h2 class="adm-card-title" id="shareTitle">Share this album</h2>
+        <form id="addForm" class="adm-inline-form" novalidate>
+          <div class="adm-inline-fields">
+            <div><label class="adm-label" for="addEmail">Their email</label>
+              <input class="adm-field" id="addEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="amber@example.com"></div>
+            <div><label class="adm-label" for="addName">Name (optional)</label>
+              <input class="adm-field" id="addName" type="text" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="Amber"></div>
+          </div>
+          <p class="adm-error" id="addError" role="alert"></p>
+          <button class="adm-btn adm-primary" type="submit"><span class="adm-ic" data-icon="plus"></span><span>Add</span></button>
+        </form>
+        <div class="adm-share" id="share">
+          <p class="adm-small adm-muted" id="shareWhen">Send them this link. They sign in with Google, Microsoft or their email.</p>
+          <input class="adm-field adm-link" id="shareLink" type="text" readonly aria-label="The album's link">
+          <div class="adm-actions">
+            <button class="adm-btn" type="button" data-act="copy"><span class="adm-ic" data-icon="copy"></span><span>Copy link</span></button>
+            <button class="adm-btn" type="button" data-act="share" hidden><span class="adm-ic" data-icon="share"></span><span>Share…</span></button>
+            <a class="adm-btn" data-act="sms"><span class="adm-ic" data-icon="chat"></span><span>Text it</span></a>
+            <a class="adm-btn" data-act="mail"><span class="adm-ic" data-icon="mail"></span><span>Email it</span></a>
+            <button class="adm-btn adm-quiet" type="button" data-act="qr" aria-expanded="false"><span class="adm-ic" data-icon="grid"></span><span>QR code</span></button>
+          </div>
+          <figure class="adm-qr-wrap" id="qrWrap" hidden>
+            <div class="adm-qr" id="qr"></div>
+            <figcaption>Sitting together? They can point their phone's camera at this square to open the album.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="adm-card" aria-labelledby="peopleCount">
+        <h2 class="adm-card-title" id="peopleCount">Who can see it</h2>
+        <p class="adm-muted" id="peopleStatus" role="status" aria-live="polite"></p>
+        <ul class="adm-list" id="people"></ul>
+      </section>
     </section>
 
-    <section class="adm-card" id="tagCard" aria-labelledby="tagTitle">
-      <div class="adm-step"><span class="adm-num" aria-hidden="true">3</span><h2 id="tagTitle">Tag photos</h2></div>
-      <div id="tagTools"></div>
+    <section class="adm-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+      <section class="adm-card"><div id="settingsTools"></div></section>
     </section>
 
-    <!-- How to add photos -->
-    <details class="adm-card adm-fold">
-      <summary><span class="adm-ic" data-icon="folder"></span><span>How to add photos</span><span class="adm-ic adm-chev" data-icon="chevronDown"></span></summary>
-      <div class="adm-fold-body adm-prose">
+    <section class="adm-panel" role="tabpanel" id="panel-tags" aria-labelledby="tab-tags" hidden>
+      <section class="adm-card"><div id="tagTools"></div></section>
+    </section>
+
+    <section class="adm-panel" role="tabpanel" id="panel-admins" aria-labelledby="tab-admins" hidden>
+      <section class="adm-card" aria-labelledby="adminsTitle">
+        <h2 class="adm-card-title" id="adminsTitle">Admins</h2>
+        <p class="adm-small adm-muted">Admins can make their own albums and share them. You see every album; they see the ones they made.</p>
+        <form id="adminForm" class="adm-inline-form" novalidate>
+          <div class="adm-inline-fields">
+            <div><label class="adm-label" for="adminEmail">Their email</label>
+              <input class="adm-field" id="adminEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lauren@example.com"></div>
+            <div><label class="adm-label" for="adminName">Name (optional)</label>
+              <input class="adm-field" id="adminName" type="text" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="Their name"></div>
+          </div>
+          <p class="adm-error" id="adminError" role="alert"></p>
+          <button class="adm-btn adm-primary" type="submit"><span class="adm-ic" data-icon="plus"></span><span>Add admin</span></button>
+        </form>
+        <label class="adm-check"><input type="checkbox" id="ownerNotify"><span>Email me when anyone asks to see any album</span></label>
+        <p class="adm-muted" id="adminsStatus" role="status" aria-live="polite"></p>
+        <ul class="adm-list" id="admins"></ul>
+      </section>
+    </section>
+
+    <section class="adm-panel adm-prose" role="tabpanel" id="panel-help" aria-labelledby="tab-help" hidden>
+      <section class="adm-card">
+        <h2 class="adm-card-title">How to add photos</h2>
+
         <p>Everything lives in the shared Google Drive folder. Whatever you put there shows up in the album, usually within a minute.</p>
         <h3>Folders are chapters</h3>
         <p>Make a folder for each part of the story. Put a number at the front to set the order — the number won't show.</p>
@@ -119,8 +169,8 @@
         <p>Add <span class="adm-code">Tags: horse, county fair</span> and <span class="adm-code">People: June, Uncle Frank</span> on their own lines in the Description box. These become searchable without showing those lines in the caption.</p>
         <h3>Keepsakes and letters</h3>
         <p>For a scanned keepsake or letter, add <span class="adm-code">#keepsake</span> or <span class="adm-code">#letter</span> anywhere in the description. A folder with "Keepsakes" in its name does this for everything inside.</p>
-      </div>
-    </details>
+      </section>
+    </section>
 
     <p class="adm-foot">This page is private. It isn't listed anywhere and search engines are asked to skip it.</p>
   </main>

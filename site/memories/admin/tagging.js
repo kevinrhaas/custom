@@ -11,13 +11,14 @@ const count = (value) => Object.keys(value.photos).length;
 
 // Only explicitly saved approvals reach search. Drafts, image files and face
 // descriptors never enter that saved copy. Importing a suggestion cannot approve it.
-// Approved additions are saved to Firestore (album/approved) for everyone; an
-// admin's unfinished work is kept in drafts/<uid>, theirs alone, on every device.
-export async function mountTagging(container, { store, person } = {}) {
+// Approved additions are saved to Firestore (albums/<id>/data/approved) for everyone
+// who sees the album; a keeper's unfinished work is kept in albums/<id>/drafts/<uid>,
+// theirs alone, on every device. `store` is that album's store (store.album(id)).
+export async function mountTagging(container, { store, person, settings = null } = {}) {
   let disposed = false;
   let faces;
   let currentId = '';
-  const albumConfig = { ...CONFIG, drive: { ...CONFIG.drive } };
+  const albumConfig = { ...CONFIG, ...(settings || {}), drive: { ...((settings || CONFIG).drive || {}) } };
   // Drafts are scoped to the photo source, so switching folders never mixes work.
   const draftSource = albumConfig.source === 'drive' ? `drive.${albumConfig.drive?.folderId || ''}` : 'manifest';
   let savedUpdateTime = '';
@@ -142,10 +143,10 @@ export async function mountTagging(container, { store, person } = {}) {
   // Unfinished work is saved to drafts/<uid> a moment after each change.
   let draftTimer = 0;
   let draftWrite = Promise.resolve();
-  const writeDrafts = () => {
+  const writeDrafts = ({ keepalive = false } = {}) => {
     draftTimer = 0;
     const state = { source: draftSource, approved, drafts, baseline: savedMetadata, conflicts: [...conflicts] };
-    draftWrite = store.saveDrafts(person.uid, JSON.parse(JSON.stringify(state)), { by: person.email })
+    draftWrite = store.saveDrafts(person.uid, JSON.parse(JSON.stringify(state)), { by: person.email, keepalive })
       .then(() => { if (!disposed) $('[data-tag-storage-warning]').textContent = ''; })
       .catch(() => { if (!disposed) $('[data-tag-storage-warning]').textContent = 'Your unfinished work could not be saved just now. Download a backup before leaving.'; });
   };
@@ -155,9 +156,11 @@ export async function mountTagging(container, { store, person } = {}) {
   };
   const flushDrafts = () => { if (draftTimer) { clearTimeout(draftTimer); draftTimer = 0; } };
   // Leaving or reloading the page right after an edit still saves it.
-  const saveNow = () => { if (draftTimer) { clearTimeout(draftTimer); writeDrafts(); } };
-  addEventListener('pagehide', saveNow);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
+  const saveNow = (closing = false) => { if (draftTimer) { clearTimeout(draftTimer); writeDrafts({ keepalive: closing === true }); } };
+  const onPageHide = () => saveNow(true);
+  const onHidden = () => { if (document.visibilityState === 'hidden') saveNow(true); };
+  addEventListener('pagehide', onPageHide);
+  document.addEventListener('visibilitychange', onHidden);
   function updateCounts() {
     $('[data-tag-count]').textContent = `${count(approved)} photos have approved additions. ${count(drafts)} photos have drafts awaiting review.`;
     if (conflicts.size) $('[data-tag-count]').textContent += ` ${conflicts.size} changed saved photos need a decision before saving.`;
@@ -382,5 +385,5 @@ export async function mountTagging(container, { store, person } = {}) {
   });
   $('[data-tag-controls]').hidden = false;
   renderOptions(); status(savedWarning || 'Ready. Choose a photo, or import suggestions to review.', !!savedWarning);
-  return { destroy() { disposed = true; saveNow(); removeEventListener('pagehide', saveNow); faces?.destroy?.(); container.replaceChildren(); } };
+  return { destroy() { disposed = true; saveNow(); removeEventListener('pagehide', onPageHide); document.removeEventListener('visibilitychange', onHidden); faces?.destroy?.(); container.replaceChildren(); } };
 }
