@@ -39,7 +39,12 @@ Three roles, set per environment:
   every album, and is the only one who adds or removes admins (Keeper's page →
   **Admins**). An owner cannot be made from the page.
 - **Admin** (`members/<email>`, role `admin`): makes albums and manages the ones they
-  made: name, link, settings, tags, who can see it, archive and delete.
+  made: name, link, settings, tags, who can see it, archive and delete. The owner or
+  an album's maker can also name admins as that album's **keepers**
+  (`albums/<id>.keepers`, People tab → "Who helps look after it"): a keeper manages
+  that album too, but cannot delete it or change its keepers. Admins see no other
+  albums on the Keeper's page (an album they are only a viewer of opens on the album
+  page, not the Keeper's page).
 - **Viewer**: an email on one album's list (`albums/<id>.viewers`). They open that
   album while it is active, and nothing else.
 
@@ -101,8 +106,8 @@ who gets mail:
   for an admin): checks again that `by` may invite them, makes a sign-in link with the
   Admin SDK (`?invited=<email>`, so it works on any device), sends "<keeper> added you
   to <album>", and marks the entry `status: sent|failed`.
-- `albumRequest`, on a new `albums/<id>/requests/<uid>`: emails the album's creator
-  and owners with `notify` on.
+- `albumRequest`, on a new `albums/<id>/requests/<uid>`: emails the album's creator,
+  its keepers, and owners with `notify` on.
 
 Resend's DNS records for albums.polecat.live at GoDaddy (next to the Firebase ones):
 TXT `resend._domainkey.albums` (DKIM), CNAME `send.albums` → `send.forge.rmta.net`,
@@ -127,7 +132,7 @@ invites rules in `test-store-rules.mjs`.
 | `members/<email>` | `email, name, role (owner/admin), notify, addedBy, addedAt` | a person reads their own; the owner reads and writes all |
 | `config/notify` | `emails`: owners who want an email about every request | anyone signed in reads; the owner writes |
 | `slugs/<link name>` | `albumId, name, notify` (the album's creator) | anyone signed in reads (that is how a link opens); the album's managers write |
-| `albums/<id>` | `name, slug, status (active/archived), createdBy, createdAt, updatedAt, viewers, names`, and `sample` (in the sample library) | the owner, its creator, and its viewers read (every admin too, while it is an active sample); the owner and its creator write; only the owner sets `sample` |
+| `albums/<id>` | `name, slug, status (active/archived), createdBy, createdAt, updatedAt, viewers, names`, `keepers` (admins who help manage it), and `sample` (in the sample library) | the owner, its creator, its keepers and its viewers read (every admin too, while it is an active sample); the owner, its creator and its keepers write; only the owner or its creator change `keepers` or delete it; only the owner sets `sample` |
 | `albums/<id>/data/settings` | the album's settings document, as JSON (`json, updatedBy, updatedAt`) | its viewers read while active; its managers write |
 | `albums/<id>/data/approved` | approved tags, names and captions, as JSON | the same (conflict-checked) |
 | `invites/<id>` | `email, albumId, by, at`, then `status, error, doneAt` from the mail function | a keeper creates one for a person on their album (the owner: an admin); nobody reads them from the page |

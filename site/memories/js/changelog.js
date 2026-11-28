@@ -1,5 +1,9 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 10, ts: '', date: '', title: 'Share the looking-after of an album', kind: 'feature',
+    items: ["On an album's People tab, its maker (or the owner) can name other admins as keepers. A keeper sees that album on their Keeper's page and can manage its people, photos, settings and tags, but not delete it.",
+      'Keepers also get the emails about someone asking to see the album.',
+      "The Admins tab now says plainly that admins see only the albums they made or keep."] },
   { v: 9, ts: '', date: '', title: 'Email people when you add them', kind: 'feature',
     items: ["Adding someone to an album, or an admin, can email them an invitation straight away, from the album's own address, saying who added them. Its button signs them in and opens the album or the Keeper's page.",
       'Emails about someone asking to see an album now come from the album too, with no sign-up step for keepers, and a reply goes straight to the person who asked.',

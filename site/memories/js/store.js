@@ -9,7 +9,7 @@
 //   config/notify          { emails }: owners who asked to hear about every request
 //   slugs/<link name>      { albumId, name, notify }: an album's link name, and who hears
 //                          about requests to see it
-//   albums/<id>            { name, slug, status, createdBy, createdAt, updatedAt, viewers, names }
+//   albums/<id>            { name, slug, status, createdBy, createdAt, updatedAt, viewers, names, keepers? }
 //                          status 'active' or 'archived'; viewers: emails who may open it;
 //                          names: { email: name } for the list on the Keeper's page
 //   albums/<id>/data/settings   the album's settings, as one validated JSON document
@@ -31,6 +31,7 @@ export const memberId = (email) => String(email || '').trim().toLowerCase();
 const EMAIL_RE = /^[^\s@/]+@[^\s@/]+\.[^\s@/]{2,}$/;
 export const validEmail = (value) => EMAIL_RE.test(String(value || '').trim()) && String(value).trim().length <= 254;
 export const MAX_VIEWERS = 500;
+export const MAX_KEEPERS = 20;
 
 const clip = (value, max) => String(value ?? '').trim().slice(0, max);
 
@@ -79,6 +80,7 @@ const toAlbum = (doc) => doc && ({
   createdAt: doc.data.createdAt || '',
   updatedAt: doc.data.updatedAt || '',
   viewers: Array.isArray(doc.data.viewers) ? doc.data.viewers : [],
+  keepers: Array.isArray(doc.data.keepers) ? doc.data.keepers : [],
   names: doc.data.names && typeof doc.data.names === 'object' ? doc.data.names : {},
   sample: doc.data.sample === true,
   updateTime: doc.updateTime || '',
@@ -165,8 +167,10 @@ export function createStore(db) {
           role === 'admin' ? db.query('albums', { where: [['createdBy', '==', me]] }) : [],
           db.query('albums', { where: [['viewers', 'array-contains', me]] }),
         ]);
+        // Albums the owner or their maker asked this admin to help look after.
+        const kept = role === 'admin' ? await db.query('albums', { where: [['keepers', 'array-contains', me]] }).catch(() => []) : [];
         const seen = new Map();
-        for (const d of [...mine, ...shared]) seen.set(d.id, d);
+        for (const d of [...mine, ...shared, ...kept]) seen.set(d.id, d);
         docs = [...seen.values()];
       }
       return docs.map(toAlbum).sort(byName);
@@ -246,6 +250,32 @@ export function createStore(db) {
       const writes = [albumWrite(fresh, { viewers, names }, { ifUpdateTime: fresh.updateTime })];
       if (requestUid) writes.push(db.remove(`albums/${album.id}/requests/${requestUid}`));
       await db.commit(writes);
+      return store.getAlbum(album.id);
+    },
+    /**
+     * Another admin who may look after this album too (its people, photos, settings,
+     * tags), though not delete it or change its keepers. Only the owner or the album's
+     * maker changes this list, and only admins can be on it.
+     */
+    async addKeeper(album, email) {
+      const id = memberId(email);
+      if (!validEmail(id)) throw new Error('Type their whole email, like pat@example.com.');
+      if (id === album.createdBy) throw new Error('They made this album, so they look after it already.');
+      const member = await store.readMember(id).catch(() => null);
+      if (!member || !['admin', 'owner'].includes(member.role)) throw new Error('Only admins can be keepers. The owner adds admins on the Admins tab.');
+      if (member.role === 'owner') throw new Error('The owner looks after every album already.');
+      const fresh = await store.getAlbum(album.id);
+      if (!fresh) throw new Error('That album is gone.');
+      if (fresh.keepers.includes(id)) return fresh;
+      if (fresh.keepers.length >= MAX_KEEPERS) throw new Error(`An album can have up to ${MAX_KEEPERS} keepers.`);
+      await db.commit([albumWrite(fresh, { keepers: [...fresh.keepers, id] }, { ifUpdateTime: fresh.updateTime })]);
+      return store.getAlbum(album.id);
+    },
+    async removeKeeper(album, email) {
+      const id = memberId(email);
+      const fresh = await store.getAlbum(album.id);
+      if (!fresh) throw new Error('That album is gone.');
+      await db.commit([albumWrite(fresh, { keepers: fresh.keepers.filter((k) => k !== id) }, { ifUpdateTime: fresh.updateTime })]);
       return store.getAlbum(album.id);
     },
     async removeViewer(album, email) {

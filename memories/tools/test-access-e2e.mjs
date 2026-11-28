@@ -106,6 +106,29 @@ try {
       await amber.getByRole('button', { name: 'Remove' }).click();
       await amber.waitFor({ state: 'detached' });
 
+      // The owner names an admin as a keeper of Our family; only admins can be keepers.
+      await page.locator('#keepersCard').waitFor();
+      await page.locator('#keeperEmail').fill('viewer@example.com');
+      await page.locator('#keeperForm button[type="submit"]').click();
+      assert.match(await page.locator('#keeperError').innerText(), /Only admins/);
+      await page.locator('#keeperEmail').fill('Admin@Example.com');
+      await page.locator('#keeperForm button[type="submit"]').click();
+      await page.locator('#keepers .adm-item', { hasText: 'admin@example.com' }).waitFor();
+      await noOverflow(page, 'Keepers');
+      // The admin now looks after it too, but cannot delete it or choose its keepers.
+      await page.goto(`${base}admin/?demo=admin`);
+      await page.locator('#albums .adm-album', { hasText: 'Our family' }).waitFor();
+      assert.deepEqual((await page.locator('#albums .adm-album-name').allInnerTexts()).sort(), ['Our family', 'Summers at the Lake']);
+      const kept = page.locator('#albums .adm-album', { hasText: 'Our family' });
+      assert.equal(await kept.getByRole('button', { name: 'Delete' }).count(), 0);
+      await kept.getByRole('button', { name: 'People' }).click();
+      await page.locator('#people').waitFor();
+      assert.equal(await page.locator('#keepersCard').isVisible(), false);
+      await page.goto(`${base}admin/?demo=owner#album=family&tab=people`);
+      page.once('dialog', (d) => d.accept());
+      await page.locator('#keepers .adm-item', { hasText: 'admin@example.com' }).getByRole('button', { name: 'Remove' }).click();
+      await page.locator('#keepers .adm-item').first().waitFor({ state: 'detached' });
+
       // A new album: named, its link name made from the name, then renamed.
       await page.locator('#tab-albums').click();
       await page.locator('#newAlbumBtn').click();

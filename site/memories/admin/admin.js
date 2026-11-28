@@ -57,7 +57,9 @@ function rememberInvite(box) {
   box.addEventListener('change', () => { try { localStorage.setItem(key, box.checked ? 'on' : 'off'); } catch {} });
 }
 const KEEPER_URL = `${ALBUM_ROOT}admin/`;
-const canManage = (album) => isOwner || album.createdBy === me;
+const canManage = (album) => isOwner || album.createdBy === me || (album.keepers || []).includes(me);
+/** The owner and an album's maker may delete it and choose its keepers; a keeper may not. */
+const canOwn = (album) => isOwner || album.createdBy === me;
 
 // ---- chrome --------------------------------------------------------------
 
@@ -271,7 +273,7 @@ function albumCard(album) {
       ${isOwner && album.status === 'active' ? `<button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="sample">${icon('star', 18)}<span>${album.sample ? 'Take out of samples' : 'Add to samples'}</span></button>` : ''}
       <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="edit" aria-expanded="false">${icon('edit', 18)}<span>Rename</span></button>
       <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="archive">${icon('archive', 18)}<span>${album.status === 'archived' ? 'Restore' : 'Archive'}</span></button>
-      <button class="adm-btn adm-small-btn adm-quiet adm-danger" type="button" data-do="delete">${icon('trash', 18)}<span>Delete</span></button>
+      ${canOwn(album) ? `<button class="adm-btn adm-small-btn adm-quiet adm-danger" type="button" data-do="delete">${icon('trash', 18)}<span>Delete</span></button>` : ''}
     </div>
     <form class="adm-album-edit" novalidate hidden>
       <label class="adm-label">Album name<input class="adm-field" name="name" type="text" maxlength="120" autocomplete="off"></label>
@@ -291,6 +293,7 @@ function albumCard(album) {
     album.sample ? 'in the sample library' : '',
     plural(album.viewers.length, 'person', 'people'),
     `made by ${by}`,
+    album.keepers?.includes(me) ? 'you help look after it' : '',
     album.createdAt ? fmtDate(album.createdAt) : '',
   ].filter(Boolean).join(' · ');
   showPhotoSource(album, $('.adm-album-photos', li));
@@ -485,8 +488,51 @@ async function renderPeople() {
     }));
     return li;
   }));
+  renderKeepers(album);
   renderRequests(album);
 }
+
+function renderKeepers(album) {
+  const card = $('#keepersCard');
+  card.hidden = !canOwn(album);
+  if (card.hidden) return;
+  $('#keepers').replaceChildren(...album.keepers.map((email) => {
+    const li = document.createElement('li');
+    li.className = 'adm-item';
+    li.innerHTML = `
+      <div class="adm-item-main"><p class="adm-item-name"></p></div>
+      <div class="adm-item-actions"><button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button></div>`;
+    $('.adm-item-name', li).textContent = email;
+    $('[data-do="remove"]', li).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      if (!confirm(`Stop ${email} looking after ${album.name}? They keep their own albums.`)) return;
+      replaceAlbum(await store.removeKeeper(album, email));
+      toast(`${email} no longer looks after ${album.name}.`);
+      renderPeople();
+    }));
+    return li;
+  }));
+}
+
+$('#keeperForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const album = selected();
+  const err = $('#keeperError');
+  err.textContent = '';
+  const email = $('#keeperEmail').value.trim();
+  if (!validEmail(email)) { err.textContent = 'Type their whole email, like pat@example.com.'; $('#keeperEmail').focus(); return; }
+  const button = $('button[type="submit"]', e.currentTarget);
+  button.disabled = true;
+  try {
+    replaceAlbum(await store.addKeeper(album, email));
+    $('#keeperEmail').value = '';
+    toast(`${memberId(email)} can look after ${album.name} now. It shows on their Keeper's page.`, 4500);
+    renderPeople();
+  } catch (error) {
+    err.textContent = friendly(error, NET);
+  } finally {
+    button.disabled = false;
+  }
+});
 
 async function renderRequests(album) {
   let list = [];
