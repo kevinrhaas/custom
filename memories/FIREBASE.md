@@ -187,6 +187,49 @@ One Azure app registration.
 5. Paste both into Firebase's Microsoft dialog, enable, Save. The secret
    expires in 24 months; renew it before then or Microsoft sign-in stops.
 
+## Sign-in on the album's address
+
+Google and Microsoft sign-in hand the person to the provider and back through a
+Firebase helper page. By default that page lives on `favorable-beach-192305.firebaseapp.com`,
+a different site from the album, and Safari, every iPhone browser and the browsers
+other apps open (Kindle, Facebook, Instagram…) keep each site's storage apart. The
+helper page then cannot find where sign-in started and shows "Unable to process
+request due to missing initial state" (2026-11-28, a relative on an iPhone, opened
+from the Kindle app).
+
+The fix is Firebase's "self-host the helper code" option:
+
+- At each deploy, `.github/workflows/deploy.yml` copies the helper pages from
+  `favorable-beach-192305.firebaseapp.com/__/auth/…` into the site at
+  `site/__/auth/` (`handler.html`, `iframe.html`, their scripts) and
+  `site/__/firebase/init.json`, so they are served at
+  `https://custom.polecat.live/__/auth/handler`. They are not committed. After
+  deploying, it checks both addresses answer with a page and fails loudly if not.
+- On `custom.polecat.live`, `firebase-config.js` (`authDomainFor`) uses
+  `custom.polecat.live` as the sign-in address. Localhost and the emulator keep
+  `firebaseapp.com`.
+- Google and Microsoft must accept the new return address. **Both are one-time
+  console steps, and must be done before this ships, or Google and Microsoft
+  sign-in stop working on the live album:**
+  1. **console.cloud.google.com → project `favorable-beach-192305` → APIs & Services →
+     Credentials → OAuth 2.0 Client IDs → "Web client (auto created by Google
+     Service)"** → Authorized redirect URIs → **Add URI**
+     `https://custom.polecat.live/__/auth/handler` → Save. (Keep the firebaseapp.com
+     one; localhost still uses it.) Authorized JavaScript origins should list
+     `https://custom.polecat.live` too.
+  2. **portal.azure.com → App registrations → "Memories album sign-in" →
+     Authentication → Web → Redirect URIs → Add URI**
+     `https://custom.polecat.live/__/auth/handler` → Save. Keep the old one.
+  3. Firebase → Authentication → Settings → Authorized domains already lists
+     `custom.polecat.live`; nothing to do.
+
+Sign-in still tries a popup first and falls back to a full-page redirect; both now
+stay on the album's own site. Pages opened inside another app's built-in browser
+(Facebook, Instagram, an Android app's web view…) show a note asking to open the
+album in Safari or Chrome, with the email way opened beneath it, since Google
+refuses to sign anyone in inside those views. If a redirect sign-in fails, the
+sign-in page now says so instead of quietly starting over.
+
 ## Testing
 
 - Offline, no Firebase: `node --test memories/tools/test-access.mjs` (environment
