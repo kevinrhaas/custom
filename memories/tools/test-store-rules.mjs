@@ -18,77 +18,152 @@ const token = (uid, email, provider = 'google.com', verified = true) => `${b64({
   email, email_verified: verified, firebase: { sign_in_provider: provider, identities: {} },
 })}.`;
 const as = (uid, email, provider, verified, prefix = 'envs/prod') => createStore(createFirestore({ projectId, origin, prefix, getToken: async () => token(uid, email, provider, verified) }));
-const owner = createFirestore({ projectId, origin, prefix: 'envs/prod', getToken: async () => 'owner' });
+// 'owner' is the emulator's admin token: it skips the rules, for seeding and checking.
+const root = createFirestore({ projectId, origin, prefix: 'envs/prod', getToken: async () => 'owner' });
 
-const settings = () => settingsDocument({
-  title: 'Test album', honorees: [{ name: 'June', years: '' }], dedication: '', keeper: 'Lauren', helper: 'Kevin',
+const settings = (title = 'Test album') => settingsDocument({
+  title, honorees: [{ name: 'June', years: '' }], dedication: '',
   people: ['June'], sample: true, source: 'manifest', drive: { apiKey: '', folderId: '' }, defaultSkin: 'heirloom',
 });
+const OWNER = ['u-owner', 'owner@example.com'];
+const ADMIN = ['u-admin', 'admin@example.com'];
 
 test.before(async () => {
   const rules = await readFile(new URL('../firebase/firestore.rules', import.meta.url), 'utf8');
   const res = await fetch(`${origin}/emulator/v1/projects/${projectId}:securityRules`, { method: 'PUT', body: JSON.stringify({ rules: { files: [{ content: rules }] } }) });
   assert.ok(res.ok, 'rules loaded');
   await fetch(`${origin}/emulator/v1/projects/${projectId}/databases/(default)/documents`, { method: 'DELETE' });
-  await owner.commit([owner.set('members/admin@example.com', { email: 'admin@example.com', name: 'Admin', role: 'admin', notify: true, addedBy: '' }, { stamp: ['addedAt'] })]);
+  await root.commit([root.set('members/owner@example.com', { email: 'owner@example.com', name: 'Owner', role: 'owner', notify: false, addedBy: '' }, { stamp: ['addedAt'] })]);
 });
 
-test('request → approve → member reads the album, through the site\'s own calls', async () => {
-  const admin = as('u-admin', 'admin@example.com');
+test('the owner adds an admin, who makes an album and shares it with a person', async () => {
+  const owner = as(...OWNER);
+  await owner.saveMember({ email: 'Admin@Example.com', name: 'Admin', role: 'admin', addedBy: 'owner@example.com' });
+  assert.equal((await owner.listMembers()).length, 2);
+  const admin = as(...ADMIN);
+  await assert.rejects(admin.listMembers(), (e) => e.denied);
+  await assert.rejects(admin.saveMember({ email: 'x@example.com', name: 'X' }), (e) => e.denied);
+
+  const made = await admin.createAlbum({ name: 'Summers at the Lake', slug: '', by: 'admin@example.com', settings: settings('Lake') });
+  assert.equal(made.slug, 'summers-at-the-lake');
+  await assert.rejects(admin.createAlbum({ name: 'Copy', slug: 'summers-at-the-lake', by: 'admin@example.com', settings: settings() }), (e) => e.conflict);
+
+  // Adding a person: the step that was reported not to work.
   const pat = as('u-pat', 'Pat@Example.com');
-  assert.equal(await pat.readMember('pat@example.com'), null);
-  await admin.saveMember({ email: 'admin@example.com', name: 'Admin', role: 'admin', notify: true });
-  assert.deepEqual(await pat.readNotify(), ['admin@example.com']);
-  const req = await pat.sendRequest({ uid: 'u-pat', email: 'Pat@Example.com', name: 'Pat', method: 'google', note: 'hi' });
-  assert.equal((await pat.readRequest('u-pat')).email, 'pat@example.com');
-  await assert.rejects(pat.listRequests(), (e) => e.denied);
-  assert.equal((await admin.listRequests()).length, 1);
-  await admin.approveRequest(req, { addedBy: 'admin@example.com' });
-  assert.equal((await admin.listRequests()).length, 0);
-  assert.equal((await pat.readMember('pat@example.com')).role, 'member');
-  await admin.saveSettings(settings(), { by: 'admin@example.com' });
-  assert.equal((await pat.readSettings()).document.settings.title, 'Test album');
-  await assert.rejects(pat.saveSettings(settings()), (e) => e.denied);
-  await pat.saveLoved('u-pat', new Set(['p1', 'p2']));
-  assert.deepEqual(await pat.readLoved('u-pat'), ['p1', 'p2']);
-  const before = (await admin.listMembers()).find((m) => m.email === 'pat@example.com');
-  await admin.saveMember({ ...before, role: 'admin' });
-  const after = (await admin.listMembers()).find((m) => m.email === 'pat@example.com');
-  assert.equal(after.role, 'admin');
-  assert.equal(after.addedAt, before.addedAt, 'changing a role keeps the added date');
-  await admin.removeMember('pat@example.com');
-  assert.equal(await pat.readMember('pat@example.com'), null);
-  await assert.rejects(pat.readSettings(), (e) => e.denied);
+  await assert.rejects(pat.album(made.id).readSettings(), (e) => e.denied);
+  const shared = await admin.addViewer(made, { email: 'Pat@Example.com', name: 'Pat' });
+  assert.deepEqual(shared.viewers, ['pat@example.com']);
+  assert.equal((await pat.album(made.id).readSettings()).document.settings.title, 'Lake');
+  assert.deepEqual((await pat.listAlbums({ email: 'pat@example.com' })).map((a) => a.id), [made.id]);
+  await assert.rejects(pat.album(made.id).saveSettings(settings()), (e) => e.denied);
+  await pat.album(made.id).saveLoved('u-pat', new Set(['p1', 'p2']));
+  assert.deepEqual(await pat.album(made.id).readLoved('u-pat'), ['p1', 'p2']);
+
+  // Everyone sees what they should.
+  assert.deepEqual((await admin.listAlbums({ role: 'admin', email: 'admin@example.com' })).map((a) => a.id), [made.id]);
+  assert.ok((await owner.listAlbums({ role: 'owner' })).some((a) => a.id === made.id));
+  const mine = await owner.createAlbum({ name: 'Our family', slug: 'our-family', by: 'owner@example.com', settings: settings() });
+  assert.ok(!(await admin.listAlbums({ role: 'admin', email: 'admin@example.com' })).some((a) => a.id === mine.id));
+  await assert.rejects(admin.addViewer(mine, { email: 'sneak@example.com' }), (e) => e.denied);
+  await owner.addViewer(made, { email: 'aunt@example.com', name: 'Aunt' }, {});
+
+  // Removing them closes it again.
+  await admin.removeViewer(await admin.getAlbum(made.id), 'pat@example.com');
+  await assert.rejects(pat.album(made.id).readSettings(), (e) => e.denied);
 });
 
-test('approved tags save with a conflict check; drafts are the admin\'s own', async () => {
-  const admin = as('u-admin', 'admin@example.com');
+test('requests: asked with the link, seen and let in by the album\'s managers', async () => {
+  const owner = as(...OWNER);
+  const admin = as(...ADMIN);
+  await owner.setOwnerNotify(await owner.readMember('owner@example.com'), true);
+  const album = await admin.createAlbum({ name: 'Reunion 2024', slug: '', by: 'admin@example.com', settings: settings() });
+  const kim = as('u-kim', 'kim@example.com', 'microsoft.com', false);
+  const link = await kim.readSlug('reunion-2024');
+  assert.equal(link.albumId, album.id);
+  assert.deepEqual(link.notify, ['admin@example.com']);
+  assert.deepEqual(await kim.readNotify(), ['owner@example.com']);
+  const req = await kim.album(link.albumId).sendRequest({ uid: 'u-kim', email: 'Kim@Example.com', name: 'Kim', method: 'microsoft', note: 'hi' });
+  assert.equal((await kim.album(album.id).readRequest('u-kim')).email, 'kim@example.com');
+  await assert.rejects(kim.album(album.id).listRequests(), (e) => e.denied);
+  assert.equal((await admin.album(album.id).listRequests()).length, 1);
+  assert.equal((await owner.album(album.id).listRequests()).length, 1);
+  await admin.addViewer(album, { email: req.email, name: req.name }, { requestUid: req.uid });
+  assert.equal((await admin.album(album.id).listRequests()).length, 0);
+  assert.ok((await kim.album(album.id).readSettings()));
+});
+
+test('rename, archive, restore and delete an album', async () => {
+  const admin = as(...ADMIN);
+  const viewer = as('u-lee', 'lee@example.com');
+  let album = await admin.createAlbum({ name: 'Grandma 90', slug: '', by: 'admin@example.com', settings: settings() });
+  album = await admin.addViewer(album, { email: 'lee@example.com' });
+  album = await admin.renameAlbum(album, { name: 'Grandma turns 90', slug: 'grandma-turns-90' });
+  assert.equal(album.name, 'Grandma turns 90');
+  assert.equal(await viewer.readSlug('grandma-90'), null, 'the old link stops working');
+  assert.equal((await viewer.readSlug('grandma-turns-90')).albumId, album.id);
+  album = await admin.renameAlbum(album, { name: 'Grandma at 90' });
+  assert.equal((await viewer.readSlug('grandma-turns-90')).name, 'Grandma at 90');
+  await assert.rejects(admin.renameAlbum(album, { slug: 'our-family' }), (e) => e.conflict);
+
+  album = await admin.setAlbumStatus(album, 'archived');
+  assert.equal((await viewer.getAlbum(album.id)).status, 'archived', 'they can be told it was put away');
+  await assert.rejects(viewer.album(album.id).readSettings(), (e) => e.denied);
+  album = await admin.setAlbumStatus(album, 'active');
+  assert.ok(await viewer.album(album.id).readSettings());
+
+  await admin.album(album.id).saveApproved({ version: 1, photos: {} }, { by: 'admin@example.com' });
+  await admin.album(album.id).saveDrafts('u-admin', { drafts: {} }, { by: 'admin@example.com' });
+  await viewer.album(album.id).saveLoved('u-lee', new Set(['a']));
+  await admin.deleteAlbum(album);
+  assert.equal(await admin.getAlbum(album.id), null);
+  assert.equal(await viewer.readSlug('grandma-turns-90'), null);
+  assert.equal(await root.get(`albums/${album.id}/data/settings`), null);
+  assert.equal(await root.get(`albums/${album.id}/loved/u-lee`), null);
+});
+
+test('approved tags save with a conflict check; drafts are the manager\'s own', async () => {
+  const admin = as(...ADMIN);
+  const album = await admin.createAlbum({ name: 'Tags test', slug: '', by: 'admin@example.com', settings: settings() });
+  const one = admin.album(album.id);
   const meta = { version: 1, photos: { p1: { tags: ['horse'] } } };
-  const first = await admin.saveApproved(meta, { by: 'admin@example.com' });
+  const first = await one.saveApproved(meta, { by: 'admin@example.com' });
   assert.ok(first.updateTime);
-  await assert.rejects(admin.saveApproved(meta, { by: 'a' }), (e) => e.conflict, 'a second "first save" is a conflict');
-  const second = await admin.saveApproved(meta, { by: 'a', ifUpdateTime: first.updateTime });
-  await assert.rejects(admin.saveApproved(meta, { by: 'a', ifUpdateTime: first.updateTime }), (e) => e.conflict);
-  assert.equal((await admin.readApproved()).updateTime, second.updateTime);
-  await admin.saveDrafts('u-admin', { source: 'manifest', drafts: { version: 1, photos: {} } }, { by: 'admin@example.com' });
-  assert.equal((await admin.readDrafts('u-admin')).source, 'manifest');
-  await admin.clearDrafts('u-admin');
-  assert.equal(await admin.readDrafts('u-admin'), null);
+  await assert.rejects(one.saveApproved(meta, { by: 'a' }), (e) => e.conflict, 'a second "first save" is a conflict');
+  const second = await one.saveApproved(meta, { by: 'a', ifUpdateTime: first.updateTime });
+  await assert.rejects(one.saveApproved(meta, { by: 'a', ifUpdateTime: first.updateTime }), (e) => e.conflict);
+  assert.equal((await one.readApproved()).updateTime, second.updateTime);
+  await one.saveDrafts('u-admin', { source: 'manifest', drafts: { version: 1, photos: {} } }, { by: 'admin@example.com' });
+  assert.equal((await one.readDrafts('u-admin')).source, 'manifest');
+  await one.clearDrafts('u-admin');
+  assert.equal(await one.readDrafts('u-admin'), null);
 });
 
-test('the dev album is separate: prod membership does not open it', async () => {
-  const devAdmin = as('u-admin', 'admin@example.com', 'google.com', true, 'envs/dev');
-  assert.equal(await devAdmin.readMember('admin@example.com'), null);
-  await assert.rejects(devAdmin.readSettings(), (e) => e.denied);
-  await devAdmin.sendRequest({ uid: 'u-admin', email: 'admin@example.com', name: 'Admin' });
-  const prodAdmin = as('u-admin', 'admin@example.com');
-  assert.equal((await prodAdmin.listRequests()).length, 0, 'a dev request is not in prod');
+test('the first single album is brought in by the owner, then cleared', async () => {
+  const owner = as(...OWNER);
+  await root.commit([
+    root.set('album/settings', { json: JSON.stringify(settings('Old album')), updatedBy: '' }, { stamp: ['updatedAt'] }),
+    root.set('album/approved', { json: JSON.stringify({ version: 1, photos: {} }), updatedBy: '' }, { stamp: ['updatedAt'] }),
+  ]);
+  assert.equal(await as(...ADMIN).readLegacy(), null, 'an admin cannot read it');
+  const legacy = await owner.readLegacy();
+  assert.equal(legacy.settings.settings.title, 'Old album');
+  const album = await owner.createAlbum({ name: 'Old album', slug: '', by: 'owner@example.com', settings: legacy.settings, approved: legacy.approved });
+  assert.ok(await owner.album(album.id).readApproved());
+  await owner.clearLegacy();
+  assert.equal(await owner.readLegacy(), null);
 });
 
-test('an unconfirmed password account is refused even with an approved address', async () => {
-  const fake = as('u-fake', 'admin@example.com', 'password', false);
-  await assert.rejects(fake.readMember('admin@example.com'), (e) => e.denied);
-  await assert.rejects(fake.sendRequest({ uid: 'u-fake', email: 'admin@example.com' }), (e) => e.denied);
+test('dev is separate: a prod owner is nobody there', async () => {
+  const devOwner = as(...OWNER, 'google.com', true, 'envs/dev');
+  assert.equal(await devOwner.readMember('owner@example.com'), null);
+  await assert.rejects(devOwner.listAlbums({ role: 'owner' }), (e) => e.denied);
+  assert.deepEqual(await devOwner.listAlbums({ email: 'owner@example.com' }), []);
+});
+
+test('an unconfirmed password account is refused even with a known address', async () => {
+  const fake = as('u-fake', 'owner@example.com', 'password', false);
+  await assert.rejects(fake.readMember('owner@example.com'), (e) => e.denied);
+  await assert.rejects(fake.listAlbums({ role: 'owner' }), (e) => e.denied);
 });
 
 test('the request email goes to the opted-in admins, the rest copied', async () => {

@@ -1,8 +1,8 @@
 # Sign-in and data: Firebase
 
-The album keeps everything in Firebase: who may open it, requests to come in, the
-album settings, approved photo tags, each admin's unfinished tagging work, and each
-person's loved photos. Sign-in is the same as 4D Chicago's (kevinrhaas/chicago,
+The albums keep everything in Firebase: the owner and admins, each album with its
+link name and who may open it, requests to come in, each album's settings, approved
+photo tags, a keeper's unfinished tagging work, and each person's loved photos. Sign-in is the same as 4D Chicago's (kevinrhaas/chicago,
 `chicago/4d/docs/SIGN-IN.md`): **Google**, **Microsoft**, and **email** (an emailed
 sign-in link, or an email and password that must be confirmed from the inbox).
 
@@ -16,7 +16,7 @@ so testing never touches the family's album:
 | `prod` | `envs/prod/…` | https://custom.polecat.live/memories/ |
 | `dev` | `envs/dev/…` | `localhost`, and the live address with `?env=dev` (remembered on that device; `?env=prod` switches back) |
 
-Being on one list says nothing about the other: a prod admin is a stranger to dev
+Being on one list says nothing about the other: a prod owner is a stranger to dev
 until added there. Pages on dev say "Dev album" next to "Signed in as" in the footer
 and on the admin page. The web config lives in `site/memories/js/firebase-config.js`;
 until its four values are filled in, pages say "The album is almost ready".
@@ -33,36 +33,60 @@ the secret is a credential.
 
 ## How access works
 
-1. Anyone opens the album and signs in.
-2. If `members/<their email>` exists, the album opens. Admins also get the admin page.
-3. Otherwise they see "You're signed in, but not on the list yet" and can **Ask for
-   access** with an optional note. That writes `requests/<uid>` and emails every
-   admin who ticked "Email me when someone asks to come in" (through FormSubmit; each
-   address confirms FormSubmit once, the first time it is used).
-4. On the admin page an admin taps **Let them in** or **Decline**, or adds anyone
-   directly by email, and can make someone an admin, or remove them.
+Three roles, set per environment:
 
-A password account must confirm its email before anything opens, so nobody can claim
-an address they do not own; Google, Microsoft and email-link sign-ins already prove it.
-The security rules enforce all of this, not just the page (`memories/firebase/firestore.rules`).
+- **Owner** (`members/<email>`, role `owner`, set by hand once): sees and manages
+  every album, and is the only one who adds or removes admins (Keeper's page →
+  **Admins**). An owner cannot be made from the page.
+- **Admin** (`members/<email>`, role `admin`): makes albums and manages the ones they
+  made: name, link, settings, tags, who can see it, archive and delete.
+- **Viewer**: an email on one album's list (`albums/<id>.viewers`). They open that
+  album while it is active, and nothing else.
 
-The photos themselves still come from the shared Google Drive folder, which is
-shared "anyone with the link"; the Drive folder ID and key are now stored in
-Firestore (`album/settings`) for members only, but older copies remain in this
-repository's history. For a folder nobody outside can find, make a new Drive folder
-and save its link in Album settings.
+How someone gets in:
+
+1. A keeper shares an album's link, `…/memories/?a=<link name>`, or adds the person's
+   email on the Keeper's page (**People** tab). Adding them is enough: they sign in
+   with that email and the album opens.
+2. Someone who signs in with the link but is not on its list sees "Ask to see <album>"
+   and can send a note. That writes `albums/<id>/requests/<uid>` and emails the album's
+   creator, plus any owner who ticked "Email me about every request" (through
+   FormSubmit; each address confirms FormSubmit once, the first time it is used).
+3. On the **People** tab a keeper taps **Let them in** or **Decline**.
+4. With no link, the album page opens the person's only album, lets them pick when
+   they have several (`?pick=1` always shows the list), and remembers the last one.
+
+An archived album tells its viewers it was put away; its keepers still see it. A
+password account must confirm its email before anything opens, so nobody can claim an
+address they do not own; Google, Microsoft and email-link sign-ins already prove it.
+The security rules enforce all of this, not just the page
+(`memories/firebase/firestore.rules`).
+
+The photos themselves still come from each album's Google Drive folder, shared
+"anyone with the link"; the folder ID and key are stored in that album's settings for
+its viewers only, but older copies remain in this repository's history. For a folder
+nobody outside can find, make a new Drive folder and save its link in the album's
+settings.
 
 ## Data layout (under `envs/prod/` and `envs/dev/`)
 
 | Document | What | Who |
 |---|---|---|
-| `members/<email>` | `email, name, role (member/admin), notify, addedBy, addedAt` | a person reads their own; admins read and write all |
-| `requests/<uid>` | `uid, email, name, method, note, at` | the person writes their own; admins read and delete |
-| `album/settings` | the album settings document, as JSON (`json, updatedBy, updatedAt`) | members read; admins write |
-| `album/approved` | approved tags, names and captions, as JSON | members read; admins write (conflict-checked) |
-| `album/notify` | `emails`: admins who want request emails | anyone signed in reads; admins write |
-| `drafts/<uid>` | an admin's unfinished tagging work, as JSON | that admin only |
-| `loved/<uid>` | `ids`: photos that person loved | that person only |
+| `members/<email>` | `email, name, role (owner/admin), notify, addedBy, addedAt` | a person reads their own; the owner reads and writes all |
+| `config/notify` | `emails`: owners who want an email about every request | anyone signed in reads; the owner writes |
+| `slugs/<link name>` | `albumId, name, notify` (the album's creator) | anyone signed in reads (that is how a link opens); the album's managers write |
+| `albums/<id>` | `name, slug, status (active/archived), createdBy, createdAt, updatedAt, viewers, names` | the owner, its creator, and its viewers read; the owner and its creator write |
+| `albums/<id>/data/settings` | the album's settings document, as JSON (`json, updatedBy, updatedAt`) | its viewers read while active; its managers write |
+| `albums/<id>/data/approved` | approved tags, names and captions, as JSON | the same (conflict-checked) |
+| `albums/<id>/requests/<uid>` | `uid, email, name, method, note, at` | the person writes their own; its managers read and delete |
+| `albums/<id>/drafts/<uid>` | a keeper's unfinished tagging work, as JSON | that keeper only |
+| `albums/<id>/loved/<uid>` | `ids`: photos that person loved in that album | that person only |
+| `album/settings`, `album/approved` | the first single album, before albums existed | the owner reads it once and deletes it |
+
+The first time the owner opens the Keeper's page with no albums, the old single
+album (`album/settings` and `album/approved`) is brought into a new album named after
+its honorees, and the old documents are removed. Its people are not carried over:
+add them on the **People** tab, or let them ask.
 
 Looks (skin, light/dark, text size) and the offline photo-list cache stay in each
 browser: they are per-device conveniences, not album data.
@@ -86,15 +110,15 @@ browser: they are per-device conveniences, not album data.
 6. **Project settings (gear) → General → Your apps → Web (`</>`)**: register an app
    (nickname `Memories`, no Hosting). Copy `apiKey`, `authDomain`, `projectId` and
    `appId` into `FIREBASE` in `site/memories/js/firebase-config.js`.
-7. **First admin, in each environment.** Firestore → **Start collection** `envs`,
+7. **First owner, in each environment.** Firestore → **Start collection** `envs`,
    document `prod`, then in it the subcollection `members`, document ID your email in
    lower case, fields: `email` (string, same as the ID), `name` (string), `role`
-   (string `admin`), `notify` (boolean `true`), `addedBy` (string, empty), `addedAt`
-   (timestamp, now). Do the same under `envs/dev`. Everyone after that is added from
-   the admin page.
-8. **Album settings.** Open `/memories/admin/` (on dev: `?env=dev`), check the settings
-   (they start from the defaults in `js/config.js`) and press **Save**, which writes
-   `album/settings` for that environment.
+   (string `owner`), `notify` (boolean `true`), `addedBy` (string, empty), `addedAt`
+   (timestamp, now). Do the same under `envs/dev`. Admins are added on the Keeper's
+   page (**Admins** tab), and viewers per album (**People** tab). An existing entry
+   with role `admin` becomes the owner by changing that one field to `owner`.
+8. **Albums.** Open `/memories/admin/` (on dev: `?env=dev`) → **Albums** → **New
+   album**. Each album starts with sample photos; set its Drive folder in **Settings**.
 
 ### Microsoft
 
@@ -113,10 +137,14 @@ One Azure app registration.
 ## Testing
 
 - Offline, no Firebase: `node --test memories/tools/test-access.mjs` (environment
-  choice, REST encoding, document shapes against the rules' field lists, the demo database).
+  choice, link names, REST encoding, document shapes against the rules' field lists,
+  and the demo database: albums, people, requests, rename, archive, delete).
 - The rules, and the site's own REST writes against them, in the Firestore emulator
   (Java needed): see the header of `memories/tools/test-rules.mjs`. CI runs both.
 - In a browser, with no Firebase at all: the local demo on `localhost` only,
-  `…/memories/?demo=signin|guest|member|admin` (`?demo=off` ends it). It keeps its
-  data in that tab's sessionStorage. `memories/tools/test-access-e2e.mjs` and
+  `…/memories/?demo=owner|admin|viewer|guest|signin` (`?demo=off` ends it). It keeps
+  its data in that tab's sessionStorage. `memories/tools/test-access-e2e.mjs` and
   `test-tagging-e2e.mjs` drive it.
+- In a browser against the real rules: start the emulators from `memories/firebase/`
+  (`firebase emulators:start --only auth,firestore --project demo-memories`) and open
+  `http://localhost:8765/memories/?emulator=1` (`?emulator=off` ends it).

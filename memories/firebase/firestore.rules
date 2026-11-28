@@ -1,17 +1,20 @@
 rules_version = '2';
-// The family album's Firestore rules (site/memories/js/store.js writes these shapes).
-// One Firebase project serves both environments; each keeps its own people list
-// and data under envs/<env>/ (envs/prod: the live album, envs/dev: testing), and
-// membership in one says nothing about the other.
+// The family albums' Firestore rules (site/memories/js/store.js writes these shapes).
+// One Firebase project serves both environments; each keeps its own people and
+// albums under envs/<env>/ (envs/prod: the live site, envs/dev: testing), and
+// being someone in one says nothing about the other.
 //   firebase deploy --only firestore:rules      (from memories/firebase/)
 // or paste it into Firestore → Rules in the console and Publish.
 //
 // Who is who:
-//   trusted()  signed in with an email they have proven they own: Google or Microsoft,
-//              an emailed sign-in link, or a password account whose email is confirmed
-//   member()   trusted, and envs/<env>/members/<their email> exists
-//   admin()    a member whose role is 'admin'
-// The first admin is added by hand once (memories/FIREBASE.md § First admin).
+//   trusted()   signed in with an email they have proven they own: Google or Microsoft,
+//               an emailed sign-in link, or a password account whose email is confirmed
+//   owner       members/<email> with role 'owner' (set by hand, once): sees and manages
+//               every album, and decides who the admins are
+//   admin       members/<email> with role 'admin': creates albums and manages the ones
+//               they created (name, link, settings, tags, who can see it)
+//   viewer      an email in an album's `viewers` list: opens that album while it is active
+// The owner is added by hand once (memories/FIREBASE.md § First owner).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -28,76 +31,137 @@ service cloud.firestore {
       return d.keys().hasOnly(['json', 'updatedBy', 'updatedAt'])
         && text(d, 'json', max) && text(d, 'updatedBy', 254) && d.updatedAt is timestamp;
     }
+    function slugOk(s) { return s is string && s.matches('^[a-z0-9][a-z0-9-]{1,59}$'); }
 
     match /envs/{env} {
-      function memberDoc() { return /databases/$(database)/documents/envs/$(env)/members/$(email()); }
       function here() { return env in ['prod', 'dev'] && trusted(); }
-      function member() { return here() && exists(memberDoc()); }
-      function admin() { return member() && get(memberDoc()).data.role == 'admin'; }
+      function meDoc() { return /databases/$(database)/documents/envs/$(env)/members/$(email()); }
+      function myRole() { return get(meDoc()).data.role; }
+      function isOwner() { return here() && exists(meDoc()) && myRole() == 'owner'; }
+      function isAdmin() { return here() && exists(meDoc()) && myRole() in ['owner', 'admin']; }
+      function albumPath(id) { return /databases/$(database)/documents/envs/$(env)/albums/$(id); }
+      function canManage(a) { return isOwner() || (isAdmin() && a.createdBy == email()); }
+      function canView(a) { return canManage(a) || (here() && a.status == 'active' && email() in a.viewers); }
 
-      // Who may open the album. An admin adds, changes and removes people; a person may
-      // read only their own entry (that is how the album knows they are in).
+      // The owner and the admins. Everyone may read their own entry (that is how a
+      // page knows who they are); only the owner lists them, adds or removes admins.
+      // Nobody can make an owner from the page.
       match /members/{id} {
-        allow get: if here() && (id == email() || admin());
-        allow list: if admin();
-        allow delete: if admin();
-        allow create, update: if admin()
+        allow get: if here() && (id == email() || isAdmin());
+        allow list: if isOwner();
+        allow delete: if isOwner() && id != email();
+        allow create, update: if isOwner()
           && id == id.lower()
           && request.resource.data.keys().hasOnly(['email', 'name', 'role', 'notify', 'addedBy', 'addedAt'])
           && request.resource.data.email == id
           && text(request.resource.data, 'name', 120)
-          && request.resource.data.role in ['member', 'admin']
+          && (request.resource.data.role == 'admin'
+              || (id == email() && resource != null && resource.data.role == 'owner' && request.resource.data.role == 'owner'))
           && request.resource.data.notify is bool
           && text(request.resource.data, 'addedBy', 254)
           && request.resource.data.addedAt is timestamp;
       }
 
-      // A signed-in person who is not on the list asks to be let in. Only their own
-      // request, under their own uid and their own email; admins read and clear them.
-      match /requests/{uid} {
-        allow get: if here() && (uid == request.auth.uid || admin());
-        allow list: if admin();
-        allow delete: if admin() || (here() && uid == request.auth.uid);
-        allow create, update: if here() && uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'method', 'note', 'at'])
-          && request.resource.data.uid == uid
-          && request.resource.data.email == email()
-          && text(request.resource.data, 'name', 120)
-          && text(request.resource.data, 'method', 20)
-          && text(request.resource.data, 'note', 500)
-          && request.resource.data.at is timestamp;
-      }
-
-      // The album itself: settings and approved tags for members to read, admins to save.
-      match /album/settings {
-        allow read: if member();
-        allow write: if admin() && json(200000);
-      }
-      match /album/approved {
-        allow read: if member();
-        allow write: if admin() && json(900000);
-      }
-      // Which admins want an email about new requests: read by the person asking.
-      match /album/notify {
-        allow read: if here();
-        allow write: if admin()
+      // Owners who want an email about every new request (read by the person asking).
+      match /config/notify {
+        allow get: if here();
+        allow write: if isOwner()
           && request.resource.data.keys().hasOnly(['emails'])
           && request.resource.data.emails is list && request.resource.data.emails.size() <= 20;
       }
 
-      // An admin's own unfinished tagging work.
-      match /drafts/{uid} {
-        allow read, delete: if admin() && uid == request.auth.uid;
-        allow create, update: if admin() && uid == request.auth.uid && json(950000);
+      // An album's link name → the album. Readable by anyone signed in who has the link;
+      // `notify` is who hears about requests to see it (its creator).
+      match /slugs/{slug} {
+        allow get: if here();
+        allow create, update: if isAdmin() && slugOk(slug)
+          && request.resource.data.keys().hasOnly(['albumId', 'name', 'notify'])
+          && request.resource.data.albumId is string
+          && text(request.resource.data, 'name', 120)
+          && request.resource.data.notify is list && request.resource.data.notify.size() <= 5
+          && getAfter(albumPath(request.resource.data.albumId)).data.slug == slug
+          && canManage(getAfter(albumPath(request.resource.data.albumId)).data);
+        allow delete: if isAdmin()
+          && (!exists(albumPath(resource.data.albumId)) || canManage(get(albumPath(resource.data.albumId)).data));
       }
 
-      // A member's loved photos, theirs alone, on every device.
-      match /loved/{uid} {
-        allow read, delete: if member() && uid == request.auth.uid;
-        allow create, update: if member() && uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['ids', 'updatedAt'])
-          && request.resource.data.ids is list && request.resource.data.ids.size() <= 2000
-          && request.resource.data.updatedAt is timestamp;
+      match /albums/{albumId} {
+        function A() { return get(albumPath(albumId)).data; }
+        function validAlbum() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['name', 'slug', 'status', 'createdBy', 'createdAt', 'updatedAt', 'viewers', 'names'])
+            && text(d, 'name', 120) && d.name.size() > 0
+            && slugOk(d.slug)
+            && d.status in ['active', 'archived']
+            && d.createdBy is string
+            && d.viewers is list && d.viewers.size() <= 500
+            && d.names is map && d.names.size() <= 500
+            && d.createdAt is timestamp && d.updatedAt is timestamp;
+        }
+
+        // A viewer may read an archived album's entry (to be told it was put away), but
+        // not its photos' settings or tags (canView() below needs it to be active). A
+        // missing album reads as missing (ids are random, so that reveals nothing).
+        allow get: if here() && (resource == null || canView(resource.data) || email() in resource.data.viewers);
+        // Queries: the owner sees all; an admin asks for createdBy == them; a viewer asks
+        // for viewers array-contains them (single-field, so no composite index is needed).
+        allow list: if isOwner()
+          || (isAdmin() && resource.data.createdBy == email())
+          || (here() && email() in resource.data.viewers);
+        allow create: if isAdmin() && request.resource.data.createdBy == email() && validAlbum();
+        allow update: if canManage(resource.data) && validAlbum()
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if canManage(resource.data);
+
+        // The album's settings and approved tags: its viewers read, its managers save.
+        match /data/{doc} {
+          allow get: if doc in ['settings', 'approved'] && canView(A());
+          allow list, delete: if canManage(A());
+          allow create, update: if canManage(A())
+            && ((doc == 'settings' && json(200000)) || (doc == 'approved' && json(900000)));
+        }
+
+        // A manager's own unfinished tagging work.
+        match /drafts/{uid} {
+          allow get: if canManage(A()) && uid == request.auth.uid;
+          allow list, delete: if canManage(A());
+          allow create, update: if canManage(A()) && uid == request.auth.uid && json(950000);
+        }
+
+        // A viewer's loved photos, theirs alone, on every device.
+        match /loved/{uid} {
+          allow get: if canView(A()) && uid == request.auth.uid;
+          allow list: if canManage(A());
+          allow delete: if canManage(A()) || (canView(A()) && uid == request.auth.uid);
+          allow create, update: if canView(A()) && uid == request.auth.uid
+            && request.resource.data.keys().hasOnly(['ids', 'updatedAt'])
+            && request.resource.data.ids is list && request.resource.data.ids.size() <= 2000
+            && request.resource.data.updatedAt is timestamp;
+        }
+
+        // Someone signed in with the album's link who is not on its list asks to see it.
+        // Only their own request, under their own uid and their own email.
+        match /requests/{uid} {
+          allow get: if here() && (uid == request.auth.uid || canManage(A()));
+          allow list: if canManage(A());
+          allow delete: if canManage(A()) || (here() && uid == request.auth.uid);
+          allow create, update: if here() && uid == request.auth.uid
+            && exists(albumPath(albumId))
+            && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'method', 'note', 'at'])
+            && request.resource.data.uid == uid
+            && request.resource.data.email == email()
+            && text(request.resource.data, 'name', 120)
+            && text(request.resource.data, 'method', 20)
+            && text(request.resource.data, 'note', 500)
+            && request.resource.data.at is timestamp;
+        }
+      }
+
+      // The first, single album (before albums existed): the owner reads it once to
+      // bring it into albums/, then it can be deleted.
+      match /album/{doc} {
+        allow read, delete: if isOwner();
       }
     }
   }

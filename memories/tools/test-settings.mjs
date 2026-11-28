@@ -6,7 +6,7 @@ import { CONFIG, DEFAULT_SETTINGS, SETTINGS_STATE, SESSION } from '../../site/me
 
 const fixture = () => ({
   title: 'Our album', honorees: [{ name: 'June', years: '1924 – 2011' }],
-  dedication: 'For the family.', keeper: 'Lauren', helper: 'Kevin', people: ['June'],
+  dedication: 'For the family.', people: ['June'],
   sample: true, source: 'manifest', drive: { apiKey: '', folderId: '' }, defaultSkin: 'heirloom',
 });
 const document = (revision = 'initial', settings = fixture()) => ({ version: 1, revision, settings });
@@ -78,7 +78,7 @@ test('invalid settings documents fail without interpolating supplied values', ()
   for (const value of [null, [], {}, { ...document(), version: 2 }, { ...document(), revision: '' }, { ...document(), revision: '\nsecret\nline' }, { ...document(), settings: [] }]) {
     assert.throws(() => validateSettingsDocument(value));
   }
-  for (const patch of [{title:''}, {title:'x'.repeat(121)}, {title:'secret\u0000value'}, {honorees:[]}, {honorees:Array(9).fill({name:'A',years:''})}, {honorees:[{name:23,years:''}]}, {people:['']}, {people:Array(301).fill('A')}, {defaultSkin:'untrusted'}, {source:'remote'}, {keeper:null}, {drive:null}]) {
+  for (const patch of [{title:''}, {title:'x'.repeat(121)}, {title:'secret\u0000value'}, {honorees:[]}, {honorees:Array(9).fill({name:'A',years:''})}, {honorees:[{name:23,years:''}]}, {people:['']}, {people:Array(301).fill('A')}, {defaultSkin:'untrusted'}, {source:'remote'}, {drive:null}]) {
     assert.throws(() => validateSettings({ ...fixture(), ...patch }));
   }
 });

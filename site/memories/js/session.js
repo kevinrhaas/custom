@@ -1,16 +1,19 @@
 // -----------------------------------------------------------------------
 // session.js — who is here, and what they may see. Runs once per page, from
-// config.js, before the album or the admin page draws anything:
+// config.js, before an album or the Keeper's page draws anything:
 //
 //   1. pick the environment (firebase-config.js: prod, or dev; one Firebase project)
 //   2. sign in (gate.js): Google, Microsoft, an email link, or email + password
-//   3. look the person up in members/<email>: a member opens the album, an
-//      admin also gets the admin page; anyone else can ask for access, and the
-//      request waits for an admin on the admin page (and in their email)
-//   4. read the album's settings and approved tags from Firestore
+//   3. look the person up in members/<email>: the owner or an admin (or neither)
+//   4. album page: open the album named in the link (?a=<link name>), or the one
+//      they were last in, or let them pick from theirs. Someone who is not on that
+//      album's list can ask to see it; the request waits on the Keeper's page.
+//      Keeper's page: only the owner and admins.
+//   5. read that album's settings and approved tags
 //
-// Resolves { env, person, member, isAdmin, store, settings, approved, signOut }.
-// It never resolves for someone who may not come in: the gate stays up.
+// Resolves { env, person, me, role, isOwner, isAdmin, store, album, albumStore,
+// canManage, settings, approved, signOut }. It never resolves for someone who may
+// not come in: the gate stays up.
 // -----------------------------------------------------------------------
 
 import { pickEnvironment } from './firebase-config.js';
@@ -22,7 +25,7 @@ const never = () => new Promise(() => {});
 const local = () => { try { return globalThis.localStorage; } catch { return null; } };
 const session = () => { try { return globalThis.sessionStorage; } catch { return null; } };
 
-export async function startSession({ page = 'album', defaults, mount, loc = globalThis.location } = {}) {
+export async function startSession({ page = 'album', defaults, albumDefaults = defaults, mount, loc = globalThis.location } = {}) {
   const env = pickEnvironment({ hostname: loc.hostname, search: loc.search, storage: local(), tabStorage: session() });
   const gateHost = mount || document.getElementById('gate-root') || document.getElementById('main') || document.body;
   const gate = openGate(gateHost, defaults);
@@ -38,10 +41,10 @@ export async function startSession({ page = 'album', defaults, mount, loc = glob
   let db;
   try {
     if (env.demo) {
-      ({ auth, db } = await demoBackend(env.demo, defaults, loc));
+      ({ auth, db } = await demoBackend(env.demo, albumDefaults, loc));
     } else {
       const { startAuth } = await import('./auth.js');
-      auth = await startAuth(env.firebase, { loc });
+      auth = await startAuth(env.firebase, { loc, emulator: env.emulator?.auth || '' });
       db = null;
     }
   } catch (err) {
@@ -71,55 +74,132 @@ export async function startSession({ page = 'album', defaults, mount, loc = glob
     return never();
   }
 
-  const store = createStore(db || createFirestore({ projectId: env.firebase.projectId, prefix: env.root, getToken: () => person.getToken() }));
+  const store = createStore(db || createFirestore({ projectId: env.firebase.projectId, prefix: env.root, getToken: () => person.getToken(), ...(env.emulator ? { origin: env.emulator.firestore } : {}) }));
 
-  // ---- 3. on the list? -----------------------------------------------------------
-  let member;
+  // ---- 3. the owner, an admin, or neither ----------------------------------------
+  let me;
   try {
-    member = await store.readMember(person.email);
+    me = await store.readMember(person.email);
   } catch (err) {
-    console.warn('[memories] member lookup failed', err);
+    console.warn('[memories] lookup failed', err);
     gate.notice({ name: 'offline', lead: "The album couldn't open just now",
       sub: err?.denied ? 'The album is still being set up. Please check back soon.' : 'Check your internet connection, then try again.',
       actions: [{ label: 'Try again', run: () => loc.reload() }, { label: 'Sign out', run: signOut, quiet: true }] });
     return never();
   }
-  if (!member) {
-    const pending = await store.readRequest(person.uid).catch(() => null);
-    gate.request({
-      person,
-      pending,
-      signOut,
-      recheck: () => { loc.reload(); return 'Checking…'; },
-      send: async (note) => {
-        const request = await store.sendRequest({ uid: person.uid, email: person.email, name: person.name, method: person.method, note });
-        if (!env.demo) {
-          // Best effort: the request is saved whether or not the email goes.
-          void store.readNotify()
-            .then((emails) => notifyAdmins(emails, requestEmail({ request, albumTitle: defaults.title, adminUrl })))
-            .catch((err) => console.warn('[memories] admins not emailed', err));
-        }
-      },
-    });
-    return never();
-  }
-  const isAdmin = member.role === 'admin';
-  if (page === 'admin' && !isAdmin) {
-    gate.notice({ name: 'admins', lead: "This page is for the album's admins",
-      sub: `You're signed in as ${person.email}. You can see everything in the album itself.`,
-      actions: [{ label: 'Open the album', run: () => { loc.href = new URL('../', loc.href).href; return true; } },
-        { label: 'Use a different account', run: signOut, quiet: true }] });
-    return never();
+  const role = me?.role === 'owner' || me?.role === 'admin' ? me.role : '';
+  const isOwner = role === 'owner';
+  const isAdmin = !!role;
+  const base = { env, person, me, role, isOwner, isAdmin, store, signOut, demo: !!env.demo };
+
+  if (page === 'admin') {
+    if (!isAdmin) {
+      gate.notice({ name: 'admins', lead: "The Keeper's page is for the album's keepers",
+        sub: `You're signed in as ${person.email}. You can see your albums from the album page.`,
+        actions: [{ label: 'Open my albums', run: () => { loc.href = new URL('../', loc.href).href; return true; } },
+          { label: 'Use a different account', run: signOut, quiet: true }] });
+      return never();
+    }
+    await gate.close();
+    return { ...base, album: null, albumStore: null, canManage: false, settings: null, approved: null };
   }
 
-  // ---- 4. the album's settings and approved tags --------------------------------------
+  // ---- 4. which album ------------------------------------------------------------------
+  const params = new URLSearchParams(loc.search);
+  const lastKey = `memories.album.${env.name}`;
+  const picking = params.has('pick');
+  if (picking) {
+    params.delete('pick');
+    try { globalThis.history?.replaceState(null, '', `${loc.pathname}${params.size ? `?${params}` : ''}${loc.hash}`); } catch {}
+  }
+  const asked = picking ? '' : params.get('a') || '';
+  let slug = asked || (picking ? '' : readLocal(lastKey));
+  const canManageAlbum = (a) => isOwner || (isAdmin && a.createdBy === person.email.toLowerCase());
+  const openList = async () => {
+    let albums = [];
+    try { albums = await store.listAlbums({ role, email: person.email }); } catch (err) { console.warn('[memories] albums unreadable', err); }
+    albums = albums.filter((a) => a.status === 'active' || canManageAlbum(a));
+    if (albums.length === 1) return albums[0];
+    if (albums.length > 1) return gate.pick(albums, { person, signOut });
+    gate.notice(isAdmin
+      ? { name: 'none', lead: 'No albums yet', sub: "Make your first album on the Keeper's page.",
+        actions: [{ label: "Open the Keeper's page", run: () => { loc.href = adminUrl; return true; } }, { label: 'Sign out', run: signOut, quiet: true }] }
+      : { name: 'none', lead: 'No albums are shared with you yet',
+        sub: `You're signed in as ${person.email}. Ask the person who looks after the album to send you its link, or to add this email.`,
+        actions: [{ label: 'Use a different account', run: signOut, quiet: true }] });
+    return never();
+  };
+
+  let album = null;
+  let link = null;
+  if (slug) {
+    link = await store.readSlug(slug).catch(() => null);
+    if (!link) {
+      forgetLocal(lastKey);
+      if (asked) {
+        gate.notice({ name: 'missing', lead: "We couldn't find that album",
+          sub: 'The link may have changed. Ask the person who shared it for a new one.',
+          actions: [{ label: 'See my albums', run: () => { loc.href = loc.pathname; return true; } }, { label: 'Sign out', run: signOut, quiet: true }] });
+        return never();
+      }
+      slug = '';
+    }
+  }
+  if (link) {
+    album = await store.getAlbum(link.albumId).catch(() => null);
+    // Not on its list (the rules refuse the read anyway; the demo has no rules).
+    if (album && !canManageAlbum(album) && !album.viewers.includes(person.email.toLowerCase())) album = null;
+    if (!album) {
+      const albumStore = store.album(link.albumId);
+      const pending = await albumStore.readRequest(person.uid).catch(() => null);
+      gate.request({
+        person,
+        pending,
+        signOut,
+        albumName: link.name,
+        recheck: () => { loc.reload(); return 'Checking…'; },
+        send: async (note) => {
+          const request = await albumStore.sendRequest({ uid: person.uid, email: person.email, name: person.name, method: person.method, note });
+          if (!env.demo) {
+            // Best effort: the request is saved whether or not the email goes.
+            void store.readNotify().catch(() => [])
+              .then((owners) => notifyAdmins([...link.notify, ...owners],
+                requestEmail({ request, albumTitle: link.name, adminUrl: `${adminUrl}#album=${link.albumId}&tab=people` })))
+              .catch((err) => console.warn('[memories] keepers not emailed', err));
+          }
+        },
+      });
+      return never();
+    }
+  } else {
+    album = await openList();
+  }
+  const canManage = canManageAlbum(album);
+  if (album.status === 'archived' && !canManage) {
+    gate.notice({ name: 'archived', lead: `${album.name} has been put away`,
+      sub: 'The person who looks after it archived it for now. Ask them if you would like to see it again.',
+      actions: [{ label: 'See my albums', run: () => { forgetLocal(lastKey); loc.href = loc.pathname; return true; } }, { label: 'Sign out', run: signOut, quiet: true }] });
+    return never();
+  }
+  writeLocal(lastKey, album.slug);
+  if (params.get('a') !== album.slug) {
+    params.set('a', album.slug);
+    try { globalThis.history?.replaceState(null, '', `${loc.pathname}?${params}${loc.hash}`); } catch {}
+  }
+
+  // ---- 5. the album's settings and approved tags --------------------------------------
+  const albumStore = store.album(album.id);
   const [settings, approved] = await Promise.all([
-    store.readSettings().catch((err) => { console.warn('[memories] settings unreadable', err); return null; }),
-    store.readApproved().catch((err) => { console.warn('[memories] approved tags unreadable', err); return null; }),
+    albumStore.readSettings().catch((err) => { console.warn('[memories] settings unreadable', err); return null; }),
+    albumStore.readApproved().catch((err) => { console.warn('[memories] approved tags unreadable', err); return null; }),
   ]);
   await gate.close();
-  return { env, person, member, isAdmin, store, settings, approved, signOut, demo: !!env.demo };
+  return { ...base, album, albumStore, canManage, settings, approved };
 }
+
+const readLocal = (k) => { try { return local()?.getItem(k) || ''; } catch { return ''; } };
+const writeLocal = (k, v) => { try { local()?.setItem(k, v); } catch {} };
+const forgetLocal = (k) => { try { local()?.removeItem(k); } catch {} };
 
 // ---- the local demo (?demo=admin|member|guest|signin, localhost only) ----------------
 async function demoBackend(role, defaults, loc) {
@@ -135,7 +215,7 @@ async function demoBackend(role, defaults, loc) {
   const read = (k) => { try { return store?.getItem(k) || ''; } catch { return ''; } };
   const write = (k, v) => { try { store?.setItem(k, v); } catch {} };
   let who = read(ROLE_KEY);
-  if (read(PARAM_KEY) !== role) { who = role === 'signin' ? 'out' : role; write(ROLE_KEY, who); write(PARAM_KEY, role); }
+  if (read(PARAM_KEY) !== role) { who = role === 'signin' ? 'out' : (role === 'member' ? 'viewer' : role); write(ROLE_KEY, who); write(PARAM_KEY, role); }
   const person = () => {
     const p = DEMO_PEOPLE[who];
     return p ? { ...p, verified: true, getToken: async () => 'demo' } : null;

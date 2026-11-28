@@ -36,7 +36,7 @@ const ALBUM_BASE = new URL('../', import.meta.url);
 
 export async function loadLibrary(config) {
   const metadataUrl = config.metadataUrl === undefined ? 'data/tags.json' : config.metadataUrl;
-  // Paths are album-relative even when Lauren opens these tools under /admin/.
+  // Paths are album-relative even when a keeper opens these tools under /admin/.
   // Approved tags saved by an admin (Firestore album/approved, read by session.js)
   // replace the published sidecar; tools pass approvedMetadata: null for source data.
   const approved = config.approvedMetadata || null;

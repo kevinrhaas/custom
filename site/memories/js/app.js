@@ -42,26 +42,27 @@ if (SETTINGS_STATE.source === 'firebase' && prefs.settingsRevision !== SETTINGS_
   prefs.skin = CONFIG.defaultSkin;
   prefs.settingsRevision = SETTINGS_STATE.document.revision;
 }
-let loved = new Set(store.get('loved', []));
-// Loved photos are kept in Firestore (loved/<uid>) so they follow the person to
-// every device; the copy on this device makes the home page instant and offline-safe.
+// Loved photos are kept in Firestore (albums/<id>/loved/<uid>) so they follow the
+// person to every device; the copy on this device makes the home page instant and offline-safe.
+const LOVED_KEY = SESSION.album ? `loved.${SESSION.album.id}` : 'loved';
+let loved = new Set(store.get(LOVED_KEY, []));
 let lovedTimer = 0;
 function saveLoved() {
-  store.set('loved', [...loved]);
-  if (!SESSION.store || !SESSION.person) return;
+  store.set(LOVED_KEY, [...loved]);
+  if (!SESSION.albumStore || !SESSION.person) return;
   clearTimeout(lovedTimer);
   lovedTimer = setTimeout(() => {
-    SESSION.store.saveLoved(SESSION.person.uid, loved).catch((err) => console.warn('[memories] loved photos not saved', err));
+    SESSION.albumStore.saveLoved(SESSION.person.uid, loved).catch((err) => console.warn('[memories] loved photos not saved', err));
   }, 800);
 }
 async function syncLoved() {
-  if (!SESSION.store || !SESSION.person) return false;
+  if (!SESSION.albumStore || !SESSION.person) return false;
   try {
-    const remote = await SESSION.store.readLoved(SESSION.person.uid);
+    const remote = await SESSION.albumStore.readLoved(SESSION.person.uid);
     const merged = new Set([...remote, ...loved]);
     const changed = merged.size !== loved.size;
     loved = merged;
-    store.set('loved', [...loved]);
+    store.set(LOVED_KEY, [...loved]);
     if (merged.size !== remote.length) saveLoved();
     return changed;
   } catch (err) {
@@ -108,9 +109,10 @@ boot();
 async function boot() {
   const main = $('#main');
   document.title = CONFIG.title;
-  // config.js has already waited for sign-in (js/session.js): only members get here.
-  guestLabel = String(SESSION.member?.name || SESSION.person?.name || '').split(' ')[0];
-  isKeeper = !!SESSION.isAdmin;
+  // config.js has already waited for sign-in (js/session.js): only the album's viewers
+  // and keepers get here.
+  guestLabel = String(SESSION.album?.names?.[SESSION.person?.email?.toLowerCase()] || SESSION.me?.name || SESSION.person?.name || '').split(' ')[0];
+  isKeeper = !!SESSION.canManage;
   const lovedSync = syncLoved();
   showChrome();
   main.innerHTML = `<div class="loading"><div><div class="ring"></div><p>Opening the album…</p></div></div>`;
@@ -118,7 +120,7 @@ async function boot() {
     LIB = await loadLibrary(CONFIG);
   } catch (err) {
     main.innerHTML = `<div class="error-card"><h2>The album didn't open</h2><p>${esc(err.message || err)}</p>
-      <p>Check your internet connection and try again. If it keeps happening, let ${esc(CONFIG.keeper)} know.</p>
+      <p>Check your internet connection and try again. If it keeps happening, let the person who shared the album know.</p>
       <button class="btn btn-primary" type="button" onclick="location.reload()">Try again</button></div>`;
     return;
   }
@@ -135,7 +137,12 @@ function showChrome() {
   $('#brandTitle').textContent = CONFIG.title;
   $('#brandSub').textContent = CONFIG.honorees.map((h) => h.name.split(' ')[0]).join(' & ');
   $('.brand-mark').innerHTML = icon('heart', 20);
-  $('#footKeeper').innerHTML = `This album is kept by ${esc(CONFIG.keeper)}.${isKeeper ? ' <a href="admin/">Admin page</a>' : ''}`;
+  const keeperUrl = SESSION.album ? `admin/#album=${encodeURIComponent(SESSION.album.id)}` : 'admin/';
+  $('#footKeeper').innerHTML = [
+    isKeeper ? `<a href="${keeperUrl}">Keeper's page</a>` : '',
+    SESSION.isAdmin && !isKeeper ? '<a href="admin/">Keeper\'s page</a>' : '',
+    '<a href="./?pick=1" id="otherAlbums">My albums</a>',
+  ].filter(Boolean).join(' · ');
   if (SESSION.person) {
     const who = $('#footWho');
     who.hidden = false;
@@ -221,7 +228,7 @@ function viewHome() {
   const html = `
     <div class="note-row">
       ${CONFIG.sample ? `<p class="sample-note">${icon('boxes', 18)} Sample photos — the real album is on its way</p>` : ''}
-      ${isKeeper ? `<a class="sample-note keeper-note" href="admin/">${icon('link', 18)} Add family and approve requests</a>` : ''}
+      ${isKeeper ? `<a class="sample-note keeper-note" href="admin/#album=${encodeURIComponent(SESSION.album?.id || '')}&tab=people">${icon('link', 18)} Share this album and see requests</a>` : ''}
     </div>
     <section class="hero">
       <div>

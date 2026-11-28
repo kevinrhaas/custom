@@ -1,9 +1,9 @@
-// The album settings an admin can change, and their validation. Saved settings
-// live in Firestore (album/settings, js/store.js); this module is the only schema
+// The album settings a keeper can change, and their validation. Saved settings
+// live in Firestore (albums/<id>/data/settings, js/store.js); this module is the only schema
 // for them, so nothing unknown is ever stored or read back.
 import { SKINS } from './skins.js';
 
-export const EDITABLE_FIELDS = Object.freeze(['title', 'honorees', 'dedication', 'keeper', 'helper', 'people', 'sample', 'source', 'drive', 'defaultSkin']);
+export const EDITABLE_FIELDS = Object.freeze(['title', 'honorees', 'dedication', 'people', 'sample', 'source', 'drive', 'defaultSkin']);
 const skinIds = new Set(SKINS.map(skin => skin.id));
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
@@ -63,8 +63,6 @@ export function validateSettings(value) {
     title: text(value.title, 'Album title', 120),
     honorees,
     dedication: text(value.dedication, 'Welcome message', 4000, { optional: true, multiline: true }),
-    keeper: text(value.keeper, 'Album keeper', 120),
-    helper: text(value.helper, 'Site helper', 120),
     people,
     sample: value.sample,
     source: value.source,

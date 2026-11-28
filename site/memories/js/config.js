@@ -1,7 +1,6 @@
-// The album's defaults, and the signed-in session that the album and the
-// admin page wait for before drawing anything (js/session.js). Settings an
-// admin saves live in Firestore (album/settings) and override these defaults;
-// these are what the sign-in page shows and what a brand-new album starts from.
+// The albums' defaults, and the signed-in session that an album and the Keeper's
+// page wait for before drawing anything (js/session.js). Each album's settings
+// live in Firestore (albums/<id>/data/settings) and override these defaults.
 import { settingsFromConfig } from './settings.js';
 
 const BOOTSTRAP_CONFIG = {
@@ -15,11 +14,6 @@ const BOOTSTRAP_CONFIG = {
   // One or two sentences. Shown under the names on the welcome page.
   dedication:
     "The places we've been, the people we love, and the moments we want to keep.",
-  // Who keeps the album. Used in "Ask Lauren for your link" and "Made by Lauren".
-  keeper: 'Lauren',
-  // Who maintains the site (named on the admin page for help).
-  helper: 'Kevin',
-
   // Names that appear in captions. The app finds them in photo titles and
   // captions automatically, so nobody has to tag anything by hand.
   people: ['Kevin', 'Lee'],
@@ -52,11 +46,21 @@ const BOOTSTRAP_CONFIG = {
 
 export const DEFAULT_SETTINGS = settingsFromConfig(BOOTSTRAP_CONFIG);
 
+/** What a brand-new album starts with: its name, the sample photos, the shared Drive key. */
+export function newAlbumSettings(name) {
+  const title = String(name || '').trim().slice(0, 120) || 'Family album';
+  return settingsFromConfig({ ...BOOTSTRAP_CONFIG, title, honorees: [{ name: title, years: '' }], people: [],
+    source: 'manifest', sample: true, drive: { apiKey: BOOTSTRAP_CONFIG.drive.apiKey, folderId: '' } });
+}
+
+// Before anyone signs in, the sign-in page is the same for every album.
+const GATE_DEFAULTS = { title: 'Family albums', honorees: [] };
+
 const page = typeof location !== 'undefined' && /\/admin\/?/.test(location.pathname) ? 'admin' : 'album';
 // Node-based tools use the bootstrap without signing in.
 export const SESSION = typeof window !== 'undefined'
-  ? await (await import('./session.js')).startSession({ page, defaults: { ...BOOTSTRAP_CONFIG } })
-  : { person: null, member: null, isAdmin: false, store: null, settings: null, approved: null, demo: false };
+  ? await (await import('./session.js')).startSession({ page, defaults: { ...GATE_DEFAULTS }, albumDefaults: { ...BOOTSTRAP_CONFIG } })
+  : { person: null, me: null, role: '', isOwner: false, isAdmin: false, store: null, album: null, albumStore: null, canManage: false, settings: null, approved: null, demo: false };
 
 export const SETTINGS_STATE = SESSION.settings
   ? { document: SESSION.settings.document, source: 'firebase', updateTime: SESSION.settings.updateTime }

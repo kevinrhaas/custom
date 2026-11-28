@@ -68,6 +68,7 @@ const timeout = (promise, ms, what) => Promise.race([promise,
   new Promise((_, reject) => setTimeout(() => reject(new Error(`${what} timed out`)), ms))]);
 
 export async function startAuth(cfg, {
+  emulator = '',
   loc = globalThis.location,
   storage = (() => { try { return globalThis.localStorage; } catch { return null; } })(),
   history = globalThis.history,
@@ -78,6 +79,7 @@ export async function startAuth(cfg, {
   ]), 15000, 'Sign-in');
   const app = appMod.initializeApp({ apiKey: cfg.apiKey, authDomain: cfg.authDomain, projectId: cfg.projectId, appId: cfg.appId });
   const auth = authMod.getAuth(app);
+  if (emulator) authMod.connectAuthEmulator(auth, emulator, { disableWarnings: true });
   let lastMethod = '';
   let linkError = null;
 

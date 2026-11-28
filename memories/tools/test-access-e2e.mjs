@@ -1,4 +1,5 @@
-// Sign-in, asking for access, and the admin's People list, on the local demo
+// Sign-in, asking to see an album, and the Keeper's page (albums, people, settings,
+// admins), on the local demo
 // (?demo=, localhost only: no Firebase). Phone and desktop widths, zero page errors.
 //   (cd site && python3 -m http.server 8765) &
 //   CHROMIUM_PATH=/path/to/chromium node memories/tools/test-access-e2e.mjs
@@ -23,10 +24,11 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     const shot = (name) => page.screenshot({ path: resolve(shots, `${name}-${viewport.width}.png`), fullPage: true });
     try {
-      // Someone new signs in and asks.
-      await page.goto(`${base}?demo=signin`);
+      // Someone new signs in from an album's link and asks to see it.
+      await page.goto(`${base}?demo=signin&a=our-family`);
       await page.locator('.gate[data-screen="signin"]').waitFor();
       await noOverflow(page, 'Sign-in');
+      assert.doesNotMatch(await page.locator('body').innerText(), /Lauren/);
       await page.getByRole('button', { name: 'No Google or Microsoft account? Use your email' }).click();
       await page.getByRole('button', { name: 'Use a password instead' }).click();
       assert.equal(await page.locator('#gate-password-input').isVisible(), true);
@@ -35,9 +37,9 @@ try {
       await page.locator('#gate-email .gate-btn').click();
       assert.match(await page.locator('.gate-msg').innerText(), /does not look right/);
       await shot('signin');
-      await page.locator('#gate-email-input').fill('guest@example.com');
-      await page.locator('#gate-email .gate-btn').click();
+      await page.goto(`${base}?demo=guest&a=our-family`);
       await page.locator('.gate[data-screen="request"]').waitFor();
+      assert.match(await page.locator('.gate').innerText(), /Our family/);
       assert.match(await page.locator('.gate-sub').innerText(), /guest@example\.com/);
       await page.locator('#gate-note').fill("It's the guest, Lee's niece");
       await page.getByRole('button', { name: 'Ask for access' }).click();
@@ -46,60 +48,113 @@ try {
       await shot('pending');
       await page.reload();
       await page.locator('.gate[data-screen="pending"]').waitFor();
-      assert.equal(await page.locator('#topbar').isVisible(), false, 'nothing of the album shows before approval');
+      assert.equal(await page.locator('#topbar').isVisible(), false, 'nothing of the album shows before they are let in');
+      await page.goto(`${base}?demo=guest&a=no-such-album`);
+      await page.locator('.gate[data-screen="missing"]').waitFor();
 
-      // An admin lets them in.
+      // An admin sees only the album they made, and cannot see the Admins tab.
       await page.goto(`${base}admin/?demo=admin`);
-      await page.locator('#people .adm-item').first().waitFor();
+      await page.locator('#albums .adm-album').first().waitFor();
+      assert.deepEqual(await page.locator('#albums .adm-album-name').allInnerTexts(), ['Summers at the Lake']);
+      assert.equal(await page.locator('#tab-admins').isVisible(), false);
+
+      // The owner sees every album, lets the guest in and declines the cousin.
+      await page.goto(`${base}admin/?demo=owner#album=family&tab=people`);
       await page.locator('#requests .adm-item').first().waitFor();
       assert.equal(await page.locator('#requests .adm-item').count(), 2);
-      await noOverflow(page, 'Admin');
-      await shot('admin');
+      assert.equal(await page.locator('#requestBadge').innerText(), '2');
+      await noOverflow(page, 'People');
+      await shot('people');
       const guestRow = page.locator('#requests .adm-item', { hasText: 'guest@example.com' });
       assert.match(await guestRow.innerText(), /Lee's niece/);
       await guestRow.getByRole('button', { name: 'Let them in' }).click();
-      await page.locator('#people .adm-item[data-email="guest@example.com"]').waitFor();
+      await page.locator('#people .adm-item', { hasText: 'guest@example.com' }).waitFor();
       assert.equal(await page.locator('#requests .adm-item').count(), 1);
       page.once('dialog', (d) => d.accept());
       await page.locator('#requests .adm-item').getByRole('button', { name: 'Decline' }).click();
       await page.locator('#requestsCard').waitFor({ state: 'hidden' });
 
-      // Add someone by email, make them an admin, then remove them.
+      // Add someone by email (the step that was reported broken), then remove them.
       await page.locator('#addEmail').fill('Amber@Example.com');
       await page.locator('#addName').fill('Amber');
       await page.locator('#addForm button[type="submit"]').click();
-      await page.locator('#result').waitFor();
-      assert.equal(await page.locator('#resultLink').inputValue(), base);
-      assert.match(await page.locator('[data-act="mail"]').getAttribute('href'), /^mailto:amber%40example\.com\?/);
-      const amber = page.locator('#people .adm-item[data-email="amber@example.com"]');
-      await amber.getByRole('button', { name: 'Make an admin' }).click();
-      await amber.locator('.adm-role').waitFor();
+      const amber = page.locator('#people .adm-item', { hasText: 'amber@example.com' });
+      await amber.waitFor();
+      await page.locator('#share').waitFor();
+      assert.equal(await page.locator('#shareLink').inputValue(), `${base}?a=our-family`);
+      assert.match(await page.locator('#share [data-act="mail"]').getAttribute('href'), /^mailto:amber%40example\.com\?/);
       page.once('dialog', (d) => d.accept());
       await amber.getByRole('button', { name: 'Remove' }).click();
       await amber.waitFor({ state: 'detached' });
 
-      // Album settings save for everyone (they are in the shared store, not this page).
-      await page.locator('#albumTitleInput').fill('Our Demo Album');
+      // A new album: named, its link name made from the name, then renamed.
+      await page.locator('#tab-albums').click();
+      await page.locator('#newAlbumBtn').click();
+      await page.locator('#newName').fill('Grandma Rose 90th');
+      assert.equal(await page.locator('#newSlug').inputValue(), 'grandma-rose-90th');
+      await page.locator('#newAlbumForm button[type="submit"]').click();
+      const rose = page.locator('.adm-album', { hasText: 'Grandma Rose 90th' });
+      await rose.waitFor();
+      await rose.getByRole('button', { name: 'Rename' }).click();
+      await rose.locator('input[name="name"]').fill('Rose turns 90');
+      await rose.locator('input[name="slug"]').fill('rose-90');
+      page.once('dialog', (d) => d.accept());
+      await rose.locator('button[type="submit"]').click();
+      const rose2 = page.locator('.adm-album', { hasText: 'Rose turns 90' });
+      await rose2.locator('a', { hasText: '?a=rose-90' }).waitFor();
+      await shot('albums');
+
+      // Its own settings save for everyone who opens it.
+      await rose2.getByRole('button', { name: 'Settings' }).click();
+      await page.locator('#albumTitleInput').waitFor();
+      await page.locator('#albumTitleInput').fill('Rose at Ninety');
       await page.locator('#settingsSave').click();
       await page.locator('[data-settings-status]', { hasText: 'Saved' }).waitFor();
-      await page.reload();
-      await page.locator('#people .adm-item').first().waitFor();
-      assert.equal(await page.locator('#albumTitleInput').inputValue(), 'Our Demo Album');
-      assert.equal(await page.locator('#albumName').innerText(), 'Our Demo Album');
+      await noOverflow(page, 'Settings');
 
-      // The approved guest now gets the album, without the admin link.
+      // Archive, restore, then delete (only once its name is typed).
+      await page.locator('#tab-albums').click();
+      page.once('dialog', (d) => d.accept());
+      await rose2.getByRole('button', { name: 'Archive' }).click();
+      await page.locator('#archived .adm-album', { hasText: 'Rose turns 90' }).waitFor();
+      await page.locator('.adm-album', { hasText: 'Rose turns 90' }).getByRole('button', { name: 'Restore' }).click();
+      await page.locator('#albums .adm-album', { hasText: 'Rose turns 90' }).waitFor();
+      page.once('dialog', (d) => d.accept('wrong name'));
+      await page.locator('.adm-album', { hasText: 'Rose turns 90' }).getByRole('button', { name: 'Delete' }).click();
+      await page.waitForTimeout(300);
+      assert.equal(await page.locator('.adm-album', { hasText: 'Rose turns 90' }).count(), 1, 'a wrong name deletes nothing');
+      page.once('dialog', (d) => d.accept('Rose turns 90'));
+      await page.locator('.adm-album', { hasText: 'Rose turns 90' }).getByRole('button', { name: 'Delete' }).click();
+      await page.locator('.adm-album', { hasText: 'Rose turns 90' }).waitFor({ state: 'detached' });
+
+      // The owner adds an admin.
+      await page.locator('#tab-admins').click();
+      await page.locator('#adminEmail').fill('sis@example.com');
+      await page.locator('#adminName').fill('Sis');
+      await page.locator('#adminForm button[type="submit"]').click();
+      await page.locator('#admins .adm-item', { hasText: 'sis@example.com' }).waitFor();
+      await noOverflow(page, 'Admins');
+      await shot('admins');
+
+      // The guest, now let in, gets the album, without the Keeper's link.
       await page.goto(`${base}?demo=guest`);
       await page.locator('[data-play="all"]').waitFor();
-      assert.equal(await page.locator('#brandTitle').innerText(), 'Our Demo Album');
+      assert.match(page.url(), /[?&]a=our-family/);
       assert.match(await page.locator('#footWho').innerText(), /guest@example\.com/);
-      assert.equal(await page.locator('#footKeeper a[href="admin/"]').count(), 0);
+      assert.equal(await page.locator('#footKeeper a[href^="admin/"]').count(), 0);
       await noOverflow(page, 'Album');
       await page.goto(`${base}admin/`);
       await page.locator('.gate[data-screen="admins"]').waitFor();
-      await shot('members-only');
+      await shot('keepers-only');
+
+      // Someone with two albums picks one.
+      await page.goto(`${base}?demo=owner&pick=1`);
+      await page.locator('.gate[data-screen="pick"]').waitFor();
+      await page.locator('.gate-album-btn', { hasText: 'Summers at the Lake' }).click();
+      await page.locator('[data-play="all"]').waitFor();
+      assert.match(page.url(), /[?&]a=lake/);
 
       // Signing out returns to the sign-in page.
-      await page.goto(base);
       await page.locator('#signOut').click();
       await page.locator('.gate[data-screen="signin"]').waitFor();
       assert.deepEqual(errors, []);
