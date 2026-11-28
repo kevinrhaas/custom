@@ -1,5 +1,12 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 6, ts: '', date: '', title: "Each album's photos in its own tab", kind: 'improvement',
+    items: ["A Photos tab on the Keeper's page for each album: paste that album's own Google Drive folder link, and it checks itself.",
+      'Each album card says whether it shows its own Drive folder or sample photos, with a Photos button to change it.',
+      'Drawings of the Google Drive Share window and the Google Cloud key page, with the spots to press ringed.',
+      "An optional Google key per album; empty uses the site's key. A new album opens straight on its Photos tab.",
+      'A new album can start with no photos, and its page shows keepers one clear button to add them from Google Drive, or start with the basic sample photos.',
+      'A sample library: the owner adds finished albums, and every admin can look at them or start a new album from one.'] },
   { v: 5, ts: '', date: '', title: "Keeper's page in the top bar", kind: 'improvement',
     items: ["The owner and admins see a Keeper's page button at the top of the album, on phones and computers. Viewers don't see it."] },
   { v: 4, ts: '', date: '', title: 'Easier to connect your photos', kind: 'improvement',

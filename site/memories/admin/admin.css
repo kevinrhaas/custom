@@ -628,3 +628,5 @@ textarea.adm-field { resize: vertical; line-height: 1.4; }
 .settings-steps li { margin: 2px 0; }
 .settings-steps b { color: var(--a-text); font-weight: 600; }
 .settings-steps a { color: inherit; }
+.adm-album-photos { margin-top: 2px !important; }
+.adm-warn-text { color: var(--a-accent); font-weight: 600; }

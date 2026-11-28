@@ -148,7 +148,7 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
   if (link) {
     album = await store.getAlbum(link.albumId).catch(() => null);
     // Not on its list (the rules refuse the read anyway; the demo has no rules).
-    if (album && !canManageAlbum(album) && !album.viewers.includes(person.email.toLowerCase())) album = null;
+    if (album && !canManageAlbum(album) && !album.viewers.includes(person.email.toLowerCase()) && !(isAdmin && album.sample && album.status === 'active')) album = null;
     if (!album) {
       const albumStore = store.album(link.albumId);
       const pending = await albumStore.readRequest(person.uid).catch(() => null);

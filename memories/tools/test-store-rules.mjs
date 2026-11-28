@@ -174,3 +174,27 @@ test('the request email goes to the opted-in admins, the rest copied', async () 
   assert.equal(calls[0][1]._cc, 'b@example.com');
   assert.equal(await notifyAdmins([], {}), false);
 });
+
+test('the sample library: the owner adds an album, an admin starts a new album from it', async () => {
+  const owner = as(...OWNER);
+  const admin = as(...ADMIN);
+  await owner.saveMember({ email: 'admin@example.com', name: 'Admin', role: 'admin', addedBy: 'owner@example.com' });
+  const sample = await owner.createAlbum({ name: 'A sample family', slug: 'a-sample-family', by: 'owner@example.com', settings: settings('Sample') });
+  assert.equal(sample.sample, false);
+  await assert.rejects(admin.setAlbumSample(sample, true), (e) => e.denied);
+  assert.ok(!(await admin.listSamples()).some((a) => a.id === sample.id));
+  const marked = await owner.setAlbumSample(sample, true);
+  assert.equal(marked.sample, true);
+  const found = await admin.listSamples();
+  assert.ok(found.some((a) => a.id === sample.id));
+  // The admin reads its settings and copies them into an album of their own.
+  const its = await admin.album(sample.id).readSettings();
+  assert.equal(its.document.settings.title, 'Sample');
+  const copy = await admin.createAlbum({ name: 'From the sample', slug: '', by: 'admin@example.com', settings: { ...its.document, revision: 'copy-1' } });
+  assert.equal(copy.createdBy, 'admin@example.com');
+  assert.equal(copy.sample, false);
+  // Still not theirs to change; out of the library, it is closed to them again.
+  await assert.rejects(admin.album(sample.id).saveSettings(settings()), (e) => e.denied);
+  await owner.setAlbumSample(await owner.getAlbum(sample.id), false);
+  await assert.rejects(admin.album(sample.id).readSettings(), (e) => e.denied);
+});

@@ -12,7 +12,7 @@
 // The owner sees every album; an admin sees the albums they made.
 // -----------------------------------------------------------------------
 
-import { SESSION } from '../js/config.js';
+import { SESSION, SHARED_DRIVE_KEY } from '../js/config.js';
 import { newAlbumSettings } from '../js/config.js';
 import { validEmail, memberId, slugify, SLUG_RE } from '../js/store.js';
 import { icon, registerIcons } from '../vendor/polecat-shell/icons.js';
@@ -26,8 +26,8 @@ registerIcons({
 const ALBUM_ROOT = new URL('../', location.href).href.split('?')[0].split('#')[0];
 const { store, person, isOwner } = SESSION;
 const me = memberId(person.email);
-const TABS = ['albums', 'people', 'settings', 'tags', 'admins', 'help'];
-const ALBUM_TABS = new Set(['people', 'settings', 'tags']);
+const TABS = ['albums', 'people', 'photos', 'settings', 'tags', 'admins', 'help'];
+const ALBUM_TABS = new Set(['people', 'photos', 'settings', 'tags']);
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -165,7 +165,7 @@ function showTab(name) {
   }
   if (tab === 'albums') renderAlbums();
   if (tab === 'people') renderPeople();
-  if (tab === 'settings' && mounted.settings !== selectedId) mountSettingsTab();
+  if (tab === 'photos' || tab === 'settings') mountSettingsTab(tab === 'photos' ? 'photos' : 'details');
   if (tab === 'tags' && mounted.tags !== selectedId) mountTagsTab();
   if (tab === 'admins') renderAdmins();
 }
@@ -195,6 +195,35 @@ function renderAlbums() {
   $('#albums').replaceChildren(...active.map(albumCard));
   $('#archived').replaceChildren(...archived.map(albumCard));
   for (const id of ['#archivedHead', '#archivedNote', '#archived']) $(id).hidden = !archived.length;
+  renderSamples();
+}
+
+function renderSamples() {
+  const list = $('#samples');
+  list.replaceChildren(...samples.map((a) => {
+    const li = document.createElement('li');
+    li.className = 'adm-item';
+    li.innerHTML = `<div class="adm-item-main"><p class="adm-item-name"></p><p class="adm-item-email">Sample album</p></div>
+      <div class="adm-item-actions">
+        <a class="adm-btn adm-small-btn" target="_blank" rel="noopener">${icon('eye', 18)}<span>Look at it</span></a>
+        <button class="adm-btn adm-small-btn" type="button">${icon('plus', 18)}<span>Start an album from it</span></button>
+      </div>`;
+    $('.adm-item-name', li).textContent = a.name;
+    $('a', li).href = albumLink(a);
+    $('button', li).addEventListener('click', () => {
+      newForm.hidden = false;
+      $('#newAlbumBtn').setAttribute('aria-expanded', 'true');
+      $('#newStart').value = `sample:${a.id}`;
+      newForm.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      $('#newName').focus({ preventScroll: true });
+    });
+    return li;
+  }));
+  $('#samplesNote').textContent = samples.length
+    ? 'Finished albums to look at, or to start a new album from. Starting from one copies its photo folder, look and tags; the name and people are yours.'
+    : isOwner
+      ? 'None yet. Press "Add to samples" on one of your albums to put it here for every admin. New albums can also start with the basic sample photos.'
+      : 'None yet. New albums can start with the basic sample photos.';
 }
 
 function albumCard(album) {
@@ -207,11 +236,14 @@ function albumCard(album) {
       <h3 class="adm-album-name"></h3>
       <p class="adm-album-link"><a target="_blank" rel="noopener"></a></p>
       <p class="adm-album-meta"></p>
+      <p class="adm-album-photos adm-small"></p>
     </div>
     <div class="adm-album-actions">
       <button class="adm-btn adm-small-btn" type="button" data-do="people">${icon('users', 18)}<span>People</span></button>
+      <button class="adm-btn adm-small-btn" type="button" data-do="photos">${icon('folder', 18)}<span>Photos</span></button>
       <button class="adm-btn adm-small-btn" type="button" data-do="settings">${icon('sliders', 18)}<span>Settings</span></button>
       <button class="adm-btn adm-small-btn" type="button" data-do="copy">${icon('copy', 18)}<span>Copy link</span></button>
+      ${isOwner && album.status === 'active' ? `<button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="sample">${icon('star', 18)}<span>${album.sample ? 'Take out of samples' : 'Add to samples'}</span></button>` : ''}
       <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="edit" aria-expanded="false">${icon('edit', 18)}<span>Rename</span></button>
       <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="archive">${icon('archive', 18)}<span>${album.status === 'archived' ? 'Restore' : 'Archive'}</span></button>
       <button class="adm-btn adm-small-btn adm-quiet adm-danger" type="button" data-do="delete">${icon('trash', 18)}<span>Delete</span></button>
@@ -231,10 +263,12 @@ function albumCard(album) {
   a.href = albumLink(album);
   a.textContent = albumLink(album).replace(/^https?:\/\//, '');
   $('.adm-album-meta', li).textContent = [
+    album.sample ? 'in the sample library' : '',
     plural(album.viewers.length, 'person', 'people'),
     `made by ${by}`,
     album.createdAt ? fmtDate(album.createdAt) : '',
   ].filter(Boolean).join(' · ');
+  showPhotoSource(album, $('.adm-album-photos', li));
   $('.adm-slug-base', li).textContent = '?a=';
   const form = $('.adm-album-edit', li);
   form.name.value = album.name;
@@ -244,12 +278,21 @@ function albumCard(album) {
     const b = e.target.closest('[data-do]');
     if (!b) return;
     const act = b.dataset.do;
-    if (act === 'people' || act === 'settings') { selectAlbum(album.id, act); return; }
+    if (act === 'people' || act === 'photos' || act === 'settings') { selectAlbum(album.id, act); return; }
     if (act === 'copy') { copyText(albumLink(album)); return; }
     if (act === 'edit' || act === 'cancel') {
       form.hidden = act === 'cancel' ? true : !form.hidden;
       $('[data-do="edit"]', li).setAttribute('aria-expanded', String(!form.hidden));
       if (!form.hidden) form.name.focus();
+      return;
+    }
+    if (act === 'sample') {
+      await busy(b, async () => {
+        await store.setAlbumSample(album, !album.sample);
+        await Promise.all([loadAlbums(), loadSamples()]);
+        renderAlbums();
+        toast(album.sample ? `${album.name} is out of the sample library.` : `${album.name} is in the sample library. Every admin can look at it and start an album from it.`, 4500);
+      });
       return;
     }
     if (act === 'archive') {
@@ -299,6 +342,51 @@ function albumCard(album) {
   return li;
 }
 
+// Each card says where the album's photos come from, read from its own settings.
+async function showPhotoSource(album, out) {
+  out.textContent = '';
+  let drive = null, source = '';
+  try {
+    const saved = await store.album(album.id).readSettings();
+    source = saved?.document?.settings?.source || '';
+    drive = saved?.document?.settings?.drive || null;
+  } catch { return; }
+  if (!out.isConnected) return;
+  const set = source === 'drive' && drive?.folderId;
+  out.className = `adm-album-photos adm-small ${set ? 'adm-muted' : 'adm-warn-text'}`;
+  out.textContent = set ? `Photos: its own Google Drive folder${drive.apiKey && drive.apiKey !== SHARED_DRIVE_KEY ? ', with its own key' : ''}`
+    : source === 'none' ? 'Photos: none yet. Press Photos to link its Google Drive folder.'
+      : 'Photos: the basic sample photos. Press Photos to link its own Drive folder.';
+}
+
+// ---- The sample library ------------------------------------------------------------
+// Albums the owner marked sample. Every admin can start a new album from one: its photo
+// folder, key, look and approved tags are copied; the name and people are the new album's.
+let samples = [];
+async function loadSamples() {
+  try { samples = await store.listSamples(); } catch { samples = []; }
+  const pick = $('#newStart');
+  for (const o of [...pick.options]) if (o.value.startsWith('sample:')) o.remove();
+  for (const a of samples) {
+    const o = document.createElement('option');
+    o.value = `sample:${a.id}`;
+    o.textContent = `Sample: ${a.name}`;
+    pick.append(o);
+  }
+}
+
+async function startingPoint(name, start) {
+  const doc = (settings) => ({ version: 1, revision: `new-${Date.now()}`, settings });
+  const from = start.startsWith('sample:') && samples.find((a) => `sample:${a.id}` === start);
+  if (!from) return { settings: doc(newAlbumSettings(name, { start: start === 'blank' ? 'blank' : 'sample' })) };
+  const sampleStore = store.album(from.id);
+  const [saved, approved] = await Promise.all([sampleStore.readSettings().catch(() => null), sampleStore.readApproved().catch(() => null)]);
+  const base = newAlbumSettings(name);
+  const its = saved?.document?.settings;
+  const settings = its ? { ...base, source: its.source, sample: its.sample, drive: its.drive, defaultSkin: its.defaultSkin, people: its.people } : base;
+  return { settings: doc(settings), approved: approved?.document || null };
+}
+
 // New album
 const newForm = $('#newAlbumForm');
 let slugTouched = false;
@@ -324,14 +412,14 @@ newForm.addEventListener('submit', async (e) => {
   const button = $('button[type="submit"]', newForm);
   button.disabled = true;
   try {
-    const album = await store.createAlbum({ name, slug, by: person.email, settings: { version: 1, revision: `new-${Date.now()}`, settings: newAlbumSettings(name) } });
+    const album = await store.createAlbum({ name, slug, by: person.email, ...await startingPoint(name, $('#newStart').value) });
     newForm.reset(); newForm.hidden = true; slugTouched = false;
     $('#newAlbumBtn').setAttribute('aria-expanded', 'false');
     await loadAlbums();
     selectedId = album.id;
-    renderAlbumPick();
     renderAlbums();
-    toast(`${album.name} is ready. Add people, then choose its photos in Settings.`, 4500);
+    selectAlbum(album.id, 'photos');
+    toast(`${album.name} is ready. Paste its Google Drive folder link here, then add people.`, 4500);
   } catch (error) {
     err.textContent = friendly(error, NET);
   } finally {
@@ -507,30 +595,36 @@ function qrSvg(text) {
 
 // ---- Settings and Tag photos tabs -------------------------------------------------------
 
+// The Photos and Settings tabs are two views of one settings form (one saved document),
+// so it is mounted once per album and moved into whichever of the two tabs is open.
 let settingsController;
-async function mountSettingsTab() {
+const settingsHost = document.createElement('div');
+async function mountSettingsTab(part) {
   const album = selected();
-  const host = $('#settingsTools');
+  $(part === 'photos' ? '#photosTools' : '#settingsTools').append(settingsHost);
+  if (mounted.settings === album.id) { settingsController?.setPart?.(part); return; }
   mounted.settings = album.id;
   settingsController?.destroy?.();
-  host.textContent = 'Opening the settings…';
+  settingsHost.textContent = 'Opening the settings…';
   try {
     const albumStore = store.album(album.id);
     const [{ mountSettings }, initial] = await Promise.all([import('./settings.js'), albumStore.readSettings().catch(() => null)]);
     if (selectedId !== album.id) return;
-    host.replaceChildren();
+    settingsHost.replaceChildren();
     const box = document.createElement('div');
-    host.append(box);
+    settingsHost.append(box);
     settingsController = mountSettings(box, {
       store: albumStore,
       person,
+      part: tab === 'photos' ? 'photos' : 'details',
+      albumName: album.name,
       initial: initial?.document || null,
       albumUrl: albumLink(album),
       onSave: (_saved, { libraryChanged }) => { if (libraryChanged) mounted.tags = ''; },
     });
   } catch (error) {
     mounted.settings = '';
-    host.textContent = `The settings could not open. Reload this page to try again. ${error.message || ''}`;
+    settingsHost.textContent = `The settings could not open. Reload this page to try again. ${error.message || ''}`;
   }
 }
 
@@ -649,7 +743,7 @@ async function importLegacy() {
 (async () => {
   const want = readHash();
   try {
-    await loadAlbums();
+    await Promise.all([loadAlbums(), loadSamples()]);
     if (await importLegacy()) await loadAlbums();
   } catch (err) {
     $('#albumsStatus').textContent = friendly(err, 'Your albums could not be loaded. Check the connection, then reload this page.');

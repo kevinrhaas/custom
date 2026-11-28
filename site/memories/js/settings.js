@@ -51,13 +51,14 @@ export function validateSettings(value) {
     if (seen.has(key)) return false;
     seen.add(key); return true;
   });
-  if (!['manifest', 'drive'].includes(value.source)) throw new Error('Choose sample photos or the Google Drive folder.');
+  // 'none': a blank album that waits for its Google Drive folder.
+  if (!['manifest', 'drive', 'none'].includes(value.source)) throw new Error('Choose sample photos or the Google Drive folder.');
   if (typeof value.sample !== 'boolean' || value.sample !== (value.source === 'manifest')) throw new Error('Choose sample photos or Google Drive photos.');
   if (!record(value.drive)) throw new Error('Add your Google Drive folder and its connection key.');
   const apiKey = text(value.drive.apiKey, 'Google Drive connection key', 120, { optional: true });
-  if (apiKey && !/^AIza[A-Za-z0-9_-]{35}$/.test(apiKey)) throw new Error('Check the Google Drive connection key and try again.');
+  if (apiKey && !/^AIza[A-Za-z0-9_-]{35}$/.test(apiKey)) throw new Error("That Google key doesn't look right. Keys start with AIza. Empty the box to use the site's key.");
   const folderId = normalizeFolderId(value.drive.folderId);
-  if (value.source === 'drive' && (!apiKey || !folderId)) throw new Error('Add both your Google Drive folder and its connection key before choosing Drive photos.');
+  if (value.source === 'drive' && (!apiKey || !folderId)) throw new Error('Paste the Google Drive folder link before choosing Drive photos.');
   if (!skinIds.has(value.defaultSkin)) throw new Error('Choose one of the available album looks.');
   return {
     title: text(value.title, 'Album title', 120),

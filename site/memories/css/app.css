@@ -418,3 +418,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 1.2rem max(1rem, env(saf
 .foot-who b { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
 .foot-link { font: inherit; color: var(--accent); background: none; border: 0; padding: .4rem .2rem; min-height: 44px; text-decoration: underline; cursor: pointer; }
 .foot-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.empty-album { margin: 2rem auto; max-width: 36rem; display: grid; gap: .8rem; justify-items: center; }
+.empty-album h1 { color: var(--text); font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3rem); margin: 0; }
+.empty-album p { margin: 0; font-size: 1.1rem; }
