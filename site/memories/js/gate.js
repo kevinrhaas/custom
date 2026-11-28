@@ -14,6 +14,7 @@
 // -----------------------------------------------------------------------
 
 import { icon, registerIcons } from '../vendor/polecat-shell/icons.js';
+import { slowMailHint } from './mail-hint.js';
 
 registerIcons({
   'gate-photo': '<path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3 4.4 6.6C19.5 15.4 12 20 12 20z"/>',
@@ -171,6 +172,7 @@ export function openGate(mountEl, CONFIG) {
         <div class="gate-mark gate-mark-sm" aria-hidden="true">${icon('gate-mail', 26)}</div>
         <p class="gate-lead">Check your email</p>
         <p class="gate-sub">We sent a note to <b class="gate-who"></b>. Tap the link in it to confirm it's you, then come back here.</p>
+        <p class="gate-sub gate-hint"></p>
         <button class="gate-btn" type="button" data-act="done">I've confirmed my email</button>
         <p class="gate-links">
           <button type="button" class="gate-link" data-act="resend">Send it again</button>
@@ -178,6 +180,7 @@ export function openGate(mountEl, CONFIG) {
         </p>
         <p class="gate-msg" role="status" aria-live="polite"></p>`, 'verify');
       q('.gate-who').textContent = email;
+      q('.gate-hint').textContent = slowMailHint(email);
       return new Promise((resolve) => {
         q('[data-act="done"]').addEventListener('click', async () => {
           const ok = await attempt(async () => {

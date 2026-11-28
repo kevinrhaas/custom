@@ -1,5 +1,8 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 7, ts: '', date: '', title: 'Clearer help when a sign-in email is slow', kind: 'fix',
+    items: ['After sending a sign-in link or a confirmation email, the page says what to do if it does not arrive: look in Spam, or use Google or Microsoft.',
+      'Yahoo and AOL addresses get a plain warning that those services often hold or drop these emails.'] },
   { v: 6, ts: '', date: '', title: "Each album's photos in its own tab", kind: 'improvement',
     items: ["A Photos tab on the Keeper's page for each album: paste that album's own Google Drive folder link, and it checks itself.",
       'Each album card says whether it shows its own Drive folder or sample photos, with a Photos button to change it.',

@@ -14,6 +14,7 @@
 // The SDK files are vendored (vendor/firebase-13.3.0/) and loaded only here.
 // -----------------------------------------------------------------------
 
+import { slowMailHint } from './mail-hint.js';
 const FIREBASE = new URL('../vendor/firebase-13.3.0/', import.meta.url).href;
 export const LINK_EMAIL_KEY = 'memories.signin.email';
 
@@ -152,7 +153,7 @@ export async function startAuth(cfg, {
       try {
         await authMod.sendSignInLinkToEmail(auth, email, { url: continueUrl(), handleCodeInApp: true });
         write(storage, LINK_EMAIL_KEY, email);
-        return `We sent a sign-in link to ${email}. Open it on this device to come in.`;
+        return `We sent a sign-in link to ${email}. Open it on this device to come in. ${slowMailHint(email)}`;
       } catch (err) {
         throw said(err, 'The sign-in link could not be sent. Try again, or use another way.');
       }
@@ -161,7 +162,8 @@ export async function startAuth(cfg, {
       try {
         if (create) {
           const cred = await authMod.createUserWithEmailAndPassword(auth, email, password);
-          await authMod.sendEmailVerification(cred.user, { url: continueUrl() }).catch(() => {});
+          // A failure here shows on the next screen, where "Send it again" retries it.
+          await authMod.sendEmailVerification(cred.user, { url: continueUrl() }).catch((err) => { console.warn('verification email', err?.code || err); });
         } else {
           await authMod.signInWithEmailAndPassword(auth, email, password);
         }
@@ -183,7 +185,7 @@ export async function startAuth(cfg, {
       if (!auth.currentUser) return '';
       try { await authMod.sendEmailVerification(auth.currentUser, { url: continueUrl() }); }
       catch (err) { throw said(err, 'The email could not be sent. Try again in a minute.'); }
-      return 'Sent. Check your inbox, and the spam folder too.';
+      return `Sent. ${slowMailHint(auth.currentUser.email || '')}`;
     },
     /** Re-read the account after the person confirmed their email elsewhere. */
     async refresh() {
