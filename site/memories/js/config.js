@@ -45,6 +45,9 @@ const BOOTSTRAP_CONFIG = {
 
 
 export const DEFAULT_SETTINGS = settingsFromConfig(BOOTSTRAP_CONFIG);
+// The site's own Drive key (restricted to this site's address): every album uses it
+// unless a keeper pastes a different one.
+export const SHARED_DRIVE_KEY = BOOTSTRAP_CONFIG.drive.apiKey;
 
 /** What a brand-new album starts with: its name, the sample photos, the shared Drive key. */
 export function newAlbumSettings(name) {

@@ -616,3 +616,15 @@ textarea.adm-field { resize: vertical; line-height: 1.4; }
 .adm-qr-wrap[hidden] { display: none; }
 .adm-whoami .adm-role { vertical-align: 1px; }
 .adm-prose .adm-card h3 { margin: 22px 0 6px; font-size: 19px; }
+
+/* ---- photo folder steps ---- */
+.settings-steps {
+  margin: 4px 0 12px;
+  padding-left: 1.4em;
+  color: var(--a-muted);
+  font-size: .95em;
+  line-height: 1.5;
+}
+.settings-steps li { margin: 2px 0; }
+.settings-steps b { color: var(--a-text); font-weight: 600; }
+.settings-steps a { color: inherit; }

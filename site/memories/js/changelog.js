@@ -1,5 +1,9 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 4, ts: '', date: '', title: 'Easier to connect your photos', kind: 'improvement',
+    items: ['Album settings show four short steps for sharing a Google Drive folder, with a link straight to Drive.',
+      'Pasting the folder link checks it right away and says how many chapters and photos it found, or exactly what to fix.',
+      'No connection key to find: every album uses the site\'s own key unless you paste a different one.'] },
   { v: 3, ts: '', date: '', title: 'Many albums, each with its own link and people', kind: 'feature',
     items: ['Make as many albums as you like, each with its own name, its own link (…/memories/?a=your-name) and its own settings and tags.',
       'Choose exactly who can see each album by email; someone with the link who is not on the list can ask, and the album\'s keepers let them in.',
