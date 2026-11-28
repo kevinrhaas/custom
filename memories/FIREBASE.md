@@ -21,6 +21,16 @@ until added there. Pages on dev say "Dev album" next to "Signed in as" in the fo
 and on the admin page. The web config lives in `site/memories/js/firebase-config.js`;
 until its four values are filled in, pages say "The album is almost ready".
 
+**Where it stands (2026-11-28):** steps 1 to 7 below are done. Google, email link
+and email/password sign-in are on; `custom.polecat.live` is an authorized domain;
+Firestore `(default)` is in `nam5` with these rules published; the web app
+"Memories" is in `firebase-config.js`; the owner is admin in `envs/prod` and
+`envs/dev`. Microsoft has its Azure app registration ("Memories album sign-in",
+tenant polecat.live, client ID `3d90f1dc-5803-4445-ba0a-9ae32b04170d`, any
+organization plus personal accounts, redirect URI set); its client secret and the
+Firebase Microsoft provider (Microsoft steps 4 and 5) are left to the owner, since
+the secret is a credential.
+
 ## How access works
 
 1. Anyone opens the album and signs in.
