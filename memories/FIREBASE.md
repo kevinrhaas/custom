@@ -75,6 +75,17 @@ its viewers only, but older copies remain in this repository's history. For a fo
 nobody outside can find, make a new Drive folder and save its link in the album's
 settings.
 
+## Sign-in emails
+
+Sign-in links, confirmation and password-reset emails come from
+**Family Albums <noreply@albums.polecat.live>**: Authentication → Templates →
+Customise domain, set up on 2026-11-28. Four DNS records at GoDaddy (polecat.live)
+make that work, and must stay: TXT `albums` (`v=spf1 include:_spf.firebasemail.com ~all`),
+TXT `albums` (`firebase=favorable-beach-192305`), and CNAMEs
+`firebase1._domainkey.albums` / `firebase2._domainkey.albums` →
+`mail-albums-polecat-live.dkim1|dkim2._domainkey.firebasemail.com`. The default
+firebaseapp.com sender was being held or dropped by Yahoo.
+
 ## Data layout (under `envs/prod/` and `envs/dev/`)
 
 | Document | What | Who |
