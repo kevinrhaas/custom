@@ -34,11 +34,36 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const albumLink = (album) => `${ALBUM_ROOT}?a=${encodeURIComponent(album.slug)}`;
+
+// ---- invite emails -------------------------------------------------------
+// "Email them a sign-in link": Firebase sends its sign-in email from the album's
+// own address (noreply@albums.polecat.live). The link signs them in as that email
+// and opens the page; once it expires it still opens the page, and they sign in
+// the usual way. A dev-album invite keeps ?env=dev, so it opens the dev album.
+const INVITE_PREF = 'memories.admin.invite';
+function inviteTarget(url) {
+  const u = new URL(url);
+  const env = SESSION.env?.name;
+  if (env && env !== 'prod' && env !== 'emulator') u.searchParams.set('env', env);
+  return u.href;
+}
+async function sendInvite(email, url, albumId = '') {
+  await SESSION.invite({ email, albumId, url: inviteTarget(url) });
+}
+// Each box remembers on this device whether it was last ticked.
+function rememberInvite(box) {
+  const key = `${INVITE_PREF}.${box.id}`;
+  try { box.checked = localStorage.getItem(key) !== 'off'; } catch {}
+  box.addEventListener('change', () => { try { localStorage.setItem(key, box.checked ? 'on' : 'off'); } catch {} });
+}
+const KEEPER_URL = `${ALBUM_ROOT}admin/`;
 const canManage = (album) => isOwner || album.createdBy === me;
 
 // ---- chrome --------------------------------------------------------------
 
 paintIcons(document);
+rememberInvite($('#addInvite'));
+rememberInvite($('#adminInvite'));
 $('#whoEmail').textContent = person.email;
 $('#whoRole').textContent = isOwner ? 'Owner' : 'Admin';
 if (SESSION.env && SESSION.env.name !== 'prod') $('#whoEnv').textContent = ` · ${SESSION.env.label}`;
@@ -442,9 +467,16 @@ async function renderPeople() {
     li.className = 'adm-item';
     li.innerHTML = `
       <div class="adm-item-main"><p class="adm-item-name"></p><p class="adm-item-email"></p></div>
-      <div class="adm-item-actions"><button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button></div>`;
+      <div class="adm-item-actions">
+        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="invite">${icon('mail', 18)}<span>Email link</span></button>
+        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button>
+      </div>`;
     $('.adm-item-name', li).textContent = names[email] || email;
     $('.adm-item-email', li).textContent = names[email] ? email : '';
+    $('[data-do="invite"]', li).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      await sendInvite(email, albumLink(album), album.id);
+      toast(`We emailed ${names[email] || email} a sign-in link to ${album.name}.`, 4000);
+    }));
     $('[data-do="remove"]', li).addEventListener('click', (e) => busy(e.currentTarget, async () => {
       if (!confirm(`Remove ${names[email] || email} from ${album.name}? They won't be able to open it until someone adds them again.`)) return;
       replaceAlbum(await store.removeViewer(album, email));
@@ -519,7 +551,16 @@ $('#addForm').addEventListener('submit', async (e) => {
     const waiting = (await store.album(album.id).listRequests().catch(() => [])).find((r) => r.email === id);
     replaceAlbum(await store.addViewer(album, { email: id, name }, { requestUid: waiting?.uid || '' }));
     $('#addEmail').value = ''; $('#addName').value = '';
-    toast(`${name || id} can open ${album.name} now. Send them the link.`, 4500);
+    if ($('#addInvite').checked) {
+      try {
+        await sendInvite(id, albumLink(album), album.id);
+        toast(`${name || id} can open ${album.name} now. We emailed them a sign-in link.`, 4500);
+      } catch (mailError) {
+        toast(`${name || id} can open ${album.name} now, but the email did not go: ${friendly(mailError, "it could not be sent just now.")} Send them the link below.`, 7000);
+      }
+    } else {
+      toast(`${name || id} can open ${album.name} now. Send them the link.`, 4500);
+    }
     await renderPeople();
     drawShare(selected(), { email: id, name });
     $('#share').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -671,10 +712,16 @@ async function renderAdmins() {
         <p class="adm-item-name"><span></span> <span class="adm-role">${m.role === 'owner' ? 'Owner' : 'Admin'}</span></p>
         <p class="adm-item-email"></p><p class="adm-item-meta"></p>
       </div>
-      <div class="adm-item-actions">${isMe || m.role === 'owner' ? '' : `<button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button>`}</div>`;
+      <div class="adm-item-actions">${isMe || m.role === 'owner' ? '' : `
+        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="invite">${icon('mail', 18)}<span>Email link</span></button>
+        <button class="adm-btn adm-small-btn adm-quiet" type="button" data-do="remove">${icon('trash', 18)}<span>Remove</span></button>`}</div>`;
     $('.adm-item-name span', li).textContent = (m.name || m.email) + (isMe ? ' (you)' : '');
     $('.adm-item-email', li).textContent = m.email;
     $('.adm-item-meta', li).textContent = m.addedAt ? `Added ${fmtDate(m.addedAt)}${m.addedBy ? ` by ${m.addedBy}` : ''}` : '';
+    $('[data-do="invite"]', li)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      await sendInvite(m.email, KEEPER_URL);
+      toast(`We emailed ${m.name || m.email} a sign-in link to the Keeper's page.`, 4000);
+    }));
     $('[data-do="remove"]', li)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
       if (!confirm(`Remove ${m.name || m.email} as an admin? Their albums stay, and you can still manage them.`)) return;
       await store.removeMember(m.email);
@@ -691,7 +738,7 @@ $('#adminForm').addEventListener('submit', async (e) => {
   err.textContent = '';
   const email = $('#adminEmail').value.trim();
   const name = $('#adminName').value.trim().replace(/\s+/g, ' ').slice(0, 120);
-  if (!validEmail(email)) { err.textContent = 'Type their whole email, like lauren@example.com.'; $('#adminEmail').focus(); return; }
+  if (!validEmail(email)) { err.textContent = 'Type their whole email, like pat@example.com.'; $('#adminEmail').focus(); return; }
   if (memberId(email) === me) { err.textContent = "That's you. You're the owner already."; return; }
   const button = $('button[type="submit"]', e.currentTarget);
   button.disabled = true;
@@ -700,7 +747,17 @@ $('#adminForm').addEventListener('submit', async (e) => {
     if (existing?.role === 'owner') { err.textContent = 'They are an owner already.'; return; }
     await store.saveMember({ email, name: name || existing?.name || '', role: 'admin', notify: false, addedBy: existing?.addedBy || person.email, addedAt: existing?.addedAt });
     $('#adminEmail').value = ''; $('#adminName').value = '';
-    toast(`${name || email} is an admin. Send them ${ALBUM_ROOT.replace(/^https?:\/\//, '')}admin/ to start.`, 5000);
+    const where = KEEPER_URL.replace(/^https?:\/\//, '');
+    if ($('#adminInvite').checked) {
+      try {
+        await sendInvite(memberId(email), KEEPER_URL);
+        toast(`${name || email} is an admin. We emailed them a sign-in link to the Keeper's page.`, 5000);
+      } catch (mailError) {
+        toast(`${name || email} is an admin, but the email did not go: ${friendly(mailError, "it could not be sent just now.")} Send them ${where} to start.`, 7000);
+      }
+    } else {
+      toast(`${name || email} is an admin. Send them ${where} to start.`, 5000);
+    }
     renderAdmins();
   } catch (error) {
     err.textContent = friendly(error, NET);

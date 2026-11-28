@@ -25,6 +25,12 @@ export const FIREBASE = Object.freeze({
   appId: '1:118884815809:web:3ceaf6ffc90d07d7fd1540',
 });
 
+// The album's mail function (memories/firebase/functions) sends invitations and
+// request emails through Resend from noreply@albums.polecat.live. Turn it on only
+// once that function and the rules that allow invites/ are deployed; until then
+// "Email them a sign-in link" sends Firebase's own sign-in email instead.
+export const MAIL_FUNCTION = true;
+
 export const ENVIRONMENTS = Object.freeze({
   prod: { label: 'Live', hosts: ['custom.polecat.live'], root: 'envs/prod', firebase: FIREBASE },
   dev: { label: 'Dev', hosts: ['localhost', '127.0.0.1'], root: 'envs/dev', firebase: FIREBASE },

@@ -89,19 +89,29 @@ A few tips:
 Open the **People** tab with the album chosen in the bar.
 
 1. **Add someone:** type their email (and their name, if you like) and tap **Add**.
-2. **Tell them:** tap **Text it** or **Email it**. A friendly message is already
-   written for you, with the album's link. Or tap **Copy link**. If you're sitting
-   together, tap **QR code** and they can point their phone camera at it.
+   With **Email them a sign-in link to this album** ticked, the album emails them
+   right away, from Family Albums (noreply@albums.polecat.live): "<your name> added you
+   to <album>", with a button that signs them in and opens it. If they reply, it comes
+   to you. The sign-in part of the button expires after a few hours; after that it still
+   opens the album, and they sign in the usual way. The box remembers whether you like
+   it ticked.
+2. **Tell them yourself, too, if you like:** tap **Text it** or **Email it**. A friendly
+   message is already written for you, with the album's link. Or tap **Copy link**. If
+   you're sitting together, tap **QR code** and they can point their phone camera at it.
+
 3. **Someone asked?** People who open the link without being on the list can ask to
    see it. They show up at the top, with any note they left, and the People tab shows
    how many are waiting. Tap **Let them in** or **Decline**. Whoever made the album
-   gets an email about each request.
+   gets an email about each request; reply to it to write to the person who asked.
 
-Under **Who can see it** you can remove someone.
+Under **Who can see it** you can remove someone, or tap **Email link** to send them a
+fresh sign-in email.
 
 ## Adding admins (the owner)
 
-On the **Admins** tab, type the person's email and name and tap **Add admin**. They can
+On the **Admins** tab, type the person's email and name and tap **Add admin**. With
+**Email them a sign-in link to the Keeper's page** ticked, they get an email whose link
+signs them in and opens the Keeper's page; **Email link** on their row sends another. They can
 then make and share their own albums. Removing an admin leaves their albums in place,
 and the owner can still look after them. Tick **Email me when anyone asks to see any
 album** to hear about every request.

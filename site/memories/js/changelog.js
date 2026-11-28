@@ -1,5 +1,10 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 9, ts: '', date: '', title: 'Email people when you add them', kind: 'feature',
+    items: ["Adding someone to an album, or an admin, can email them an invitation straight away, from the album's own address, saying who added them. Its button signs them in and opens the album or the Keeper's page.",
+      'Emails about someone asking to see an album now come from the album too, with no sign-up step for keepers, and a reply goes straight to the person who asked.',
+      'An Email link button next to each person sends a fresh one.',
+      'The link in that email works on whichever phone or computer they open it on.'] },
   { v: 8, ts: '', date: '', title: 'Google and Microsoft sign-in work on iPhones', kind: 'fix',
     items: ['Signing in with Google or Microsoft now stays on the album\'s own address, so it works in Safari, on iPhones, and when the link was opened from another app such as Kindle. Before, some phones showed "missing initial state" and stopped.',
       'Opened inside an app like Facebook or Instagram, the sign-in page says to open the album in Safari or Chrome, with a button to copy its link, and shows the email way in, which works anywhere.',

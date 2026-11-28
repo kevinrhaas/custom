@@ -9,6 +9,7 @@
 //   auth.person()            → the signed-in person, or null
 //   await auth.google() / auth.microsoft()
 //   await auth.sendLink(email) / auth.password(email, pw, create) / auth.reset(email)
+//   await auth.invite(email, url)  a keeper emails someone else a sign-in link to url
 //   await auth.signOut()
 //
 // The SDK files are vendored (vendor/firebase-13.3.0/) and loaded only here.
@@ -17,6 +18,28 @@
 import { slowMailHint } from './mail-hint.js';
 const FIREBASE = new URL('../vendor/firebase-13.3.0/', import.meta.url).href;
 export const LINK_EMAIL_KEY = 'memories.signin.email';
+/** An invite link names who it was sent to, so it signs them in on any device. */
+export const INVITE_PARAM = 'invited';
+
+/** The link a keeper's invite email opens: the page, plus who it is for. */
+export function inviteUrl(url, email) {
+  const u = new URL(url);
+  u.hash = '';
+  u.searchParams.set(INVITE_PARAM, String(email || '').trim().toLowerCase());
+  return u.href;
+}
+
+/** Who an emailed link was for: the invite's address, else the one this device asked with. */
+export function linkEmail(href, stored = '') {
+  let invited = '';
+  try {
+    const u = new URL(href);
+    invited = u.searchParams.get(INVITE_PARAM) || '';
+    // Firebase sends the link through its own page, with our address as continueUrl.
+    if (!invited && u.searchParams.get('continueUrl')) invited = new URL(u.searchParams.get('continueUrl')).searchParams.get(INVITE_PARAM) || '';
+  } catch {}
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invited) ? invited : stored;
+}
 
 const METHOD_OF_PROVIDER = { 'google.com': 'google', 'microsoft.com': 'microsoft', password: 'password', emailLink: 'link' };
 export const METHOD_LABEL = Object.freeze({ google: 'Google', microsoft: 'Microsoft', password: 'email and password', link: 'an email link', email: 'email' });
@@ -113,19 +136,25 @@ export async function startAuth(cfg, {
 
   // Back from an emailed sign-in link: finish it, then tidy the address bar.
   if (authMod.isSignInWithEmailLink(auth, loc.href)) {
-    const email = read(storage, LINK_EMAIL_KEY);
+    const stored = read(storage, LINK_EMAIL_KEY);
+    const email = linkEmail(loc.href, stored);
     if (email) {
       try {
         await authMod.signInWithEmailLink(auth, email, loc.href);
         lastMethod = 'link';
-        forget(storage, LINK_EMAIL_KEY);
-      } catch (err) { linkError = said(err, 'That sign-in link did not work. Ask for a new one.'); }
+        if (email === stored) forget(storage, LINK_EMAIL_KEY);
+      } catch (err) {
+        // An old invite still opens the album: they sign in the usual way.
+        linkError = email !== stored && /action-code/.test(err?.code || '')
+          ? new Error(`That email's sign-in link has expired. Sign in below with ${email}, and the album opens.`)
+          : said(err, 'That sign-in link did not work. Ask for a new one.');
+      }
     } else {
       linkError = new Error('Open the sign-in link on the same phone or computer you asked for it on, or ask for a new one here.');
     }
     try {
       const clean = new URL(loc.href);
-      for (const k of ['apiKey', 'oobCode', 'mode', 'continueUrl', 'lang', 'tenantId']) clean.searchParams.delete(k);
+      for (const k of ['apiKey', 'oobCode', 'mode', 'continueUrl', 'lang', 'tenantId', INVITE_PARAM]) clean.searchParams.delete(k);
       history?.replaceState?.(null, '', clean.href);
     } catch {}
   }
@@ -180,6 +209,19 @@ export async function startAuth(cfg, {
         return `We sent a sign-in link to ${email}. Open it on this device to come in. ${slowMailHint(email)}`;
       } catch (err) {
         throw said(err, 'The sign-in link could not be sent. Try again, or use another way.');
+      }
+    },
+    /**
+     * Email someone else a sign-in link that opens url (an album, or the Keeper's
+     * page). Firebase sends it from the album's own address. It does not touch
+     * this device's own pending sign-in.
+     */
+    async invite(email, url) {
+      try {
+        await authMod.sendSignInLinkToEmail(auth, email, { url: inviteUrl(url, email), handleCodeInApp: true });
+        return true;
+      } catch (err) {
+        throw said(err, 'The email could not be sent. Try again, or send them the link yourself.');
       }
     },
     async password(email, password, create) {

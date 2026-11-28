@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createFirestore } from '../../site/memories/js/firestore.js';
-import { createStore, notifyAdmins } from '../../site/memories/js/store.js';
+import { createStore } from '../../site/memories/js/store.js';
 import { settingsDocument } from '../../site/memories/js/settings.js';
 
 const projectId = 'demo-memories-store';
@@ -166,13 +166,25 @@ test('an unconfirmed password account is refused even with a known address', asy
   await assert.rejects(fake.listAlbums({ role: 'owner' }), (e) => e.denied);
 });
 
-test('the request email goes to the opted-in admins, the rest copied', async () => {
-  const calls = [];
-  const ok = await notifyAdmins(['a@example.com', 'b@example.com', 'bad'], { name: 'Pat' }, async (url, init) => { calls.push([url, JSON.parse(init.body)]); return { ok: true }; });
-  assert.ok(ok);
-  assert.equal(calls[0][0], 'https://formsubmit.co/ajax/a%40example.com');
-  assert.equal(calls[0][1]._cc, 'b@example.com');
-  assert.equal(await notifyAdmins([], {}), false);
+test('"Email them a sign-in link": only for people on your own album, or (the owner) an admin', async () => {
+  const owner = as(...OWNER);
+  const admin = as(...ADMIN);
+  const album = await admin.addViewer(await admin.createAlbum({ name: 'Invites', slug: '', by: 'admin@example.com', settings: settings() }), { email: 'jo@example.com' });
+  const ownerAlbum = await owner.createAlbum({ name: 'Owner only', slug: '', by: 'owner@example.com', settings: settings() });
+  const key = await admin.sendInvite({ email: 'Jo@Example.com', albumId: album.id, by: 'admin@example.com' });
+  const saved = await root.get(`invites/${key}`);
+  assert.equal(saved.data.email, 'jo@example.com');
+  assert.equal(saved.data.by, 'admin@example.com');
+  await owner.sendInvite({ email: 'jo@example.com', albumId: album.id, by: 'owner@example.com' });
+  // Not on the list, not their album, someone else's name, or a stranger: refused.
+  await assert.rejects(admin.sendInvite({ email: 'stranger@example.com', albumId: album.id, by: 'admin@example.com' }), (e) => e.denied);
+  await assert.rejects(admin.sendInvite({ email: 'jo@example.com', albumId: ownerAlbum.id, by: 'admin@example.com' }), (e) => e.denied);
+  await assert.rejects(admin.sendInvite({ email: 'jo@example.com', albumId: album.id, by: 'owner@example.com' }), (e) => e.denied);
+  await assert.rejects(as('u-jo', 'jo@example.com').sendInvite({ email: 'jo@example.com', albumId: album.id, by: 'jo@example.com' }), (e) => e.denied);
+  // Admins: only the owner, and only for someone on the members list.
+  await owner.sendInvite({ email: 'admin@example.com', by: 'owner@example.com' });
+  await assert.rejects(owner.sendInvite({ email: 'nobody@example.com', by: 'owner@example.com' }), (e) => e.denied);
+  await assert.rejects(admin.sendInvite({ email: 'admin@example.com', by: 'admin@example.com' }), (e) => e.denied);
 });
 
 test('the sample library: the owner adds an album, an admin starts a new album from it', async () => {

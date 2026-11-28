@@ -129,6 +129,18 @@ export function createStore(db) {
       await db.commit([db.set('config/notify', { emails: owners })]);
       return owners;
     },
+    /**
+     * "Email them a sign-in link": ask the album's mail function to email someone on
+     * one of your albums (albumId), or an admin (albumId ''). The function checks it
+     * is allowed, sends it, and marks the entry (memories/firebase/functions).
+     */
+    async sendInvite({ email, albumId = '', by }) {
+      const id = memberId(email);
+      if (!validEmail(id)) throw new Error('Type their whole email, like amber@example.com.');
+      const key = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      await db.commit([db.set(`invites/${key}`, { email: id, albumId: String(albumId || ''), by: memberId(by) }, { stamp: ['at'] })]);
+      return key;
+    },
     async readNotify() {
       const doc = await db.get('config/notify');
       return Array.isArray(doc?.data?.emails) ? doc.data.emails : [];
@@ -320,34 +332,4 @@ export function createStore(db) {
     },
   };
   return store;
-}
-
-// ---- email about a new request ------------------------------------------------
-// Firestore cannot send mail without a paid Cloud Function, so the request page asks
-// FormSubmit to email the album's creator and any owner who turned on "Email me
-// about requests". Each address confirms FormSubmit once, the first time.
-export function requestEmail({ request, albumTitle, adminUrl }) {
-  return {
-    _subject: `${request.name || request.email} asked to see ${albumTitle}`,
-    _template: 'box',
-    _captcha: 'false',
-    name: request.name || '(no name)',
-    email: request.email,
-    message: [
-      `${request.name || request.email} (${request.email}) signed in with ${request.method || 'an account'} and asked to see ${albumTitle}.`,
-      request.note ? `Their note: ${request.note}` : '',
-      `Let them in or decline on the Keeper's page: ${adminUrl}`,
-    ].filter(Boolean).join('\n\n'),
-  };
-}
-
-export async function notifyAdmins(emails, body, fetchImpl = (...a) => fetch(...a)) {
-  const [to, ...cc] = [...new Set((emails || []).filter(validEmail))];
-  if (!to) return false;
-  const res = await fetchImpl(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(cc.length ? { ...body, _cc: cc.join(',') } : body),
-  });
-  return res.ok;
 }
