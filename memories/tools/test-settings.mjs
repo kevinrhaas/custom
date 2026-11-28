@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { clearLocalSettings, loadSettings, normalizeFolderId, readLocalSettings, saveLocalSettings, settingsFromConfig, validateSettings, validateSettingsDocument } from '../../site/memories/js/settings.js';
-import { CONFIG, DEFAULT_SETTINGS, SETTINGS_STATE } from '../../site/memories/js/config.js';
+import { normalizeFolderId, settingsDocument, settingsFromConfig, validateSettings, validateSettingsDocument } from '../../site/memories/js/settings.js';
+import { CONFIG, DEFAULT_SETTINGS, SETTINGS_STATE, SESSION } from '../../site/memories/js/config.js';
 
 const fixture = () => ({
   title: 'Our album', honorees: [{ name: 'June', years: '1924 – 2011' }],
@@ -83,167 +83,19 @@ test('invalid settings documents fail without interpolating supplied values', ()
   }
 });
 
-test('published settings reach a fresh runtime and cache only sanitized public data', async () => {
-  const storage = store();
-  const saved = document('updated', { ...fixture(), title: 'Saved by Lauren' });
-  saved.token = 'never-store'; saved.settings.access = { publicKey: 'never-store' };
-  const calls = [];
-  const loaded = await loadSettings(fixture(), { url: 'https://album.test/settings.json', storage, fetchImpl: async (url, options) => {
-    calls.push({ url, cache: options.cache });
-    return { ok: true, json: async () => saved };
-  } });
-  assert.equal(loaded.source, 'published');
-  assert.equal(loaded.document.settings.title, 'Saved by Lauren');
-  assert.equal(calls[0].cache, 'no-cache');
-  assert.equal([...storage.values.values()][0].includes('never-store'), false);
-  const otherDevice = await loadSettings(fixture(), { storage: store(), fetchImpl: async () => ({ ok: true, json: async () => saved }) });
-  assert.equal(otherDevice.document.revision, 'updated');
+test('a new settings document is validated and gets a fresh revision', () => {
+  const a = settingsDocument(fixture());
+  const b = settingsDocument(fixture());
+  assert.deepEqual(validateSettingsDocument(a), a);
+  assert.notEqual(a.revision, b.revision);
+  assert.throws(() => settingsDocument({ ...fixture(), source: 'drive' }));
 });
 
-test('network failures use only a validated cache for the same settings URL', async () => {
-  const storage = store();
-  const url = 'https://album.test/settings.json';
-  storage.setItem(`memories.settings.v1:${url}`, JSON.stringify(document('cached', { ...fixture(), title: 'Saved title' })));
-  const offline = async () => { throw new Error('Offline'); };
-  const cached = await loadSettings(fixture(), { url, storage, fetchImpl: offline });
-  assert.equal(cached.source, 'cached'); assert.equal(cached.document.settings.title, 'Saved title');
-  const differentAlbum = await loadSettings(fixture(), { url: `${url}?different`, storage, fetchImpl: offline });
-  assert.equal(differentAlbum.source, 'defaults');
-  storage.setItem(`memories.settings.v1:${url}`, '{"version":2}');
-  assert.equal((await loadSettings(fixture(), { url, storage, fetchImpl: offline })).source, 'defaults');
-  const recovered = await loadSettings(fixture(), { url, storage, fetchImpl: async () => ({ok:true,json:async()=>document('recovered')}) });
-  assert.equal(recovered.source, 'published'); assert.equal(recovered.document.revision, 'recovered');
-});
-
-test('bad HTTP/JSON, blocked storage, and hanging requests recover without hanging boot', async () => {
-  const blocked = {getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};
-  for (const fetchImpl of [async()=>({ok:false}), async()=>({ok:true,json:async()=>{throw Error('bad JSON');}}), async()=>({ok:true,json:async()=>({version:9})})]) {
-    assert.equal((await loadSettings(fixture(), { storage:blocked, fetchImpl })).source,'defaults');
-  }
-  const valid = await loadSettings(fixture(), {storage:blocked,fetchImpl:async()=>({ok:true,json:async()=>document()})});
-  assert.equal(valid.source,'published');
-  let aborted = false;
-  const pending = await loadSettings(fixture(), {storage:null,timeoutMs:10,fetchImpl:async(_,options)=>{
-    options.signal.addEventListener('abort',()=>{aborted=true;});
-    return new Promise(()=>{});
-  }});
-  assert.equal(pending.source,'defaults'); assert.equal(aborted,true);
-});
-
-test('published settings remain valid independently of bootstrap defaults and invite settings', async () => {
-  const seed = JSON.parse(await readFile(new URL('../../site/memories/data/settings.json',import.meta.url),'utf8'));
-  // Admin saves intentionally diverge from recovery defaults. Validate the
-  // document, not equality to the initial family values. Never print key values.
-  assert.equal(validateSettingsDocument(seed).version,1);
-  assert.equal(JSON.stringify(settingsFromConfig(CONFIG))===JSON.stringify(DEFAULT_SETTINGS),true);
-  assert.equal(SETTINGS_STATE.source,'defaults','Node import makes no network request');
-  assert.equal(CONFIG.access.enabled,true);
-  assert.equal(typeof CONFIG.access.publicKey,'string');
-  assert.equal(Object.hasOwn(seed.settings,'access'),false);
-});
-
-
-test('device settings save and reload separately from the shared defaults cache', async () => {
-  const storage = store();
-  const url = 'https://album.test/memories/data/settings.json';
-  const cacheKey = `memories.settings.v1:${url}`;
-  const original = JSON.stringify(document('shared', fixture()));
-  storage.setItem(cacheKey, original);
-  const changed = { ...fixture(), title: 'On this device', access: { enabled: false }, publishingToken: 'never-store' };
-  const saved = saveLocalSettings(changed, { storage, url });
-  assert.match(saved.revision, /^local-/);
-  assert.equal(saved.settings.title, 'On this device');
-  assert.equal(storage.getItem(cacheKey), original, 'saving locally never overwrites shared cache');
-  assert.equal(storage.getItem(`memories.settings.local.v1:${url}`).includes('never-store'), false);
-  assert.equal(Object.hasOwn(saved.settings, 'access'), false);
-  const loaded = await loadSettings(fixture(), { storage, url, fetchImpl: () => { throw Error('Local override should not fetch'); } });
-  assert.equal(loaded.source, 'local');
-  assert.equal(loaded.localStatus, 'saved');
-  assert.equal(loaded.document.settings.title, 'On this device');
-  assert.deepEqual(readLocalSettings({ storage, url }).document, saved);
-});
-
-test('new shared settings cannot replace a valid device choice; another browser uses shared settings', async () => {
-  const storage = store();
-  const saved = saveLocalSettings({ ...fixture(), keeper: 'Device keeper' }, {storage});
-  const shared = document('new-shared', { ...fixture(), keeper: 'Shared keeper' });
-  let fetches = 0;
-  const fetchImpl = async () => { fetches++; return {ok:true,json:async()=>shared}; };
-  const local = await loadSettings(fixture(), {storage,fetchImpl});
-  assert.equal(local.document.revision,saved.revision);
-  assert.equal(local.document.settings.keeper,'Device keeper');
-  assert.equal(fetches,0);
-  const fresh = await loadSettings(fixture(), {storage:store(),fetchImpl});
-  assert.equal(fresh.source,'published');
-  assert.equal(fresh.document.settings.keeper,'Shared keeper');
-  assert.equal(fetches,1);
-});
-
-test('device keys are isolated by album URL and never inferred from a shared cache', async () => {
-  const storage = store();
-  const first='https://album.test/a/settings.json', second='https://album.test/b/settings.json';
-  saveLocalSettings({ ...fixture(), title:'First album only' }, {storage,url:first});
-  assert.equal(readLocalSettings({storage,url:second}).status,'none');
-  const shared=document('shared',{...fixture(),title:'Second album'});
-  storage.setItem(`memories.settings.v1:${second}`,JSON.stringify(shared));
-  const other=await loadSettings(fixture(),{storage,url:second,fetchImpl:async()=>{throw Error('Offline');}});
-  assert.equal(other.source,'cached');
-  assert.equal(other.document.settings.title,'Second album');
-});
-
-test('malformed saved choices fall back without blocking boot and stay available for explicit reset', async () => {
-  const storage=store();
-  const url='https://album.test/settings.json';
-  const key=`memories.settings.local.v1:${url}`;
-  for (const malformed of ['', '{invalid', JSON.stringify({version:99}), JSON.stringify(document('bad',{...fixture(),title:''}))]) {
-    storage.setItem(key,malformed);
-    assert.equal(readLocalSettings({storage,url}).status,'invalid');
-    const loaded=await loadSettings(fixture(),{storage,url,fetchImpl:async()=>({ok:true,json:async()=>document('shared')})});
-    assert.equal(loaded.source,'published');
-    assert.equal(loaded.localStatus,'invalid');
-    assert.equal(storage.getItem(key),malformed,'reading never silently deletes saved data');
-  }
-  clearLocalSettings({storage,url});
-  assert.equal(readLocalSettings({storage,url}).status,'none');
-});
-
-test('reset removes only the explicit device override and reveals shared defaults again', async () => {
-  const storage=store();
-  const url='https://album.test/settings.json';
-  const shared=document('shared',{...fixture(),title:'Shared album'});
-  storage.setItem(`memories.settings.v1:${url}`,JSON.stringify(shared));
-  saveLocalSettings({...fixture(),title:'Local album'},{storage,url});
-  clearLocalSettings({storage,url});
-  assert.equal(readLocalSettings({storage,url}).status,'none');
-  const after=await loadSettings(fixture(),{storage,url,fetchImpl:async()=>{throw Error('Offline');}});
-  assert.equal(after.source,'cached');
-  assert.equal(after.document.settings.title,'Shared album');
-});
-
-test('storage failures never report a successful save or reset', () => {
-  const blocked={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');},removeItem(){throw Error('blocked');}};
-  assert.equal(readLocalSettings({storage:blocked}).status,'unavailable');
-  assert.equal(readLocalSettings({storage:null}).status,'unavailable');
-  for(const storage of [null,blocked,{getItem:()=>null,setItem:()=>{},removeItem:()=>{}}]) {
-    assert.throws(()=>saveLocalSettings(fixture(),{storage}),/could not save/);
-  }
-  const retained={getItem:()=>JSON.stringify(document()),setItem:()=>{},removeItem:()=>{}};
-  for(const storage of [null,blocked,retained]) {
-    assert.throws(()=>clearLocalSettings({storage}),/could not reset/);
-  }
-  const storage=store();
-  const prior=saveLocalSettings(fixture(),{storage});
-  storage.setItem=()=>{throw Error('quota');};
-  assert.throws(()=>saveLocalSettings({...fixture(),title:'Unsaved'},{storage}),/could not save/);
-  assert.equal(readLocalSettings({storage}).document.revision,prior.revision);
-});
-
-test('invalid edits do not replace previously saved device settings', () => {
-  const storage=store();
-  const saved=saveLocalSettings(fixture(),{storage});
-  assert.throws(()=>saveLocalSettings({...fixture(),title:''},{storage}),/required/);
-  assert.equal(readLocalSettings({storage}).document.revision,saved.revision);
-  const next=saveLocalSettings({...fixture(),title:'Updated locally'},{storage});
-  assert.notEqual(next.revision,saved.revision);
-  assert.equal(readLocalSettings({storage}).document.settings.title,'Updated locally');
+test('outside a browser the config uses the bootstrap defaults and no session', () => {
+  assert.equal(SETTINGS_STATE.source, 'defaults');
+  assert.equal(SESSION.store, null);
+  assert.deepEqual(validateSettings(DEFAULT_SETTINGS), DEFAULT_SETTINGS);
+  assert.equal(CONFIG.title, DEFAULT_SETTINGS.title);
+  assert.equal(CONFIG.access, undefined, 'invite tokens are gone');
+  assert.equal(CONFIG.approvedMetadata, null);
 });

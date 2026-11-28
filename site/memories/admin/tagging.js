@@ -1,7 +1,6 @@
 import { CONFIG } from '../js/config.js';
 import { loadLibrary } from '../js/library.js';
 import { loadMetadata, uniqueLabels, validateMetadata } from '../js/metadata.js';
-import { readLocalMetadata, saveLocalMetadata } from '../js/local-metadata.js';
 import { reconcileApproved } from './tagging-state.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -12,15 +11,19 @@ const count = (value) => Object.keys(value.photos).length;
 
 // Only explicitly saved approvals reach search. Drafts, image files and face
 // descriptors never enter that saved copy. Importing a suggestion cannot approve it.
-export async function mountTagging(container) {
+// Approved additions are saved to Firestore (album/approved) for everyone; an
+// admin's unfinished work is kept in drafts/<uid>, theirs alone, on every device.
+export async function mountTagging(container, { store, person } = {}) {
   let disposed = false;
   let faces;
   let currentId = '';
   const albumConfig = { ...CONFIG, drive: { ...CONFIG.drive } };
-  const storageKey = `${albumConfig.access?.prefix || 'memories'}.tagging.v1.${albumConfig.source === 'drive' ? albumConfig.drive?.folderId : 'manifest'}`;
+  // Drafts are scoped to the photo source, so switching folders never mixes work.
+  const draftSource = albumConfig.source === 'drive' ? `drive.${albumConfig.drive?.folderId || ''}` : 'manifest';
+  let savedUpdateTime = '';
   container.innerHTML = `
     <p>Help the family find a horse, a place, or someone they love. Review each photo before saving its additions.</p>
-    <p class="adm-muted adm-small">Your work stays on this device. Use Save approved tags to make approved additions searchable here.</p>
+    <p class="adm-muted adm-small">Your unfinished work is kept with your account. Use Save approved tags to make approved additions searchable for everyone.</p>
     <p class="adm-muted" data-tag-status role="status" aria-live="polite">Loading the album…</p>
     <p class="adm-error" data-tag-storage-warning role="alert"></p>
     <div data-tag-controls hidden>
@@ -69,7 +72,7 @@ export async function mountTagging(container) {
         <h3>Save the approved additions</h3>
         <p data-tag-count></p>
         <button class="adm-btn adm-primary" type="button" data-tag-save>Save approved tags</button>
-        <p class="adm-small adm-muted">Saved additions appear in the album on this device and browser. Draft suggestions stay out of search.</p>
+        <p class="adm-small adm-muted">Saved additions appear in the album for everyone. Draft suggestions stay out of search.</p>
         <button class="adm-btn" type="button" data-tag-export>Download a backup</button>
         <button class="adm-btn adm-quiet" type="button" data-tag-clear>Discard unsaved work</button>
       </div>
@@ -88,7 +91,7 @@ export async function mountTagging(container) {
   const conflicts = new Set();
   let photos;
   try {
-    const config = { ...albumConfig, metadataUrl: false, localMetadata: false,
+    const config = { ...albumConfig, metadataUrl: false, approvedMetadata: null,
       manifestUrl: new URL(albumConfig.manifestUrl || 'data/library.json', ROOT).href };
     const library = await loadLibrary(config);
     photos = library.photos;
@@ -96,19 +99,21 @@ export async function mountTagging(container) {
     if (albumConfig.metadataUrl !== false && albumConfig.metadataUrl !== null) {
       defaults = copy(await loadMetadata(new URL(albumConfig.metadataUrl || 'data/tags.json', ROOT)) || empty());
     }
-    const local = readLocalMetadata(albumConfig);
-    savedMetadata = copy(local.document || defaults);
+    let remote = null;
+    try { remote = await store.readApproved(); }
+    catch { savedWarning = 'The saved additions could not be read. Check the connection; restore a backup if you have one.'; }
+    savedUpdateTime = remote?.updateTime || '';
+    savedMetadata = copy(remote?.document || defaults);
     approved = copy(savedMetadata);
-    if (local.status === 'invalid') savedWarning = 'The saved additions could not be restored. Restore a backup if you have one.';
-    if (local.status === 'unavailable') savedWarning = 'This browser cannot keep your work. Download a backup before leaving.';
-    let saved;
-    try { saved = localStorage.getItem(storageKey); } catch {}
-    if (saved) {
+    let state = null;
+    try { state = await store.readDrafts(person.uid); }
+    catch { savedWarning = savedWarning || 'Your unfinished work could not be read. Check the connection, then reload.'; }
+    if (state && state.source !== undefined && state.source !== draftSource) state = null;
+    if (state) {
       try {
-        const state = JSON.parse(saved);
         drafts = copy(validateMetadata(state.drafts));
         // Old work, including approvals awaiting a former shared save, remains
-        // staged until the administrator explicitly saves it on this device.
+        // staged until the administrator explicitly saves it.
         const baseline = state.baseline ? validateMetadata(state.baseline) : empty();
         const reconciled = reconcileApproved(savedMetadata, validateMetadata(state.approved), baseline);
         approved = reconciled.approved;
@@ -134,16 +139,25 @@ export async function mountTagging(container) {
   }
   if (disposed) return;
   const byId = new Map(photos.map((photo) => [String(photo.id), photo]));
-  const save = () => {
-    try {
-      const serialized = JSON.stringify({ approved, drafts, baseline: savedMetadata, conflicts: [...conflicts] });
-      localStorage.setItem(storageKey, serialized);
-      if (localStorage.getItem(storageKey) !== serialized) throw new Error();
-      $('[data-tag-storage-warning]').textContent = '';
-    } catch {
-      $('[data-tag-storage-warning]').textContent = 'This browser could not keep your unfinished work. Download a backup before leaving.';
-    }
+  // Unfinished work is saved to drafts/<uid> a moment after each change.
+  let draftTimer = 0;
+  let draftWrite = Promise.resolve();
+  const writeDrafts = () => {
+    draftTimer = 0;
+    const state = { source: draftSource, approved, drafts, baseline: savedMetadata, conflicts: [...conflicts] };
+    draftWrite = store.saveDrafts(person.uid, JSON.parse(JSON.stringify(state)), { by: person.email })
+      .then(() => { if (!disposed) $('[data-tag-storage-warning]').textContent = ''; })
+      .catch(() => { if (!disposed) $('[data-tag-storage-warning]').textContent = 'Your unfinished work could not be saved just now. Download a backup before leaving.'; });
   };
+  const save = () => {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(writeDrafts, 600);
+  };
+  const flushDrafts = () => { if (draftTimer) { clearTimeout(draftTimer); draftTimer = 0; } };
+  // Leaving or reloading the page right after an edit still saves it.
+  const saveNow = () => { if (draftTimer) { clearTimeout(draftTimer); writeDrafts(); } };
+  addEventListener('pagehide', saveNow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
   function updateCounts() {
     $('[data-tag-count]').textContent = `${count(approved)} photos have approved additions. ${count(drafts)} photos have drafts awaiting review.`;
     if (conflicts.size) $('[data-tag-count]').textContent += ` ${conflicts.size} changed saved photos need a decision before saving.`;
@@ -188,7 +202,7 @@ export async function mountTagging(container) {
     updateReviewState();
   }
   function updateReviewState() {
-    $('[data-tag-review-state]').textContent = conflicts.has(currentId) ? 'Saved additions changed. Approve your draft to replace them, discard the draft to keep the saved additions, or remove additions.' : drafts.photos[currentId] ? 'Draft · review and approve when ready.' : approved.photos[currentId] ? 'Approved · use Save approved tags to add it to search on this device.' : 'No additions approved yet.';
+    $('[data-tag-review-state]').textContent = conflicts.has(currentId) ? 'Saved additions changed. Approve your draft to replace them, discard the draft to keep the saved additions, or remove additions.' : drafts.photos[currentId] ? 'Draft · review and approve when ready.' : approved.photos[currentId] ? 'Approved · use Save approved tags to add it to search for everyone.' : 'No additions approved yet.';
     updateCounts();
   }
   function readFields() {
@@ -214,7 +228,7 @@ export async function mountTagging(container) {
     approved.photos[currentId] = readFields();
     delete drafts.photos[currentId];
     conflicts.delete(currentId);
-    save(); updateReviewState(); status('Approved. Use Save approved tags to add it to search on this device.');
+    save(); updateReviewState(); status('Approved. Use Save approved tags to add it to search for everyone.');
   });
   $('[data-tag-next]').addEventListener('click', () => {
     const select = $('#tagPhoto');
@@ -288,40 +302,58 @@ export async function mountTagging(container) {
     }
     save(); renderOptions();
   }
-  $('[data-tag-save]').addEventListener('click', () => {
-    if (conflicts.size) return;
+  let saving = false;
+  $('[data-tag-save]').addEventListener('click', async () => {
+    if (conflicts.size || saving) return;
+    saving = true;
+    const button = $('[data-tag-save]');
+    button.disabled = true;
+    status('Saving…');
     try {
-      // Another admin tab may have saved since this one opened.
-      const current = readLocalMetadata(albumConfig);
-      if (current.status === 'unavailable') throw new Error('This browser cannot save additions. Download a backup before leaving.');
-      reconcileSaved(current.document || defaults);
-      if (conflicts.size) {
-        status('Saved additions changed in another tab. Review the marked photos before saving.', true);
-        return;
+      // Another admin (or another tab) may have saved since this one opened.
+      const current = await store.readApproved();
+      if ((current?.updateTime || '') !== savedUpdateTime) {
+        savedUpdateTime = current?.updateTime || '';
+        reconcileSaved(current?.document || defaults);
+        if (conflicts.size) {
+          status('Someone else saved tags while you were working. Review the marked photos before saving.', true);
+          return;
+        }
       }
-      approved = copy(saveLocalMetadata(albumConfig, approved));
+      const result = await store.saveApproved(approved, { by: person.email, ifUpdateTime: savedUpdateTime });
+      savedUpdateTime = result.updateTime;
+      approved = copy(result.document);
       savedMetadata = copy(approved);
       save(); renderPhoto();
-      status('Approved additions saved on this device. Reopen the album to find them in search.');
+      status('Approved additions saved for everyone. Reopen the album to find them in search.');
     } catch (error) {
-      status(error.message, true);
+      if (error?.conflict) status('Someone else saved tags at the same moment. Press Save approved tags again to review their changes.', true);
+      else if (error?.denied) status('Firebase said no. Check that you are still an admin, then reload this page.', true);
+      else status(/fetch|network/i.test(error?.message || '') ? 'No connection just now. Your work is kept; try again in a moment.' : error.message, true);
+    } finally {
+      saving = false;
+      if (!disposed) button.disabled = conflicts.size > 0;
     }
   });
   $('[data-tag-export]').addEventListener('click', () => {
     if (conflicts.size) { status('Resolve the changed saved photos before downloading a backup.', true); return; }
     downloadJSON(validateMetadata(approved), 'tags.json');
-    status('Downloaded a backup of approved tags. Use Save approved tags to update the album on this device.');
+    status('Downloaded a backup of approved tags. Use Save approved tags to update the album for everyone.');
   });
-  $('[data-tag-clear]').addEventListener('click', () => {
-    if (!confirm('Discard drafts and unsaved approvals on this browser? Your saved additions will stay.')) return;
+  $('[data-tag-clear]').addEventListener('click', async () => {
+    if (!confirm('Discard your drafts and unsaved approvals? Your saved additions will stay.')) return;
+    flushDrafts();
+    let latest;
     try {
-      localStorage.removeItem(storageKey);
-      if (localStorage.getItem(storageKey) !== null) throw new Error();
+      await draftWrite.catch(() => {});
+      await store.clearDrafts(person.uid);
+      latest = await store.readApproved();
     } catch {
-      status('This browser could not discard your unfinished work. Try again.', true);
+      status('Your unfinished work could not be discarded just now. Try again.', true);
       return;
     }
-    savedMetadata = copy(readLocalMetadata(albumConfig).document || defaults);
+    savedUpdateTime = latest?.updateTime || '';
+    savedMetadata = copy(latest?.document || defaults);
     approved = copy(savedMetadata); drafts = empty();
     conflicts.clear();
     faces?.destroy?.(); faces = undefined;
@@ -350,5 +382,5 @@ export async function mountTagging(container) {
   });
   $('[data-tag-controls]').hidden = false;
   renderOptions(); status(savedWarning || 'Ready. Choose a photo, or import suggestions to review.', !!savedWarning);
-  return { destroy() { disposed = true; faces?.destroy?.(); container.replaceChildren(); } };
+  return { destroy() { disposed = true; saveNow(); removeEventListener('pagehide', saveNow); faces?.destroy?.(); container.replaceChildren(); } };
 }

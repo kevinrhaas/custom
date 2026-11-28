@@ -4,11 +4,11 @@ Photos and descriptions come from the shared Google Drive folder selected in Alb
 
 ## Changing the album settings
 
-Unlock **custom.polecat.live/memories/admin/** and open **Album settings**. Change
-the names, welcome message, photos, or look, then press **Save**. Your choices
-are remembered on this device and browser. Nothing needs to be copied into a
-file, and no extra sign-in is needed. Connection details and less-used choices
-are tucked away until you need them.
+Sign in at **custom.polecat.live/memories/admin/** and open **Album settings**.
+Change the names, welcome message, photos, or look, then press **Save**. Everyone
+sees your changes the next time they open the album. Nothing needs to be copied
+into a file. Connection details and less-used choices are tucked away until you
+need them.
 
 Other devices keep the album's original settings. Clearing this website's saved
 data also clears your choices.
@@ -48,27 +48,39 @@ A few tips:
 - Bigger scans are fine. The album makes small copies for viewing, and relatives can still save the full-size original.
 - To fix a name or caption, just change it in Drive. The album updates on its own.
 
-## Inviting family
+## Letting family in
 
-Go to **custom.polecat.live/memories/admin/** on your phone or computer.
+Go to **custom.polecat.live/memories/admin/** on your phone or computer and sign in
+with your own Google, Microsoft, or email account (Kevin adds you as an admin first).
 
-1. **The first time only:** paste the admin key Kevin sent you and tap **Unlock**. Keep that key private, because it can make links to the album. Your device remembers it.
-2. **Make a link:** type who it's for (like "Amber"), choose how long it should work (**Always** is fine for family), and tap **Make the link**.
-3. **Send it:** tap **Text it** or **Email it**. A friendly message is already written for you. Or tap **Copy link** and paste it anywhere. If you're sitting together, they can point their phone camera at the square code on your screen.
+1. **Add someone:** type their email (and their name, if you like), choose **See the
+   album** or **Also an admin**, and tap **Add to the album**.
+2. **Tell them:** tap **Text it** or **Email it**. A friendly message is already
+   written for you, with the album's address. Or tap **Copy the address**. If you're
+   sitting together, they can point their phone camera at the square code on your screen.
+3. **Someone asked?** People who sign in without being on the list can tap **Ask for
+   access**. They show up at the top under **Asking to come in**, with any note they
+   left. Tap **Let them in** or **Decline**. If you tick **Email me when someone asks
+   to come in** next to your own name, you'll get an email each time.
 
-Every link you make is listed under **Links you've made**, so you can copy one again later. To turn a link off for everyone, send Kevin the ID shown next to it.
+Under **Who can see the album** you can also make someone an admin, or remove them.
 
 ## How relatives use it
 
-They tap the link you sent, and the album opens. That's all. Their phone or computer remembers them, so next time they can just go to **custom.polecat.live/memories/**. If they use a second device, they tap the same link there too.
+They go to **custom.polecat.live/memories/** and sign in with **Google**, **Microsoft**,
+or their **email**. With email, the album sends them a link to tap, so there's no
+password to remember. It must be the email you added. Their phone or computer remembers
+them, so next time the album opens straight away. On a second device they sign in once there too.
 
-If someone sees "This album is just for family", they haven't opened their link on that device yet. Send it again, or have them paste it into the box on that screen.
+If someone sees "You're signed in, but not on the list yet", they signed in with an
+address you haven't added. Add that address, or have them tap **Ask for access** and
+then let them in.
 
 Inside the album they can look through each chapter, see the photos by year, search for a name or place, and tap **Save a copy** on any photo they want to keep.
 
 ## Help with captions and faces
 
-After unlocking the admin page, open **Tag photos**. You can edit tags and names
+On the admin page, open **Tag photos**. You can edit tags and names
 yourself, or review suggestions.
 
 - **AI drafts:** Kevin runs the caption tool on selected scans, then you import
@@ -79,9 +91,8 @@ yourself, or review suggestions.
   wrong matches, then review the suggested names. These scans and face data stay
   in your browser; they are not sent to the caption service.
 - **Keep the result:** press **Save approved tags**. The approved names, tags,
-  and captions become searchable in the album on this device and browser.
-  Drafts stay in the review tool. You can download a backup too. For labels
-  everyone can see, use the photo's Description box in Drive.
+  and captions become searchable in the album for everyone. Drafts stay in the
+  review tool, saved with your account. You can download a backup too.
 
 Old scans can confuse both tools. Leave uncertain names blank and keep the
 original caption unless you want to replace it. Face grouping works best in

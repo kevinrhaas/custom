@@ -1,0 +1,17 @@
+package     firebase (JS SDK, modular CDN builds)
+version     13.3.0
+license     Apache-2.0 (Copyright Google LLC)
+homepage    https://firebase.google.com/docs/web/setup
+source      https://registry.npmjs.org/firebase/-/firebase-13.3.0.tgz
+vendored_on 2026-11-28 (byte-for-byte the same files kevinrhaas/chicago vendors)
+
+Sign-in only (js/auth.js). firebase-auth.js imports firebase-app.js by its gstatic URL
+(https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js); the import map in
+index.html and admin/index.html points that URL at this folder, so no code is fetched
+from gstatic. At runtime the Google and Microsoft popups reach Google's own sign-in
+service (apis.google.com and the project's firebaseapp.com handler). Album data goes
+over Firestore's REST API (js/firestore.js), so no Firestore SDK is vendored.
+
+sha256
+b2c16199a1b65cda4d2f17e6d7707858c0e1264ee2a076058ed4d4509c61f68c  firebase-app.js
+925d59308301c02452caf54f7ca3b047c3c5bccd83423aa9236d4783f92c201d  firebase-auth.js

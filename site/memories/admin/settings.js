@@ -1,20 +1,20 @@
 import { CONFIG, SETTINGS_STATE } from '../js/config.js';
-import { settingsFromConfig, validateSettings, normalizeFolderId, saveLocalSettings } from '../js/settings.js';
+import { settingsFromConfig, validateSettings, normalizeFolderId, settingsDocument } from '../js/settings.js';
 import { SKINS } from '../js/skins.js';
 import { loadDrive } from '../js/sources/drive.js';
 
 const labels = text => text.split(/[,;\n]+/).map(value => value.trim()).filter(Boolean);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Personal settings stay in this browser. Saving never writes to a server. */
-export function mountSettings(container, { onSave = () => {} } = {}) {
+/** Album settings, saved to Firestore (album/settings) for everyone who opens the album. */
+export function mountSettings(container, { store, person, onSave = () => {} } = {}) {
   let disposed = false, busy = false, rowNumber = 0;
   let savedSettings = settingsFromConfig(CONFIG);
   const currentSkin = document.documentElement.dataset.skin;
   if (SKINS.some(skin => skin.id === currentSkin)) savedSettings.defaultSkin = currentSkin;
   container.innerHTML = `
     <p>Make the album your own.</p>
-    <p class="adm-small adm-muted">These settings are saved in this browser on this device.</p>
+    <p class="adm-small adm-muted" data-settings-where>These settings are saved for everyone who opens the album.</p>
     <form id="albumSettingsForm" novalidate>
       <fieldset class="settings-fields">
         <legend class="sr">Album settings</legend>
@@ -128,7 +128,7 @@ export function mountSettings(container, { onSave = () => {} } = {}) {
   function applyLook(document) {
     const skin = document.settings.defaultSkin;
     // Keep the chosen light/dark mode and text size when changing the look.
-    const key = `${CONFIG.access?.prefix || 'memories'}.prefs`;
+    const key = 'memories.prefs';
     try {
       const previous = JSON.parse(localStorage.getItem(key) || '{}');
       localStorage.setItem(key, JSON.stringify({ ...previous, skin, settingsRevision: document.revision }));
@@ -164,22 +164,27 @@ export function mountSettings(container, { onSave = () => {} } = {}) {
       if (!disposed) { output.className = 'adm-error'; output.textContent = 'The folder could not be opened. Check its link, sharing, and connection key.'; }
     } finally { if (!disposed) setBusy(false); }
   });
-  $('#albumSettingsForm').addEventListener('submit', event => {
+  $('#albumSettingsForm').addEventListener('submit', async event => {
     event.preventDefault(); if (busy) return;
+    let settings;
+    try { settings = read(); } catch (error) { status(friendly(error), true); return; }
+    setBusy(true); status('Saving…');
     try {
-      const settings = read();
-      const saved = saveLocalSettings(settings);
+      const saved = await store.saveSettings(settingsDocument(settings), { by: person?.email || '' });
+      if (disposed) return;
       const libraryChanged = settings.source !== savedSettings.source || !same(settings.drive, savedSettings.drive) || !same(settings.people, savedSettings.people);
       savedSettings = saved.settings;
       Object.assign(CONFIG, saved.settings);
       applyLook(saved);
       fill(saved.settings);
-      status('Saved on this device.');
+      status('Saved. Everyone sees these settings the next time they open the album.');
       try { onSave(saved, { libraryChanged }); }
-      catch { status('Saved on this device. Reopen the album to use your settings.'); }
-    } catch (error) { status(friendly(error), true); }
+      catch { status('Saved. Reopen the album to use your settings.'); }
+    } catch (error) {
+      status(error?.denied ? 'Firebase said no. Check that you are still an admin, then reload this page.' : /fetch|network/i.test(error?.message || '') ? 'No connection just now. Your changes are still here; try Save again.' : friendly(error), true);
+    } finally { if (!disposed) setBusy(false); }
   });
   fill(savedSettings);
-  if (SETTINGS_STATE.localStatus === 'invalid') status('Your previous settings could not be read. Check these settings and save them again.', true);
+  if (SETTINGS_STATE.source !== 'firebase') status('These are the starting settings. Press Save to keep them for everyone.');
   return { destroy() { if (disposed) return; disposed = true; container.replaceChildren(); } };
 }

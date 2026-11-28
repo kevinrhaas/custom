@@ -1,6 +1,6 @@
 # Memories: a family photo album
 
-A private-feeling, static photo album for a family's old photos, letters and keepsakes. Lauren scans the boxes into a Google Drive folder. Relatives, grandparents included, open their own invite link and can look through the photos, read the stories and save copies. Nobody has an account, a password or a login.
+A private-feeling, static photo album for a family's old photos, letters and keepsakes. Lauren scans the boxes into a Google Drive folder. Relatives, grandparents included, sign in with Google, Microsoft or their email, and can look through the photos, read the stories and save copies. Admins decide who is on the list; anyone else who signs in can ask, and an admin approves. Everything the album keeps lives in Firebase, with separate dev and prod projects: see [FIREBASE.md](FIREBASE.md).
 
 Live at **https://custom.polecat.live/memories/** (GitHub Pages, served from this repo's `site/` folder).
 
@@ -11,48 +11,45 @@ House rules: static-first, no build step, no frameworks. Plain HTML, ES modules 
 ```
 site/memories/
   index.html            the album (app shell)
-  js/config.js          immutable invite/bootstrap settings and runtime configuration
-  js/settings.js        validated device settings and offline-aware defaults
-  data/settings.json    shared defaults for browsers without their own settings
-  js/local-metadata.js  approved photo labels saved on this device
+  js/config.js          the album's defaults; waits for the signed-in session
+  js/session.js         sign in → on the list? → read settings and tags (or the gate stays up)
+  js/firebase-config.js the dev and prod Firebase projects, and which one a page uses
+  js/auth.js            Firebase sign-in: Google, Microsoft, email link, email + password
+  js/firestore.js       a small Firestore REST client (no Firestore SDK)
+  js/store.js           what the album keeps in Firestore (people, requests, settings, tags)
+  js/demo-db.js         in-memory stand-in for local previews and tests (?demo=, localhost only)
+  js/gate.js            the front door: sign in, confirm email, ask for access
+  js/settings.js        album settings schema and validation
   js/app.js             the UI
   js/library.js         loads the photos and normalizes them (the Library contract lives here)
   js/sources/manifest.js  source: data/library.json (the sample set)
   js/sources/drive.js     source: a shared Google Drive folder
-  js/gate.js            the invite gate ("This album is just for family.")
   css/skins.css         looks (skins): tokens for light and dark
   css/app.css           app layout
   css/gate.css          gate styles (.gate-*), reads only skin tokens
-  admin/                settings, invitations, and photo review (noindex)
-  vendor/polecat-shell/ access.js (invite tokens), icons.js, fonts
+  admin/                people and requests, settings, and photo review (admins only, noindex)
+  vendor/firebase-13.3.0/ Firebase app + auth (Apache-2.0), byte-for-byte as kevinrhaas/chicago vendors them
+  vendor/polecat-shell/ icons.js, fonts
   vendor/qrcode/        qrcode-generator 2.0.4 (MIT, Kazuhiko Arase), ESM build
 
 memories/               (outside site/, not published)
   README.md             this file
+  FIREBASE.md           sign-in, access, data layout, and setting up the two Firebase projects
   LAUREN-GUIDE.md       one-page guide for Lauren
-  tools/test-drive-parse.mjs   unit tests for the Drive source (names, captions, paging, errors)
-  tools/test-gate-e2e.mjs      Playwright end-to-end: gate + admin page
-  tools/shots/          screenshots from the e2e run (390x780, light and dark)
+  firebase/             firestore.rules, firebase.json, .firebaserc (dev / prod aliases)
+  tools/                tests (see Validation) and the AI caption tool
 ```
 
 ## Edit and save in the admin page
 
-Open `/memories/admin/`, unlock with the existing admin key, then use **Album
-settings**. Change the names, welcome message, photos, or look and press **Save**.
-Connection details and less-used choices are folded away. No GitHub token,
-configuration file editing, or publishing step is needed.
+Sign in at `/memories/admin/` with an admin account, then use **Album settings**.
+Change the names, welcome message, photos, or look and press **Save**. Settings are
+saved to Firestore (`album/settings`) and everyone sees them the next time they
+open the album. Connection details and less-used choices are folded away.
 
-Choices, including the Drive connection key, are saved in this browser's
-localStorage. They take effect on this device and persist across visits; other
-browsers keep the shared defaults. Clearing website data removes local choices.
-The form reports a failed save if browser storage is blocked or full.
-
-A valid local override takes precedence over `data/settings.json`. Without one,
-the album loads that shared default, then its validated offline cache, then the
-bootstrap defaults. Invalid local data does not stop the album from opening and
-can be replaced by saving again in admin. Invite verification stays in bootstrap
-code and cannot be changed by the settings form. The browser Drive key must be restricted as
-described below; AI provider keys are kept separately by the local caption tool.
+Until an admin first saves, the album uses the defaults in `js/config.js`. Settings
+are validated by `js/settings.js` before they are saved and again when they are read,
+and the security rules allow only admins to write them.
 
 ## Public settings and technical defaults
 
@@ -61,19 +58,15 @@ described below; AI provider keys are kept separately by the local caption tool.
 | `title` | Album name: welcome page, browser tab, gate. |
 | `honorees` | `[{ name, years }]`, names on the album with optional dates or notes. |
 | `dedication` | One or two sentences under the names. |
-| `keeper` | Who hands out links ("Ask Lauren for your own link"). |
+| `keeper` | Who lets people in ("Lauren or another admin will let you in"). |
 | `people` | Names to spot in titles and captions automatically. |
 | `sample` | `true` shows a small "Sample photos" note. Set to `false` for real photos. |
 | `source` | `'manifest'` (data/library.json) or `'drive'`. |
 | `manifestUrl` | Path to the manifest when `source: 'manifest'`. |
 | `metadataUrl` | Default tags/people/caption sidecar, default `data/tags.json`; `false` or `null` disables the sidecar. |
-| `localMetadata` | Set to `false` when a tool needs source data without saved device labels. |
+| `approvedMetadata` | Set by the session from Firestore `album/approved`; tools pass `null` for source data only. |
 | `drive.apiKey` | Browser API key, restricted (see below). |
 | `drive.folderId` | The ID from the folder's share link. A full share URL works too. |
-| `access.enabled` | Turns the invite gate on or off. |
-| `access.prefix` | localStorage namespace (`memories`). |
-| `access.publicKey` | ECDSA P-256 public key (SPKI, base64). It can only check links, not make them. |
-| `access.revoked` | Invite IDs (`jti`) turned off for everyone. |
 | `defaultSkin` | The look a first-time visitor sees. |
 | `helper` | Name of the person who helps maintain the site. |
 
@@ -112,29 +105,31 @@ Run the tests: `node memories/tools/test-drive-parse.mjs`
      `https://custom.polecat.live/*`. Use a separate development key with localhost referrers if local testing is needed.
    - *API restrictions:* **Restrict key** → only **Google Drive API**.
    - Save. Restrictions can take a few minutes to take effect.
-7. **Enter it:** unlock `/memories/admin/` and choose Google Drive photos in **Album settings**. Paste the folder link, then enter the key under **Connection details**. **Check the folder** can show its chapters and photo counts.
-8. **Save.** Reopen the album to use these settings on this device. No file editing or publishing is needed.
+7. **Enter it:** sign in to `/memories/admin/` and choose Google Drive photos in **Album settings**. Paste the folder link, then enter the key under **Connection details**. **Check the folder** can show its chapters and photo counts.
+8. **Save.** Everyone gets these settings the next time they open the album. No file editing or publishing is needed.
 
 A referrer-restricted, Drive-only key is designed to be public in browser code. It can only read files that are already shared publicly.
 
-## Invites
+## Who can open the album
 
-- Invites are ECDSA P-256 signed tokens (`?invite=<payload>.<signature>`). `config.js` holds the **public** key, which can only check links. The **private (admin) key** makes links.
-- **The admin key is never in this repo.** Kevin keeps it outside the repo and sends it to Lauren privately, once. She pastes it into `/memories/admin/`, which remembers it on her device (localStorage, `memories.adminkey`). **Lock this device** removes it.
-- Links can last forever, 30 days or 1 year. A link opens the album on each device it's tapped on and is remembered there.
-- **Turning a link off:** the admin page's "Turn off on this device" only affects Lauren's device. To turn a link off for everyone, add its ID to `CONFIG.access.revoked` (for example `revoked: ['AIIdsce4']`) and push. Lauren sees each link's ID on the admin page. Note that a device that already got in stays in. Revocation stops the link from opening the album anywhere new.
-- **Rotating keys:** generate a new P-256 pair, put the new SPKI public key in `config.js`, and give Lauren the new private key. All old links stop working on new devices.
+Sign-in and the people list replaced invite links on 2026-11-28. See
+[FIREBASE.md](FIREBASE.md) for how access works and the data layout. In short:
+admins add people by email on the admin page, anyone else who signs in can ask for
+access, and admins approve or decline. The Firestore security rules enforce it.
 
 ### Be honest about what this is
 
-The invite gate is a **polite front door, not a lock**. The app's source is public. The photos are files in a Drive folder that anyone with the link can view, and their image URLs work without an invite. The gate keeps the album out of search engines and casual browsing, and it gives the family a calm, personal way in. If the family ever needs a real wall, put **Cloudflare Access** (email one-time codes) in front of `custom.polecat.live/memories/*`. Even then, the Drive files stay reachable by direct URL. A real fix means moving the photos off a public Drive folder.
+Sign-in protects the album's data (settings, tags, the people list) and keeps the
+album itself closed to anyone not on the list. The photos are still files in a Drive
+folder that anyone with the folder link can view, and their image URLs work without
+signing in. A real wall around the images means moving them off a public Drive folder.
 
 ## Adding a skin
 
 1. Add a block to `css/skins.css` for both schemes:
    `html[data-skin="<id>"][data-scheme="light"] { … }` and `…[data-scheme="dark"] { … }`, defining the tokens listed in that file's header (`--bg --bg-2 --surface --surface-2 --text --muted --line --accent --accent-ink --focus --radius --radius-lg --shadow --font-display --font-body …`).
 2. Add an entry to `js/skins.js` so it shows up in the album's style picker.
-3. The gate and admin page need no changes. They read only these tokens, with warm fallbacks.
+3. The sign-in page and admin page need no changes. They read only these tokens, with warm fallbacks.
 
 Check contrast in both light and dark, and at 390x780.
 
@@ -148,13 +143,19 @@ cd site && python3 -m http.server 8765
 
 The Drive API key must allow `localhost/*` for Drive mode to work locally.
 
-End-to-end test (needs Playwright, and the server above running from `site/`):
+On localhost the album uses the dev Firebase project. To look around with no
+Firebase at all, add `?demo=admin` (or `member`, `guest`, `signin`; `?demo=off` ends
+it): an in-memory album with the sample photos, kept in that browser tab.
+
+End-to-end tests (need Playwright, and the server above running from `site/`):
 
 ```sh
-CHROMIUM_PATH=/path/to/chromium node memories/tools/test-gate-e2e.mjs
+CHROMIUM_PATH=/path/to/chromium node memories/tools/test-access-e2e.mjs
 ```
 
-It creates an ephemeral key for the local browser fixture and mints tokens the same way `access.js` does. It checks the gate (no token, pasted link, raw code, bad and expired codes, admin key, and `?invite=` in the URL) and the admin page (unlock, make a link, list, turn off), then saves screenshots to `memories/tools/shots/`. No production admin key is needed. The settings suite covers device persistence, browser isolation, storage failures, and Drive checks against mocked APIs.
+It drives the demo: sign in, ask for access, the admin approving and declining,
+adding, promoting and removing someone, saving settings, a member's view, and signing
+out, at 390x780 and 1280x800 with zero page errors.
 
 ## Known caveats
 
@@ -186,18 +187,17 @@ in the caption. Names found in the title/caption still work too.
 
 ### Review before saving
 
-Unlock `/memories/admin/` and open **Tag photos**. Edit a photo's labels and
+Sign in to `/memories/admin/` and open **Tag photos**. Edit a photo's labels and
 caption, import AI drafts, or use local face grouping. Suggestions remain drafts
 until approved. Press **Save approved tags** to make approved additions searchable
-on this device and browser. Drafts stay in the review tool. Downloading an approved
-backup is optional. The save checks for changes from another open tab and asks you
-to resolve conflicting edits. Drive descriptions remain the way to share labels
-with all visitors.
+for everyone (Firestore `album/approved`). Drafts stay in the review tool, saved to
+your account (`drafts/<uid>`) so they follow you between devices. Downloading an
+approved backup is optional. The save checks whether another admin saved since you
+opened the page and asks you to resolve conflicting edits.
 
-Saved device labels are separate from draft work and are scoped to the photo
-source and Drive folder. They replace the default sidecar's additions for that
-source. Only approved text is stored in this search layer; no images or face
-vectors are included. The loader can skip it with `localMetadata: false`.
+Saved approvals replace the default sidecar's additions. Only approved text is
+stored; no images or face vectors are included. Tools that need source data only
+pass `approvedMetadata: null`.
 
 The public metadata format is:
 
@@ -257,8 +257,12 @@ node memories/tools/test-faces.mjs
 node memories/tools/test-tagging-state.mjs
 node --test memories/tools/test-ai-tagging.mjs
 node --test memories/tools/test-settings.mjs
-node --test memories/tools/test-local-metadata.mjs
+node --test memories/tools/test-approved-metadata.mjs
+node --test memories/tools/test-access.mjs
 ```
+
+The security rules, and the site's own Firestore writes against them, run in the
+Firestore emulator (see the header of `memories/tools/test-rules.mjs`).
 
 These also run in the scoped Family album tests GitHub Actions workflow. For
 browser checks, start the local server above and use Playwright with Chromium:
@@ -266,17 +270,15 @@ browser checks, start the local server above and use Playwright with Chromium:
 ```sh
 CHROMIUM_PATH=/path/to/chromium node memories/tools/test-tagging-e2e.mjs
 CHROMIUM_PATH=/path/to/chromium node memories/tools/test-faces-e2e.mjs
-CHROMIUM_PATH=/path/to/chromium node memories/tools/test-settings-e2e.mjs
+CHROMIUM_PATH=/path/to/chromium node memories/tools/test-access-e2e.mjs
 ```
 
-The tagging browser suite creates an ephemeral test key and intercepts only the
-local browser's configuration response. It never rotates the deployed invite key.
+The browser suites run on the local demo (`?demo=`), so they never touch a real
+Firebase project.
 The face suite defaults to a sample illustration with no detectable face; set
 `FACE_TEST_IMAGE=/path/to/portrait.jpg` to exercise detection and name approval
 with a real photographic fixture. Neither face test uploads the selected image.
 
-The existing Drive connection is preserved. Family details and future Drive
-changes can now be saved on each device from the admin form. Keep the original
-admin key in a password manager and outside Git. Do not rotate the invite key
-just to run tests. Claude live calls remain optional and unconnected until
-the maintainer supplies a local key.
+The existing Drive connection is preserved as the default. Family details and
+future Drive changes are saved for everyone from the admin form. Claude live calls
+remain optional and unconnected until the maintainer supplies a local key.

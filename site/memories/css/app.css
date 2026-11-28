@@ -407,3 +407,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 1.2rem max(1rem, env(saf
 @media print {
   .topbar, .tabbar, .foot, .viewer, .show, .sheet { display: none !important; }
 }
+
+/* Signed in as … · Sign out (js/app.js showChrome) */
+.foot-who { font-size: .85rem; }
+.foot-who b { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.foot-link { font: inherit; color: var(--accent); background: none; border: 0; padding: .4rem .2rem; min-height: 44px; text-decoration: underline; cursor: pointer; }
+.foot-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }

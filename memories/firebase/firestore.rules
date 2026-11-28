@@ -1,0 +1,98 @@
+rules_version = '2';
+// The family album's Firestore rules (site/memories/js/store.js writes these shapes).
+// Same file for both projects, memories-dev and memories-prod:
+//   firebase deploy --only firestore:rules -P dev     (then -P prod)
+// or paste it into Firestore → Rules in the console and Publish.
+//
+// Who is who:
+//   trusted()  signed in with an email they have proven they own: Google or Microsoft,
+//              an emailed sign-in link, or a password account whose email is confirmed
+//   member()   trusted, and members/<their email> exists
+//   admin()    a member whose role is 'admin'
+// The first admin is added by hand once (memories/FIREBASE.md § First admin).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function email() { return request.auth.token.email.lower(); }
+    function trusted() {
+      return signedIn()
+        && request.auth.token.email is string
+        && (request.auth.token.email_verified == true
+            || request.auth.token.firebase.sign_in_provider in ['google.com', 'microsoft.com']);
+    }
+    function memberDoc() { return /databases/$(database)/documents/members/$(email()); }
+    function member() { return trusted() && exists(memberDoc()); }
+    function admin() { return member() && get(memberDoc()).data.role == 'admin'; }
+    function text(d, f, max) { return d[f] is string && d[f].size() <= max; }
+    function json(max) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['json', 'updatedBy', 'updatedAt'])
+        && text(d, 'json', max) && text(d, 'updatedBy', 254) && d.updatedAt is timestamp;
+    }
+
+    // Who may open the album. An admin adds, changes and removes people; a person may
+    // read only their own entry (that is how the album knows they are in).
+    match /members/{id} {
+      allow get: if trusted() && (id == email() || admin());
+      allow list: if admin();
+      allow delete: if admin();
+      allow create, update: if admin()
+        && id == id.lower()
+        && request.resource.data.keys().hasOnly(['email', 'name', 'role', 'notify', 'addedBy', 'addedAt'])
+        && request.resource.data.email == id
+        && text(request.resource.data, 'name', 120)
+        && request.resource.data.role in ['member', 'admin']
+        && request.resource.data.notify is bool
+        && text(request.resource.data, 'addedBy', 254)
+        && request.resource.data.addedAt is timestamp;
+    }
+
+    // A signed-in person who is not on the list asks to be let in. Only their own
+    // request, under their own uid and their own email; admins read and clear them.
+    match /requests/{uid} {
+      allow get: if trusted() && (uid == request.auth.uid || admin());
+      allow list: if admin();
+      allow delete: if admin() || (trusted() && uid == request.auth.uid);
+      allow create, update: if trusted() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'method', 'note', 'at'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == email()
+        && text(request.resource.data, 'name', 120)
+        && text(request.resource.data, 'method', 20)
+        && text(request.resource.data, 'note', 500)
+        && request.resource.data.at is timestamp;
+    }
+
+    // The album itself: settings and approved tags for members to read, admins to save.
+    match /album/settings {
+      allow read: if member();
+      allow write: if admin() && json(200000);
+    }
+    match /album/approved {
+      allow read: if member();
+      allow write: if admin() && json(900000);
+    }
+    // Which admins want an email about new requests: read by the person asking.
+    match /album/notify {
+      allow read: if trusted();
+      allow write: if admin()
+        && request.resource.data.keys().hasOnly(['emails'])
+        && request.resource.data.emails is list && request.resource.data.emails.size() <= 20;
+    }
+
+    // An admin's own unfinished tagging work.
+    match /drafts/{uid} {
+      allow read, delete: if admin() && uid == request.auth.uid;
+      allow create, update: if admin() && uid == request.auth.uid && json(950000);
+    }
+
+    // A member's loved photos, theirs alone, on every device.
+    match /loved/{uid} {
+      allow read, delete: if member() && uid == request.auth.uid;
+      allow create, update: if member() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ids', 'updatedAt'])
+        && request.resource.data.ids is list && request.resource.data.ids.size() <= 2000
+        && request.resource.data.updatedAt is timestamp;
+    }
+  }
+}

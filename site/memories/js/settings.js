@@ -1,9 +1,8 @@
-// Device settings override the published album defaults only in this browser.
-// Invite verification and other bootstrap boundaries are never editable here.
+// The album settings an admin can change, and their validation. Saved settings
+// live in Firestore (album/settings, js/store.js); this module is the only schema
+// for them, so nothing unknown is ever stored or read back.
 import { SKINS } from './skins.js';
 
-export const SETTINGS_URL = new URL('../data/settings.json', import.meta.url).href;
-export const LOCAL_SETTINGS_KEY = `memories.settings.local.v1:${SETTINGS_URL}`;
 export const EDITABLE_FIELDS = Object.freeze(['title', 'honorees', 'dedication', 'keeper', 'helper', 'people', 'sample', 'source', 'drive', 'defaultSkin']);
 const skinIds = new Set(SKINS.map(skin => skin.id));
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -80,96 +79,13 @@ export function validateSettingsDocument(value) {
   return { version: 1, revision, settings: validateSettings(value.settings) };
 }
 
-function browserStorage() {
-  try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
+let revisionCounter = 0;
+function newRevision() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return `${Date.now()}-${++revisionCounter}`;
 }
 
-function localStorageOptions(options) {
-  const url = options.url || SETTINGS_URL;
-  return {
-    storage: Object.hasOwn(options, 'storage') ? options.storage : browserStorage(),
-    key: options.localKey || `memories.settings.local.v1:${url}`,
-  };
-}
-
-/** A corrupt device override never blocks the album. Its status lets the admin
- * offer an explicit reset; merely visiting the album does not delete anything. */
-export function readLocalSettings(options = {}) {
-  const { storage, key } = localStorageOptions(options);
-  if (!storage) return { document: null, status: 'unavailable' };
-  let saved;
-  try { saved = storage.getItem(key); }
-  catch { return { document: null, status: 'unavailable' }; }
-  if (saved === null || saved === undefined) return { document: null, status: 'none' };
-  try { return { document: validateSettingsDocument(JSON.parse(saved)), status: 'saved' }; }
-  catch { return { document: null, status: 'invalid' }; }
-}
-
-let localRevisionCounter = 0;
-function localRevision() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return `local-${crypto.randomUUID()}`;
-  return `local-${Date.now()}-${++localRevisionCounter}`;
-}
-
-/** Save only this browser's editable settings; never claim a successful save
- * when storage is blocked, full, or silently drops a write. */
-export function saveLocalSettings(value, options = {}) {
-  const document = { version: 1, revision: localRevision(), settings: validateSettings(value) };
-  const { storage, key } = localStorageOptions(options);
-  try {
-    if (!storage) throw new Error('Storage unavailable');
-    const serialized = JSON.stringify(document);
-    storage.setItem(key, serialized);
-    if (storage.getItem(key) !== serialized) throw new Error('Save was not retained');
-  } catch {
-    throw new Error('This browser could not save your settings. Allow website storage and try again.');
-  }
-  return document;
-}
-
-export function clearLocalSettings(options = {}) {
-  const { storage, key } = localStorageOptions(options);
-  try {
-    if (!storage) throw new Error('Storage unavailable');
-    storage.removeItem(key);
-    const remaining = storage.getItem(key);
-    if (remaining !== null && remaining !== undefined) throw new Error('Reset was not retained');
-  } catch {
-    throw new Error('This browser could not reset your settings. Allow website storage and try again.');
-  }
-}
-
-/** Explicit device choices win even offline. Without a device override, load
- * the shared defaults, then use their validated cache if the network fails. */
-export async function loadSettings(defaultSettings, options = {}) {
-  const defaults = validateSettings(defaultSettings);
-  const url = options.url || SETTINGS_URL;
-  const cacheKey = options.cacheKey || `memories.settings.v1:${url}`;
-  const storage = Object.hasOwn(options, 'storage') ? options.storage : browserStorage();
-  const local = readLocalSettings({ ...options, storage, url });
-  if (local.document) return { document: local.document, source: 'local', localStatus: local.status };
-  const fetchImpl = options.fetchImpl || fetch;
-  const controller = new AbortController();
-  let timer;
-  try {
-    const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => { controller.abort(); reject(new Error('Settings request timed out.')); }, options.timeoutMs ?? 6000);
-    });
-    const request = (async () => {
-      const response = await fetchImpl(url, { cache: 'no-cache', signal: controller.signal });
-      if (!response.ok) throw new Error('Published settings are unavailable.');
-      return validateSettingsDocument(await response.json());
-    })();
-    const document = await Promise.race([request, timeout]);
-    try { storage?.setItem(cacheKey, JSON.stringify(document)); } catch {}
-    return { document, source: 'published', localStatus: local.status };
-  } catch {
-    try {
-      const cached = storage?.getItem(cacheKey);
-      if (cached) return { document: validateSettingsDocument(JSON.parse(cached)), source: 'cached', localStatus: local.status };
-    } catch {}
-    return { document: { version: 1, revision: 'bootstrap', settings: defaults }, source: 'defaults', localStatus: local.status };
-  } finally {
-    clearTimeout(timer);
-  }
+/** A fresh, validated settings document ready to save. */
+export function settingsDocument(value) {
+  return { version: 1, revision: newRevision(), settings: validateSettings(value) };
 }
