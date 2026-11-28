@@ -1,17 +1,16 @@
 // shoot.mjs — screenshot + smoke the album. Usage:
-//   node memories/tools/shoot.mjs [outDir] [skins=heirloom] [adminKeyFile]
-// Serves site/ itself, mints an invite with the admin key (kept OUTSIDE the
-// repo), and visits every view at 390×780 and 1280×800, failing on pageerrors.
-import { chromium } from 'playwright';
+//   node memories/tools/shoot.mjs [outDir] [skins=heirloom]
+// Serves site/ itself, opens the local demo (?demo=, no Firebase) as a member,
+// and visits every view at 390×780 and 1280×800, failing on pageerrors.
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { webcrypto as crypto } from 'node:crypto';
 
 const ROOT = path.resolve(process.env.SITE_ROOT || new URL('../../site', import.meta.url).pathname);
 const out = path.resolve(process.argv[2] || '/tmp/shots');
 const skins = (process.argv[3] || 'heirloom').split(',');
-const keyFile = process.argv[4] || '/home/claude/secrets/memories-ADMIN-KEY.txt';
 fs.mkdirSync(out, { recursive: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript' };
@@ -26,18 +25,8 @@ const server = http.createServer((req, res) => {
 const port = server.address().port;
 const base = `http://localhost:${port}/memories/`;
 
-const b64url = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-async function mint(label) {
-  const priv = await crypto.subtle.importKey('pkcs8', Buffer.from(fs.readFileSync(keyFile, 'utf8').trim(), 'base64'), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-  const body = { v: 1, label, iat: Date.now(), exp: 0, jti: 'shoot' + Math.random().toString(36).slice(2, 5) };
-  const p = b64url(Buffer.from(JSON.stringify(body)));
-  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, priv, new TextEncoder().encode(p));
-  return `${p}.${b64url(sig)}`;
-}
-
 const errors = [];
 const browser = await chromium.launch();
-const code = await mint('Amber');
 for (const [vw, vh, tag] of [[390, 780, 'm'], [1280, 800, 'd']]) {
   for (const scheme of ['light', 'dark']) {
     for (const skin of skins) {
@@ -47,8 +36,8 @@ for (const [vw, vh, tag] of [[390, 780, 'm'], [1280, 800, 'd']]) {
       page.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_NAME|Failed to load resource/.test(m.text())) errors.push(`${tag}/${scheme}/${skin} console: ${m.text()}`); });
       await page.addInitScript((s) => { localStorage.setItem('memories.prefs', JSON.stringify({ skin: s, mode: 'auto', text: 'regular' })); }, skin);
       const snap = async (name, full = true) => { await page.waitForTimeout(700); await page.screenshot({ path: `${out}/${tag}-${scheme}-${skin}-${name}.png`, fullPage: full }); };
-      if (skin === skins[0] && scheme === 'light') { await page.goto(base); await page.waitForTimeout(600); await snap('gate', false); }
-      await page.goto(`${base}?invite=${code}`);
+      if (skin === skins[0] && scheme === 'light') { await page.goto(`${base}?demo=signin`); await page.waitForTimeout(600); await snap('gate', false); }
+      await page.goto(`${base}?demo=member`);
       await page.waitForSelector('.hero', { timeout: 10000 });
       await snap('home');
       await page.goto(`${base}#/chapter/growing`); await page.waitForSelector('.tile'); await snap('chapter');

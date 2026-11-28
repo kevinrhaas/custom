@@ -76,10 +76,9 @@ permissions where the operating system supports them.
 1. In the admin photo review tool, import the draft JSON file.
 2. Check the photo, edit its tags/caption and approve only what you want the album to
    see. A faint scan may produce no useful tags; omission is safer than a guess.
-3. Choose **Save approved tags**. The album can now search those additions on
-   this device and browser. No publishing token or file editing is needed.
-   Download a backup if you want to keep another copy. To share labels with
-   everyone, add them to the photos' Drive descriptions.
+3. Choose **Save approved tags**. Everyone can now search those additions in the
+   album (they are saved to Firebase). No publishing token or file editing is
+   needed. Download a backup if you want to keep another copy.
 
 The draft format is:
 

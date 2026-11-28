@@ -1,7 +1,8 @@
-// Bootstrap paths, invite verification, and recovery defaults for the album.
-// Family settings entered in the admin page are saved on this device.
-// This browser uses its saved settings before the published album defaults.
-import { loadSettings, settingsFromConfig } from './settings.js';
+// The album's defaults, and the signed-in session that the album and the
+// admin page wait for before drawing anything (js/session.js). Settings an
+// admin saves live in Firestore (album/settings) and override these defaults;
+// these are what the sign-in page shows and what a brand-new album starts from.
+import { settingsFromConfig } from './settings.js';
 
 const BOOTSTRAP_CONFIG = {
   // Shown on the welcome page and the browser tab.
@@ -44,26 +45,25 @@ const BOOTSTRAP_CONFIG = {
     folderId: '16sNwmbN-tsJHJ6jCAamgFCG3MKpdZ06E',
   },
 
-  // ---- invite links -------------------------------------------------------
-  // Invite-only: visitors need a personal link (…/memories/?invite=…) once per
-  // device. The admin key that MAKES links is never stored in this repo.
-  // NOTE: this is a polite front door, not a vault — the files are public.
-  access: {
-    enabled: true,
-    prefix: 'memories', // localStorage namespace
-    publicKey:
-      'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+y0OpgS9uUWUZ6EMC0jj5/2hcLpgEcZpf15SAfYekWXQYzOuemt7B9XvSFUs0p/UVmMc9H7JDiUp92OoQvbbSQ==',
-    revoked: [], // invite IDs (jti) to turn off, e.g. ['a1B2c3D4']
-  },
-
   // Skin shown on first visit. Visitors can change it; their choice is kept.
   defaultSkin: 'heirloom',
 };
 
 
 export const DEFAULT_SETTINGS = settingsFromConfig(BOOTSTRAP_CONFIG);
-// Node-based tools use the bootstrap without trying to fetch a file:// URL.
-export const SETTINGS_STATE = typeof window !== 'undefined'
-  ? await loadSettings(DEFAULT_SETTINGS)
-  : { document: { version: 1, revision: 'bootstrap', settings: DEFAULT_SETTINGS }, source: 'defaults', localStatus: 'none' };
-export const CONFIG = { ...BOOTSTRAP_CONFIG, ...SETTINGS_STATE.document.settings };
+
+const page = typeof location !== 'undefined' && /\/admin\/?/.test(location.pathname) ? 'admin' : 'album';
+// Node-based tools use the bootstrap without signing in.
+export const SESSION = typeof window !== 'undefined'
+  ? await (await import('./session.js')).startSession({ page, defaults: { ...BOOTSTRAP_CONFIG } })
+  : { person: null, member: null, isAdmin: false, store: null, settings: null, approved: null, demo: false };
+
+export const SETTINGS_STATE = SESSION.settings
+  ? { document: SESSION.settings.document, source: 'firebase', updateTime: SESSION.settings.updateTime }
+  : { document: { version: 1, revision: 'bootstrap', settings: DEFAULT_SETTINGS }, source: 'defaults' };
+export const CONFIG = {
+  ...BOOTSTRAP_CONFIG,
+  ...(SESSION.demo ? { source: 'manifest', sample: true, drive: { apiKey: '', folderId: '' } } : {}),
+  ...SETTINGS_STATE.document.settings,
+  approvedMetadata: SESSION.approved?.document || null,
+};

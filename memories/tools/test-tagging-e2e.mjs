@@ -1,20 +1,15 @@
-// Local regression tests. Generates an ephemeral key and replaces only the
-// browser's config response; the repository's production invite key is untouched.
+// Local regression tests on the local demo (?demo=, localhost only): an in-memory
+// album with the sample photos and no Firebase, so nothing reaches a real project.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { webcrypto } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { sampleSettingsDocument, installConfigFixture } from './settings-test-fixture.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const base = (process.env.ALBUM_TEST_URL || 'http://127.0.0.1:8765/memories/').replace(/\/?$/, '/');
-if (!['localhost', '127.0.0.1'].includes(new URL(base).hostname)) throw new Error('Run fixture-key tests against a local preview only.');
+if (!['localhost', '127.0.0.1'].includes(new URL(base).hostname)) throw new Error('The demo runs on a local preview only.');
 const shots = process.env.QA_SHOTS || '/tmp/memories-tagging-qa';
 await mkdir(shots, { recursive: true });
-const pair = await webcrypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, true, ['sign','verify']);
-const publicKey = Buffer.from(await webcrypto.subtle.exportKey('spki', pair.publicKey)).toString('base64');
-const privateKey = Buffer.from(await webcrypto.subtle.exportKey('pkcs8', pair.privateKey)).toString('base64');
 const browser = await chromium.launch({ headless:true, executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium', args:['--no-sandbox'] });
 const failures = [];
 const reports = [];
@@ -44,30 +39,17 @@ try {
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await installConfigFixture(context, publicKey, () => sampleSettingsDocument());
     const published={version:1,photos:{'june-baby-1925':{tags:['QA-only-object'],people:['QA Person']}}};
     await context.route('**/memories/data/tags.json',route=>route.fulfill({json:published}));
     try {
       console.log('Testing viewport',viewport.width);
-      await page.goto(base,{waitUntil:'networkidle'});
-      await visible(page,'.gate');
-      await noOverflow(page,'Invite gate');
-      await page.goto(new URL('admin/',base).href,{waitUntil:'networkidle'});
-      await page.locator('#adminKey').fill(privateKey);
-      await page.locator('#unlockBtn').click();
-      await visible(page,'#makeCard');
-      await page.locator('#who').fill('Local QA fixture');
-      await page.locator('#makeForm button[type="submit"]').click();
-      await visible(page,'#result');
-      const invite=await page.locator('#resultLink').inputValue();
-      assert.ok(new URL(invite).searchParams.get('invite'));
-      // Clear the earlier grant so this visit consumes a signed test invite.
-      await page.evaluate(()=>localStorage.removeItem('memories.access'));
-      await page.goto(invite,{waitUntil:'networkidle'});
+      await page.goto(base+'?demo=signin',{waitUntil:'networkidle'});
+      await visible(page,'.gate[data-screen="signin"]');
+      await noOverflow(page,'Sign-in');
+      await page.goto(base+'?demo=admin',{waitUntil:'networkidle'});
       await hidden(page,'.gate');
       await visible(page,'[data-play="all"]');
       await noOverflow(page,'Home');
-      assert.ok(!new URL(page.url()).searchParams.has('invite'));
       await page.screenshot({path:resolve(shots,`home-${viewport.width}.png`),fullPage:false,timeout:30000});
 
       console.log('Testing viewer');
@@ -187,7 +169,7 @@ try {
       await page.waitForFunction(()=>document.querySelector('[data-tag-status]').textContent.includes('approved additions restored'));
       assert.deepEqual(await exportJSON(),approved);
       assert.deepEqual(errors,[]);
-      reports.push({viewport,passed:['gate','admin unlock and signed invite','home','viewer keys, love, zoom, back','slideshow','text sizes and color modes','search incl. published tags, people and chapter','years','chapter ZIP','AI draft import remains unapproved','draft reload persistence','individual approval and exact export','clear and restore approved metadata'],pageErrors:errors});
+      reports.push({viewport,passed:['sign-in gate','demo admin session','home','viewer keys, love, zoom, back','slideshow','text sizes and color modes','search incl. published tags, people and chapter','years','chapter ZIP','AI draft import remains unapproved','draft reload persistence','individual approval and exact export','clear and restore approved metadata'],pageErrors:errors});
     } catch(error) {
       console.error('Failed viewport', viewport.width, error.message);
       failures.push({viewport,error:error.stack,pageErrors:errors});

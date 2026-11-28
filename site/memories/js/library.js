@@ -30,16 +30,17 @@
 // -----------------------------------------------------------------------
 
 import { applyMetadata, loadMetadata, uniqueLabels } from './metadata.js';
-import { readLocalMetadata } from './local-metadata.js';
 
-const CACHE_KEY = (config) => `${config.access?.prefix || 'memories'}.library.v2.drive.${config.drive?.folderId || ''}`;
+const CACHE_KEY = (config) => `memories.library.v2.drive.${config.drive?.folderId || ''}`;
 const ALBUM_BASE = new URL('../', import.meta.url);
 
 export async function loadLibrary(config) {
   const metadataUrl = config.metadataUrl === undefined ? 'data/tags.json' : config.metadataUrl;
   // Paths are album-relative even when Lauren opens these tools under /admin/.
-  const localMetadata = config.localMetadata === false ? null : readLocalMetadata(config).document;
-  const metadataPromise = localMetadata ? Promise.resolve(localMetadata) : loadMetadata(metadataUrl ? new URL(metadataUrl, ALBUM_BASE).href : null);
+  // Approved tags saved by an admin (Firestore album/approved, read by session.js)
+  // replace the published sidecar; tools pass approvedMetadata: null for source data.
+  const approved = config.approvedMetadata || null;
+  const metadataPromise = approved ? Promise.resolve(approved) : loadMetadata(metadataUrl ? new URL(metadataUrl, ALBUM_BASE).href : null);
   let raw;
   if (config.source === 'drive' && config.drive?.apiKey && config.drive?.folderId) {
     const { loadDrive } = await import('./sources/drive.js');

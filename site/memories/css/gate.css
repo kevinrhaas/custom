@@ -1,5 +1,6 @@
 /* -----------------------------------------------------------------------
-   gate.css — the private-album front door (js/gate.js).
+   gate.css — the private-album front door (js/gate.js): sign in, confirm
+   an email, ask for access.
 
    Themed only through the skin's custom properties:
      --bg --bg-2 --surface --surface-2 --text --muted --line --accent
@@ -255,6 +256,58 @@
 
 .gate-leaving { animation: gate-out .42s ease-in forwards; }
 
+/* ---- sign-in ways, links, status (sign-in and request screens) ---------- */
+.gate-ways { display: grid; gap: 12px; }
+.gate-ways .gate-btn { margin-top: 0; }
+.gate-way {
+  color: var(--g-text);
+  background: var(--g-surface-2);
+  border: 2px solid var(--g-line);
+}
+.gate-way:hover { filter: none; border-color: var(--g-accent); }
+.gate-way svg { flex: none; color: var(--g-accent); }
+.gate-field { min-height: 56px; word-break: normal; }
+.gate-form .gate-label:not(:first-child), .gate-pw { margin-top: 14px; }
+.gate-pw .gate-label { margin-top: 0; }
+.gate-note { min-height: 72px; word-break: normal; }
+.gate-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 14px 0 0;
+}
+.gate-link {
+  min-height: 44px;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--g-muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gate-link:hover { color: var(--g-text); }
+.gate-link:focus-visible { outline: 3px solid var(--g-focus); outline-offset: 2px; border-radius: 6px; }
+.gate-link[hidden] { display: none; }
+.gate-ways > .gate-link { justify-self: center; }
+.gate-actions { display: grid; gap: 8px; justify-items: stretch; }
+.gate-actions .gate-link { justify-self: center; }
+.gate-msg {
+  margin: 14px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--g-error);
+  text-wrap: pretty;
+}
+.gate-msg:empty { display: none; }
+.gate-msg-ok { color: var(--g-text); font-weight: 500; }
+.gate-mark-sm { width: 52px; height: 52px; margin-bottom: 12px; }
+.gate-sub b { color: var(--g-text); font-weight: 600; overflow-wrap: anywhere; }
+[aria-busy="true"] .gate-btn { cursor: progress; }
+
 @keyframes gate-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes gate-out { to { opacity: 0; } }
 
@@ -262,3 +315,4 @@
   .gate, .gate-leaving { animation: none; }
   .gate-input, .gate-btn { transition: none; }
 }
+#gate-email { margin-top: 18px; }

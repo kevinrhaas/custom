@@ -8,7 +8,7 @@
 //   #/loved                 photos this visitor loved
 //   …/p/<photoId>           the viewer, open on top of any of the above
 // -----------------------------------------------------------------------
-import { CONFIG, SETTINGS_STATE } from './config.js';
+import { CONFIG, SETTINGS_STATE, SESSION } from './config.js';
 import { loadLibrary, yearLabel } from './library.js';
 import { SKINS, THEME_COLOR } from './skins.js';
 import { makeZip } from './zip.js';
@@ -28,21 +28,47 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P = CONFIG.access?.prefix || 'memories';
+const P = 'memories';
 
-// ---- prefs (look & feel) + loved photos, per device ---------------------
+// ---- prefs (look & feel) per device; loved photos follow the person ------
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(`${P}.${k}`)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`${P}.${k}`, JSON.stringify(v)); } catch {} },
 };
 const prefs = Object.assign({ skin: CONFIG.defaultSkin || 'heirloom', mode: 'auto', text: 'regular' }, store.get('prefs', {}));
-// A newly saved personal look applies once; later Text & look choices remain
+// A newly saved album look applies once; later Text & look choices remain
 // the visitor's choice. Keep their existing light/dark mode and text size.
-if (SETTINGS_STATE.source === 'local' && prefs.settingsRevision !== SETTINGS_STATE.document.revision) {
+if (SETTINGS_STATE.source === 'firebase' && prefs.settingsRevision !== SETTINGS_STATE.document.revision) {
   prefs.skin = CONFIG.defaultSkin;
   prefs.settingsRevision = SETTINGS_STATE.document.revision;
 }
 let loved = new Set(store.get('loved', []));
+// Loved photos are kept in Firestore (loved/<uid>) so they follow the person to
+// every device; the copy on this device makes the home page instant and offline-safe.
+let lovedTimer = 0;
+function saveLoved() {
+  store.set('loved', [...loved]);
+  if (!SESSION.store || !SESSION.person) return;
+  clearTimeout(lovedTimer);
+  lovedTimer = setTimeout(() => {
+    SESSION.store.saveLoved(SESSION.person.uid, loved).catch((err) => console.warn('[memories] loved photos not saved', err));
+  }, 800);
+}
+async function syncLoved() {
+  if (!SESSION.store || !SESSION.person) return false;
+  try {
+    const remote = await SESSION.store.readLoved(SESSION.person.uid);
+    const merged = new Set([...remote, ...loved]);
+    const changed = merged.size !== loved.size;
+    loved = merged;
+    store.set('loved', [...loved]);
+    if (merged.size !== remote.length) saveLoved();
+    return changed;
+  } catch (err) {
+    console.warn('[memories] loved photos not read', err);
+    return false;
+  }
+}
 
 function applyPrefs() {
   const d = document.documentElement;
@@ -82,19 +108,10 @@ boot();
 async function boot() {
   const main = $('#main');
   document.title = CONFIG.title;
-  let gate = { granted: true, label: '' };
-  if (CONFIG.access?.enabled) {
-    try {
-      const { runGate } = await import('./gate.js');
-      gate = await runGate(CONFIG, main);
-    } catch (err) {
-      console.warn('Gate unavailable', err);
-    }
-  }
-  if (!gate.granted) return;
-  guestLabel = gate.label || '';
-  isKeeper = !!gate.isAdmin;
-  if (gate.keeperUnlocked) setTimeout(() => toast(`That was the keeper's key — you're in, and you can make invite links on the Keeper's page.`, 6500), 600);
+  // config.js has already waited for sign-in (js/session.js): only members get here.
+  guestLabel = String(SESSION.member?.name || SESSION.person?.name || '').split(' ')[0];
+  isKeeper = !!SESSION.isAdmin;
+  const lovedSync = syncLoved();
   showChrome();
   main.innerHTML = `<div class="loading"><div><div class="ring"></div><p>Opening the album…</p></div></div>`;
   try {
@@ -111,13 +128,24 @@ async function boot() {
   window.addEventListener('hashchange', route);
   route();
   registerSW();
+  if (await lovedSync) route();
 }
 
 function showChrome() {
   $('#brandTitle').textContent = CONFIG.title;
   $('#brandSub').textContent = CONFIG.honorees.map((h) => h.name.split(' ')[0]).join(' & ');
   $('.brand-mark').innerHTML = icon('heart', 20);
-  $('#footKeeper').innerHTML = `This album is kept by ${esc(CONFIG.keeper)}. <a href="admin/">Keeper's page</a>`;
+  $('#footKeeper').innerHTML = `This album is kept by ${esc(CONFIG.keeper)}.${isKeeper ? ' <a href="admin/">Admin page</a>' : ''}`;
+  if (SESSION.person) {
+    const who = $('#footWho');
+    who.hidden = false;
+    $('#footEmail').textContent = SESSION.person.email;
+    $('#signOut').addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      await SESSION.signOut();
+    });
+    if (SESSION.env && SESSION.env.name !== 'prod') $('#footEnv').textContent = ` · ${SESSION.env.label} album`;
+  }
   ['#topbar', '#tabbar', '#foot'].forEach((s) => { $(s).hidden = false; });
   document.body.classList.add('has-tabbar');
   // The top bar grows with the text size; sticky things sit just under it.
@@ -193,7 +221,7 @@ function viewHome() {
   const html = `
     <div class="note-row">
       ${CONFIG.sample ? `<p class="sample-note">${icon('boxes', 18)} Sample photos — the real album is on its way</p>` : ''}
-      ${isKeeper ? `<a class="sample-note keeper-note" href="admin/">${icon('link', 18)} Make an invite link</a>` : ''}
+      ${isKeeper ? `<a class="sample-note keeper-note" href="admin/">${icon('link', 18)} Add family and approve requests</a>` : ''}
     </div>
     <section class="hero">
       <div>
@@ -641,7 +669,7 @@ V.el.addEventListener('click', async (e) => {
     case 'fav': {
       if (loved.has(p.id)) { loved.delete(p.id); toast('Removed from your loved photos'); }
       else { loved.add(p.id); toast('Saved to “Photos you loved” on the home page'); }
-      store.set('loved', [...loved]); showPhoto(); break;
+      saveLoved(); showPhoto(); break;
     }
     case 'share': {
       const url = new URL(photoHref(p.id), location.href).href;

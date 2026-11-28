@@ -25,3 +25,6 @@ memories/tools/shots/
 *ADMIN-KEY*.txt
 memories/private/
 *.drafts.json
+
+# Firestore emulator logs (memories/tools/test-rules.mjs)
+firestore-debug.log

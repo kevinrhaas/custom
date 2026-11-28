@@ -29,6 +29,9 @@
   <link rel="stylesheet" href="css/skins.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/gate.css">
+  <script type="importmap">
+    { "imports": { "https://www.gstatic.com/firebasejs/13.3.0/": "./vendor/firebase-13.3.0/" } }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the photos</a>
@@ -57,6 +60,7 @@
 
   <footer class="foot" id="foot" hidden>
     <p id="footKeeper"></p>
+    <p class="foot-who" id="footWho" hidden>Signed in as <b id="footEmail"></b><span id="footEnv"></span> · <button class="foot-link" type="button" id="signOut">Sign out</button></p>
     <p class="foot-meta">Made with care · <a href="https://polecat.live" target="_blank" rel="noopener">polecat.live</a></p>
   </footer>
 
