@@ -19,10 +19,10 @@
 // -----------------------------------------------------------------------
 
 export const FIREBASE = Object.freeze({
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
+  apiKey: 'AIzaSyBB4E3LhalKpGFRyt0sfbOtYGGNPrV1PZE',
+  authDomain: 'favorable-beach-192305.firebaseapp.com',
+  projectId: 'favorable-beach-192305',
+  appId: '1:118884815809:web:3ceaf6ffc90d07d7fd1540',
 });
 
 export const ENVIRONMENTS = Object.freeze({
