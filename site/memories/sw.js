@@ -2,9 +2,9 @@
 // App files: network first, cached copy if offline. Photos: cache first
 // (they never change once scanned), including Google Drive images.
 // Sign-in and Firestore (other origins) always go to the network, never the cache.
-const VERSION = 'memories-v9-album-photos';
+const VERSION = 'memories-v10-mail-hint';
 const CORE = ['./', './index.html', './css/skins.css', './css/app.css', './css/gate.css', './js/app.js', './js/config.js',
-  './js/library.js', './js/metadata.js', './js/settings.js', './data/tags.json', './js/skins.js', './js/zip.js', './js/gate.js', './js/sources/manifest.js', './js/sources/drive.js',
+  './js/library.js', './js/metadata.js', './js/settings.js', './data/tags.json', './js/skins.js', './js/zip.js', './js/gate.js', './js/mail-hint.js', './js/sources/manifest.js', './js/sources/drive.js',
   './js/session.js', './js/auth.js', './js/store.js', './js/firestore.js', './js/firebase-config.js',
   './vendor/firebase-13.3.0/firebase-app.js', './vendor/firebase-13.3.0/firebase-auth.js',
   './vendor/polecat-shell/icons.js', './vendor/polecat-shell/fonts.css', './icon.svg'];
