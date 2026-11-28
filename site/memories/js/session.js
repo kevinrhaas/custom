@@ -18,7 +18,8 @@
 
 import { pickEnvironment } from './firebase-config.js';
 import { createFirestore } from './firestore.js';
-import { createStore, notifyAdmins, requestEmail } from './store.js';
+import { createStore } from './store.js';
+import { MAIL_FUNCTION } from './firebase-config.js';
 import { openGate } from './gate.js';
 
 const never = () => new Promise(() => {});
@@ -56,8 +57,13 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
   }
 
   const signOut = async () => { await auth.signOut(); loc.reload(); return true; };
-  // A keeper emails someone a sign-in link to an album or the Keeper's page.
-  const invite = (email, url) => auth.invite(email, url);
+  // A keeper emails someone a sign-in link to an album ({ albumId }) or the Keeper's
+  // page (albumId ''): through the album's mail function, worded as an invitation,
+  // or (before that is deployed) Firebase's own sign-in email to url.
+  let store;
+  const invite = ({ email, albumId = '', url }) => (MAIL_FUNCTION && !env.demo
+    ? store.sendInvite({ email, albumId, by: person.email })
+    : auth.invite(email, url));
 
   // ---- 2. sign in -------------------------------------------------------------
   let person = auth.person();
@@ -76,7 +82,7 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
     return never();
   }
 
-  const store = createStore(db || createFirestore({ projectId: env.firebase.projectId, prefix: env.root, getToken: () => person.getToken(), ...(env.emulator ? { origin: env.emulator.firestore } : {}) }));
+  store = createStore(db || createFirestore({ projectId: env.firebase.projectId, prefix: env.root, getToken: () => person.getToken(), ...(env.emulator ? { origin: env.emulator.firestore } : {}) }));
 
   // ---- 3. the owner, an admin, or neither ----------------------------------------
   let me;
@@ -161,14 +167,8 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
         albumName: link.name,
         recheck: () => { loc.reload(); return 'Checking…'; },
         send: async (note) => {
-          const request = await albumStore.sendRequest({ uid: person.uid, email: person.email, name: person.name, method: person.method, note });
-          if (!env.demo) {
-            // Best effort: the request is saved whether or not the email goes.
-            void store.readNotify().catch(() => [])
-              .then((owners) => notifyAdmins([...link.notify, ...owners],
-                requestEmail({ request, albumTitle: link.name, adminUrl: `${adminUrl}#album=${link.albumId}&tab=people` })))
-              .catch((err) => console.warn('[memories] keepers not emailed', err));
-          }
+          // The album's mail function emails its keepers (memories/firebase/functions).
+          await albumStore.sendRequest({ uid: person.uid, email: person.email, name: person.name, method: person.method, note });
         },
       });
       return never();

@@ -53,12 +53,8 @@ How someone gets in:
 1. A keeper shares an album's link, `…/memories/?a=<link name>`, or adds the person's
    email on the Keeper's page (**People** tab). Adding them is enough: they sign in
    with that email and the album opens. With "Email them a sign-in link" ticked (the
-   default), the page also asks Firebase Auth to email them a sign-in link
-   (`sendSignInLinkToEmail`, from the address under **Sign-in emails**) whose page
-   address carries `?invited=<their email>`, so the link completes on any device. An
-   expired link still opens the album, and they sign in the usual way. Adding an admin
-   does the same with a link to the Keeper's page. The email's words are Firebase's
-   fixed sign-in template; custom wording would need a Cloud Function and a mail service.
+   default), the album's mail function emails them an invitation (see **Album mail**).
+   Adding an admin does the same with a link to the Keeper's page.
 2. Someone who signs in with the link but is not on its list sees "Ask to see <album>"
    and can send a note. That writes `albums/<id>/requests/<uid>` and emails the album's
    creator, plus any owner who ticked "Email me about every request" (through
@@ -92,6 +88,38 @@ TXT `albums` (`firebase=favorable-beach-192305`), and CNAMEs
 `mail-albums-polecat-live.dkim1|dkim2._domainkey.firebasemail.com`. The default
 firebaseapp.com sender was being held or dropped by Yahoo.
 
+## Album mail
+
+Invitations and request emails come from **Family Albums
+<noreply@albums.polecat.live>** through [Resend](https://resend.com) (free tier:
+3,000 a month, 100 a day; account set up 2026-11-28, signed in with Google). Two
+Cloud Functions (2nd gen, `us-central1`, codebase `memories`) in
+`memories/firebase/functions/` send them; the page only says what happened, never
+who gets mail:
+
+- `albumInvite`, on a new `invites/<id>` (`email, albumId, by, at`; `albumId` empty
+  for an admin): checks again that `by` may invite them, makes a sign-in link with the
+  Admin SDK (`?invited=<email>`, so it works on any device), sends "<keeper> added you
+  to <album>", and marks the entry `status: sent|failed`.
+- `albumRequest`, on a new `albums/<id>/requests/<uid>`: emails the album's creator
+  and owners with `notify` on.
+
+Resend's DNS records for albums.polecat.live at GoDaddy (next to the Firebase ones):
+TXT `resend._domainkey.albums` (DKIM), CNAME `send.albums` → `send.forge.rmta.net`,
+CNAME `rsend.albums` → `rsend.forge.rmta.net`. The API key (sending only, this
+domain) is the secret `RESEND_API_KEY`.
+
+Deploy, from `memories/firebase/` with the Firebase CLI signed in:
+
+    firebase functions:secrets:set RESEND_API_KEY     # paste the key; once
+    firebase deploy --only functions:memories,firestore:rules
+
+`MAIL_FUNCTION` in `site/memories/js/firebase-config.js` says the function is live;
+with it `false`, "Email them a sign-in link" falls back to Firebase Auth's own
+sign-in email (`sendSignInLinkToEmail`, plain wording) and requests send no email.
+Tests: `node --test memories/tools/test-mail.mjs` (the words and links) and the
+invites rules in `test-store-rules.mjs`.
+
 ## Data layout (under `envs/prod/` and `envs/dev/`)
 
 | Document | What | Who |
@@ -102,6 +130,7 @@ firebaseapp.com sender was being held or dropped by Yahoo.
 | `albums/<id>` | `name, slug, status (active/archived), createdBy, createdAt, updatedAt, viewers, names`, and `sample` (in the sample library) | the owner, its creator, and its viewers read (every admin too, while it is an active sample); the owner and its creator write; only the owner sets `sample` |
 | `albums/<id>/data/settings` | the album's settings document, as JSON (`json, updatedBy, updatedAt`) | its viewers read while active; its managers write |
 | `albums/<id>/data/approved` | approved tags, names and captions, as JSON | the same (conflict-checked) |
+| `invites/<id>` | `email, albumId, by, at`, then `status, error, doneAt` from the mail function | a keeper creates one for a person on their album (the owner: an admin); nobody reads them from the page |
 | `albums/<id>/requests/<uid>` | `uid, email, name, method, note, at` | the person writes their own; its managers read and delete |
 | `albums/<id>/drafts/<uid>` | a keeper's unfinished tagging work, as JSON | that keeper only |
 | `albums/<id>/loved/<uid>` | `ids`: photos that person loved in that album | that person only |

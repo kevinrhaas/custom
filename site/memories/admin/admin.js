@@ -47,8 +47,8 @@ function inviteTarget(url) {
   if (env && env !== 'prod' && env !== 'emulator') u.searchParams.set('env', env);
   return u.href;
 }
-async function sendInvite(email, url) {
-  await SESSION.invite(email, inviteTarget(url));
+async function sendInvite(email, url, albumId = '') {
+  await SESSION.invite({ email, albumId, url: inviteTarget(url) });
 }
 // Each box remembers on this device whether it was last ticked.
 function rememberInvite(box) {
@@ -474,7 +474,7 @@ async function renderPeople() {
     $('.adm-item-name', li).textContent = names[email] || email;
     $('.adm-item-email', li).textContent = names[email] ? email : '';
     $('[data-do="invite"]', li).addEventListener('click', (e) => busy(e.currentTarget, async () => {
-      await sendInvite(email, albumLink(album));
+      await sendInvite(email, albumLink(album), album.id);
       toast(`We emailed ${names[email] || email} a sign-in link to ${album.name}.`, 4000);
     }));
     $('[data-do="remove"]', li).addEventListener('click', (e) => busy(e.currentTarget, async () => {
@@ -553,7 +553,7 @@ $('#addForm').addEventListener('submit', async (e) => {
     $('#addEmail').value = ''; $('#addName').value = '';
     if ($('#addInvite').checked) {
       try {
-        await sendInvite(id, albumLink(album));
+        await sendInvite(id, albumLink(album), album.id);
         toast(`${name || id} can open ${album.name} now. We emailed them a sign-in link.`, 4500);
       } catch (mailError) {
         toast(`${name || id} can open ${album.name} now, but the email did not go: ${friendly(mailError, "it could not be sent just now.")} Send them the link below.`, 7000);

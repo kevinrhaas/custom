@@ -90,19 +90,19 @@ Open the **People** tab with the album chosen in the bar.
 
 1. **Add someone:** type their email (and their name, if you like) and tap **Add**.
    With **Email them a sign-in link to this album** ticked, the album emails them
-   right away, from Family Albums (noreply@albums.polecat.live). Tapping the link signs
-   them in and opens the album. The sign-in part of the link expires after a while;
-   after that the link still opens the album, and they sign in the usual way. The box
-   remembers whether you like it ticked.
+   right away, from Family Albums (noreply@albums.polecat.live): "<your name> added you
+   to <album>", with a button that signs them in and opens it. If they reply, it comes
+   to you. The sign-in part of the button expires after a few hours; after that it still
+   opens the album, and they sign in the usual way. The box remembers whether you like
+   it ticked.
 2. **Tell them yourself, too, if you like:** tap **Text it** or **Email it**. A friendly
    message is already written for you, with the album's link. Or tap **Copy link**. If
    you're sitting together, tap **QR code** and they can point their phone camera at it.
-   The email from the album is a plain "sign in" email, so a note from you tells them
-   who it's from.
+
 3. **Someone asked?** People who open the link without being on the list can ask to
    see it. They show up at the top, with any note they left, and the People tab shows
    how many are waiting. Tap **Let them in** or **Decline**. Whoever made the album
-   gets an email about each request.
+   gets an email about each request; reply to it to write to the person who asked.
 
 Under **Who can see it** you can remove someone, or tap **Email link** to send them a
 fresh sign-in email.

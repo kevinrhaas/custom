@@ -1,7 +1,8 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
   { v: 8, ts: '', date: '', title: 'Email people when you add them', kind: 'feature',
-    items: ["Adding someone to an album, or an admin, can email them a sign-in link straight away, from the album's own address. The link signs them in and opens the album or the Keeper's page.",
+    items: ["Adding someone to an album, or an admin, can email them an invitation straight away, from the album's own address, saying who added them. Its button signs them in and opens the album or the Keeper's page.",
+      'Emails about someone asking to see an album now come from the album too, with no sign-up step for keepers, and a reply goes straight to the person who asked.',
       'An Email link button next to each person sends a fresh one.',
       'The link in that email works on whichever phone or computer they open it on.'] },
   { v: 7, ts: '', date: '', title: 'Clearer help when a sign-in email is slow', kind: 'fix',

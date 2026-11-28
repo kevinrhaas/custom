@@ -168,6 +168,25 @@ service cloud.firestore {
         }
       }
 
+      // "Email them a sign-in link": a keeper asks the album's mail function
+      // (memories/firebase/functions) to email someone they just let in. Only for a
+      // person on one of their albums, or (the owner) an admin. The function checks
+      // again, sends, and marks the entry; the page never reads it back.
+      match /invites/{id} {
+        allow create: if here()
+          && request.resource.data.keys().hasOnly(['email', 'albumId', 'by', 'at'])
+          && request.resource.data.by == email()
+          && request.resource.data.email is string
+          && request.resource.data.email == request.resource.data.email.lower()
+          && request.resource.data.at == request.time
+          && request.resource.data.albumId is string
+          && (request.resource.data.albumId == ''
+              ? isOwner() && exists(/databases/$(database)/documents/envs/$(env)/members/$(request.resource.data.email))
+              : exists(albumPath(request.resource.data.albumId))
+                && canManage(get(albumPath(request.resource.data.albumId)).data)
+                && request.resource.data.email in get(albumPath(request.resource.data.albumId)).data.viewers);
+      }
+
       // The first, single album (before albums existed): the owner reads it once to
       // bring it into albums/, then it can be deleted.
       match /album/{doc} {

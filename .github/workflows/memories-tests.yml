@@ -30,6 +30,7 @@ jobs:
       - run: node --test memories/tools/test-settings.mjs
       - run: node --test memories/tools/test-approved-metadata.mjs
       - run: node --test memories/tools/test-access.mjs
+      - run: node --test memories/tools/test-mail.mjs
 
   # The Firestore security rules, and the site's own REST writes against them,
   # in the Firestore emulator (needs Java, which the runner has).
