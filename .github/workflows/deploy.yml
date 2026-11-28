@@ -75,17 +75,25 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p site/__/auth site/__/firebase
-          get() { curl -fsSL --retry 4 --retry-delay 5 -o "$2" "https://$FIREBASE_AUTH_HOST/$1"; }
+          get() {
+            code=$(curl -sSL --retry 4 --retry-delay 5 -o "$2" -w '%{http_code}' "https://$FIREBASE_AUTH_HOST/$1" || echo 000)
+            echo "$1 → $code"
+            [ "$code" = 200 ] && return 0
+            rm -f "$2"
+            # Firebase serves some helpers only for some projects; those are optional.
+            [ "${3:-}" = optional ] && { echo "::warning::$1 not available ($code); skipped"; return 0; }
+            echo "::error::$1 returned $code"; return 1
+          }
           # handler and iframe are HTML with no extension; Pages serves x.html at /x.
           get __/auth/handler        site/__/auth/handler.html
           get __/auth/handler.js     site/__/auth/handler.js
-          get __/auth/experiments.js site/__/auth/experiments.js
+          get __/auth/experiments.js site/__/auth/experiments.js optional
           get __/auth/iframe         site/__/auth/iframe.html
           get __/auth/iframe.js      site/__/auth/iframe.js
-          get __/firebase/init.json  site/__/firebase/init.json
+          get __/firebase/init.json  site/__/firebase/init.json optional
           for f in site/__/auth/handler.html site/__/auth/iframe.html; do grep -qi '<script' "$f" || { echo "::error::$f is not the sign-in page"; exit 1; }; done
           for f in site/__/auth/handler.js site/__/auth/iframe.js; do [ "$(wc -c < "$f")" -gt 10000 ] || { echo "::error::$f looks too small"; exit 1; }; done
-          ls -l site/__/auth site/__/firebase
+          ls -l site/__/auth; ls -l site/__/firebase 2>/dev/null || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
