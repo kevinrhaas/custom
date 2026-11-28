@@ -138,6 +138,12 @@ function showChrome() {
   $('#brandSub').textContent = CONFIG.honorees.map((h) => h.name.split(' ')[0]).join(' & ');
   $('.brand-mark').innerHTML = icon('heart', 20);
   const keeperUrl = SESSION.album ? `admin/#album=${encodeURIComponent(SESSION.album.id)}` : 'admin/';
+  // Keepers (the owner and admins) get the Keeper's page in the top bar too.
+  if (SESSION.isAdmin) {
+    const btn = $('#keeperBtn');
+    btn.href = isKeeper ? keeperUrl : 'admin/';
+    btn.hidden = false;
+  }
   $('#footKeeper').innerHTML = [
     isKeeper ? `<a href="${keeperUrl}">Keeper's page</a>` : '',
     SESSION.isAdmin && !isKeeper ? '<a href="admin/">Keeper\'s page</a>' : '',
@@ -212,9 +218,25 @@ function renderBase(r) {
 const photoHref = (id) => `#${(currentBase === '/' ? '' : currentBase.split('?')[0])}/p/${encodeURIComponent(id)}${currentBase.includes('?') ? '?' + currentBase.split('?')[1] : ''}`;
 
 // ---- views ----------------------------------------------------------------
+// A blank album (no photos yet): keepers get the one step to fill it; viewers a kind note.
+function viewEmpty() {
+  const photosUrl = `admin/#album=${encodeURIComponent(SESSION.album?.id || '')}&tab=photos`;
+  const html = `
+    <section class="empty empty-album">
+      <p class="kicker">${esc(CONFIG.title)}</p>
+      <h1>No photos yet</h1>
+      ${isKeeper
+        ? `<p>Link this album to a Google Drive folder and its photos show up here, usually within a minute.</p>
+           <a class="btn btn-primary" href="${photosUrl}">${icon('folder', 22)} Add photos from Google Drive</a>`
+        : '<p>The photos are on their way. Check back soon.</p>'}
+    </section>`;
+  return { html };
+}
+
 function viewHome() {
   setNav('home');
   document.title = CONFIG.title;
+  if (!LIB.photos.length) return viewEmpty();
   const H = CONFIG.honorees;
   const names = H.length === 2
     ? `${esc(firstNames(H[0].name))}<span class="amp">&amp;</span>${esc(firstNames(H[1].name))}`

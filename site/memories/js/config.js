@@ -49,11 +49,15 @@ export const DEFAULT_SETTINGS = settingsFromConfig(BOOTSTRAP_CONFIG);
 // unless a keeper pastes a different one.
 export const SHARED_DRIVE_KEY = BOOTSTRAP_CONFIG.drive.apiKey;
 
-/** What a brand-new album starts with: its name, the sample photos, the shared Drive key. */
-export function newAlbumSettings(name) {
+/**
+ * What a brand-new album starts with: its name, the shared Drive key, and either no
+ * photos yet (start 'blank', waiting for its Drive folder) or the basic sample photos.
+ */
+export function newAlbumSettings(name, { start = 'sample' } = {}) {
   const title = String(name || '').trim().slice(0, 120) || 'Family album';
+  const blank = start === 'blank';
   return settingsFromConfig({ ...BOOTSTRAP_CONFIG, title, honorees: [{ name: title, years: '' }], people: [],
-    source: 'manifest', sample: true, drive: { apiKey: BOOTSTRAP_CONFIG.drive.apiKey, folderId: '' } });
+    source: blank ? 'none' : 'manifest', sample: !blank, drive: { apiKey: BOOTSTRAP_CONFIG.drive.apiKey, folderId: '' } });
 }
 
 // Before anyone signs in, the sign-in page is the same for every album.

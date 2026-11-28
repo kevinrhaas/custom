@@ -90,10 +90,27 @@ try {
       // A new album: named, its link name made from the name, then renamed.
       await page.locator('#tab-albums').click();
       await page.locator('#newAlbumBtn').click();
+      assert.equal(await page.locator('#newStart').inputValue(), 'blank', 'a new album starts with no photos');
       await page.locator('#newName').fill('Grandma Rose 90th');
       assert.equal(await page.locator('#newSlug').inputValue(), 'grandma-rose-90th');
       await page.locator('#newAlbumForm button[type="submit"]').click();
+      // A new album opens on its own Photos tab: the folder link, the drawing, the optional key.
+      await page.locator('#panel-photos #albumFolderInput').waitFor();
+      assert.equal(await page.locator('#tab-photos').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.locator('#albumPick').inputValue() !== '', true);
+      assert.match(await page.locator('#panel-photos .settings-heading-first').textContent(), /Photos for Grandma Rose 90th/);
+      assert.equal(await page.locator('#panel-photos .settings-pic svg').count() >= 1, true);
+      assert.equal(await page.locator('#albumApiKeyInput').isVisible(), true);
+      assert.equal(await page.locator('#albumTitleInput').isVisible(), false, 'the Photos tab shows only the photo settings');
+      await page.locator('#albumFolderInput').fill('not a link');
+      await page.locator('[data-settings-check-drive]').click();
+      await page.locator('[data-settings-drive-status].adm-error').waitFor();
+      await noOverflow(page, 'Photos');
+      await shot('photos');
+      await page.locator('#albumFolderInput').fill('');
+      await page.locator('#tab-albums').click();
       const rose = page.locator('.adm-album', { hasText: 'Grandma Rose 90th' });
+      await rose.locator('.adm-album-photos', { hasText: 'none yet' }).waitFor();
       await rose.waitFor();
       await rose.getByRole('button', { name: 'Rename' }).click();
       await rose.locator('input[name="name"]').fill('Rose turns 90');
@@ -104,9 +121,22 @@ try {
       await rose2.locator('a', { hasText: '?a=rose-90' }).waitFor();
       await shot('albums');
 
+      // The owner puts an album in the sample library; anyone making an album can start from it.
+      const fam = page.locator('#albums .adm-album', { hasText: 'Our family' });
+      await fam.getByRole('button', { name: 'Add to samples' }).click();
+      const sampleRow = page.locator('#samples .adm-item', { hasText: 'Our family' });
+      await sampleRow.waitFor();
+      await fam.getByRole('button', { name: 'Take out of samples' }).waitFor();
+      await sampleRow.getByRole('button', { name: 'Start an album from it' }).click();
+      assert.equal(await page.locator('#newStart').inputValue(), 'sample:family');
+      await noOverflow(page, 'Sample library');
+      await page.locator('#newAlbumForm [data-act="cancel"]').click();
+
       // Its own settings save for everyone who opens it.
       await rose2.getByRole('button', { name: 'Settings' }).click();
-      await page.locator('#albumTitleInput').waitFor();
+      await page.locator('#panel-settings #albumTitleInput').waitFor();
+      assert.equal(await page.locator('#albumFolderInput').isVisible(), false, 'Settings leaves the photos to the Photos tab');
+      assert.equal(await page.locator('#albumTitleInput').count(), 1, 'one settings form, not two');
       await page.locator('#albumTitleInput').fill('Rose at Ninety');
       await page.locator('#settingsSave').click();
       await page.locator('[data-settings-status]', { hasText: 'Saved' }).waitFor();

@@ -14,6 +14,8 @@ rules_version = '2';
 //   admin       members/<email> with role 'admin': creates albums and manages the ones
 //               they created (name, link, settings, tags, who can see it)
 //   viewer      an email in an album's `viewers` list: opens that album while it is active
+//   sample      an album the owner marked sample: in the sample library, so every admin
+//               may open it and copy its photos and settings into a new album
 // The owner is added by hand once (memories/FIREBASE.md § First owner).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -41,7 +43,10 @@ service cloud.firestore {
       function isAdmin() { return here() && exists(meDoc()) && myRole() in ['owner', 'admin']; }
       function albumPath(id) { return /databases/$(database)/documents/envs/$(env)/albums/$(id); }
       function canManage(a) { return isOwner() || (isAdmin() && a.createdBy == email()); }
-      function canView(a) { return canManage(a) || (here() && a.status == 'active' && email() in a.viewers); }
+      // A sample album the owner put in the sample library: every admin may open it and
+      // start a new album from it.
+      function isSample(a) { return a.get('sample', false) == true && a.status == 'active'; }
+      function canView(a) { return canManage(a) || (here() && a.status == 'active' && email() in a.viewers) || (isAdmin() && isSample(a)); }
 
       // The owner and the admins. Everyone may read their own entry (that is how a
       // page knows who they are); only the owner lists them, adds or removes admins.
@@ -89,7 +94,10 @@ service cloud.firestore {
         function A() { return get(albumPath(albumId)).data; }
         function validAlbum() {
           let d = request.resource.data;
-          return d.keys().hasOnly(['name', 'slug', 'status', 'createdBy', 'createdAt', 'updatedAt', 'viewers', 'names'])
+          return d.keys().hasOnly(['name', 'slug', 'status', 'createdBy', 'createdAt', 'updatedAt', 'viewers', 'names', 'sample'])
+            && (!('sample' in d) || d.sample is bool)
+            // Only the owner puts an album in (or takes it out of) the sample library.
+            && (d.get('sample', false) == (resource == null ? false : resource.data.get('sample', false)) || isOwner())
             && text(d, 'name', 120) && d.name.size() > 0
             && slugOk(d.slug)
             && d.status in ['active', 'archived']
@@ -103,10 +111,12 @@ service cloud.firestore {
         // not its photos' settings or tags (canView() below needs it to be active). A
         // missing album reads as missing (ids are random, so that reveals nothing).
         allow get: if here() && (resource == null || canView(resource.data) || email() in resource.data.viewers);
+        // Admins list the sample library with sample == true.
         // Queries: the owner sees all; an admin asks for createdBy == them; a viewer asks
         // for viewers array-contains them (single-field, so no composite index is needed).
         allow list: if isOwner()
           || (isAdmin() && resource.data.createdBy == email())
+          || (isAdmin() && resource.data.sample == true)
           || (here() && email() in resource.data.viewers);
         allow create: if isAdmin() && request.resource.data.createdBy == email() && validAlbum();
         allow update: if canManage(resource.data) && validAlbum()

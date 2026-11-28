@@ -54,6 +54,8 @@ export async function loadLibrary(config) {
       raw = cached;
       raw.stale = true;
     }
+  } else if (config.source === 'none') {
+    raw = { chapters: [], photos: [] };
   } else {
     const { loadManifest } = await import('./sources/manifest.js');
     raw = await loadManifest(new URL(config.manifestUrl || 'data/library.json', ALBUM_BASE).href);

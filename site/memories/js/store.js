@@ -80,6 +80,7 @@ const toAlbum = (doc) => doc && ({
   updatedAt: doc.data.updatedAt || '',
   viewers: Array.isArray(doc.data.viewers) ? doc.data.viewers : [],
   names: doc.data.names && typeof doc.data.names === 'object' ? doc.data.names : {},
+  sample: doc.data.sample === true,
   updateTime: doc.updateTime || '',
 });
 const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
@@ -195,6 +196,16 @@ export function createStore(db) {
         }
         throw err;
       }
+      return store.getAlbum(album.id);
+    },
+    /** The sample library: active albums the owner marked sample, open to every admin. */
+    async listSamples() {
+      const docs = await db.query('albums', { where: [['sample', '==', true]] });
+      return docs.map(toAlbum).filter((a) => a.status === 'active').sort(byName);
+    },
+    /** The owner puts an album in the sample library, or takes it out. */
+    async setAlbumSample(album, on) {
+      await db.commit([albumWrite(album, { sample: !!on })]);
       return store.getAlbum(album.id);
     },
     async setAlbumStatus(album, status) {

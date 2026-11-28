@@ -184,3 +184,27 @@ test('the first single album: the owner reads it once and deletes it', async () 
   await assertFails(setDoc(doc(owner(), `${P}/album/settings`), json({})));
   await assertSucceeds(deleteDoc(doc(owner(), `${P}/album/settings`)));
 });
+
+test('the sample library: only the owner adds an album; every admin may open and copy it', async () => {
+  // An admin cannot make their own album a sample, nor create one as a sample.
+  await assertFails(updateDoc(doc(admin(), `${P}/albums/lake`), { sample: true, updatedAt: serverTimestamp() }));
+  await assertFails(setDoc(doc(admin(), `${P}/albums/new1`), album('new1', 'admin@example.com', { sample: true })));
+  await assertSucceeds(setDoc(doc(admin(), `${P}/albums/new2`), album('new2', 'admin@example.com', { sample: false })));
+  // Before it is a sample, another admin cannot read the owner's album.
+  await assertFails(getDoc(doc(admin2(), `${P}/albums/fam/data/settings`)));
+  // The owner adds it to the samples; a non-sample field type is refused.
+  await assertFails(updateDoc(doc(owner(), `${P}/albums/fam`), { sample: 'yes', updatedAt: serverTimestamp() }));
+  await assertSucceeds(updateDoc(doc(owner(), `${P}/albums/fam`), { sample: true, updatedAt: serverTimestamp() }));
+  await assertSucceeds(getDocs(query(collection(admin2(), `${P}/albums`), where('sample', '==', true))));
+  await assertSucceeds(getDoc(doc(admin2(), `${P}/albums/fam`)));
+  await assertSucceeds(getDoc(doc(admin2(), `${P}/albums/fam/data/settings`)));
+  // Opening it is not managing it, and viewers and strangers still cannot read it.
+  await assertFails(updateDoc(doc(admin2(), `${P}/albums/fam`), { name: 'Mine now', updatedAt: serverTimestamp() }));
+  await assertFails(setDoc(doc(admin2(), `${P}/albums/fam/data/settings`), json({})));
+  await assertFails(getDoc(doc(stranger(), `${P}/albums/fam/data/settings`)));
+  await assertFails(getDocs(query(collection(stranger(), `${P}/albums`), where('sample', '==', true))));
+  // An admin cannot take it out of the samples; archived, it leaves the library.
+  await assertFails(updateDoc(doc(admin2(), `${P}/albums/fam`), { sample: false, updatedAt: serverTimestamp() }));
+  await assertSucceeds(updateDoc(doc(owner(), `${P}/albums/fam`), { status: 'archived', updatedAt: serverTimestamp() }));
+  await assertFails(getDoc(doc(admin2(), `${P}/albums/fam/data/settings`)));
+});

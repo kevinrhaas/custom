@@ -43,6 +43,11 @@ Three roles, set per environment:
 - **Viewer**: an email on one album's list (`albums/<id>.viewers`). They open that
   album while it is active, and nothing else.
 
+**Sample library.** The owner can press **Add to samples** on any album
+(`albums/<id>.sample = true`). While it is active, every admin can open it, see it on the
+Albums tab, and start a new album from it, which copies its photo folder, key, look and
+approved tags into an album of their own. Only the owner adds or removes samples.
+
 How someone gets in:
 
 1. A keeper shares an album's link, `…/memories/?a=<link name>`, or adds the person's
@@ -62,7 +67,9 @@ address they do not own; Google, Microsoft and email-link sign-ins already prove
 The security rules enforce all of this, not just the page
 (`memories/firebase/firestore.rules`).
 
-The photos themselves still come from each album's Google Drive folder, shared
+Each album's photos come from its own Google Drive folder (Keeper's page → **Photos**).
+A new album starts with no photos (`source: 'none'`, and the album page shows keepers an
+"Add photos from Google Drive" button) or with the basic sample photos. The photos come from that folder, shared
 "anyone with the link"; the folder ID and key are stored in that album's settings for
 its viewers only, but older copies remain in this repository's history. For a folder
 nobody outside can find, make a new Drive folder and save its link in the album's
@@ -75,7 +82,7 @@ settings.
 | `members/<email>` | `email, name, role (owner/admin), notify, addedBy, addedAt` | a person reads their own; the owner reads and writes all |
 | `config/notify` | `emails`: owners who want an email about every request | anyone signed in reads; the owner writes |
 | `slugs/<link name>` | `albumId, name, notify` (the album's creator) | anyone signed in reads (that is how a link opens); the album's managers write |
-| `albums/<id>` | `name, slug, status (active/archived), createdBy, createdAt, updatedAt, viewers, names` | the owner, its creator, and its viewers read; the owner and its creator write |
+| `albums/<id>` | `name, slug, status (active/archived), createdBy, createdAt, updatedAt, viewers, names`, and `sample` (in the sample library) | the owner, its creator, and its viewers read (every admin too, while it is an active sample); the owner and its creator write; only the owner sets `sample` |
 | `albums/<id>/data/settings` | the album's settings document, as JSON (`json, updatedBy, updatedAt`) | its viewers read while active; its managers write |
 | `albums/<id>/data/approved` | approved tags, names and captions, as JSON | the same (conflict-checked) |
 | `albums/<id>/requests/<uid>` | `uid, email, name, method, note, at` | the person writes their own; its managers read and delete |

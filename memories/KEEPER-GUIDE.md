@@ -24,22 +24,30 @@ change it if you like. Each album card has:
 - **Delete**: removes it for good, once you type its name. The photos in Google
   Drive are never touched.
 
-## Changing an album's settings
+## Choosing an album's photos
 
-Open **Settings** for the album. Change the names, welcome message, photos, or look,
-then press **Save**. Everyone sees your changes the next time they open that album.
-Less-used choices are tucked away until you need them.
-
-**Using your own photos:** under **Photos** choose **My Google Drive photos**, then:
+Each album has its own Google Drive folder. Open the album's **Photos** tab (or press
+**Photos** on its card in **Albums**). A new album starts with sample photos so you can
+see how it looks; to use your own:
 
 1. In Google Drive, make a folder for the album (or pick one).
 2. Right-click it (on a phone, tap ⋮) → **Share** → under **General access** choose
    **Anyone with the link**, as **Viewer** → **Copy link**.
-3. Paste the link into **Photo folder link**. It checks itself and says how many
+3. Paste the link into **Google Drive folder link**. It checks itself and says how many
    chapters and photos it found. Press **Save**.
 
-You don't need a connection key: every album uses the site's own. Leave
-**Connection key** empty unless you were given a different one.
+The Photos tab has a drawing of the Share window with these two spots ringed.
+
+**Google key (optional).** Leave it empty and the album uses the site's own key, which
+opens any folder shared with Anyone with the link. To give one album its own key, open
+**How to make your own key** under the box: enable the Google Drive API, then
+**Credentials** → **Create credentials** → **API key**, and paste the key (it starts
+with AIza).
+
+## Changing an album's settings
+
+Open **Settings** for the album. Change the names, welcome message or look, then press
+**Save**. Everyone sees your changes the next time they open that album.
 
 ## Adding photos
 

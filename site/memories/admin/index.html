@@ -44,13 +44,14 @@
     <nav class="adm-tabs" role="tablist" aria-label="Keeper's page">
       <button class="adm-tab" role="tab" type="button" id="tab-albums" data-tab="albums" aria-controls="panel-albums"><span class="adm-ic" data-icon="layers"></span><span>Albums</span></button>
       <button class="adm-tab" role="tab" type="button" id="tab-people" data-tab="people" aria-controls="panel-people"><span class="adm-ic" data-icon="users"></span><span>People</span><span class="adm-badge" id="requestBadge" hidden></span></button>
+      <button class="adm-tab" role="tab" type="button" id="tab-photos" data-tab="photos" aria-controls="panel-photos"><span class="adm-ic" data-icon="folder"></span><span>Photos</span></button>
       <button class="adm-tab" role="tab" type="button" id="tab-settings" data-tab="settings" aria-controls="panel-settings"><span class="adm-ic" data-icon="sliders"></span><span>Settings</span></button>
       <button class="adm-tab" role="tab" type="button" id="tab-tags" data-tab="tags" aria-controls="panel-tags"><span class="adm-ic" data-icon="tag"></span><span>Tag photos</span></button>
       <button class="adm-tab" role="tab" type="button" id="tab-admins" data-tab="admins" aria-controls="panel-admins" hidden><span class="adm-ic" data-icon="shield"></span><span>Admins</span></button>
       <button class="adm-tab" role="tab" type="button" id="tab-help" data-tab="help" aria-controls="panel-help"><span class="adm-ic" data-icon="info"></span><span>Help</span></button>
     </nav>
 
-    <!-- Which album the People, Settings and Tag photos tabs are about -->
+    <!-- Which album the People, Photos, Settings and Tag photos tabs are about -->
     <div class="adm-albumbar" id="albumBar" hidden>
       <label class="adm-albumbar-label" for="albumPick">Album</label>
       <select class="adm-field adm-albumbar-pick" id="albumPick"></select>
@@ -68,7 +69,12 @@
         <input class="adm-field" id="newName" type="text" maxlength="120" autocomplete="off" placeholder="For example, Kevin &amp; Lee">
         <label class="adm-label" for="newSlug">Link name</label>
         <div class="adm-slug"><span class="adm-slug-base" data-link-base></span><input class="adm-field" id="newSlug" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kevin-and-lee"></div>
-        <p class="adm-small adm-muted">It starts with sample photos. Choose its Google Drive folder in Settings.</p>
+        <label class="adm-label" for="newStart">Start with</label>
+        <select class="adm-field" id="newStart">
+          <option value="blank">No photos yet (I'll link a Google Drive folder)</option>
+          <option value="sample">The basic sample photos</option>
+        </select>
+        <p class="adm-small adm-muted" id="newStartHelp">Next, the album's Photos tab opens so you can paste its Google Drive folder link.</p>
         <p class="adm-error" id="newError" role="alert"></p>
         <div class="adm-actions">
           <button class="adm-btn adm-primary" type="submit"><span class="adm-ic" data-icon="plus"></span><span>Create album</span></button>
@@ -77,6 +83,11 @@
       </form>
       <p class="adm-muted" id="albumsStatus" role="status" aria-live="polite">Loading…</p>
       <ul class="adm-albums" id="albums"></ul>
+      <section class="adm-card adm-samples" id="samplesCard" aria-labelledby="samplesTitle">
+        <h3 class="adm-card-title" id="samplesTitle">Sample library</h3>
+        <p class="adm-small adm-muted" id="samplesNote">Finished albums to look at, or to start a new album from. Starting from one copies its photo folder, look and tags; the name and people are yours.</p>
+        <ul class="adm-list" id="samples"></ul>
+      </section>
       <h3 class="adm-subhead" id="archivedHead" hidden>Archived</h3>
       <p class="adm-small adm-muted" id="archivedNote" hidden>Archived albums are hidden from the people they're shared with. Restore one to share it again.</p>
       <ul class="adm-albums" id="archived" hidden></ul>
@@ -123,6 +134,10 @@
       </section>
     </section>
 
+    <section class="adm-panel" role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" hidden>
+      <section class="adm-card"><div id="photosTools"></div></section>
+    </section>
+
     <section class="adm-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
       <section class="adm-card"><div id="settingsTools"></div></section>
     </section>
@@ -155,7 +170,7 @@
       <section class="adm-card">
         <h2 class="adm-card-title">How to add photos</h2>
 
-        <p>Everything lives in the shared Google Drive folder. Whatever you put there shows up in the album, usually within a minute.</p>
+        <p>Each album has its own Google Drive folder, set in that album's <b>Photos</b> tab. Whatever you put in the folder shows up in the album, usually within a minute.</p>
         <h3>Folders are chapters</h3>
         <p>Make a folder for each part of the story. Put a number at the front to set the order — the number won't show.</p>
         <p class="adm-eg">01 Early years<br>02 The farm<br>03 Keepsakes</p>

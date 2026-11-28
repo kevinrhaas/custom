@@ -2,6 +2,7 @@ import { DEFAULT_SETTINGS, SHARED_DRIVE_KEY } from '../js/config.js';
 import { settingsFromConfig, validateSettings, normalizeFolderId, settingsDocument } from '../js/settings.js';
 import { SKINS } from '../js/skins.js';
 import { loadDrive } from '../js/sources/drive.js';
+import { DRIVE_SHARE, CLOUD_KEY } from './guide-pics.js';
 
 const labels = text => text.split(/[,;\n]+/).map(value => value.trim()).filter(Boolean);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -10,7 +11,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * One album's settings, saved to Firestore (albums/<id>/data/settings) for everyone
  * who opens it. `store` is that album's store; `initial` its saved settings document.
  */
-export function mountSettings(container, { store, person, initial = null, albumUrl = '../', onSave = () => {} } = {}) {
+export function mountSettings(container, { store, person, part = 'all', albumName = '', initial = null, albumUrl = '../', onSave = () => {} } = {}) {
   let disposed = false, busy = false, rowNumber = 0;
   let savedSettings = settingsFromConfig(initial?.settings || DEFAULT_SETTINGS);
   container.innerHTML = `
@@ -18,6 +19,39 @@ export function mountSettings(container, { store, person, initial = null, albumU
     <form id="albumSettingsForm" novalidate>
       <fieldset class="settings-fields">
         <legend class="sr">Album settings</legend>
+      <div data-part="photos">
+        <h3 class="settings-heading settings-heading-first">Where this album's photos come from</h3>
+        <label class="adm-label" for="albumSourceInput">Photos</label>
+        <select class="adm-field" id="albumSourceInput"><option value="drive">A Google Drive folder</option><option value="manifest">The basic sample photos</option><option value="none">No photos yet</option></select>
+        <div data-settings-drive>
+          <label class="adm-label" for="albumFolderInput">Google Drive folder link</label>
+          <ol class="settings-steps" aria-label="How to get the folder link">
+            <li>Open <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Google Drive</a> and make a folder for this album (or pick one). Each album can have its own folder.</li>
+            <li>Right-click the folder (on a phone, tap ⋮) and choose <b>Share</b>.</li>
+            <li>Under <b>General access</b>, choose <b>Anyone with the link</b>, as <b>Viewer</b>.</li>
+            <li>Tap <b>Copy link</b>, then paste it below. It checks itself.</li>
+          </ol>
+          <figure class="settings-pic">${DRIVE_SHARE}<figcaption>The Share window in Google Drive (a simplified drawing). Set ① to Anyone with the link, then press ② Copy link.</figcaption></figure>
+          <input class="adm-field" id="albumFolderInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/…">
+          <button class="adm-btn" data-settings-check-drive type="button">Check folder</button>
+          <p data-settings-drive-status class="adm-muted" role="status" aria-live="polite"></p>
+          <ul data-settings-drive-chapters class="adm-chapters"></ul>
+          <label class="adm-label" for="albumApiKeyInput">Google key for this album (optional)</label>
+          <input class="adm-field" id="albumApiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="albumApiKeyHelp" placeholder="Empty: uses the site's key">
+          <p class="adm-small adm-muted" id="albumApiKeyHelp">Leave this empty and the album uses the site's own key, which opens any folder shared with Anyone with the link. Paste a key only if you want this album to use your own.</p>
+          <details class="settings-help">
+            <summary>How to make your own key</summary>
+            <ol class="settings-steps">
+              <li>Open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a> in Google Cloud, pick or make a project, and press <b>Enable</b>.</li>
+              <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a>, then <b>Create credentials</b> → <b>API key</b>.</li>
+              <li>On the key, under <b>API restrictions</b>, choose <b>Google Drive API</b>, and save.</li>
+              <li>Copy the key (it starts with AIza) and paste it above.</li>
+            </ol>
+            <figure class="settings-pic">${CLOUD_KEY}<figcaption>The Credentials page in Google Cloud (a simplified drawing). Press ① Create credentials, then ② API key.</figcaption></figure>
+          </details>
+        </div>
+      </div>
+      <div data-part="details">
         <label class="adm-label" for="albumTitleInput">Album title</label>
         <input class="adm-field" id="albumTitleInput" type="text" maxlength="120" required>
         <h3 class="settings-heading">Names on the album</h3>
@@ -25,27 +59,6 @@ export function mountSettings(container, { store, person, initial = null, albumU
         <button class="adm-btn" data-settings-add-person type="button">Add a person</button>
         <label class="adm-label" for="albumDedicationInput">Welcome message</label>
         <textarea class="adm-field" id="albumDedicationInput" rows="4" maxlength="4000"></textarea>
-        <label class="adm-label" for="albumSourceInput">Photos</label>
-        <select class="adm-field" id="albumSourceInput"><option value="drive">My Google Drive photos</option><option value="manifest">Sample photos</option></select>
-        <div data-settings-drive>
-          <label class="adm-label" for="albumFolderInput">Photo folder link</label>
-          <ol class="settings-steps" aria-label="How to get the folder link">
-            <li>Open <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Google Drive</a> and make a folder for this album (or pick one).</li>
-            <li>Right-click the folder (on a phone, tap ⋮) and choose <b>Share</b>.</li>
-            <li>Under <b>General access</b>, choose <b>Anyone with the link</b>, as <b>Viewer</b>.</li>
-            <li>Tap <b>Copy link</b>, then paste it below. It checks itself.</li>
-          </ol>
-          <input class="adm-field" id="albumFolderInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/…">
-          <button class="adm-btn" data-settings-check-drive type="button">Check folder</button>
-          <p data-settings-drive-status class="adm-muted" role="status" aria-live="polite"></p>
-          <ul data-settings-drive-chapters class="adm-chapters"></ul>
-          <details class="settings-help">
-            <summary>Connection key (already set up)</summary>
-            <p class="adm-small adm-muted" id="albumApiKeyHelp">Every album uses this site's own key, so you can leave this empty. Only paste a key here if you were given a different one; empty goes back to the site's key.</p>
-            <label class="adm-label" for="albumApiKeyInput">Connection key</label>
-            <input class="adm-field" id="albumApiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="albumApiKeyHelp" placeholder="Using the site's key">
-          </details>
-        </div>
         <label class="adm-label" for="albumSkinInput">Look</label>
         <select class="adm-field" id="albumSkinInput"></select>
         <details class="settings-help">
@@ -54,6 +67,7 @@ export function mountSettings(container, { store, person, initial = null, albumU
           <textarea class="adm-field" id="albumPeopleInput" rows="3" aria-describedby="albumPeopleHelp"></textarea>
           <p class="adm-small adm-muted" id="albumPeopleHelp">Separate names with commas or put one on each line.</p>
         </details>
+      </div>
         <div class="settings-actions">
           <button class="adm-btn adm-primary" id="settingsSave" type="submit">Save</button>
           <a class="adm-btn" id="settingsOpenAlbum" href="../">Open the album</a>
@@ -62,13 +76,22 @@ export function mountSettings(container, { store, person, initial = null, albumU
     </form>
     <p data-settings-status class="adm-muted" role="status" aria-live="polite"></p>`;
   const $ = selector => container.querySelector(selector);
+  // The Photos tab shows the photo part and the Settings tab the rest; Save keeps both.
+  function setPart(next) {
+    part = next;
+    for (const box of container.querySelectorAll('[data-part]')) box.hidden = part !== 'all' && box.dataset.part !== part;
+    $('[data-settings-where]').textContent = part === 'photos'
+      ? 'Each album has its own folder. This one is only for this album.'
+      : 'Saved for everyone who opens this album.';
+  }
+  if (albumName) $('.settings-heading-first').textContent = `Photos for ${albumName}`;
   const status = (message, error = false) => {
     if (disposed) return;
     $('[data-settings-status]').textContent = message;
     $('[data-settings-status]').className = error ? 'adm-error' : 'adm-muted';
   };
   const friendly = error => /API|AIza|browser key|publishing|document|schema/i.test(error?.message || '')
-    ? 'Check the connection key under "Connection key".'
+    ? 'Check the Google key in the Photos tab, or empty it to use the site\'s key.'
     : error?.message || 'The settings could not be saved. Please try again.';
   for (const skin of SKINS) {
     const option = document.createElement('option'); option.value = skin.id; option.textContent = skin.name;
@@ -82,7 +105,8 @@ export function mountSettings(container, { store, person, initial = null, albumU
     $('[data-settings-drive-status]').textContent = '';
     $('[data-settings-drive-chapters]').replaceChildren();
   }
-  function updateSource() { $('[data-settings-drive]').hidden = $('#albumSourceInput').value !== 'drive'; clearFolderCheck(); }
+  // A blank album shows the folder box too: pasting a link is how it gets its photos.
+  function updateSource() { $('[data-settings-drive]').hidden = $('#albumSourceInput').value === 'manifest'; clearFolderCheck(); }
   function updatePeopleButtons() {
     const rows = [...container.querySelectorAll('[data-settings-person]')];
     $('[data-settings-add-person]').disabled = rows.length >= 8;
@@ -116,7 +140,8 @@ export function mountSettings(container, { store, person, initial = null, albumU
     updateSource();
   }
   function read() {
-    const source = $('#albumSourceInput').value;
+    let source = $('#albumSourceInput').value;
+    if (source === 'none' && $('#albumFolderInput').value.trim()) source = 'drive';
     return validateSettings({
       title: $('#albumTitleInput').value, dedication: $('#albumDedicationInput').value,
       honorees: [...container.querySelectorAll('[data-settings-person]')].map(row => ({ name: row.querySelector('[data-honoree-name]').value, years: row.querySelector('[data-honoree-years]').value })),
@@ -146,6 +171,7 @@ export function mountSettings(container, { store, person, initial = null, albumU
     clearTimeout(autoCheck);
     let id = '';
     try { id = normalizeFolderId($('#albumFolderInput').value); } catch { id = ''; }
+    if (id && $('#albumSourceInput').value === 'none') $('#albumSourceInput').value = 'drive';
     if (id) autoCheck = setTimeout(() => $('[data-settings-check-drive]').click(), 400);
   });
   $('#albumApiKeyInput').addEventListener('input', clearFolderCheck);
@@ -206,5 +232,6 @@ export function mountSettings(container, { store, person, initial = null, albumU
   $('#settingsOpenAlbum').href = albumUrl;
   fill(savedSettings);
   if (!initial) status('These are the starting settings. Press Save to keep them for everyone.');
-  return { destroy() { if (disposed) return; disposed = true; container.replaceChildren(); } };
+  setPart(part);
+  return { setPart, destroy() { if (disposed) return; disposed = true; container.replaceChildren(); } };
 }

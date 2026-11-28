@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { normalizeFolderId, settingsDocument, settingsFromConfig, validateSettings, validateSettingsDocument } from '../../site/memories/js/settings.js';
-import { CONFIG, DEFAULT_SETTINGS, SETTINGS_STATE, SESSION } from '../../site/memories/js/config.js';
+import { CONFIG, DEFAULT_SETTINGS, SETTINGS_STATE, SESSION, newAlbumSettings } from '../../site/memories/js/config.js';
 
 const fixture = () => ({
   title: 'Our album', honorees: [{ name: 'June', years: '1924 – 2011' }],
@@ -64,14 +64,21 @@ test('Drive links normalize and reject deceptive or unsupported hosts', () => {
 test('Drive mode requires a browser key and real-photo state', () => {
   const input = fixture();
   input.source = 'drive'; input.sample = false;
-  assert.throws(() => validateSettings(input), /both/);
+  assert.throws(() => validateSettings(input), /folder link/);
   input.drive = { apiKey: key, folderId: '1234567890_abc' };
   assert.deepEqual(validateSettings(input).drive, input.drive);
   for (const secret of ['github_pat_not_public', 'sk-ant-not-public', 'private-admin-key']) {
-    assert.throws(() => validateSettings({ ...input, drive: { ...input.drive, apiKey: secret } }), /Google Drive connection key/);
+    assert.throws(() => validateSettings({ ...input, drive: { ...input.drive, apiKey: secret } }), /Google key/);
   }
   assert.throws(() => validateSettings({ ...input, sample: true }), /Choose sample photos/);
   assert.throws(() => validateSettings({ ...fixture(), sample: false }), /Choose sample photos/);
+});
+
+test('a blank album has no photos yet and needs no folder', () => {
+  const blank = validateSettings({ ...fixture(), source: 'none', sample: false, drive: { apiKey: '', folderId: '' } });
+  assert.equal(blank.source, 'none');
+  assert.equal(blank.sample, false);
+  assert.throws(() => validateSettings({ ...fixture(), source: 'none', sample: true }), /Choose sample photos/);
 });
 
 test('invalid settings documents fail without interpolating supplied values', () => {
@@ -98,4 +105,11 @@ test('outside a browser the config uses the bootstrap defaults and no session', 
   assert.equal(CONFIG.title, DEFAULT_SETTINGS.title);
   assert.equal(CONFIG.access, undefined, 'invite tokens are gone');
   assert.equal(CONFIG.approvedMetadata, null);
+});
+
+test('a new album starts blank or with the basic sample photos', () => {
+  assert.equal(newAlbumSettings('Rose', { start: 'blank' }).source, 'none');
+  assert.equal(newAlbumSettings('Rose', { start: 'blank' }).sample, false);
+  assert.equal(newAlbumSettings('Rose').source, 'manifest');
+  assert.equal(newAlbumSettings('Rose').title, 'Rose');
 });
