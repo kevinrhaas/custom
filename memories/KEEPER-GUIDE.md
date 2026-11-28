@@ -28,7 +28,18 @@ change it if you like. Each album card has:
 
 Open **Settings** for the album. Change the names, welcome message, photos, or look,
 then press **Save**. Everyone sees your changes the next time they open that album.
-Connection details and less-used choices are tucked away until you need them.
+Less-used choices are tucked away until you need them.
+
+**Using your own photos:** under **Photos** choose **My Google Drive photos**, then:
+
+1. In Google Drive, make a folder for the album (or pick one).
+2. Right-click it (on a phone, tap ⋮) → **Share** → under **General access** choose
+   **Anyone with the link**, as **Viewer** → **Copy link**.
+3. Paste the link into **Photo folder link**. It checks itself and says how many
+   chapters and photos it found. Press **Save**.
+
+You don't need a connection key: every album uses the site's own. Leave
+**Connection key** empty unless you were given a different one.
 
 ## Adding photos
 
