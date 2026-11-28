@@ -1,41 +1,33 @@
 // -----------------------------------------------------------------------
 // firebase-config.js — which Firebase project (database + sign-in) this page uses.
 //
-// Two projects, so test data and test accounts never touch the family's album:
-//   prod  memories-prod   the live album, custom.polecat.live/memories/
-//   dev   memories-dev    localhost, and the live address with ?env=dev
+// One Firebase project serves both environments (the owner, 2026-11-28, as
+// 4D Chicago does). Sign-in accounts are shared; each environment keeps its own
+// people list and data under its own root in Firestore, so dev never touches
+// the family's album:
+//   prod  envs/prod/…   the live album, custom.polecat.live/memories/
+//   dev   envs/dev/…    localhost, and the live address with ?env=dev
 //
 // A Firebase web config is public by design: it names a project, it does not
 // unlock it. What protects the album is the Firestore security rules in
-// memories/firebase/firestore.rules (only signed-in members can read, only
-// admins can change settings or add people).
+// memories/firebase/firestore.rules (only signed-in members of an environment
+// can read it, only its admins can change settings or add people).
 //
 // Values come from the Firebase console: Project settings → Your apps → Web app
 // → SDK setup and configuration → Config. Each page host must also be listed in
 // Authentication → Settings → Authorized domains. See memories/FIREBASE.md.
 // -----------------------------------------------------------------------
 
+export const FIREBASE = Object.freeze({
+  apiKey: '',
+  authDomain: '',
+  projectId: '',
+  appId: '',
+});
+
 export const ENVIRONMENTS = Object.freeze({
-  prod: {
-    label: 'Live',
-    hosts: ['custom.polecat.live'],
-    firebase: {
-      apiKey: '',
-      authDomain: '',
-      projectId: '',
-      appId: '',
-    },
-  },
-  dev: {
-    label: 'Dev',
-    hosts: ['localhost', '127.0.0.1'],
-    firebase: {
-      apiKey: '',
-      authDomain: '',
-      projectId: '',
-      appId: '',
-    },
-  },
+  prod: { label: 'Live', hosts: ['custom.polecat.live'], root: 'envs/prod', firebase: FIREBASE },
+  dev: { label: 'Dev', hosts: ['localhost', '127.0.0.1'], root: 'envs/dev', firebase: FIREBASE },
 });
 
 export const ENV_KEY = 'memories.env';
@@ -52,7 +44,7 @@ export function configured(firebase = {}) {
  *   ?env=dev / ?env=prod   choose, and remember the choice on this device
  *   otherwise              the remembered choice, else the host's own environment
  *   ?demo=<role>           localhost only: an in-memory album with no Firebase (?demo=off ends it)
- * Returns { name, label, firebase, demo, ready }.
+ * Returns { name, label, root, firebase, demo, ready }.
  */
 export function pickEnvironment({ hostname = '', search = '', storage = null, tabStorage = null, envs = ENVIRONMENTS } = {}) {
   let params;
@@ -76,5 +68,5 @@ export function pickEnvironment({ hostname = '', search = '', storage = null, ta
     if (!envs[name]) name = Object.keys(envs).find((key) => envs[key].hosts.includes(hostname)) || 'dev';
   }
   const env = envs[name];
-  return { name, label: env.label, firebase: env.firebase, demo, ready: !!demo || configured(env.firebase) };
+  return { name, label: env.label, root: env.root, firebase: env.firebase, demo, ready: !!demo || configured(env.firebase) };
 }

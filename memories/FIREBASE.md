@@ -6,17 +6,20 @@ person's loved photos. Sign-in is the same as 4D Chicago's (kevinrhaas/chicago,
 `chicago/4d/docs/SIGN-IN.md`): **Google**, **Microsoft**, and **email** (an emailed
 sign-in link, or an email and password that must be confirmed from the inbox).
 
-There are two Firebase projects, so testing never touches the family's album:
+One Firebase project serves both environments (as 4D Chicago does): Google Cloud
+project `favorable-beach-192305`, shown as "memories". Sign-in accounts are shared;
+each environment keeps its own people list and data under its own root in Firestore,
+so testing never touches the family's album:
 
-| Environment | Firebase project | Used by |
+| Environment | Firestore root | Used by |
 |---|---|---|
-| `prod` | `memories-prod` | https://custom.polecat.live/memories/ |
-| `dev` | `memories-dev` | `localhost`, and the live address with `?env=dev` (remembered on that device; `?env=prod` switches back) |
+| `prod` | `envs/prod/…` | https://custom.polecat.live/memories/ |
+| `dev` | `envs/dev/…` | `localhost`, and the live address with `?env=dev` (remembered on that device; `?env=prod` switches back) |
 
-Each project has its own sign-in accounts, people list and data. Pages that run on
-the dev project say "Dev album" next to "Signed in as" in the footer and on the admin page.
-The web configs live in `site/memories/js/firebase-config.js`. Until a project's four
-values are filled in, its pages say "The album is almost ready" instead of opening.
+Being on one list says nothing about the other: a prod admin is a stranger to dev
+until added there. Pages on dev say "Dev album" next to "Signed in as" in the footer
+and on the admin page. The web config lives in `site/memories/js/firebase-config.js`;
+until its four values are filled in, pages say "The album is almost ready".
 
 ## How access works
 
@@ -39,7 +42,7 @@ Firestore (`album/settings`) for members only, but older copies remain in this
 repository's history. For a folder nobody outside can find, make a new Drive folder
 and save its link in Album settings.
 
-## Data layout (each project)
+## Data layout (under `envs/prod/` and `envs/dev/`)
 
 | Document | What | Who |
 |---|---|---|
@@ -54,47 +57,47 @@ and save its link in Album settings.
 Looks (skin, light/dark, text size) and the offline photo-list cache stay in each
 browser: they are per-device conveniences, not album data.
 
-## Setting up a project (once for `memories-dev`, once for `memories-prod`)
+## Setting up the project (once)
 
-All on Firebase's free Spark plan.
-
-1. <https://console.firebase.google.com> → **Create a project** named `memories-dev`
-   (then `memories-prod`). Google Analytics is not needed.
+1. <https://console.firebase.google.com> → **Add Firebase to Google Cloud project**
+   (the account was at its Firebase project limit) → `My First Project`
+   (`favorable-beach-192305`). That project has billing, so it is on the Blaze plan;
+   the album stays well inside the free allowance.
 2. **Build → Authentication → Get started → Sign-in method**, enable:
    - **Google** (pick the support email)
    - **Email/Password**, with **Email link (passwordless sign-in)** also switched on
    - **Microsoft** (see below)
 3. **Authentication → Settings → Authorized domains**: `localhost` is there already.
-   Add `custom.polecat.live` (both projects, since `?env=dev` runs on it too).
+   Add `custom.polecat.live`.
 4. **Build → Firestore Database → Create database**: production mode, location
    `nam5 (us-central)`.
 5. **Firestore → Rules**: paste `memories/firebase/firestore.rules` and **Publish**.
-   Or with the Firebase CLI, from `memories/firebase/`:
-   `firebase deploy --only firestore:rules -P dev` (and `-P prod`).
+   Or with the Firebase CLI, from `memories/firebase/`: `firebase deploy --only firestore:rules`.
 6. **Project settings (gear) → General → Your apps → Web (`</>`)**: register an app
    (nickname `Memories`, no Hosting). Copy `apiKey`, `authDomain`, `projectId` and
-   `appId` into the matching block of `site/memories/js/firebase-config.js`.
-7. **First admin.** Firestore → **Start collection** `members`, document ID your email
-   in lower case, fields: `email` (string, same as the ID), `name` (string), `role`
+   `appId` into `FIREBASE` in `site/memories/js/firebase-config.js`.
+7. **First admin, in each environment.** Firestore → **Start collection** `envs`,
+   document `prod`, then in it the subcollection `members`, document ID your email in
+   lower case, fields: `email` (string, same as the ID), `name` (string), `role`
    (string `admin`), `notify` (boolean `true`), `addedBy` (string, empty), `addedAt`
-   (timestamp, now). Everyone after that is added from the admin page.
+   (timestamp, now). Do the same under `envs/dev`. Everyone after that is added from
+   the admin page.
 8. **Album settings.** Open `/memories/admin/` (on dev: `?env=dev`), check the settings
    (they start from the defaults in `js/config.js`) and press **Save**, which writes
-   `album/settings` for everyone.
+   `album/settings` for that environment.
 
 ### Microsoft
 
-One Azure app registration serves both projects.
+One Azure app registration.
 
 1. Firebase → Authentication → Sign-in method → Add new provider → **Microsoft**; copy
    the callback URL it shows (`https://<project>.firebaseapp.com/__/auth/handler`).
 2. **portal.azure.com → App registrations → New registration**: name `Memories album`;
    supported account types **any organizational directory and personal Microsoft
-   accounts**; redirect URI **Web** = the dev project's callback URL → Register. Then
-   **Authentication → Add URI** for the prod project's callback URL.
+   accounts**; redirect URI **Web** = the callback URL → Register.
 3. Copy the **Application (client) ID** from Overview.
 4. **Certificates & secrets → New client secret** (24 months) → copy its **Value**.
-5. Paste both into each Firebase project's Microsoft dialog, enable, Save. The secret
+5. Paste both into Firebase's Microsoft dialog, enable, Save. The secret
    expires in 24 months; renew it before then or Microsoft sign-in stops.
 
 ## Testing

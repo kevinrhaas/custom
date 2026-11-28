@@ -4,7 +4,8 @@
 // signed-in person's Firebase ID token, so the security rules in
 // memories/firebase/firestore.rules decide what each person may do.
 //
-//   const db = createFirestore({ projectId, getToken });
+//   const db = createFirestore({ projectId, getToken, prefix: 'envs/prod' });
+//   (every path below is inside `prefix`, the environment's own root)
 //   await db.get('album/settings')       → { id, path, data, updateTime } | null
 //   await db.list('members')              → [{ id, path, data, updateTime }]
 //   await db.commit([db.set('members/a@b.c', {...}), db.remove('requests/x')])
@@ -52,8 +53,9 @@ export class FirestoreError extends Error {
 const segment = (s) => encodeURIComponent(s);
 const pathUrl = (path) => String(path).split('/').map(segment).join('/');
 
-export function createFirestore({ projectId, getToken, fetchImpl = (...a) => fetch(...a), database = '(default)', origin = 'https://firestore.googleapis.com' }) {
-  const root = `projects/${projectId}/databases/${database}/documents`;
+export function createFirestore({ projectId, getToken, fetchImpl = (...a) => fetch(...a), database = '(default)', origin = 'https://firestore.googleapis.com', prefix = '' }) {
+  const docs = `projects/${projectId}/databases/${database}/documents`;
+  const root = prefix ? `${docs}/${prefix}` : docs;
   const base = `${origin}/v1/${root}`; // origin: the emulator in tests
   const fromDoc = (doc) => doc && ({
     id: decodeURIComponent(doc.name.split('/').pop()),
@@ -117,7 +119,7 @@ export function createFirestore({ projectId, getToken, fetchImpl = (...a) => fet
     },
     /** Apply writes atomically: all of them or none. */
     async commit(writes) {
-      return request(`${base}:commit`, { method: 'POST', body: JSON.stringify({ writes }) });
+      return request(`${origin}/v1/${docs}:commit`, { method: 'POST', body: JSON.stringify({ writes }) });
     },
   };
 }

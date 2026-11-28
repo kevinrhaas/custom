@@ -1,6 +1,5 @@
 {
   "projects": {
-    "dev": "memories-dev",
-    "prod": "memories-prod"
+    "default": "favorable-beach-192305"
   }
 }

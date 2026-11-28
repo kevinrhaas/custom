@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { pickEnvironment, configured, ENVIRONMENTS } from '../../site/memories/js/firebase-config.js';
+import { pickEnvironment, configured, ENVIRONMENTS, FIREBASE } from '../../site/memories/js/firebase-config.js';
 import { encode, decode, encodeFields, decodeFields, createFirestore } from '../../site/memories/js/firestore.js';
 import { createStore, memberFields, requestFields, memberId } from '../../site/memories/js/store.js';
 import { createDemoDb, demoSeed } from '../../site/memories/js/demo-db.js';
@@ -11,10 +11,12 @@ import { methodOf, trustedEmail } from '../../site/memories/js/auth.js';
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; };
 const full = { apiKey: 'k', authDomain: 'd', projectId: 'p', appId: 'a' };
-const envs = { prod: { label: 'Live', hosts: ['custom.polecat.live'], firebase: full }, dev: { label: 'Dev', hosts: ['localhost', '127.0.0.1'], firebase: { ...full, projectId: 'p-dev' } } };
+const envs = { prod: { label: 'Live', hosts: ['custom.polecat.live'], root: 'envs/prod', firebase: full }, dev: { label: 'Dev', hosts: ['localhost', '127.0.0.1'], root: 'envs/dev', firebase: full } };
 
 test('the live site uses prod, localhost uses dev, ?env= switches and is remembered', () => {
   assert.equal(pickEnvironment({ hostname: 'custom.polecat.live', envs }).name, 'prod');
+  assert.equal(pickEnvironment({ hostname: 'custom.polecat.live', envs }).root, 'envs/prod');
+  assert.equal(pickEnvironment({ hostname: 'localhost', envs }).root, 'envs/dev');
   assert.equal(pickEnvironment({ hostname: 'localhost', envs }).name, 'dev');
   assert.equal(pickEnvironment({ hostname: 'elsewhere.test', envs }).name, 'dev');
   const storage = mem();
@@ -38,7 +40,7 @@ test('an unfilled project is not ready (the page says "almost ready" instead of 
   assert.equal(configured(full), true);
   const blank = { prod: { ...envs.prod, firebase: {} }, dev: envs.dev };
   assert.equal(pickEnvironment({ hostname: 'custom.polecat.live', envs: blank }).ready, false);
-  for (const env of Object.values(ENVIRONMENTS)) assert.ok(Array.isArray(env.hosts) && env.firebase);
+  for (const env of Object.values(ENVIRONMENTS)) assert.ok(Array.isArray(env.hosts) && env.firebase === FIREBASE && /^envs\/(prod|dev)$/.test(env.root));
 });
 
 test('Firestore values round-trip', () => {
@@ -50,25 +52,27 @@ test('Firestore values round-trip', () => {
 
 test('REST calls carry the token, 404 reads as missing, errors carry the code', async () => {
   const calls = [];
-  const db = createFirestore({ projectId: 'p', getToken: async () => 'T', fetchImpl: async (url, init) => {
+  const db = createFirestore({ projectId: 'p', prefix: 'envs/prod', getToken: async () => 'T', fetchImpl: async (url, init) => {
     calls.push({ url, init });
     if (url.includes('missing')) return { status: 404, ok: false, json: async () => ({}) };
     if (init.method === 'POST') return { status: 400, ok: false, json: async () => ({ error: { status: 'FAILED_PRECONDITION', message: 'changed' } }) };
-    return { status: 200, ok: true, json: async () => ({ name: 'projects/p/databases/(default)/documents/members/a@b.co', fields: { role: { stringValue: 'admin' } }, updateTime: 't1' }) };
+    return { status: 200, ok: true, json: async () => ({ name: 'projects/p/databases/(default)/documents/envs/prod/members/a@b.co', fields: { role: { stringValue: 'admin' } }, updateTime: 't1' }) };
   } });
   assert.equal(await db.get('members/missing'), null);
   const doc = await db.get('members/a@b.co');
   assert.deepEqual(doc, { id: 'a@b.co', path: 'members/a@b.co', data: { role: 'admin' }, updateTime: 't1' });
   assert.equal(calls[1].init.headers.Authorization, 'Bearer T');
-  assert.match(calls[1].url, /documents\/members\/a%40b\.co$/);
+  assert.match(calls[1].url, /documents\/envs\/prod\/members\/a%40b\.co$/);
   await assert.rejects(db.commit([db.set('album/approved', { json: '{}' }, { ifUpdateTime: 't1' })]), e => e.conflict && e.code === 'FAILED_PRECONDITION');
   const body = JSON.parse(calls[2].init.body);
   assert.deepEqual(body.writes[0].currentDocument, { updateTime: 't1' });
+  assert.equal(body.writes[0].update.name, 'projects/p/databases/(default)/documents/envs/prod/album/approved');
+  assert.match(calls[2].url, /documents:commit$/);
 });
 
 test('member and request documents hold exactly the fields the rules allow', async () => {
   const rules = await readFile(new URL('../firebase/firestore.rules', import.meta.url), 'utf8');
-  const allowed = (match) => JSON.parse(rules.split(`match /${match}/`)[1].match(/hasOnly\((\[[^\]]*\])\)/)[1].replace(/'/g, '"'));
+  const allowed = (match) => JSON.parse(rules.split(`match /${match}/{`)[1].match(/hasOnly\((\[[^\]]*\])\)/)[1].replace(/'/g, '"'));
   assert.deepEqual(Object.keys(memberFields({ email: 'A@B.co' })).concat('addedAt').sort(), allowed('members').sort());
   assert.deepEqual(Object.keys(requestFields({ uid: 'u', email: 'a@b.co' })).concat('at').sort(), allowed('requests').sort());
   assert.equal(memberId(' Amber@Example.COM '), 'amber@example.com');

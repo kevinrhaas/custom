@@ -17,8 +17,8 @@ const token = (uid, email, provider = 'google.com', verified = true) => `${b64({
   iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600, auth_time: Math.floor(Date.now() / 1000),
   email, email_verified: verified, firebase: { sign_in_provider: provider, identities: {} },
 })}.`;
-const as = (uid, email, provider, verified) => createStore(createFirestore({ projectId, origin, getToken: async () => token(uid, email, provider, verified) }));
-const owner = createFirestore({ projectId, origin, getToken: async () => 'owner' });
+const as = (uid, email, provider, verified, prefix = 'envs/prod') => createStore(createFirestore({ projectId, origin, prefix, getToken: async () => token(uid, email, provider, verified) }));
+const owner = createFirestore({ projectId, origin, prefix: 'envs/prod', getToken: async () => 'owner' });
 
 const settings = () => settingsDocument({
   title: 'Test album', honorees: [{ name: 'June', years: '' }], dedication: '', keeper: 'Lauren', helper: 'Kevin',
@@ -74,6 +74,15 @@ test('approved tags save with a conflict check; drafts are the admin\'s own', as
   assert.equal((await admin.readDrafts('u-admin')).source, 'manifest');
   await admin.clearDrafts('u-admin');
   assert.equal(await admin.readDrafts('u-admin'), null);
+});
+
+test('the dev album is separate: prod membership does not open it', async () => {
+  const devAdmin = as('u-admin', 'admin@example.com', 'google.com', true, 'envs/dev');
+  assert.equal(await devAdmin.readMember('admin@example.com'), null);
+  await assert.rejects(devAdmin.readSettings(), (e) => e.denied);
+  await devAdmin.sendRequest({ uid: 'u-admin', email: 'admin@example.com', name: 'Admin' });
+  const prodAdmin = as('u-admin', 'admin@example.com');
+  assert.equal((await prodAdmin.listRequests()).length, 0, 'a dev request is not in prod');
 });
 
 test('an unconfirmed password account is refused even with an approved address', async () => {

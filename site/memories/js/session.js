@@ -2,7 +2,7 @@
 // session.js — who is here, and what they may see. Runs once per page, from
 // config.js, before the album or the admin page draws anything:
 //
-//   1. pick the Firebase project (firebase-config.js: prod, or dev)
+//   1. pick the environment (firebase-config.js: prod, or dev; one Firebase project)
 //   2. sign in (gate.js): Google, Microsoft, an email link, or email + password
 //   3. look the person up in members/<email>: a member opens the album, an
 //      admin also gets the admin page; anyone else can ask for access, and the
@@ -71,7 +71,7 @@ export async function startSession({ page = 'album', defaults, mount, loc = glob
     return never();
   }
 
-  const store = createStore(db || createFirestore({ projectId: env.firebase.projectId, getToken: () => person.getToken() }));
+  const store = createStore(db || createFirestore({ projectId: env.firebase.projectId, prefix: env.root, getToken: () => person.getToken() }));
 
   // ---- 3. on the list? -----------------------------------------------------------
   let member;

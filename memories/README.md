@@ -1,6 +1,6 @@
 # Memories: a family photo album
 
-A private-feeling, static photo album for a family's old photos, letters and keepsakes. Lauren scans the boxes into a Google Drive folder. Relatives, grandparents included, sign in with Google, Microsoft or their email, and can look through the photos, read the stories and save copies. Admins decide who is on the list; anyone else who signs in can ask, and an admin approves. Everything the album keeps lives in Firebase, with separate dev and prod projects: see [FIREBASE.md](FIREBASE.md).
+A private-feeling, static photo album for a family's old photos, letters and keepsakes. Lauren scans the boxes into a Google Drive folder. Relatives, grandparents included, sign in with Google, Microsoft or their email, and can look through the photos, read the stories and save copies. Admins decide who is on the list; anyone else who signs in can ask, and an admin approves. Everything the album keeps lives in Firebase, one project with separate dev and prod data: see [FIREBASE.md](FIREBASE.md).
 
 Live at **https://custom.polecat.live/memories/** (GitHub Pages, served from this repo's `site/` folder).
 
@@ -13,7 +13,7 @@ site/memories/
   index.html            the album (app shell)
   js/config.js          the album's defaults; waits for the signed-in session
   js/session.js         sign in → on the list? → read settings and tags (or the gate stays up)
-  js/firebase-config.js the dev and prod Firebase projects, and which one a page uses
+  js/firebase-config.js the Firebase project, and which environment (dev or prod) a page uses
   js/auth.js            Firebase sign-in: Google, Microsoft, email link, email + password
   js/firestore.js       a small Firestore REST client (no Firestore SDK)
   js/store.js           what the album keeps in Firestore (people, requests, settings, tags)
@@ -34,9 +34,9 @@ site/memories/
 
 memories/               (outside site/, not published)
   README.md             this file
-  FIREBASE.md           sign-in, access, data layout, and setting up the two Firebase projects
+  FIREBASE.md           sign-in, access, data layout, and setting up the Firebase project
   LAUREN-GUIDE.md       one-page guide for Lauren
-  firebase/             firestore.rules, firebase.json, .firebaserc (dev / prod aliases)
+  firebase/             firestore.rules, firebase.json, .firebaserc
   tools/                tests (see Validation) and the AI caption tool
 ```
 
@@ -143,7 +143,7 @@ cd site && python3 -m http.server 8765
 
 The Drive API key must allow `localhost/*` for Drive mode to work locally.
 
-On localhost the album uses the dev Firebase project. To look around with no
+On localhost the album uses the dev environment (`envs/dev`). To look around with no
 Firebase at all, add `?demo=admin` (or `member`, `guest`, `signin`; `?demo=off` ends
 it): an in-memory album with the sample photos, kept in that browser tab.
 
