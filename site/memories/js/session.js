@@ -12,7 +12,7 @@
 //   5. read that album's settings and approved tags
 //
 // Resolves { env, person, me, role, isOwner, isAdmin, store, album, albumStore,
-// canManage, settings, approved, signOut }. It never resolves for someone who may
+// canManage, settings, approved, signOut, invite }. It never resolves for someone who may
 // not come in: the gate stays up.
 // -----------------------------------------------------------------------
 
@@ -56,6 +56,8 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
   }
 
   const signOut = async () => { await auth.signOut(); loc.reload(); return true; };
+  // A keeper emails someone a sign-in link to an album or the Keeper's page.
+  const invite = (email, url) => auth.invite(email, url);
 
   // ---- 2. sign in -------------------------------------------------------------
   let person = auth.person();
@@ -90,7 +92,7 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
   const role = me?.role === 'owner' || me?.role === 'admin' ? me.role : '';
   const isOwner = role === 'owner';
   const isAdmin = !!role;
-  const base = { env, person, me, role, isOwner, isAdmin, store, signOut, demo: !!env.demo };
+  const base = { env, person, me, role, isOwner, isAdmin, store, signOut, invite, demo: !!env.demo };
 
   if (page === 'admin') {
     if (!isAdmin) {
@@ -231,6 +233,13 @@ async function demoBackend(role, defaults, loc) {
       sendLink: async () => become('guest'),
       password: async () => become('guest'),
       reset: async () => 'If that email has an account, a reset link is on its way.',
+      // The demo sends no email; it notes who would have had one, for the tests.
+      invite: async (email, url) => {
+        let sent = [];
+        try { sent = JSON.parse(read('memories.demo.invites') || '[]'); } catch {}
+        write('memories.demo.invites', JSON.stringify([...sent, { email, url }]));
+        return true;
+      },
       resendVerification: async () => '',
       refresh: async () => person(),
       signOut: async () => { become('out'); },

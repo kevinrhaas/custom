@@ -83,6 +83,25 @@ try {
       await page.locator('#share').waitFor();
       assert.equal(await page.locator('#shareLink').inputValue(), `${base}?a=our-family`);
       assert.match(await page.locator('#share [data-act="mail"]').getAttribute('href'), /^mailto:amber%40example\.com\?/);
+      // "Email them a sign-in link" is ticked by default: the album link, with who it is for.
+      const invites = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('memories.demo.invites') || '[]'));
+      assert.deepEqual((await invites()).at(-1), { email: 'amber@example.com', url: `${base}?a=our-family&env=dev` });
+      assert.match(await page.locator('#toast').innerText(), /We emailed them a sign-in link/);
+      await amber.getByRole('button', { name: 'Email link' }).click();
+      assert.equal((await invites()).length, 2);
+      // Unticked, nobody is emailed, and the choice is remembered.
+      await page.locator('#addInvite').uncheck();
+      await page.locator('#addEmail').fill('quiet@example.com');
+      await page.locator('#addForm button[type="submit"]').click();
+      await page.locator('#people .adm-item', { hasText: 'quiet@example.com' }).waitFor();
+      assert.equal((await invites()).length, 2);
+      await page.reload();
+      await page.locator('#tab-people').click();
+      assert.equal(await page.locator('#addInvite').isChecked(), false);
+      await page.locator('#addInvite').check();
+      page.once('dialog', (d) => d.accept());
+      await page.locator('#people .adm-item', { hasText: 'quiet@example.com' }).getByRole('button', { name: 'Remove' }).click();
+      await page.locator('#people .adm-item', { hasText: 'quiet@example.com' }).waitFor({ state: 'detached' });
       page.once('dialog', (d) => d.accept());
       await amber.getByRole('button', { name: 'Remove' }).click();
       await amber.waitFor({ state: 'detached' });
@@ -163,6 +182,9 @@ try {
       await page.locator('#adminName').fill('Sis');
       await page.locator('#adminForm button[type="submit"]').click();
       await page.locator('#admins .adm-item', { hasText: 'sis@example.com' }).waitFor();
+      assert.deepEqual((await page.evaluate(() => JSON.parse(sessionStorage.getItem('memories.demo.invites')))).at(-1),
+        { email: 'sis@example.com', url: `${base}admin/?env=dev` });
+      await page.locator('#admins .adm-item', { hasText: 'sis@example.com' }).getByRole('button', { name: 'Email link' }).waitFor();
       await noOverflow(page, 'Admins');
       await shot('admins');
 

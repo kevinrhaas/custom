@@ -52,7 +52,13 @@ How someone gets in:
 
 1. A keeper shares an album's link, `…/memories/?a=<link name>`, or adds the person's
    email on the Keeper's page (**People** tab). Adding them is enough: they sign in
-   with that email and the album opens.
+   with that email and the album opens. With "Email them a sign-in link" ticked (the
+   default), the page also asks Firebase Auth to email them a sign-in link
+   (`sendSignInLinkToEmail`, from the address under **Sign-in emails**) whose page
+   address carries `?invited=<their email>`, so the link completes on any device. An
+   expired link still opens the album, and they sign in the usual way. Adding an admin
+   does the same with a link to the Keeper's page. The email's words are Firebase's
+   fixed sign-in template; custom wording would need a Cloud Function and a mail service.
 2. Someone who signs in with the link but is not on its list sees "Ask to see <album>"
    and can send a note. That writes `albums/<id>/requests/<uid>` and emails the album's
    creator, plus any owner who ticked "Email me about every request" (through

@@ -7,7 +7,7 @@ import { pickEnvironment, configured, ENVIRONMENTS, FIREBASE } from '../../site/
 import { encode, decode, encodeFields, decodeFields, createFirestore } from '../../site/memories/js/firestore.js';
 import { createStore, memberFields, requestFields, memberId, slugify, checkSlug, checkName } from '../../site/memories/js/store.js';
 import { createDemoDb, demoSeed } from '../../site/memories/js/demo-db.js';
-import { methodOf, trustedEmail } from '../../site/memories/js/auth.js';
+import { methodOf, trustedEmail, inviteUrl, linkEmail } from '../../site/memories/js/auth.js';
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; };
 const full = { apiKey: 'k', authDomain: 'd', projectId: 'p', appId: 'a' };
@@ -102,6 +102,22 @@ test('the emulator is only for localhost and stays on for the tab', () => {
   assert.match(emu.emulator.firestore, /^http:\/\/127\.0\.0\.1:/);
   assert.equal(pickEnvironment({ hostname: 'localhost', tabStorage: tab, envs }).name, 'emulator', 'remembered');
   assert.equal(pickEnvironment({ hostname: 'localhost', search: '?emulator=off', tabStorage: tab, envs }).name, 'dev');
+});
+
+test('an invite link names who it is for, so it signs them in on any device', () => {
+  const url = inviteUrl('https://custom.polecat.live/memories/?a=june-hale#top', ' Amber@Example.com ');
+  assert.equal(url, 'https://custom.polecat.live/memories/?a=june-hale&invited=amber%40example.com');
+  // Back from the email: the page address carries it.
+  assert.equal(linkEmail(`${url}&oobCode=x&mode=signIn`, ''), 'amber@example.com');
+  // An invite wins over a different address this device asked with.
+  assert.equal(linkEmail(`${url}&oobCode=x`, 'kevin@example.com'), 'amber@example.com');
+  // Through Firebase's own page, inside continueUrl.
+  const via = `https://favorable-beach-192305.firebaseapp.com/__/auth/action?mode=signIn&oobCode=x&continueUrl=${encodeURIComponent(url)}`;
+  assert.equal(linkEmail(via, ''), 'amber@example.com');
+  // A link someone asked for on this device: the stored address, as before.
+  assert.equal(linkEmail('https://custom.polecat.live/memories/?oobCode=x', 'pat@example.com'), 'pat@example.com');
+  assert.equal(linkEmail('https://custom.polecat.live/memories/?oobCode=x', ''), '');
+  assert.equal(linkEmail('https://custom.polecat.live/memories/?invited=not-an-email', ''), '');
 });
 
 test('who counts as owning their email', () => {
