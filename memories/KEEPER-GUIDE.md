@@ -90,7 +90,7 @@ Open the **People** tab with the album chosen in the bar.
 
 1. **Add someone:** type their email (and their name, if you like) and tap **Add**.
    With **Email them a sign-in link to this album** ticked, the album emails them
-   right away, from Family Albums (noreply@albums.polecat.live): "<your name> added you
+   right away, from Memory Album (noreply@albums.polecat.live): "<your name> added you
    to <album>", with a button that signs them in and opens it. If they reply, it comes
    to you. The sign-in part of the button expires after a few hours; after that it still
    opens the album, and they sign in the usual way. The box remembers whether you like

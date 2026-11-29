@@ -19,7 +19,7 @@ test('an invitation names who added them and the album, and replies go to them',
   assert.match(m.html, /href="https:\/\/x\.example\/\?a=our-family"/);
   assert.match(m.text, /amber@example\.com/);
   const a = inviteEmail({ to: 'sis@example.com', kind: 'admin', inviter: { email: 'kevin@example.com' }, link: 'https://x.example/admin/' });
-  assert.equal(a.subject, 'kevin@example.com made you a keeper of Family Albums');
+  assert.equal(a.subject, 'kevin@example.com made you a keeper on Memory Album');
   assert.match(a.html, /Open the Keeper&#39;s page/);
 });
 
