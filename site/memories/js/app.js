@@ -613,6 +613,10 @@ function layoutGrid(el) {
 
 // ---- viewer ---------------------------------------------------------------
 const V = { el: $('#viewer'), img: $('#vImg'), stage: $('#vStage'), idx: 0, list: [], lastFocus: null, open: false };
+// The photo's zoom (scale and pan, in px) and the fingers on it: see "viewer gestures".
+const Z = { s: 1, x: 0, y: 0, max: 5, step: 2.5 };
+const ptrs = new Map();
+let g = null, lastTap = null;
 
 function openViewer(id) {
   const list = currentList.length && currentList.some((p) => p.id === id) ? currentList : LIB.photos;
@@ -623,6 +627,10 @@ function openViewer(id) {
     document.body.style.overflow = 'hidden';
     hydrateIcons(V.el);
     $('[data-v="close"]', V.el).focus({ preventScroll: true });
+    if (matchMedia('(pointer: coarse)').matches && !store.get('zoomHint', false)) {
+      store.set('zoomHint', true);
+      toast('Pinch or double-tap to zoom', 3500);
+    }
   }
   showPhoto();
 }
@@ -654,7 +662,9 @@ function showPhoto() {
   next.onerror = () => { if (p.fallback && next.src !== p.fallback) next.src = p.fallback; else swapIn(p.thumb); };
   next.src = p.src;
   $('#vTitle').textContent = p.title;
-  $('#vMeta').textContent = [yearLabel(p), p.place, chapterById.get(p.chapter)?.title].filter(Boolean).join(' · ');
+  // A chapter named for its year ("1947") would repeat the year, so each part shows once.
+  $('#vMeta').textContent = [...new Map([yearLabel(p), p.place, chapterById.get(p.chapter)?.title]
+    .filter(Boolean).map((t) => [String(t).trim().toLowerCase(), String(t).trim()])).values()].join(' · ');
   $('#vCaption').textContent = p.caption || '';
   $('#vPeople').innerHTML = p.people.map((n) => `<button type="button" data-person="${esc(n)}">More of ${esc(n)}</button>`).join('');
   $('#vCount').textContent = V.list.length > 1 ? `${V.idx + 1} of ${V.list.length}` : '';
@@ -675,16 +685,6 @@ function step(d) {
   showPhoto();
 }
 
-function setZoom(on) {
-  V.stage.classList.toggle('zoomed', on);
-  const b = $('[data-v="zoom"]', V.el);
-  b.setAttribute('aria-pressed', String(on)); $('.zoom-label', b).textContent = on ? 'Fit to screen' : 'Zoom in';
-  if (on) requestAnimationFrame(() => {
-    V.stage.scrollLeft = (V.stage.scrollWidth - V.stage.clientWidth) / 2;
-    V.stage.scrollTop = (V.stage.scrollHeight - V.stage.clientHeight) / 2;
-  });
-}
-
 V.el.addEventListener('click', async (e) => {
   const person = e.target.closest('[data-person]');
   if (person) { V.open = false; V.el.hidden = true; document.body.style.overflow = ''; location.hash = `#/search?q=${encodeURIComponent(person.dataset.person)}`; return; }
@@ -694,7 +694,8 @@ V.el.addEventListener('click', async (e) => {
     case 'close': closeViewer(false); break;
     case 'prev': step(-1); break;
     case 'next': step(1); break;
-    case 'zoom': setZoom(!V.stage.classList.contains('zoomed')); break;
+    case 'zoom': setZoom(!isZoomed()); break;
+    case 'unzoom': setZoom(false); break;
     case 'fav': {
       if (loved.has(p.id)) { loved.delete(p.id); toast('Removed from your loved photos'); }
       else { loved.add(p.id); toast('Saved to “Photos you loved” on the home page'); }
@@ -711,27 +712,149 @@ V.el.addEventListener('click', async (e) => {
     }
   }
 });
-V.stage.addEventListener('click', (e) => {
-  if (e.target === V.img && !V.stage.classList.contains('zoomed') && matchMedia('(hover: hover)').matches) setZoom(true);
-  else if (e.target === V.img && V.stage.classList.contains('zoomed')) setZoom(false);
+// ---- viewer gestures -----------------------------------------------------
+// Pinch, double-tap, the mouse wheel or the Zoom button zoom in on the photo; one
+// finger (or the mouse) then pans it. Not zoomed, a sideways swipe moves to the next
+// photo and a swipe down closes the viewer. The photo moves with the finger, so it
+// feels like a phone's own photo app.
+const isZoomed = () => Z.s > 1.01;
+
+function paint(animate) {
+  V.img.classList.toggle('gesturing', !animate);
+  V.img.style.transform = Z.s === 1 && !Z.x && !Z.y ? '' : `translate3d(${Z.x}px, ${Z.y}px, 0) scale(${Z.s})`;
+}
+function clampPan() {
+  const mx = Math.max(0, (V.img.offsetWidth * Z.s - V.stage.clientWidth) / 2);
+  const my = Math.max(0, (V.img.offsetHeight * Z.s - V.stage.clientHeight) / 2);
+  Z.x = Math.min(mx, Math.max(-mx, Z.x)); Z.y = Math.min(my, Math.max(-my, Z.y));
+}
+// The photo's centre with no pan applied (scaling is about the centre, so it stays put).
+function baseCentre() {
+  const r = V.img.getBoundingClientRect();
+  return { x: r.left + r.width / 2 - Z.x, y: r.top + r.height / 2 - Z.y };
+}
+function syncZoomUi(on = isZoomed()) {
+  V.stage.classList.toggle('zoomed', on); V.el.classList.toggle('v-zoomed', on);
+  const b = $('[data-v="zoom"]', V.el);
+  b.setAttribute('aria-pressed', String(on)); $('.zoom-label', b).textContent = on ? 'Fit to screen' : 'Zoom in';
+}
+/** Zoom to scale `s`, keeping the screen point (fx, fy) still; by default the stage's centre. */
+function zoomTo(s, fx, fy, animate = true) {
+  s = Math.min(Z.max, Math.max(1, s));
+  if (s <= 1.01) { Z.s = 1; Z.x = 0; Z.y = 0; paint(animate); syncZoomUi(); return; }
+  syncZoomUi(true); // the caption hides on phones first, so measure after
+  const c = baseCentre();
+  if (fx == null) { const r = V.stage.getBoundingClientRect(); fx = r.left + r.width / 2; fy = r.top + r.height / 2; }
+  const k = s / Z.s;
+  Z.x = (fx - c.x) - k * (fx - c.x - Z.x); Z.y = (fy - c.y) - k * (fy - c.y - Z.y); Z.s = s;
+  clampPan(); paint(animate);
+}
+function setZoom(on, fx, fy) { zoomTo(on ? Z.step : 1, fx, fy); }
+
+// After a pinch: on a phone the caption hides once zoomed and the photo's frame grows,
+// so rescale to keep the same view on screen, then settle inside the limits.
+function settlePinch() {
+  const before = V.img.getBoundingClientRect();
+  if (Z.s <= 1.01) { zoomTo(1); return; }
+  syncZoomUi(true);
+  const after = V.img.offsetWidth || 1;
+  Z.s = Math.min(Z.max, Math.max(1, before.width / after));
+  const st = V.stage.getBoundingClientRect();
+  // the photo's centre stays where it was on screen
+  Z.x = before.left + before.width / 2 - (st.left + st.width / 2);
+  Z.y = before.top + before.height / 2 - (st.top + st.height / 2);
+  if (Z.s <= 1.01) { zoomTo(1); return; }
+  clampPan(); paint(true); syncZoomUi();
+}
+const mid = () => { const [a, b] = [...ptrs.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+function startOne(e) { g = { onImg: e.target === V.img, mode: 'one', sx: e.clientX, sy: e.clientY, x0: Z.x, y0: Z.y, t: performance.now(), moved: false, axis: null }; }
+
+V.stage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  try { V.stage.setPointerCapture(e.pointerId); } catch {}
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1) startOne(e);
+  else if (ptrs.size === 2) {
+    // A swipe that turns into a pinch: put the photo back first.
+    if (!isZoomed()) { Z.x = 0; Z.y = 0; V.stage.style.removeProperty('--dismiss'); paint(false); }
+    const m = mid();
+    g = { mode: 'pinch', m0: m, s0: Z.s, x0: Z.x, y0: Z.y, c: baseCentre() };
+  }
 });
-// swipe left/right (buttons do the same thing for anyone who prefers them)
-let sx = null, sy = null;
-V.stage.addEventListener('pointerdown', (e) => { if (!V.stage.classList.contains('zoomed')) { sx = e.clientX; sy = e.clientY; } });
-V.stage.addEventListener('pointerup', (e) => {
-  if (sx === null) return;
-  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+V.stage.addEventListener('pointermove', (e) => {
+  if (!ptrs.has(e.pointerId) || !g) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (g.mode === 'pinch' && ptrs.size >= 2) {
+    const m = mid();
+    const s = Math.min(Z.max * 1.15, Math.max(0.85, g.s0 * m.d / g.m0.d)); // a little give past the ends
+    const k = s / g.s0;
+    Z.s = s;
+    Z.x = (g.m0.x - g.c.x) - k * (g.m0.x - g.c.x - g.x0) + (m.x - g.m0.x);
+    Z.y = (g.m0.y - g.c.y) - k * (g.m0.y - g.c.y - g.y0) + (m.y - g.m0.y);
+    V.stage.classList.toggle('zoomed', s > 1.01); paint(false);
+    return;
+  }
+  if (g.mode !== 'one') return;
+  const dx = e.clientX - g.sx, dy = e.clientY - g.sy;
+  if (!g.moved && Math.hypot(dx, dy) > 8) g.moved = true;
+  if (!g.moved) return;
+  if (isZoomed()) { Z.x = g.x0 + dx; Z.y = g.y0 + dy; clampPan(); paint(false); return; }
+  g.axis ||= Math.abs(dx) > Math.abs(dy) ? 'x' : (dy > 0 ? 'down' : 'up');
+  if (g.axis === 'x' && V.list.length > 1) { Z.x = dx; paint(false); }
+  else if (g.axis === 'down') { Z.y = Math.max(0, dy); paint(false); V.stage.style.setProperty('--dismiss', String(Math.min(1, dy / 300))); }
 });
-V.stage.addEventListener('pointercancel', () => { sx = null; });
+function endPointer(e) {
+  if (!ptrs.delete(e.pointerId) || !g) return;
+  if (g.mode === 'pinch') {
+    if (ptrs.size <= 1) settlePinch();
+    if (ptrs.size === 1) { // one finger still down: carry on as a pan, never a tap
+      const [p] = [...ptrs.values()];
+      g = { mode: 'one', sx: p.x, sy: p.y, x0: Z.x, y0: Z.y, t: 0, moved: true, axis: null };
+    } else g = null;
+    return;
+  }
+  if (ptrs.size) return;
+  const dx = e.clientX - g.sx, dy = e.clientY - g.sy, dt = performance.now() - g.t;
+  const { moved, axis, onImg } = g; g = null;
+  V.stage.style.removeProperty('--dismiss');
+  if (e.type === 'pointercancel') { if (!isZoomed()) { Z.x = 0; Z.y = 0; paint(true); } return; }
+  if (!moved) {
+    if (e.pointerType === 'mouse') { if (onImg || isZoomed()) setZoom(!isZoomed(), e.clientX, e.clientY); return; }
+    // Two quick taps zoom in where you tapped (or back out).
+    const now = performance.now();
+    if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40) {
+      lastTap = null; setZoom(!isZoomed(), e.clientX, e.clientY);
+    } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+    return;
+  }
+  if (isZoomed()) return;
+  const fast = dt < 300;
+  if (axis === 'x' && V.list.length > 1 && (Math.abs(dx) > Math.min(90, V.stage.clientWidth * 0.22) || (fast && Math.abs(dx) > 30))) {
+    Z.x = 0; step(dx < 0 ? 1 : -1); return;
+  }
+  if (axis === 'down' && (dy > 120 || (fast && dy > 50))) { Z.y = 0; closeViewer(false); return; }
+  Z.x = 0; Z.y = 0; paint(true);
+}
+V.stage.addEventListener('pointerup', endPointer);
+V.stage.addEventListener('pointercancel', endPointer);
+V.stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  // Trackpad pinches arrive as ctrl+wheel with small steps; a mouse wheel's are bigger.
+  zoomTo(Z.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX, e.clientY, false);
+}, { passive: false });
+// Safari's own page pinch would zoom the whole screen instead of the photo.
+['gesturestart', 'gesturechange'].forEach((t) => V.stage.addEventListener(t, (e) => e.preventDefault()));
+addEventListener('resize', () => { if (V.open && isZoomed()) { clampPan(); paint(false); } });
 
 document.addEventListener('keydown', (e) => {
   if (!$('#show').hidden) return showKey(e);
   if (!$('#lookSheet').hidden) { if (e.key === 'Escape') closeLook(); return trapFocus(e, $('#lookSheet')); }
   if (!V.open) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  else if (e.key === 'Escape') { e.preventDefault(); if (V.stage.classList.contains('zoomed')) setZoom(false); else closeViewer(false); }
+  if (e.key === 'ArrowRight' && !isZoomed()) { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft' && !isZoomed()) { e.preventDefault(); step(-1); }
+  else if (e.key === 'Escape') { e.preventDefault(); if (isZoomed()) setZoom(false); else closeViewer(false); }
+  else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomTo(Z.s * 1.5); }
+  else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomTo(Z.s / 1.5); }
   else trapFocus(e, V.el);
 });
 
