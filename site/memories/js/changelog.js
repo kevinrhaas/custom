@@ -1,5 +1,11 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 11, ts: '', date: '', title: 'Zoom into photos with your fingers', kind: 'feature',
+    items: ['On a phone, pinch a photo to zoom in, or tap it twice. Drag with one finger to look around, and tap twice again (or Fit to screen) to see it whole. Zoomed in, the photo fills the screen.',
+      'Swipe sideways for the next photo; the photo follows your finger. Swipe down to go back to the photos.',
+      'On a computer, click the photo or scroll the mouse wheel to zoom, and drag to look around.',
+      'Tall photos now fit above the caption on a phone instead of slipping under it.',
+      'The year no longer shows twice under a photo when its chapter is named for that year.'] },
   { v: 10, ts: '', date: '', title: 'Share the looking-after of an album', kind: 'feature',
     items: ["On an album's People tab, its maker (or the owner) can name other admins as keepers. A keeper sees that album on their Keeper's page and can manage its people, photos, settings and tags, but not delete it.",
       'Keepers also get the emails about someone asking to see the album.',

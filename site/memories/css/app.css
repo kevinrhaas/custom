@@ -279,11 +279,23 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 1.2rem max(1rem, env(saf
 @keyframes fadeIn { from { opacity: 0; } }
 .viewer-top { display: flex; align-items: center; justify-content: space-between; padding: max(.6rem, env(safe-area-inset-top)) 1rem .4rem; gap: 1rem; }
 .viewer-count { opacity: .75; font-size: .95rem; font-variant-numeric: tabular-nums; }
-.viewer-stage { position: relative; display: grid; place-items: center; overflow: hidden; padding: .4rem 1rem; touch-action: pan-y; }
-.viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.8); transition: opacity .25s, transform .25s var(--ease); user-select: none; -webkit-user-drag: none; }
+.viewer { transition: background-color .2s; }
+/* The page never scrolls or zooms under a finger here: app.js does pinch, pan and swipe. */
+.viewer-stage { position: relative; display: grid; place-items: center; overflow: hidden; padding: .4rem 1rem; touch-action: none; -webkit-user-select: none; user-select: none; opacity: calc(1 - var(--dismiss, 0) * .6); container-type: size; }
+/* 100% heights don't resolve in a grid row, so tall photos used to spill under the caption: size
+   against the stage itself. */
+.viewer-stage img { max-width: calc(100cqw - 2rem); max-height: calc(100cqh - .8rem); object-fit: contain; border-radius: 3px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.8); transition: opacity .25s, transform .3s var(--ease); user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; will-change: transform; transform-origin: center; }
+@media (hover: hover) { .viewer-stage img { cursor: zoom-in; } }
+.viewer-stage img.gesturing { transition: opacity .25s; }
 .viewer-stage img.swap { opacity: 0; transform: scale(.985); }
-.viewer-stage.zoomed { overflow: auto; place-items: start; touch-action: auto; cursor: zoom-out; }
-.viewer-stage.zoomed img { max-width: none; max-height: none; width: auto; }
+.viewer-stage.zoomed img { cursor: grab; border-radius: 0; box-shadow: none; }
+.v-unzoom {
+  position: absolute; z-index: 2; top: .6rem; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: .4rem;
+  min-height: var(--tap); padding: .3rem 1.1rem .3rem .8rem; border-radius: 999px; border: 0; background: rgba(0,0,0,.6); color: #fff;
+  font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.v-unzoom .ic { width: 1.2rem; height: 1.2rem; }
+.viewer-stage.zoomed .v-unzoom { display: inline-flex; }
 .v-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); width: 3.4rem; height: 3.4rem; border-radius: 50%;
   border: 0; background: rgba(0,0,0,.45); color: #fff; display: grid; place-items: center; cursor: pointer;
@@ -317,9 +329,15 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 1.2rem max(1rem, env(saf
   .v-actions .act { justify-content: flex-start; white-space: normal; text-align: left; }
 }
 @media (max-width: 999px) {
+  /* Phones: the photo runs edge to edge; zoomed in, it gets the whole screen. */
+  .viewer-stage { padding: .25rem 0; }
+  .viewer-stage img { border-radius: 0; max-width: 100cqw; max-height: calc(100cqh - .5rem); }
+  .viewer.v-zoomed .viewer-info { display: none; }
+  .v-arrow { width: 2.8rem; height: 2.8rem; background: rgba(0,0,0,.35); }
+  .v-prev { left: .4rem; } .v-next { right: .4rem; }
   .v-actions { grid-template-columns: repeat(3, 1fr); }
   .v-actions .act[data-v="prev"], .v-actions .act[data-v="next"] { display: none; }
-  .viewer-info { max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 0; }
+  .viewer-info { max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 0; }
   /* Love / Save / Share stay in reach however long the caption or big the text */
   .v-actions { position: sticky; bottom: 0; padding: .4rem 0 max(1rem, env(safe-area-inset-bottom)); background: var(--viewer-bg); box-shadow: 0 -16px 14px -6px var(--viewer-bg); }
 }
