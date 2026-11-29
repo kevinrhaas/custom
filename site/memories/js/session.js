@@ -123,7 +123,7 @@ export async function startSession({ page = 'album', defaults, albumDefaults = d
   }
   const asked = picking ? '' : params.get('a') || '';
   let slug = asked || (picking ? '' : readLocal(lastKey));
-  const canManageAlbum = (a) => isOwner || (isAdmin && a.createdBy === person.email.toLowerCase());
+  const canManageAlbum = (a) => isOwner || (isAdmin && (a.createdBy === person.email.toLowerCase() || (a.keepers || []).includes(person.email.toLowerCase())));
   const openList = async () => {
     let albums = [];
     try { albums = await store.listAlbums({ role, email: person.email }); } catch (err) { console.warn('[memories] albums unreadable', err); }

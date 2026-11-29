@@ -107,12 +107,18 @@ Open the **People** tab with the album chosen in the bar.
 Under **Who can see it** you can remove someone, or tap **Email link** to send them a
 fresh sign-in email.
 
+**Someone to help?** Under **Who helps look after it**, type another admin's email and
+tap **Add keeper**. That album then shows on their Keeper's page, and they can add
+people, change its photos, settings and tags. They can't delete it or change who its
+keepers are. Only you (or the owner) see this card.
+
 ## Adding admins (the owner)
 
 On the **Admins** tab, type the person's email and name and tap **Add admin**. With
 **Email them a sign-in link to the Keeper's page** ticked, they get an email whose link
 signs them in and opens the Keeper's page; **Email link** on their row sends another. They can
-then make and share their own albums. Removing an admin leaves their albums in place,
+then make and share their own albums. They don't see your albums on their Keeper's page
+unless you name them a keeper of one (People tab → **Who helps look after it**). Removing an admin leaves their albums in place,
 and the owner can still look after them. Tick **Email me when anyone asks to see any
 album** to hear about every request.
 

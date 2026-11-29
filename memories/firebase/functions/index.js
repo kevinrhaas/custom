@@ -4,11 +4,11 @@
 // nobody can use these to write to strangers:
 //
 //   envs/{env}/invites/{id}                        a keeper ticked "Email them":
-//       checks they may (the album's keeper, and the person is on its list; or the
+//       checks they may (the album's maker or a keeper, and the person is on its list; or the
 //       owner, and the person is an admin), then sends "<keeper> added you to
 //       <album>" with a link that signs them in (Admin SDK) and opens the album.
 //   envs/{env}/albums/{albumId}/requests/{uid}     someone asked to see an album:
-//       emails its creator, plus owners who ticked "Email me when anyone asks".
+//       emails its creator and keepers, plus owners who ticked "Email me when anyone asks".
 //
 // Sent through Resend (resend.com) from noreply@albums.polecat.live; the key is the
 // secret RESEND_API_KEY (firebase functions:secrets:set RESEND_API_KEY).
@@ -59,7 +59,7 @@ export const albumInvite = onDocumentCreated({ ...OPTS, document: 'envs/{env}/in
     if (inv.albumId) {
       const album = (await base.collection('albums').doc(String(inv.albumId)).get()).data();
       if (!album) throw new Error('no such album');
-      if (!(inviter.role === 'owner' || album.createdBy === by)) throw new Error('not their album');
+      if (!(inviter.role === 'owner' || album.createdBy === by || (album.keepers || []).includes(by))) throw new Error('not their album');
       if (!(album.viewers || []).includes(to)) throw new Error('not on the album');
       const page = pageUrl(env, { slug: album.slug });
       const link = await signInLink(to, page);
@@ -101,7 +101,7 @@ export const albumRequest = onDocumentCreated({ ...OPTS, document: 'envs/{env}/a
   if (!album) return;
   const owners = (await base.collection('members').where('role', '==', 'owner').get()).docs
     .map((d) => d.data()).filter((m) => m.notify).map((m) => m.email);
-  const to = [...new Set([album.createdBy, ...owners].map((e) => String(e || '').toLowerCase()).filter((e) => EMAIL_RE.test(e)))];
+  const to = [...new Set([album.createdBy, ...(album.keepers || []), ...owners].map((e) => String(e || '').toLowerCase()).filter((e) => EMAIL_RE.test(e)))];
   if (!to.length) return;
   const keeperLink = `${pageUrl(env, { keeper: true })}#album=${albumId}&tab=people`;
   try {

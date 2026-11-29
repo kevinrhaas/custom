@@ -166,6 +166,41 @@ test('an unconfirmed password account is refused even with a known address', asy
   await assert.rejects(fake.listAlbums({ role: 'owner' }), (e) => e.denied);
 });
 
+test('keepers: an admin the owner or maker names manages that album only, never deletes it', async () => {
+  const owner = as(...OWNER);
+  const admin = as(...ADMIN);
+  await owner.saveMember({ email: 'maura@example.com', name: 'Maura', role: 'admin', addedBy: 'owner@example.com' });
+  const maura = as('u-maura', 'maura@example.com');
+  const family = await owner.createAlbum({ name: 'Kept family', slug: '', by: 'owner@example.com', settings: settings() });
+  const other = await owner.createAlbum({ name: 'Not hers', slug: '', by: 'owner@example.com', settings: settings() });
+  // Before: nothing of the owner's shows on her Keeper's page, and she cannot change it.
+  assert.ok(!(await maura.listAlbums({ role: 'admin', email: 'maura@example.com' })).some((a) => a.id === family.id));
+  await assert.rejects(maura.addViewer(family, { email: 'x@example.com' }), (e) => e.denied);
+  // Only admins can be keepers; the owner names her.
+  await assert.rejects(owner.addKeeper(family, 'stranger@example.com'), /Only admins/);
+  const kept = await owner.addKeeper(family, 'Maura@Example.com');
+  assert.deepEqual(kept.keepers, ['maura@example.com']);
+  const hers = await maura.listAlbums({ role: 'admin', email: 'maura@example.com' });
+  assert.ok(hers.some((a) => a.id === family.id));
+  assert.ok(!hers.some((a) => a.id === other.id));
+  // She manages it: people, settings, the invite email, requests.
+  await maura.addViewer(family, { email: 'cousin@example.com' });
+  await maura.album(family.id).saveSettings(settings('Renamed by Maura'));
+  await maura.sendInvite({ email: 'cousin@example.com', albumId: family.id, by: 'maura@example.com' });
+  assert.deepEqual(await maura.album(family.id).listRequests(), []);
+  // But not delete it, choose its keepers, or touch the other album.
+  await assert.rejects(maura.deleteAlbum(await maura.getAlbum(family.id)), (e) => e.denied);
+  await assert.rejects(maura.addKeeper(await maura.getAlbum(family.id), 'admin@example.com'), (e) => e.denied);
+  await assert.rejects(maura.addViewer(other, { email: 'x@example.com' }), (e) => e.denied);
+  // An admin's own album: they choose its keepers too.
+  const lake = await admin.createAlbum({ name: 'Keepers lake', slug: '', by: 'admin@example.com', settings: settings() });
+  await admin.addKeeper(lake, 'maura@example.com');
+  await maura.addViewer(lake, { email: 'friend@example.com' });
+  // Taken off the list, she is out again.
+  await owner.removeKeeper(await owner.getAlbum(family.id), 'maura@example.com');
+  await assert.rejects(maura.addViewer(await owner.getAlbum(family.id), { email: 'y@example.com' }), (e) => e.denied);
+});
+
 test('"Email them a sign-in link": only for people on your own album, or (the owner) an admin', async () => {
   const owner = as(...OWNER);
   const admin = as(...ADMIN);
