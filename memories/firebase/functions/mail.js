@@ -8,7 +8,7 @@
 // Each returns { to, subject, text, html, replyTo? } for the mail service.
 // -----------------------------------------------------------------------
 
-export const FROM = 'Family Albums <noreply@albums.polecat.live>';
+export const FROM = 'Memory Album <noreply@albums.polecat.live>';
 export const SITE = 'https://custom.polecat.live/memories/';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,10 +43,10 @@ export function inviteEmail({ to, kind = 'viewer', albumName = '', inviter = {},
   const who = oneLine(inviter.name) || oneLine(inviter.email) || 'Someone';
   const album = oneLine(albumName) || 'a family album';
   const admin = kind === 'admin';
-  const subject = admin ? `${who} made you a keeper of Family Albums` : `${who} added you to ${album}`;
+  const subject = admin ? `${who} made you a keeper on Memory Album` : `${who} added you to ${album}`;
   const heading = admin ? 'You can make family albums now' : `You're invited to see ${album}`;
   const lines = admin
-    ? [`${who} added you as an admin of Family Albums. You can make your own albums, fill them from a Google Drive folder, and choose who sees each one.`,
+    ? [`${who} added you as an admin on Memory Album. You can make your own albums, fill them from a Google Drive folder, and choose who sees each one.`,
       'Tap the button to open the Keeper\'s page. It signs you in with this email, so there is no password to remember.']
     : [`${who} added you to ${album}, a private family photo album.`,
       'Tap the button to open it. It signs you in with this email, so there is no password to remember. Next time, the album opens straight away on this phone or computer.'];

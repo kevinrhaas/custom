@@ -12,6 +12,7 @@ import { CONFIG, SETTINGS_STATE, SESSION } from './config.js';
 import { loadLibrary, yearLabel } from './library.js';
 import { SKINS, THEME_COLOR } from './skins.js';
 import { makeZip } from './zip.js';
+import { brandSubtitle, shortName } from './brand.js';
 import { icon, registerIcons } from '../vendor/polecat-shell/icons.js';
 
 registerIcons({
@@ -135,7 +136,7 @@ async function boot() {
 
 function showChrome() {
   $('#brandTitle').textContent = CONFIG.title;
-  $('#brandSub').textContent = CONFIG.honorees.map((h) => h.name.split(' ')[0]).join(' & ');
+  $('#brandSub').textContent = brandSubtitle(CONFIG.title, CONFIG.honorees);
   $('.brand-mark').innerHTML = icon('heart', 20);
   const keeperUrl = SESSION.album ? `admin/#album=${encodeURIComponent(SESSION.album.id)}` : 'admin/';
   // Keepers (the owner and admins) get the Keeper's page in the top bar too.
@@ -257,7 +258,7 @@ function viewHome() {
         ${greet}
         <p class="kicker">${esc(CONFIG.title)}</p>
         <h1 class="hero-names">${names}</h1>
-        ${datedNames.length ? `<p class="hero-years">${datedNames.map((h) => `<span>${esc(h.name.split(' ')[0])} · ${esc(h.years)}</span>`).join('')}</p>` : ''}
+        ${datedNames.length ? `<p class="hero-years">${datedNames.map((h) => `<span>${esc(shortName(h.name))} · ${esc(h.years)}</span>`).join('')}</p>` : ''}
         <p class="hero-dedication">${esc(CONFIG.dedication)}</p>
         <div class="hero-ctas">
           <button class="btn btn-primary" type="button" data-play="all">${icon('play', 22)} Watch the slideshow</button>
@@ -532,7 +533,8 @@ let navFromApp = false;
 function go(hash) { navFromApp = true; if (location.hash !== hash) location.hash = hash; else route(); }
 
 // ---- helpers --------------------------------------------------------------
-function firstNames(n) { return n.split(' ')[0]; }
+function firstNames(n) { return shortName(n); }
+
 function spanLabel([a, b]) { return a === b ? `${a}` : `${a}–${b}`; }
 function decadeCounts() {
   const m = new Map();

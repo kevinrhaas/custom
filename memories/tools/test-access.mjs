@@ -8,6 +8,7 @@ import { inAppBrowser } from '../../site/memories/js/auth.js';
 import { encode, decode, encodeFields, decodeFields, createFirestore } from '../../site/memories/js/firestore.js';
 import { createStore, memberFields, requestFields, memberId, slugify, checkSlug, checkName } from '../../site/memories/js/store.js';
 import { createDemoDb, demoSeed } from '../../site/memories/js/demo-db.js';
+import { brandSubtitle, shortName } from '../../site/memories/js/brand.js';
 import { methodOf, trustedEmail, inviteUrl, linkEmail } from '../../site/memories/js/auth.js';
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; };
@@ -202,4 +203,13 @@ test('the demo database: albums, people, requests, rename, archive, delete', asy
   await one.saveApproved({ version: 1, photos: {} }, { ifUpdateTime: first.updateTime });
   const again = createStore(createDemoDb({ storage: tab }));
   assert.equal((await again.getAlbum('family')).name, 'Our family', 'kept across a reload');
+});
+
+test('the top bar\'s name line never shows a lone "The"', () => {
+  assert.equal(brandSubtitle('The Polecat Family', [{ name: 'The Polecat Family' }]), '');
+  assert.equal(brandSubtitle('Our Life in Pictures', [{ name: 'Kevin Haas' }, { name: 'Lee' }]), 'Kevin & Lee');
+  assert.equal(brandSubtitle('Kevin & Lee', [{ name: 'Kevin' }, { name: 'Lee' }]), '');
+  assert.equal(brandSubtitle('Grandma at 90', [{ name: 'The Hales' }]), 'The Hales');
+  assert.equal(shortName('June Hale'), 'June');
+  assert.equal(shortName('The Polecat Family'), 'The Polecat Family');
 });

@@ -95,7 +95,7 @@ Run the tests: `node memories/tools/test-drive-parse.mjs`
 
 ## Drive setup, step by step
 
-1. **Make the folder.** In your Google Drive, create one folder for the album (for example "Family album"). Subfolders inside it are the chapters.
+1. **Make the folder.** In your Google Drive, create one folder for the album (for example "Memory album"). Subfolders inside it are the chapters.
 2. **Share it.** Right-click the folder, choose **Share**, and under *General access* pick **Anyone with the link** with the **Viewer** role. Copy the link. The folder ID is the long part after `/folders/`.
 3. **Open the Google Cloud console** (console.cloud.google.com) with any Google account and create a project (for example "family-album").
 4. **Enable the Drive API:** APIs & Services → Library → "Google Drive API" → **Enable**.

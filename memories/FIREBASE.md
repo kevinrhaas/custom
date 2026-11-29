@@ -85,7 +85,7 @@ settings.
 ## Sign-in emails
 
 Sign-in links, confirmation and password-reset emails come from
-**Family Albums <noreply@albums.polecat.live>**: Authentication → Templates →
+**Memory Album <noreply@albums.polecat.live>** (named "Family Albums" until 2026-11-29): Authentication → Templates →
 Customise domain, set up on 2026-11-28. Four DNS records at GoDaddy (polecat.live)
 make that work, and must stay: TXT `albums` (`v=spf1 include:_spf.firebasemail.com ~all`),
 TXT `albums` (`firebase=favorable-beach-192305`), and CNAMEs
@@ -95,7 +95,7 @@ firebaseapp.com sender was being held or dropped by Yahoo.
 
 ## Album mail
 
-Invitations and request emails come from **Family Albums
+Invitations and request emails come from **Memory Album
 <noreply@albums.polecat.live>** through [Resend](https://resend.com) (free tier:
 3,000 a month, 100 a day; account set up 2026-11-28, signed in with Google). Two
 Cloud Functions (2nd gen, `us-central1`, codebase `memories`) in

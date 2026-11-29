@@ -54,14 +54,14 @@ export const SHARED_DRIVE_KEY = BOOTSTRAP_CONFIG.drive.apiKey;
  * photos yet (start 'blank', waiting for its Drive folder) or the basic sample photos.
  */
 export function newAlbumSettings(name, { start = 'sample' } = {}) {
-  const title = String(name || '').trim().slice(0, 120) || 'Family album';
+  const title = String(name || '').trim().slice(0, 120) || 'Memory album';
   const blank = start === 'blank';
   return settingsFromConfig({ ...BOOTSTRAP_CONFIG, title, honorees: [{ name: title, years: '' }], people: [],
     source: blank ? 'none' : 'manifest', sample: !blank, drive: { apiKey: BOOTSTRAP_CONFIG.drive.apiKey, folderId: '' } });
 }
 
 // Before anyone signs in, the sign-in page is the same for every album.
-const GATE_DEFAULTS = { title: 'Family albums', honorees: [] };
+const GATE_DEFAULTS = { title: 'Memory albums', honorees: [] };
 
 const page = typeof location !== 'undefined' && /\/admin\/?/.test(location.pathname) ? 'admin' : 'album';
 // Node-based tools use the bootstrap without signing in.

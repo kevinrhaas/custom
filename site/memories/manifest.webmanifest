@@ -1,7 +1,7 @@
 {
-  "name": "Our Life in Pictures",
-  "short_name": "Kevin & Lee",
-  "description": "The places, people, and moments that make up a life together.",
+  "name": "Memory Albums",
+  "short_name": "Memory Albums",
+  "description": "Private memory albums: the places, people, and moments worth keeping.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
