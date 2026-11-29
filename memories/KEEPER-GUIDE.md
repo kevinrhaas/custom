@@ -1,4 +1,4 @@
-# Your family albums: a short guide for keepers
+# Your memory albums: a short guide for keepers
 
 A keeper is the owner or an admin. Sign in at **custom.polecat.live/memories/admin/**
 to open the **Keeper's page**. It has tabs: **Albums**, **People**, **Settings**,

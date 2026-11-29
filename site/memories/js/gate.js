@@ -44,7 +44,7 @@ export function openGate(mountEl, CONFIG) {
       <div class="gate-rule" aria-hidden="true"><span></span></div>
       <div class="gate-body"></div>
     </div>`;
-  root.querySelector('.gate-title').textContent = CONFIG.title || 'Family album';
+  root.querySelector('.gate-title').textContent = CONFIG.title || 'Memory album';
   const list = root.querySelector('.gate-names');
   for (const h of honorees) {
     const li = doc.createElement('li');

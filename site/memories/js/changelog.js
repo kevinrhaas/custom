@@ -1,5 +1,8 @@
 // Fleet-format changelog (see polecat-platform docs/SHELL-API.md). Newest first.
 export const CHANGELOG = [
+  { v: 12, ts: '', date: '', title: 'Memory albums', kind: 'improvement',
+    items: ['The albums are called memory albums everywhere: the album picker, the home-screen name, and the emails, which now come from Memory Album.',
+      'The line under an album\'s name in the top bar no longer shows a stray "The"; it is left out when it would only repeat the album\'s name.'] },
   { v: 11, ts: '', date: '', title: 'Zoom into photos with your fingers', kind: 'feature',
     items: ['On a phone, pinch a photo to zoom in, or tap it twice. Drag with one finger to look around, and tap twice again (or Fit to screen) to see it whole. Zoomed in, the photo fills the screen.',
       'Swipe sideways for the next photo; the photo follows your finger. Swipe down to go back to the photos.',
