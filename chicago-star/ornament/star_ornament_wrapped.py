@@ -8,7 +8,7 @@ reshaped. Around the middle the tiles stand upright, forming the cylinder band.
 Toward the top and bottom each row of tiles pivots further, up to 45 deg, and
 gets smaller, closing the ends. Where two tiles meet at an angle, their tip
 spikes are joined by a smooth hull bridge, so the joints are clean, not jagged.
-A 45 deg cone caps the top (with the peaked hanger) and the bottom (with a flat
+A 45 deg cone caps the top (with a thread-hole spire) and the bottom (with a flat
 foot).
 
 Overhangs: the tilted rows and the caps are self-supporting (>= 45 deg). In the
@@ -31,6 +31,8 @@ import trimesh
 from scipy.optimize import least_squares
 from shapely.geometry import Polygon
 from shapely.geometry.polygon import orient as orient_poly
+
+from finial import thread_peak
 
 STAR_INNER_RATIO = 0.36          # measured from ../outline.svg (Chicago flag star)
 
@@ -205,26 +207,18 @@ def build(args):
     sec = bot_cone.slice(z_foot + 1e-3)
     floor = mf.Manifold.extrude(mf.CrossSection.hull(sec).offset(-0.15, mf.JoinType.Round), args.floor + 1).translate((0, 0, z_foot - 1))   # cut flush with the bed below
 
-    # ---- hanger (as before): inverted-V peak, legs at hanger_angle
+    # ---- thread-hole peak: solid spire with a teardrop hole (see finial.py)
     z_apex_out = z_apex + tc / 2 / math.sin(sl)
-    ha = math.radians(args.hanger_angle)
-    hw = args.hanger_width
-    z_ip = z_apex_out + args.hanger_hole
-    z_op = z_ip + hw / math.cos(ha)
-    X = (z_op - (z_apex_out - 10)) / math.tan(ha)
-    tri = Polygon([(0, z_op), (X, z_op - X * math.tan(ha)), (-X, z_op - X * math.tan(ha))])
-    frame_poly = tri.difference(tri.buffer(-hw, join_style="mitre"))
-    hanger = mf.Manifold.extrude(cross_section(frame_poly), args.hanger_thickness) \
-        .translate((0, 0, -args.hanger_thickness / 2)).rotate((90, 0, 0))
-    inside = mf.Manifold.revolve(cross_section(Polygon([(0, zt - 50), (rt + 50, zt - 50), (rt, zt), (0, z_apex)])),
-                                 args.segments)
-    hanger = hanger - inside
+    z_apex_in = z_apex - tc / 2 / math.sin(sl)
+    peak, hole, pk = thread_peak(z_apex_out, z_apex_in, 45.0, base_radius=args.peak_radius,
+                                 hole_d=args.thread_hole, segments=args.segments)
 
-    body = body + top_cone + bot_cone + floor + hanger
+    body = (body + top_cone + bot_cone + floor + peak) - hole
     body = body.trim_by_plane((0, 0, 1), z_foot).translate((0, 0, -z_foot))
     body = max(body.decompose(), key=lambda p: p.volume())      # drop zero-volume specks
     body = body.simplify(0.01)                                    # collapse sub-0.01 mm slivers
-    info = dict(rows=len(rows), stars=N * len(rows),
+    info = dict(rows=len(rows), stars=N * len(rows), height=round(pk['spire_top_z'] - z_foot, 1),
+                thread_hole_z=round(pk['hole_center_z'] - z_foot, 1), peak_side_wall=round(pk['side_wall_mm'], 2),
                 row_tilts=[round(rw[2], 1) for rw in rows],
                 star_width_mm=[round(2 * args.hole_frac * c * rw[0], 1) for rw in rows],
                 strut_mm=[round(max(args.strut_frac * c * rw[0], args.min_strut), 2) for rw in rows])
@@ -246,10 +240,8 @@ def main():
     ap.add_argument("--thickness", type=float, default=1.8)
     ap.add_argument("--foot-radius", type=float, default=8.0)
     ap.add_argument("--floor", type=float, default=1.2)
-    ap.add_argument("--hanger-angle", type=float, default=65.0)
-    ap.add_argument("--hanger-width", type=float, default=2.2)
-    ap.add_argument("--hanger-thickness", type=float, default=2.6)
-    ap.add_argument("--hanger-hole", type=float, default=3.8)
+    ap.add_argument("--peak-radius", type=float, default=6.0, help="radius where the thread spire leaves the cap, mm")
+    ap.add_argument("--thread-hole", type=float, default=2.6, help="thread hole diameter (teardrop), mm")
     ap.add_argument("--segments", type=int, default=240)
     ap.add_argument("--out", default="chicago_star_ornament_wrapped")
     args = ap.parse_args()

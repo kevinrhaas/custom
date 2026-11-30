@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Chicago-star Christmas ornament: a lattice of six-pointed Chicago flag stars on a
-self-supporting "onion" bauble, with a small peaked-triangle hanger on top.
+self-supporting "onion" bauble, with a thread hole through a small spire at the peak.
 
 Prints upright with NO supports:
   * The body is a sphere band (|latitude| <= 90 - cone_slope) closed by two tangent
@@ -11,8 +11,8 @@ Prints upright with NO supports:
     some star-tip "ceilings" would be shallower than 45 deg; those are found on a
     raster of the unrolled pattern and filled with small 45 deg roofs (the standard
     FDM teardrop trick), so every in-plane edge is self-supporting too.
-  * The hanger is an inverted-V peak whose legs rise at 65 deg and grow out of the
-    top cone; its opening is a small diamond (~4 mm tall) for a hook or thread.
+  * The peak is a solid 70 deg spire with a horizontal teardrop hole (2.6 mm, point
+    up) for a thread or string; see finial.py for why it prints cleanly.
   * The one thing no star-shaped hole can avoid in a wall: the inner corner at the
     top of each star is a material point hanging downward (a 90 deg 'V'). It starts
     as a dot and widens at 45 deg each layer; it bridges in a layer or two and does
@@ -47,6 +47,8 @@ from shapely.geometry import Polygon, box, LineString
 from shapely.ops import unary_union
 from shapely.geometry.polygon import orient as orient_poly
 from skimage import measure
+
+from finial import thread_peak
 
 # Chicago flag star: six points, inner/outer radius ratio measured from outline.svg.
 STAR_INNER_RATIO = 0.36
@@ -368,30 +370,18 @@ def build(args):
     cutter = manifold_from_tris(np.vstack(Vs), np.vstack(Fs))
     body = shell - cutter
 
-    # ---- hanger: inverted-V peak with legs at hanger_angle
-    ha = math.radians(args.hanger_angle)
-    hw = args.hanger_width
-    hole_h = args.hanger_hole
-    z_ip = z_apex_out + hole_h                 # inner peak
-    z_op = z_ip + hw / math.cos(ha)            # outer peak
-    depth = 10.0
-    X = (z_op - (z_apex_out - depth)) / math.tan(ha)
-    outer_tri = Polygon([(0, z_op), (X, z_op - X * math.tan(ha)), (-X, z_op - X * math.tan(ha))])
-    inner_tri = outer_tri.buffer(-hw, join_style="mitre", mitre_limit=10)
-    frame = orient_poly(outer_tri.difference(inner_tri), 1)
-    cs = mf.CrossSection([np.asarray(frame.exterior.coords)[:-1]] +
-                         [np.asarray(r.coords)[:-1] for r in frame.interiors])
-    hanger = mf.Manifold.extrude(cs, args.hanger_thickness).translate((0, 0, -args.hanger_thickness / 2))
-    hanger = hanger.rotate((90, 0, 0))          # xy-plane -> xz-plane
-    hanger = hanger - cavity
-    # keep only the part above the bottom of the solid tip region / outer cone
-    body = body + hanger + floor
+    # ---- thread-hole peak: solid spire with a teardrop hole (see finial.py)
+    peak, hole, pk = thread_peak(z_apex_out, z_apex_in, args.cone_slope,
+                                 base_radius=args.peak_radius, hole_d=args.thread_hole,
+                                 segments=segs)
+    body = (body + peak + floor) - hole
     body = body.translate((0, 0, -z_bed))
 
     info = dict(R=R, stars=n_stars, filled_px=filled,
                 holes=len(holes), star_radius_mm_equator=Ro * R, strut_mm_equator=w_uv * R,
                 strut_mm_min=max(w_uv * args.min_scale * R, args.min_strut),
-                height=z_op - z_bed, z_apex=z_apex_out - z_bed,
+                height=pk['spire_top_z'] - z_bed, thread_hole_z=pk['hole_center_z'] - z_bed,
+                peak_side_wall=pk['side_wall_mm'],
                 v_lo=v_lo, v_hi=v_hi)
     debug = dict(open_px=open_px, open_fixed=open_fixed, u0=u0, v0=v0, px=px)
     return body, info, debug
@@ -412,10 +402,8 @@ def main():
     ap.add_argument("--min-scale", type=float, default=0.30, help="stop star rows where radius < this x R")
     ap.add_argument("--base-radius", type=float, default=11.0, help="radius of the flat foot on the bed, mm")
     ap.add_argument("--floor", type=float, default=1.2, help="floor disc thickness, mm")
-    ap.add_argument("--hanger-angle", type=float, default=65.0)
-    ap.add_argument("--hanger-width", type=float, default=2.2)
-    ap.add_argument("--hanger-thickness", type=float, default=2.6)
-    ap.add_argument("--hanger-hole", type=float, default=3.8, help="hanger opening height above the apex, mm")
+    ap.add_argument("--peak-radius", type=float, default=6.0, help="radius where the thread spire leaves the cap, mm")
+    ap.add_argument("--thread-hole", type=float, default=2.6, help="thread hole diameter (teardrop), mm")
     ap.add_argument("--raster-mm", type=float, default=0.05)
     ap.add_argument("--segments", type=int, default=720)
     ap.add_argument("--out", default="chicago_star_ornament")

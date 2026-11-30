@@ -13,9 +13,9 @@ bent. The two rows around the middle stand upright. Above and below, each row pi
 to 45° and gets smaller, closing the ends. Where tiles meet at an angle, the tip
 spikes stop just short of the meeting point and one straight, smooth bridge spans
 the gap, so nothing overlaps or sticks out at the joints (`--joint-cut`). 45° cones
-cap the top (with the peaked hanger) and the bottom (with a 16 mm flat foot).
+cap the top (with a thread-hole spire, see below) and the bottom (with a 16 mm flat foot).
 
-- 72 mm across, 103 mm tall with the hanger; ~19 g PLA; 96 stars (12 around x 8 rows)
+- 72 mm across, 102 mm tall with the spire; ~19 g PLA; 96 stars (12 around x 8 rows)
 - Stars are 13.5 mm across in the middle rows, shrinking to 6 mm next to the caps
 - Print upright, no supports. The tilted rows and caps are all 45° or steeper. In the
   two upright middle rows, the top edges of the stars' side points are short
@@ -24,7 +24,20 @@ cap the top (with the peaked hanger) and the bottom (with a 16 mm flat foot).
 - Check (`check_report_wrapped.txt`): one watertight body; shallow faces only in the
   upright rows (~870 mm²) plus ~80 mm² of small bridge facets
 - Knobs: `--stars`, `--radius`, `--band-rows`, `--top-tilts`, `--bottom-tilts`
-  (comma list, each up to 45), `--min-strut`, `--foot-radius`
+  (comma list, each up to 45), `--min-strut`, `--foot-radius`, `--thread-hole`
+
+## Thread hole at the peak (round and wrapped baubles)
+
+![thread hole close-up](preview_peak.png)
+
+Both baubles end in a small solid spire (`finial.py`) with a 2.6 mm teardrop hole
+through it for a thread or string. A hollow 45° cap can't simply turn solid at the
+top (its inside ceiling would be flatter than 45°), so the spire is steeper (70°):
+the cavity keeps closing at 45° and ends in a point inside the spire, and above that
+point the spire is solid. The hole sits 1.6 mm above that point, with 2.3–2.6 mm of
+wall on each side, and its point-up teardrop roof is 45°, so it prints cleanly with
+no support. `--thread-hole` sets the hole size (raise `--peak-radius` for bigger
+holes). The faceted diamond keeps its small triangle hanger.
 
 ## Faceted diamond
 
@@ -65,10 +78,10 @@ triangular lattice, 2 mm-class struts, neighbouring tips overlapping into joints
 
 ## Printing
 
-Print upright, as exported: flat foot on the bed, hanger on top. **No supports, no
+Print upright, as exported: flat foot on the bed, thread spire on top. **No supports, no
 brim needed** (the foot is a 22 mm disc; add a brim if your bed is slick).
 0.4 mm nozzle, 0.2 mm layers; 3+ walls so the 1.2–2 mm struts print solid.
-About 77.6 mm across, 108 mm tall including the hanger, ~21 g of PLA.
+About 77.6 mm across, 107 mm tall including the spire, ~21 g of PLA.
 
 ## Why this shape
 
@@ -104,4 +117,4 @@ python3 check_mesh.py chicago_star_ornament.stl
 ```
 
 Useful knobs: `--diameter`, `--stars` (around each row), `--min-strut`, `--thickness`,
-`--hole-frac` (star size vs spacing), `--hanger-hole`, `--cone-slope`.
+`--hole-frac` (star size vs spacing), `--thread-hole`, `--peak-radius`, `--cone-slope`.
