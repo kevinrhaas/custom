@@ -1,0 +1,4 @@
+faces=8176 watertight=True winding_consistent=True volume=True bodies=1 euler=-368
+size mm: [70.71, 70.71, 63.71]  volume 10.73 cm3 (~13.3 g PLA solid)
+overhang faces shallower than 45.0 deg: 0 (0.000 mm^2 of 22587 mm^2)
+layers=319 islands starting in mid-air: 36 [((np.float64(6.3), 0.015), 8), ((np.float64(23.9), 0.033), 12), ((np.float64(34.7), 0.092), 12), ((np.float64(53.3), 0.033), 4)]
