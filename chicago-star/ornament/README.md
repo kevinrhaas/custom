@@ -1,8 +1,31 @@
 # Chicago star ornament
 
-Two versions live here.
+Three versions live here.
 
-## Faceted diamond (current pick)
+## Wrapped star mesh (current pick)
+
+![wrapped preview](preview_wrapped.png)
+
+`chicago_star_ornament_wrapped.3mf` / `.stl`, made by `star_ornament_wrapped.py`.
+Kevin's design: a flat coaster-style star mesh wrapped into a cylinder, with the ends
+pinched closed. Every star is a flat tile, an exact Chicago star outline that is never
+bent. The two rows around the middle stand upright. Above and below, each row pivots
+to 45° and gets smaller, closing the ends. Where tiles meet at an angle, the tip
+spikes are joined by smooth hull bridges, so the outside has no jagged steps. 45° cones
+cap the top (with the peaked hanger) and the bottom (with a 16 mm flat foot).
+
+- 72 mm across, 103 mm tall with the hanger; ~19 g PLA; 96 stars (12 around x 8 rows)
+- Stars are 13.5 mm across in the middle rows, shrinking to 6 mm next to the caps
+- Print upright, no supports. The tilted rows and caps are all 45° or steeper. In the
+  two upright middle rows, the top edges of the stars' side points are short
+  shallow spans (up to ~6 mm) that bridge without support: an upright Chicago star
+  always has them
+- Check (`check_report_wrapped.txt`): one watertight body; shallow faces only in the
+  upright rows (~870 mm²) plus ~80 mm² of small bridge facets
+- Knobs: `--stars`, `--radius`, `--band-rows`, `--top-tilts`, `--bottom-tilts`
+  (comma list, each up to 45), `--min-strut`, `--foot-radius`
+
+## Faceted diamond
 
 ![faceted preview](preview_faceted.png)
 
