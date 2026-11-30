@@ -1,5 +1,31 @@
 # Chicago star ornament
 
+Two versions live here.
+
+## Faceted diamond (current pick)
+
+![faceted preview](preview_faceted.png)
+
+`chicago_star_ornament_faceted.3mf` / `.stl`, made by `star_ornament_faceted.py`.
+An eight-panel diamond (square bipyramid) whose panels all lean at exactly 45°. Each
+panel is a little star coaster: a 2.2 mm rim with a triangle of true Chicago stars
+(3 + 2 + 1), joined tip to tip and to the rim. The rims are the angular joins.
+
+Because every panel leans at 45°, no edge cut into it can overhang more than 45°,
+whatever its direction. So every star keeps its exact flag shape, with no roofs or
+fills, including the ones next to the equator.
+
+- 70.7 mm across the flats, 100 mm across the corners, 72.7 mm tall with the hanger; ~14 g PLA
+- 44 stars, each 11 mm across (the bottom panels drop their tip star to make room for the foot)
+- Print upright with no supports. The foot is a flat 10 mm square; a brim helps it stick
+- Check (`check_report_faceted.txt`): one watertight body, no face under 45°. The only
+  mid-air starts are the bottom inner corners of the star holes, one per star, each a
+  dot that widens at 45° (same as any star cut into a wall)
+- Knobs: `--size`, `--rows` (stars per panel side), `--sides` (6 = hexagonal diamond),
+  `--rim`, `--min-strut`, `--foot`, `--hanger-hole`
+
+## Round onion version (first draft)
+
 A Christmas ornament made of connected Chicago flag stars, meshed the same way as the
 star coaster (`../chicago_star_mesh_5x5-v2.stl`): six-pointed star holes on a
 triangular lattice, 2 mm-class struts, neighbouring tips overlapping into joints.
