@@ -17,7 +17,7 @@ fills, including the ones next to the equator.
 
 - 70.7 mm across the flats, 100 mm across the corners, 72.7 mm tall with the hanger; ~14 g PLA
 - 44 stars, each 11 mm across (the bottom panels drop their tip star to make room for the foot)
-- Print upright with no supports. The foot is a flat 10 mm square; a brim helps it stick
+- Print upright with no supports. The foot is a flat 14 mm square; a brim helps it stick
 - Check (`check_report_faceted.txt`): one watertight body, no face under 45°. The only
   mid-air starts are the bottom inner corners of the star holes, one per star, each a
   dot that widens at 45° (same as any star cut into a wall)
