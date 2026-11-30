@@ -119,8 +119,11 @@ def build(args):
         w = max(args.strut_frac * a, args.min_strut)
         star = hexagram(Ro)
         outline = star.buffer(w, join_style="mitre", mitre_limit=10).difference(star)
-        cell = Polygon([(0.5 * a / math.cos(math.pi / 6) * math.cos(math.radians(30 + 60 * k)),
-                         0.5 * a / math.cos(math.pi / 6) * math.sin(math.radians(30 + 60 * k)))
+        # Each tip spike stops short of the meeting point (cut back by joint_cut x a);
+        # the gap is spanned by one smooth hull bridge, so nothing overlaps at the joint.
+        p_cut = 0.5 * a - args.joint_cut * a
+        cell = Polygon([(p_cut / math.cos(math.pi / 6) * math.cos(math.radians(30 + 60 * k)),
+                         p_cut / math.cos(math.pi / 6) * math.sin(math.radians(30 + 60 * k)))
                         for k in range(6)])                        # hexagonal cell, edges face the tips
         tile = outline.intersection(cell)
         tile_poly[ri] = (tile, a)
@@ -137,18 +140,18 @@ def build(args):
         tile, a = tile_poly[ri]
         th = math.radians(ang)
         d = np.array([math.cos(th), math.sin(th)])
-        # the last 0.6 mm of the spike, up to the cell edge
-        band = Polygon([tuple(p) for p in [d * (a / 2 - 0.6) + np.array([-d[1], d[0]]) * a,
-                                           d * (a / 2) + np.array([-d[1], d[0]]) * a,
-                                           d * (a / 2) - np.array([-d[1], d[0]]) * a,
-                                           d * (a / 2 - 0.6) - np.array([-d[1], d[0]]) * a]])
+        # the last 0.5 mm of the (cut-back) spike
+        e = 0.5 * a - args.joint_cut * a
+        side = np.array([-d[1], d[0]]) * a
+        band = Polygon([tuple(p) for p in [d * (e - 0.5) + side, d * e + side,
+                                           d * e - side, d * (e - 0.5) - side]])
         # a hair inside the tile, so bridge faces never coincide with tile faces
-        piece = tile.intersection(band).buffer(-0.04, join_style="mitre")
+        piece = tile.intersection(band).buffer(-0.01, join_style="mitre")
         phi = (2 * j + ph) * dphi
         C, eu, ev, n = frame(r, z, phi, tilt)
         pts = []
         for x, y in np.asarray(piece.exterior.coords):
-            for o in (-t / 2 + 0.04, t / 2 - 0.04):
+            for o in (-t / 2 + 0.01, t / 2 - 0.01):
                 pts.append((C + x * eu + y * ev + o * n).tolist())
         return pts
 
@@ -238,6 +241,8 @@ def main():
     ap.add_argument("--hole-frac", type=float, default=0.37, help="star radius / spacing (coaster 0.37)")
     ap.add_argument("--strut-frac", type=float, default=1 / 12, help="strut / spacing (coaster 1/12)")
     ap.add_argument("--min-strut", type=float, default=1.3)
+    ap.add_argument("--joint-cut", type=float, default=0.07,
+                    help="how far each tip stops short of its neighbour (x spacing); the gap gets a smooth bridge")
     ap.add_argument("--thickness", type=float, default=1.8)
     ap.add_argument("--foot-radius", type=float, default=8.0)
     ap.add_argument("--floor", type=float, default=1.2)

@@ -11,7 +11,8 @@ Kevin's design: a flat coaster-style star mesh wrapped into a cylinder, with the
 pinched closed. Every star is a flat tile, an exact Chicago star outline that is never
 bent. The two rows around the middle stand upright. Above and below, each row pivots
 to 45° and gets smaller, closing the ends. Where tiles meet at an angle, the tip
-spikes are joined by smooth hull bridges, so the outside has no jagged steps. 45° cones
+spikes stop just short of the meeting point and one straight, smooth bridge spans
+the gap, so nothing overlaps or sticks out at the joints (`--joint-cut`). 45° cones
 cap the top (with the peaked hanger) and the bottom (with a 16 mm flat foot).
 
 - 72 mm across, 103 mm tall with the hanger; ~19 g PLA; 96 stars (12 around x 8 rows)
