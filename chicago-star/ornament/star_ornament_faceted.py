@@ -8,7 +8,7 @@ Why 45 deg panels: on a wall leaning at 45 deg, no edge cut into it can overhang
 more than 45 deg, whatever its direction. So the stars keep their exact shape
 (no roofs or fills), and the body itself is enclosed and prints without supports.
 
-Prints upright: small flat foot on the bed, peaked triangle hanger on top.
+Prints upright: small flat foot on the bed, thread hole through the top point.
 The one unavoidable spot is the top inner corner of each star hole, a downward 90
 deg point that starts as a dot and widens at 45 deg (check_mesh.py lists them).
 
@@ -27,6 +27,8 @@ import trimesh
 from shapely.geometry import Polygon, box
 from shapely.geometry.polygon import orient as orient_poly
 from shapely.ops import unary_union
+
+from finial import peak_hole
 
 STAR_INNER_RATIO = 0.36          # measured from ../outline.svg (Chicago flag star)
 TIP_HALF = math.atan((STAR_INNER_RATIO * math.sin(math.pi / 6)) /
@@ -161,22 +163,13 @@ def build(args):
         raise RuntimeError(cutter.status())
     body = shell - cutter
 
-    # ---- hanger: inverted-V peak, legs at hanger_angle, in the plane facing +x
-    ha = math.radians(args.hanger_angle)
-    hw = args.hanger_width
-    z_ip = H + args.hanger_hole
-    z_op = z_ip + hw / math.cos(ha)
-    X = (z_op - (H - 12)) / math.tan(ha)
-    outer_tri = Polygon([(0, z_op), (X, z_op - X * math.tan(ha)), (-X, z_op - X * math.tan(ha))])
-    frame = orient_poly(outer_tri.difference(outer_tri.buffer(-hw, join_style="mitre")), 1)
-    cs = mf.CrossSection([np.asarray(frame.exterior.coords)[:-1]] +
-                         [np.asarray(r.coords)[:-1] for r in frame.interiors])
-    hanger = mf.Manifold.extrude(cs, args.hanger_thickness).translate((0, 0, -args.hanger_thickness / 2))
-    hanger = hanger.rotate((90, 0, 0)) - mid               # grows out of the top panels
+    # ---- thread hole straight through the peak itself (see finial.py)
+    hole, pk = peak_hole(H, H * (d - t) / d, hole_d=args.thread_hole)
+    hole = hole.rotate((0, 0, 180 / N))                   # through the ridges, clear of the star holes
 
-    body = (body + hanger + floor).translate((0, 0, -z_foot))
+    body = ((body + floor) - hole).translate((0, 0, -z_foot))
     info = dict(sides=N, panel_slope=args.slope, size_across_corners=2 * Rb,
-                across_flats=2 * ap, height=z_op - z_foot,
+                across_flats=2 * ap, height=H - z_foot, thread_hole_z=pk['hole_center_z'] - z_foot,
                 upper_panel=upper_info, lower_panel=lower_info,
                 stars=N * (upper_info["stars"] + lower_info["stars"]))
     return body, info
@@ -195,10 +188,7 @@ def main():
     ap.add_argument("--thickness", type=float, default=1.8, help="panel thickness, mm")
     ap.add_argument("--foot", type=float, default=7.0, help="height of the bottom tip cut off for the foot, mm")
     ap.add_argument("--floor", type=float, default=1.2)
-    ap.add_argument("--hanger-angle", type=float, default=65.0)
-    ap.add_argument("--hanger-width", type=float, default=2.2)
-    ap.add_argument("--hanger-thickness", type=float, default=2.6)
-    ap.add_argument("--hanger-hole", type=float, default=3.8)
+    ap.add_argument("--thread-hole", type=float, default=2.6, help="thread hole diameter (teardrop), mm")
     ap.add_argument("--out", default="chicago_star_ornament_faceted")
     args = ap.parse_args()
     if args.slope < 45:

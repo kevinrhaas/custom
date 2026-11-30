@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Chicago-star Christmas ornament: a lattice of six-pointed Chicago flag stars on a
-self-supporting "onion" bauble, with a thread hole through a small spire at the peak.
+self-supporting "onion" bauble, with a thread hole through its peak.
 
 Prints upright with NO supports:
   * The body is a sphere band (|latitude| <= 90 - cone_slope) closed by two tangent
@@ -11,8 +11,8 @@ Prints upright with NO supports:
     some star-tip "ceilings" would be shallower than 45 deg; those are found on a
     raster of the unrolled pattern and filled with small 45 deg roofs (the standard
     FDM teardrop trick), so every in-plane edge is self-supporting too.
-  * The peak is a solid 70 deg spire with a horizontal teardrop hole (2.6 mm, point
-    up) for a thread or string; see finial.py for why it prints cleanly.
+  * A horizontal teardrop hole (2.6 mm, point up) runs through the tip of the top
+    cone for a thread or string; see finial.py.
   * The one thing no star-shaped hole can avoid in a wall: the inner corner at the
     top of each star is a material point hanging downward (a 90 deg 'V'). It starts
     as a dot and widens at 45 deg each layer; it bridges in a layer or two and does
@@ -48,7 +48,7 @@ from shapely.ops import unary_union
 from shapely.geometry.polygon import orient as orient_poly
 from skimage import measure
 
-from finial import thread_peak
+from finial import peak_hole
 
 # Chicago flag star: six points, inner/outer radius ratio measured from outline.svg.
 STAR_INNER_RATIO = 0.36
@@ -355,7 +355,7 @@ def build(args):
     # floor disc for bed adhesion
     r_bed_out = float(np.interp(z_bed, zo[:len(zo) // 2][::1], ro[:len(ro) // 2]))
     floor = mf.Manifold.cylinder(args.floor, r_bed_out - 0.05, r_bed_out - 0.05, segs).translate((0, 0, z_bed))
-    # cavity (for trimming the hanger)
+    # cavity
     rm, zm = clip_axis(prof.r.copy(), prof.z.copy())
     cav_poly = Polygon(np.r_[[[0, z_bed - 1]], np.c_[rm, zm]]).buffer(0)   # inside of the mid-surface
     cav_poly = orient_poly(cav_poly.simplify(0.004), 1)
@@ -370,18 +370,16 @@ def build(args):
     cutter = manifold_from_tris(np.vstack(Vs), np.vstack(Fs))
     body = shell - cutter
 
-    # ---- thread-hole peak: solid spire with a teardrop hole (see finial.py)
-    peak, hole, pk = thread_peak(z_apex_out, z_apex_in, args.cone_slope,
-                                 base_radius=args.peak_radius, hole_d=args.thread_hole,
-                                 segments=segs)
-    body = (body + peak + floor) - hole
+    # ---- thread hole straight through the peak itself (see finial.py)
+    hole, pk = peak_hole(z_apex_out, z_apex_in, hole_d=args.thread_hole)
+    body = (body + floor) - hole
     body = body.translate((0, 0, -z_bed))
 
     info = dict(R=R, stars=n_stars, filled_px=filled,
                 holes=len(holes), star_radius_mm_equator=Ro * R, strut_mm_equator=w_uv * R,
                 strut_mm_min=max(w_uv * args.min_scale * R, args.min_strut),
-                height=pk['spire_top_z'] - z_bed, thread_hole_z=pk['hole_center_z'] - z_bed,
-                peak_side_wall=pk['side_wall_mm'],
+                height=z_apex_out - z_bed, thread_hole_z=pk['hole_center_z'] - z_bed,
+                solid_above_hole=pk['solid_above_hole_mm'],
                 v_lo=v_lo, v_hi=v_hi)
     debug = dict(open_px=open_px, open_fixed=open_fixed, u0=u0, v0=v0, px=px)
     return body, info, debug
@@ -402,7 +400,6 @@ def main():
     ap.add_argument("--min-scale", type=float, default=0.30, help="stop star rows where radius < this x R")
     ap.add_argument("--base-radius", type=float, default=11.0, help="radius of the flat foot on the bed, mm")
     ap.add_argument("--floor", type=float, default=1.2, help="floor disc thickness, mm")
-    ap.add_argument("--peak-radius", type=float, default=6.0, help="radius where the thread spire leaves the cap, mm")
     ap.add_argument("--thread-hole", type=float, default=2.6, help="thread hole diameter (teardrop), mm")
     ap.add_argument("--raster-mm", type=float, default=0.05)
     ap.add_argument("--segments", type=int, default=720)

@@ -13,9 +13,9 @@ bent. The two rows around the middle stand upright. Above and below, each row pi
 to 45° and gets smaller, closing the ends. Where tiles meet at an angle, the tip
 spikes stop just short of the meeting point and one straight, smooth bridge spans
 the gap, so nothing overlaps or sticks out at the joints (`--joint-cut`). 45° cones
-cap the top (with a thread-hole spire, see below) and the bottom (with a 16 mm flat foot).
+cap the top (with a thread hole through its tip, see below) and the bottom (with a 16 mm flat foot).
 
-- 72 mm across, 102 mm tall with the spire; ~19 g PLA; 96 stars (12 around x 8 rows)
+- 72 mm across, 94 mm tall; ~19 g PLA; 96 stars (12 around x 8 rows)
 - Stars are 13.5 mm across in the middle rows, shrinking to 6 mm next to the caps
 - Print upright, no supports. The tilted rows and caps are all 45° or steeper. In the
   two upright middle rows, the top edges of the stars' side points are short
@@ -26,18 +26,17 @@ cap the top (with a thread-hole spire, see below) and the bottom (with a 16 mm f
 - Knobs: `--stars`, `--radius`, `--band-rows`, `--top-tilts`, `--bottom-tilts`
   (comma list, each up to 45), `--min-strut`, `--foot-radius`, `--thread-hole`
 
-## Thread hole at the peak (round and wrapped baubles)
+## Thread hole at the peak
 
 ![thread hole close-up](preview_peak.png)
 
-Both baubles end in a small solid spire (`finial.py`) with a 2.6 mm teardrop hole
-through it for a thread or string. A hollow 45° cap can't simply turn solid at the
-top (its inside ceiling would be flatter than 45°), so the spire is steeper (70°):
-the cavity keeps closing at 45° and ends in a point inside the spire, and above that
-point the spire is solid. The hole sits 1.6 mm above that point, with 2.3–2.6 mm of
-wall on each side, and its point-up teardrop roof is 45°, so it prints cleanly with
-no support. `--thread-hole` sets the hole size (raise `--peak-radius` for bigger
-holes). The faceted diamond keeps its small triangle hanger.
+All three baubles take the string through their own peak: no hanger, no extra cap
+(`finial.py`). A 2.6 mm horizontal hole runs through the tip of the top cone, just
+under the point, so the string goes in one side, across the top of the hollow inside
+and out the other. The 2–2.5 mm solid point above the hole carries the ornament. The
+hole is a teardrop with its point up (a 45° roof), so it prints cleanly with no
+support. On the faceted diamond it runs through the corner ridges, clear of the star
+holes. `--thread-hole` sets the hole size.
 
 ## Faceted diamond
 
@@ -52,14 +51,14 @@ Because every panel leans at 45°, no edge cut into it can overhang more than 45
 whatever its direction. So every star keeps its exact flag shape, with no roofs or
 fills, including the ones next to the equator.
 
-- 70.7 mm across the flats, 100 mm across the corners, 72.7 mm tall with the hanger; ~14 g PLA
+- 70.7 mm across the flats, 100 mm across the corners, 63.7 mm tall; ~14 g PLA
 - 44 stars, each 11 mm across (the bottom panels drop their tip star to make room for the foot)
 - Print upright with no supports. The foot is a flat 14 mm square; a brim helps it stick
 - Check (`check_report_faceted.txt`): one watertight body, no face under 45°. The only
   mid-air starts are the bottom inner corners of the star holes, one per star, each a
   dot that widens at 45° (same as any star cut into a wall)
 - Knobs: `--size`, `--rows` (stars per panel side), `--sides` (6 = hexagonal diamond),
-  `--rim`, `--min-strut`, `--foot`, `--hanger-hole`
+  `--rim`, `--min-strut`, `--foot`, `--thread-hole`
 
 ## Round onion version (first draft)
 
@@ -78,10 +77,10 @@ triangular lattice, 2 mm-class struts, neighbouring tips overlapping into joints
 
 ## Printing
 
-Print upright, as exported: flat foot on the bed, thread spire on top. **No supports, no
+Print upright, as exported: flat foot on the bed, thread hole at the top. **No supports, no
 brim needed** (the foot is a 22 mm disc; add a brim if your bed is slick).
 0.4 mm nozzle, 0.2 mm layers; 3+ walls so the 1.2–2 mm struts print solid.
-About 77.6 mm across, 107 mm tall including the spire, ~21 g of PLA.
+About 77.6 mm across, 99 mm tall, ~21 g of PLA.
 
 ## Why this shape
 

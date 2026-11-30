@@ -1,11 +1,14 @@
-"""Thread-hole peak (finial) shared by the round and wrapped baubles.
+"""Thread hole through a bauble's own peak, shared by all three baubles.
 
-A hollow 45 deg cone cannot simply be made solid at the top: the inside ceiling would
-have to be flatter than 45 deg. So the peak becomes a steeper spire (default 70 deg)
-that rises out of the cap cone. The cavity ceiling keeps closing at the cap angle, so
-it meets in a point inside the spire, and above that point the spire is solid. A
-horizontal teardrop hole (point up, 45 deg roof) goes through that solid part for the
-string, so it prints cleanly without supports.
+No spire, no hanger: the hole is cut straight through the tip of the 45 deg cap.
+It runs horizontally just under the apex, so the string goes in one side of the
+tip, through the top of the hollow inside, and out the other side. The material
+above the hole is the solid point of the cap (above the cavity apex), which
+carries the load; the cap walls on both sides of the hole hold it up.
+
+The hole is a teardrop with its point up (45 deg roof), so it prints cleanly with
+no support. Its point sits a little above the cavity apex, inside the solid tip,
+so the roof of the hole is one clean 45 deg ceiling.
 """
 
 import math
@@ -32,36 +35,17 @@ def teardrop(cx, cz, d):
     return circle.union(roof)
 
 
-def thread_peak(z_apex_out, z_apex_in, cap_slope_deg, base_radius=6.0, spire_deg=70.0,
-                hole_d=2.6, wall=1.6, tip_flat=0.8, segments=180):
-    """Return (peak_solid, hole_cutter, info).
+def peak_hole(z_apex_out, z_apex_in, hole_d=2.6, into_tip=0.6, length=40.0):
+    """Return (hole_cutter, info) for a horizontal teardrop hole (along y) through the peak.
 
-    z_apex_out: apex height of the cap's OUTER surface; z_apex_in: apex of its inner
-    (cavity) surface. The spire starts where the outer cap radius equals base_radius.
-    Union peak_solid with the body, then subtract hole_cutter.
+    z_apex_out / z_apex_in: apex heights of the cap's outer surface and of the cavity.
+    The roof point of the hole sits `into_tip` mm above the cavity apex.
+    Subtract hole_cutter from the body.
     """
-    gc = math.radians(cap_slope_deg)
-    gs = math.radians(spire_deg)
-    z0 = z_apex_out - base_radius * math.tan(gc)      # spire base on the outer cap
-    h_tip = (base_radius - tip_flat) * math.tan(gs)
-    spire = Polygon([(0, z0 - 2), (base_radius + 0.02, z0 - 2), (base_radius + 0.02, z0),
-                     (tip_flat, z0 + h_tip), (0, z0 + h_tip)])
-    solid = mf.Manifold.revolve(_cs(spire), segments)
-    # keep the cavity: everything under the cap's inner surface stays hollow
-    L = 200.0
-    zi = z_apex_in + 0.08     # a hair above the real cavity ceiling, buried in the cap wall,
-    #                           so the spire's underside never coincides with the cap's faces
-    cav = Polygon([(0, zi), (L, zi - L * math.tan(gc)), (0, zi - L * math.tan(gc))])
-    solid = solid - mf.Manifold.revolve(_cs(cav), segments)
-    # hole: as low as possible while leaving `wall` of solid above the cavity apex
-    zc = z_apex_in + wall + hole_d / 2
-    r_here = base_radius - (zc - z0) / math.tan(gs)
-    if r_here - hole_d / 2 < wall:
-        raise ValueError("spire too thin for the hole; raise base_radius")
+    r = hole_d / 2
+    z_roof = z_apex_in + into_tip
+    zc = z_roof - r * math.sqrt(2)
     td = teardrop(0.0, zc, hole_d)
-    cutter = mf.Manifold.extrude(_cs(td), 4 * base_radius).translate((0, 0, -2 * base_radius)) \
-        .rotate((90, 0, 0))                           # hole runs along y
-    info = dict(spire_base_z=z0, spire_top_z=z0 + h_tip, hole_center_z=zc,
-                side_wall_mm=r_here - hole_d / 2,
-                roof_mm=(z0 + h_tip) - (zc + hole_d / 2 * math.sqrt(2)))
-    return solid, cutter, info
+    cutter = mf.Manifold.extrude(_cs(td), length).translate((0, 0, -length / 2)).rotate((90, 0, 0))
+    info = dict(hole_center_z=zc, solid_above_hole_mm=z_apex_out - z_roof)
+    return cutter, info
