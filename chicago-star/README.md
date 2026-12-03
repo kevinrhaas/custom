@@ -37,6 +37,11 @@ Built from `coaster-star-4mmrim-2mmstrut-latest.stl` (2.12 mm struts, 4 mm rim) 
   (Ø92) with a 0.25 mm snap lip. Already in print orientation: lattice down, pocket up, no supports.
 - `chicago-star-coaster-disc.stl` — 1.5 mm colour disc, Ø91.8, chamfered edges; snaps past the lip (0.15 mm).
 - `chicago-star-coaster-disc-loose.stl` — Ø91.6 fallback if the snap is too tight (0.05 mm).
+- `chicago-star-coaster-glass-plate.stl` — "stained glass" version of the disc: the 1.5 mm disc plus a 4 mm
+  piece filling every star hole (0.15 mm gap per side), so the shell drops over it with a flush top.
+  Print as-is: pieces on the textured bed (their tops become the coaster face), disc on top. No supports:
+  the longest unsupported reach is 1.8 mm. `-loose` has the smaller (Ø91.6) disc edge.
+- `chicago-star-coaster-glass-plate-preview.png` — the plate, the assembled coaster, and a cut through one strut.
 - `chicago-star-coaster-inset-preview.png` — top view and edge cross-section.
 
 Regenerate: `python3 make_inset_coaster.py coaster-star-4mmrim-2mmstrut-latest.stl .`

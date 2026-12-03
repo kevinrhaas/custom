@@ -74,3 +74,21 @@ if __name__ == '__main__':
     tm(d).export(f'{OUT}/chicago-star-coaster-disc.stl')
     tm(dl).export(f'{OUT}/chicago-star-coaster-disc-loose.stl')
     print('heights: lattice', LATTICE_H, 'pocket top', POCKET_TOP, 'total', TOTAL_H)
+
+
+# ---------------------------------------------------------------------------
+# Stained-glass plate: the disc plus a raised piece filling every star hole,
+# so the shell drops over it and the top is flush. Same coordinates as the
+# shell: pieces stand on the bed (their tops get the plate texture), disc on top.
+PIECE_GAP = 0.15   # clearance per side between each piece and the struts
+
+def plate(r=R_POCKET - CLEAR, gap=PIECE_GAP):
+    g = lattice_2d(SRC).union(Point(0, 0).buffer(R_OUT, 1024).difference(Point(0, 0).buffer(R_POCKET, 1024)))
+    holes = [shapely.geometry.Polygon(h) for p in getattr(g, 'geoms', [g]) for h in p.interiors]
+    pieces = shapely.unary_union([h.buffer(-gap, join_style=2) for h in holes])
+    raised = Manifold.extrude(to_cs(pieces), LATTICE_H)
+    return raised + disc(r).translate((0, 0, LATTICE_H))
+
+if __name__ == '__main__':
+    tm(plate()).export(f'{OUT}/chicago-star-coaster-glass-plate.stl')
+    tm(plate(R_POCKET - CLEAR - 0.10)).export(f'{OUT}/chicago-star-coaster-glass-plate-loose.stl')
