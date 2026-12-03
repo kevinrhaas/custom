@@ -1,0 +1,51 @@
+{
+ "northrop-grumman": {
+  "q": "1 Space Park Dr, Redondo Beach, CA 90278",
+  "lat": 33.891232535358,
+  "lon": -118.378615257983,
+  "match": "1 SPACE PARK BLVD, REDONDO BEACH, CA, 90278",
+  "src": "US Census geocoder"
+ },
+ "hollywood-riviera": {
+  "q": "1745 N Orange Dr, Los Angeles, CA 90028",
+  "lat": 34.102793044895,
+  "lon": -118.341813512871,
+  "match": "1745 N ORANGE DR, LOS ANGELES, CA, 90028",
+  "src": "US Census geocoder"
+ },
+ "hall-of-records": {
+  "q": "320 W Temple St, Los Angeles, CA 90012",
+  "lat": 34.055858300832,
+  "lon": -118.243836040598,
+  "match": "320 W TEMPLE ST, LOS ANGELES, CA, 90012",
+  "src": "US Census geocoder"
+ },
+ "theme-building": {
+  "q": "209 World Way, Los Angeles, CA 90045",
+  "lat": 33.945129020753,
+  "lon": -118.403869078906,
+  "match": "209 WORLD WAY, LOS ANGELES, CA, 90045",
+  "src": "US Census geocoder"
+ },
+ "norwalk-civic-center": {
+  "q": "12700 Norwalk Blvd, Norwalk, CA 90650",
+  "lat": 33.915631550264,
+  "lon": -118.072413119294,
+  "match": "12700 NORWALK BLVD, NORWALK, CA, 90650",
+  "src": "US Census geocoder"
+ },
+ "santa-monica-civic": {
+  "q": "1855 Main St, Santa Monica, CA 90401",
+  "lat": 34.008472471542,
+  "lon": -118.489796710089,
+  "match": "1855 MAIN ST, SANTA MONICA, CA, 90401",
+  "src": "US Census geocoder"
+ },
+ "stuart-building": {
+  "q": "3360 E Foothill Blvd, Pasadena, CA 91107",
+  "lat": 34.150035217521,
+  "lon": -118.081071852123,
+  "match": "3360 E FOOTHILL BLVD, PASADENA, CA, 91107",
+  "src": "US Census geocoder"
+ }
+}
