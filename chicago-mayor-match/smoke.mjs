@@ -1,6 +1,6 @@
 // Smoke test: serve site/, take the survey at phone and desktop widths with
 // several answer patterns, and fail on any page error or any race left empty.
-//   node chicago-mayor/smoke.mjs [--shots DIR]
+//   node chicago-mayor-match/smoke.mjs [--shots DIR]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname, dirname } from 'node:path';
@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
   try { const b = await readFile(join(root, p)); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(b); }
   catch { res.writeHead(404); res.end('nf'); }
 }).listen(0);
-const base = `http://127.0.0.1:${server.address().port}/chicago-mayor/`;
+const base = `http://127.0.0.1:${server.address().port}/chicago-mayor-match/`;
 
 const browser = await chromium.launch();
 let fail = 0;

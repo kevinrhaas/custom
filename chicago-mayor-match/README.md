@@ -1,6 +1,6 @@
 # Chicago Mayor Match 2027
 
-`site/chicago-mayor/` is published at https://custom.polecat.live/chicago-mayor/.
+`site/chicago-mayor-match/` is published at https://custom.polecat.live/chicago-mayor-match/.
 
 It is a short, adaptive scenario survey for Chicago's **February 23, 2027** city election (runoff April 6, 2027), set for a Ward 30 · Precinct 04 voter.
 
@@ -36,11 +36,11 @@ It uses the same engine and Chicago styling as [Chicago Voter](../chicago-voter/
 
 `research/*.json` holds the cited research. Every candidate record carries its source URLs, a bio, qualifications, positions, endorsements, gaps, and a score from -2 to +2 on each axis, with a one-line reason.
 
-`build.mjs` merges the research with the editorial layout and writes `site/chicago-mayor/js/data.js`. The layout covers race order, the axes each office touches, and how each ballot question is asked.
+`build.mjs` merges the research with the editorial layout and writes `site/chicago-mayor-match/js/data.js`. The layout covers race order, the axes each office touches, and how each ballot question is asked.
 
 ```
-node chicago-mayor/build.mjs     # regenerate data.js
-node chicago-mayor/smoke.mjs     # Playwright: 390×780 and 1280×800, four answer patterns, zero page errors
+node chicago-mayor-match/build.mjs     # regenerate data.js
+node chicago-mayor-match/smoke.mjs     # Playwright: 390×780 and 1280×800, four answer patterns, zero page errors
 ```
 
 Candidates the Board of Elections removed, or who withdrew, are dropped at build time. Candidates whose petitions are still challenged stay in, with their status shown.

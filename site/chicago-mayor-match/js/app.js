@@ -12,8 +12,8 @@
 import { ELECTION, AXES, RACES } from './data.js';
 import { QUESTIONS, LIGHTNING_PROMPT } from './questions.js';
 
-const KEY = 'chimayor.v1';
-const THEME_KEY = 'chimayor.theme';
+const KEY = 'chimatch.v1';
+const THEME_KEY = 'chimatch.theme';
 const MIN_AXIS_Q = 5;          // ask at least this many scenario questions
 const STOP_VALUE = 0.5;        // then stop once no question could move more than this
 const PRIORITY_AT = 3;         // the "what matters most" card arrives after this many
