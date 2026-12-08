@@ -1,0 +1,665 @@
+{
+  "generated": "2026-12-08",
+  "candidates": [
+    {
+      "name": "William J. Quinlan",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Attorney in private practice; board chair of Lawrence Hall (youth social-service agency)",
+      "ballot_status": {
+        "status": "challenged",
+        "detail": "Filed petitions Oct 26, 2026. Objector Pedro Guerra filed a challenge (Board case 27-EB-MUN-008); the Sun-Times reported the objection came from Alexi Giannoulias' campaign, grounds not reported. A records exam of his petitions was listed for Dec 4 and no ruling had been reported as of Dec 7, 2026; the board lists him as 'Challenged' and certifies the ballot around Dec 17. Separately, Quinlan himself filed objections (cases 001-003) arguing Giannoulias, Quigley and Pappas cannot seek two offices at once; those were pending as of early December.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago Sun-Times: Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Nov 2, 2026)",
+            "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+          },
+          {
+            "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (as of Dec 4, 2026)",
+            "url": "https://gotbconsulting.com/mayoral-race/"
+          }
+        ]
+      },
+      "bio": "Quinlan, 56 (per Sun-Times, Sept 2026), is a Northwest Side lawyer who grew up in Sauganash and is the son and namesake of Mayor Richard J. Daley's corporation counsel. He says a house fire killed his mother and younger brother when he was 10, and that another brother died after struggling with mental illness. He served as general counsel to Gov. Rod Blagojevich from 2005 to 2008 and resigned Dec 30, 2008, weeks after Blagojevich's arrest; he later worked as an election lawyer for Democrats, including Barack Obama's 2012 campaign. He entered the mayoral race Sept 15, 2026, presenting himself as a reformer who 'understands the system, but is not part of the system' and who has never held elected office.",
+      "qualifications": "Attorney; former general counsel to the Governor of Illinois (2005-2008); election lawyer for Democratic campaigns; represented former CPS CEO Pedro Martinez; chairs the Lawrence Hall board and formerly chaired the Lincoln Park High School Local School Council. No elected office.",
+      "positions": {
+        "budget_and_taxes": "Proposes a 10-year city budget plan and says Chicago's financial crisis requires someone who will 'make tough choices' (NBC, Oct 27, 2026; Sun-Times, Sept 15, 2026). No specific tax position found.",
+        "public_safety": "At a Nov 12, 2026 forum he said the answer to crime, including hate crimes, is not as simple as hiring more officers (Sun-Times).",
+        "schools_and_cps": "Criticizes the Chicago Teachers Union and Mayor Johnson's closeness to it; his campaign says he opposed a teachers' contract and financial deals it calls unsustainable while helping stabilize CPS leadership. At a Nov 12 forum he proposed closing under-enrolled schools and renovating or building new ones to work more like 'rec centers.'",
+        "ethics_and_governance": "Runs as a reformer who says he takes no special-interest money and 'owes no one.' Sued (Sept 22, 2026) and later filed board objections arguing Giannoulias, Quigley and Pappas illegally sought two offices at once; a judge dismissed the suit Oct 14 as premature without ruling on the merits.",
+        "other": "Economic platform centers on job-creating business recruitment (NBC, Oct 27, 2026)."
+      },
+      "endorsements": [],
+      "money": "$204,215 cash on hand as of Sept 30, 2026 (NBC Chicago, from state D-2 quarterly report). He told the Sun-Times (Sept 15, 2026) that a political advocacy group he formed raised $1 million, with about $600,000 left, and that he added $250,000 in campaign contributions; A-1 large-contribution reports of $1,000 and $10,000 were filed in mid-November (GOTB tracker).",
+      "gaps": [
+        "No positions found on immigration/federal enforcement, housing and zoning, or the CTA.",
+        "Grounds of the objection to his own petitions were not reported; no ruling found as of Dec 7, 2026.",
+        "No endorsements found."
+      ],
+      "concerns": [
+        "Federal prosecutors sought in 2010 to compel his testimony in the Blagojevich corruption case as the governor's former lawyer; reports at the time said he was not accused of wrongdoing (ABA Journal, Apr 8, 2010; AP via NBC Chicago, Dec 30, 2008).",
+        "Rep. Mike Quigley called Quinlan's dual-candidacy lawsuit a publicity stunt; Quinlan denies that (Sun-Times, Sept 22, 2026)."
+      ],
+      "axes": {
+        "econ": {
+          "v": 0.5,
+          "why": "Talks of a 10-year budget plan and 'tough choices'; no tax specifics found."
+        },
+        "safety": {
+          "v": -0.5,
+          "why": "Said at a Nov 12, 2026 forum that fighting crime is not as simple as hiring more police."
+        },
+        "federal": {
+          "v": null,
+          "why": "No immigration or federal-relations statements found."
+        },
+        "union": {
+          "v": 1.5,
+          "why": "Criticizes the CTU, opposed a CPS teachers' contract as unsustainable, and proposes closing under-enrolled schools."
+        },
+        "change": {
+          "v": 0.5,
+          "why": "Never elected and runs as a reformer, but long insider experience (governor's general counsel, Democratic election lawyer)."
+        },
+        "growth": {
+          "v": null,
+          "why": "No housing or development positions found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Sun-Times: William J. Quinlan, son of Richard J. Daley's corporation counsel, joins crowded race for mayor (Sept 15, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/15/william-j-quinlan-candidate-chicago-mayoral-race-2027-son-richard-j-daley-corporation-counsel"
+        },
+        {
+          "title": "Chicago Sun-Times: Mayoral hopeful Bill Quinlan sues in bid to shrink field of candidates (Sept 22, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/22/chicago-mayoral-race-bill-quinlan-lawsuit-challenge"
+        },
+        {
+          "title": "CBS Chicago: Judge dismisses Quinlan lawsuit over 'double-dipping' (Oct 14, 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/judge-dismisses-quinlan-lawsuit-double-dipping-chicago-mayoral-election/"
+        },
+        {
+          "title": "Quinlan for Chicago: About",
+          "url": "https://www.quinlanforchicago.com/about"
+        },
+        {
+          "title": "NBC Chicago: Who is running for Chicago mayor? What to know as nominating petitions are in (Oct 27, 2026)",
+          "url": "https://www.nbcchicago.com/news/local/who-is-running-for-chicago-mayor-what-to-know-as-nominating-period-ends/4008071/"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+        },
+        {
+          "title": "Chicago Sun-Times: Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Nov 2, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+        },
+        {
+          "title": "NBC Chicago: How much campaign cash do Chicago mayoral candidates have? (Oct 2026)",
+          "url": "https://www.nbcchicago.com/news/local/how-much-campaign-cash-do-chicago-mayoral-candidates-have-one-has-a-big-lead/4003584/"
+        },
+        {
+          "title": "NBC Chicago (AP): Quinlan resigns as Blagojevich general counsel (Dec 30, 2008)",
+          "url": "https://www.nbcchicago.com/local/quinlan-resignation/1852043/?amp=1"
+        },
+        {
+          "title": "ABA Journal: Prosecutors want testimony of ex-Ill. Gov's general counsel (Apr 8, 2010)",
+          "url": "https://www.abajournal.com/news/article/prosecutors_want_testimony_of_ex-ill._govs_general_counsel"
+        }
+      ]
+    },
+    {
+      "name": "Danielle Carter-Walters",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Fitness business owner; co-founder and vice president of Chicago Flips Red",
+      "ballot_status": {
+        "status": "challenged",
+        "detail": "Filed petitions Oct 26, 2026. Objectors Patricia Rae Easley, Rickey R. Hendon and Earl C. Williams Sr. (case 27-EB-MUN-011) challenged her petitions; Hendon, acting for Willie Wilson's campaign, said Carter-Walters and Johnson were the two candidates their challenges focused on (Sun-Times, Nov 25). A hearing was set for Dec 7, 2026 (GOTB tracker); no outcome found as of Dec 8. The board lists her as 'Challenged.'",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago Sun-Times: How Chicago's ballot petition challenges work (Nov 25, 2026)",
+            "url": "https://chicago.suntimes.com/politics/2026/11/25/how-chicagos-ballot-petition-challenges-work-and-what-it-means-for-mayor-johnsons-candidacy"
+          },
+          {
+            "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (as of Dec 4, 2026)",
+            "url": "https://gotbconsulting.com/mayoral-race/"
+          }
+        ]
+      },
+      "bio": "Carter-Walters is a Chicago native from Marquette Park on the South Side who founded a personal-training, equipment and supplements business; her campaign site says she is the wife of a retired Chicago police officer. She co-founded Chicago Flips Red, a small conservative group that supports President Trump and seeks to elect Republicans in Chicago, and she is the only openly pro-Trump candidate in the race. She has repeatedly criticized Mayor Johnson at City Council public comment, especially over sanctuary policies, and testified before congressional panels, including the U.S. Senate immigration subcommittee on Nov 19, 2025. In 2025 she said she believed Trump was referring to her group when he said Black women in Chicago wanted federal help on crime.",
+      "qualifications": "Small-business owner (fitness training and supplements); activist and co-founder of Chicago Flips Red. No elected office.",
+      "positions": {
+        "budget_and_taxes": "Proposes a 'Chicago DOGE' office to cut waste and expose fraud, a forensic audit of each city department, and a lower tax burden on families and businesses (campaign site; NBC, Oct 27, 2026; Fox 32, Aug 24, 2026).",
+        "public_safety": "Calls for restoring 'law and order,' stopping 'teen takeovers,' and has advocated sending in the National Guard to fight violent crime (Sun-Times, Sept 13, 2026; Sun-Times column, Aug 24, 2025).",
+        "immigration_and_federal": "Wants to end Chicago's sanctuary policies; in Nov 2025 Senate testimony she asked for renewed local cooperation with federal agencies, a review of how Illinois blocks ICE, and an audit of migrant spending.",
+        "schools_and_cps": "Backed school choice that would send more money to private schools (Nov 12, 2026 forum, per Sun-Times); campaign stresses discipline, options and parental rights.",
+        "housing_and_development": "Campaign headings promise to revitalize blocks and protect home and property ownership; no specifics.",
+        "ethics_and_governance": "Promises to dismantle 'machine politics,' audit City Hall and publish the results.",
+        "other": "Campaign lists expanded mental-health treatment, small-business recovery, union and workforce support, and protecting pensions 'responsibly.'"
+      },
+      "endorsements": [],
+      "money": "not found (no Sept 30, 2026 figure located)",
+      "gaps": [
+        "No fundraising totals found.",
+        "No CTA or detailed housing positions found.",
+        "Fox 32 (Aug 24, 2026) described her as a retired Chicago police officer; the Sun-Times and her campaign site say her husband is the retired officer. This guide uses the campaign's version.",
+        "Outcome of the Dec 7, 2026 objection hearing not found."
+      ],
+      "concerns": [
+        "Statements in her Nov 19, 2025 Senate testimony (for example, that more than 56,000 undocumented immigrants were in Chicago shelters) were given without sources in the testimony itself.",
+        "Per Capitol Fax (Nov 3, 2026), Chicago Flips Red supporters filed a challenge to Mayor Johnson's petitions; Board records list objectors associated with the group in cases against Johnson and Giannoulias."
+      ],
+      "axes": {
+        "econ": {
+          "v": 1.5,
+          "why": "Proposes a 'Chicago DOGE,' department audits and a lower tax burden."
+        },
+        "safety": {
+          "v": 2,
+          "why": "'Law and order' platform; has called for the National Guard to fight crime."
+        },
+        "federal": {
+          "v": 2,
+          "why": "Wants sanctuary policies ended and local cooperation with ICE restored (Senate testimony, Nov 2025)."
+        },
+        "union": {
+          "v": 1.5,
+          "why": "Backs school choice sending money to private schools (Nov 12, 2026 forum)."
+        },
+        "change": {
+          "v": 2,
+          "why": "Never held office; runs against 'machine politics' as a conservative activist."
+        },
+        "growth": {
+          "v": null,
+          "why": "Only general promises to revitalize blocks and protect homeownership."
+        }
+      },
+      "sources": [
+        {
+          "title": "Carter-Walters for Mayor: campaign site (dannicformayor.com)",
+          "url": "https://www.dannicformayor.com/"
+        },
+        {
+          "title": "Chicago Sun-Times: Who's vying to be mayor of Chicago? (Sept 13, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/13/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "Chicago Sun-Times (Neil Steinberg column): Trump's push for troops in Chicago welcomed by group led by Danielle Carter-Walters (Aug 24, 2025)",
+          "url": "https://chicago.suntimes.com/columnists/2025/08/24/front-line-black-women-trump-crime-chicago-national-guard"
+        },
+        {
+          "title": "U.S. Senate Judiciary: Testimony of Danielle Carter-Walters (Nov 19, 2025)",
+          "url": "https://www.judiciary.senate.gov/download/11/19/2025/2025-11-19-pm_testimony_carter-walterspdf?download=1"
+        },
+        {
+          "title": "Fox 32: Chicago race for mayor 2027: Who's running so far? (Aug 24, 2026)",
+          "url": "https://www.fox32chicago.com/news/who-is-running-chicago-mayor-2027-aug-26"
+        },
+        {
+          "title": "NBC Chicago: Who is running for Chicago mayor? What to know as nominating petitions are in (Oct 27, 2026)",
+          "url": "https://www.nbcchicago.com/news/local/who-is-running-for-chicago-mayor-what-to-know-as-nominating-period-ends/4008071/"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "Chicago Sun-Times: How Chicago's ballot petition challenges work (Nov 25, 2026)",
+          "url": "https://chicago.suntimes.com/politics/2026/11/25/how-chicagos-ballot-petition-challenges-work-and-what-it-means-for-mayor-johnsons-candidacy"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+        },
+        {
+          "title": "Capitol Fax: Isabel's morning briefing (Nov 3, 2026)",
+          "url": "https://capitolfax.com/2026/11/03/isabel%E2%80%99s-morning-briefing-840"
+        }
+      ]
+    },
+    {
+      "name": "Joe Holberg",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Entrepreneur; founder of financial-wellness firm Spring (sold to Mariner Wealth Advisors, 2023)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Filed about 32,000 signatures (campaign figure) by Oct 26, 2026. No objection was filed against him by the Nov 2 deadline; the board lists him as 'Candidate' (unchallenged) and his campaign said Nov 5 it had secured a ballot spot. Formal certification is expected around Dec 17, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor (Nov 25, 2026)",
+            "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+          },
+          {
+            "title": "Joe for Chicago: News",
+            "url": "https://www.joeforchicago.com/news"
+          }
+        ]
+      },
+      "bio": "Holberg, 38 (per Sun-Times, Sept 2026), says he was the first in his family to graduate college and relied on food stamps and slept in his car while paying University of Michigan tuition. He taught math on Chicago's West Side through AmeriCorps, then in 2015 founded a financial-technology firm, later renamed Spring, which raised $1 million in venture funding in 2018 and was bought by Mariner Wealth Advisors in 2023. He wrote a 2017 personal-finance book and published 'The Holberg Plan' in 2026. He was the first candidate to declare, on Oct 6, 2025, and runs as a political outsider focused on affordability.",
+      "qualifications": "B.S., University of Michigan; former West Side math teacher (AmeriCorps); founder/CEO of Spring and later managing director of Mariner's financial-wellness unit. No elected office.",
+      "positions": {
+        "budget_and_taxes": "Would freeze and lower property taxes, balance the budget 'without reckless debt,' and cut spending (for example, fewer underused city vehicles, about $25M a year by his estimate), citing expert reports that he says found about $1B in savings without layoffs (CBS, Aug 5, 2026; campaign site). Proposes buying back the parking-meter lease and a locally funded 'Chicago Wealth Fund.'",
+        "public_safety": "Supports community policing, violence prevention and youth outreach, mental-health crisis teams, and 'smart technology' for crime prevention; did not say whether he would bring back ShotSpotter (CBS, Aug 5, 2026).",
+        "schools_and_cps": "Focuses on student outcomes and the roughly 30% chronic-absence rate, community conversations about each school's future, and school-business career partnerships; no stated position on the CTU or charters.",
+        "housing_and_development": "Pledges 100,000 new housing units, development of vacant lots, office-to-residential conversions, faster permits and less red tape (Fox 32, Aug 2026; Sun-Times forum, Nov 12, 2026; campaign site).",
+        "transit_and_cta": "Five-point CTA plan (Streetsblog op-ed, July 2026): clean trains mid-route, modern fare gates, smoke sensors, more security, and a rapid-response tech layer; also wants expanded service and accessibility.",
+        "ethics_and_governance": "Praised the City Council's Nov 2026 vote for financial transparency and says the administration ignored 145+ cost-saving measures from its own reports (campaign statement, Nov 18, 2026).",
+        "other": "Proposed a closed-loop Lake Michigan cooling system for data centers (Tribune op-ed, Oct 2026) and cheaper lead-service-line replacement."
+      },
+      "endorsements": [],
+      "money": "$1.06 million cash on hand as of Sept 30, 2026; raised $154,643 in Q3 including a $100,000 loan (Sun-Times, Oct 16, 2026). Campaign says total raised exceeds $1.35 million (Oct 15, 2026). He lent his campaign $400,000 in late 2025 (Wikipedia, citing Chicago Tribune).",
+      "gaps": [
+        "No positions found on immigration or federal enforcement, the head tax, police headcount, or the Chicago Teachers Union.",
+        "No endorsements found."
+      ],
+      "concerns": [],
+      "axes": {
+        "econ": {
+          "v": 1,
+          "why": "Freeze and lower property taxes, cut spending, avoid debt; also proposes new programs such as a city wealth fund."
+        },
+        "safety": {
+          "v": 0,
+          "why": "Mixes community policing and tech with violence prevention and mental-health responders."
+        },
+        "federal": {
+          "v": null,
+          "why": "No immigration or federal-relations statements found."
+        },
+        "union": {
+          "v": null,
+          "why": "No stated position on the CTU, charters or CPS funding sources."
+        },
+        "change": {
+          "v": 2,
+          "why": "Never held office; first-time candidate running explicitly as an outsider."
+        },
+        "growth": {
+          "v": 1.5,
+          "why": "100,000 new homes, faster permits, office conversions and vacant-lot development."
+        }
+      },
+      "sources": [
+        {
+          "title": "CBS Chicago: Chicago mayoral candidate Joe Holberg calls for balanced budget, safer CTA (Aug 5, 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/chicago-mayoral-candidate-joe-holberg/"
+        },
+        {
+          "title": "Joe for Chicago: Priorities",
+          "url": "https://www.joeforchicago.com/priorities"
+        },
+        {
+          "title": "Joe for Chicago: News",
+          "url": "https://www.joeforchicago.com/news"
+        },
+        {
+          "title": "Chicago Sun-Times: Mayor Johnson's campaign cash dips below $380,000 (Oct 16, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/10/16/brandon-johnson-alexi-giannoulias-campaign-cash-chicago-mayor"
+        },
+        {
+          "title": "Fox 32: Chicago race for mayor 2027: Who's running so far? (Aug 24, 2026)",
+          "url": "https://www.fox32chicago.com/news/who-is-running-chicago-mayor-2027-aug-26"
+        },
+        {
+          "title": "Wikipedia: Joe Holberg",
+          "url": "https://en.wikipedia.org/wiki/Joe_Holberg"
+        },
+        {
+          "title": "Chicago Sun-Times: Who's vying to be mayor of Chicago? (Sept 13, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/13/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Zoe X. Ma",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Real estate developer and property manager; chair of the Cook County Green Party",
+      "ballot_status": {
+        "status": "challenged",
+        "detail": "Filed petitions Oct 26, 2026. Objector Jade C. Greenwood challenged her petitions (case 27-EB-MUN-004) and also Lisa Nee's; Ma said she believes Greenwood was hired by Alexi Giannoulias' campaign, which did not respond (Axios, Nov 10). A hearing set for Dec 1 was moved to a date 'to be determined,' grounds were not reported, and no ruling was found as of Dec 7, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Axios Chicago: Chicago mayoral candidate petition challenges begin with rancor (Nov 10, 2026)",
+            "url": "https://www.axios.com/local/chicago/2026/11/10/chicago-mayoral-candidate-petition-challenges-begin"
+          },
+          {
+            "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (as of Dec 4, 2026)",
+            "url": "https://gotbconsulting.com/mayoral-race/"
+          }
+        ]
+      },
+      "bio": "Ma moved to Chicago from Shenyang, China, in 1994 to attend the University of Illinois Chicago, where she earned a master's in sociology (NBC also reports an MBA), and later became a naturalized citizen. She says taking part in the 1989 Tiananmen Square protests helped spark her interest in office. She has worked in nonprofits and in real estate development and property management. She entered politics in 2024 backing Jill Stein, now chairs the Cook County Green Party, and launched her campaign Sept 1, 2026 in Bronzeville as an independent progressive; she describes herself as the city's first Chinese American, Muslim and naturalized mayoral candidate.",
+      "qualifications": "Master's in sociology from UIC (and an MBA per NBC Chicago); nonprofit, real estate development and property-management work; Cook County Green Party chair. No elected office.",
+      "positions": {
+        "budget_and_taxes": "Calls for budget transparency and property tax relief (CBS; NBC, Oct 27, 2026).",
+        "schools_and_cps": "Proposes free career tutoring in Chicago Public Schools (NBC, Oct 27, 2026).",
+        "other": "Central proposal is a citywide universal/guaranteed basic income program, which she presents as a fix for youth poverty and other problems (Sun-Times, Sept 13 and Nov 13, 2026). Campaign slogan: 'When youth thrive, Chicago shines.'"
+      },
+      "endorsements": [],
+      "money": "Reported a $40,000 loan in a Nov 6-10, 2026 A-1 filing (GOTB tracker, per state filings); no Sept 30 cash-on-hand figure found.",
+      "gaps": [
+        "Campaign website pages could not be read for detailed positions.",
+        "No positions found on public safety, immigration, housing supply, CTA or ethics.",
+        "Grounds of the objection to her petitions and its outcome not found as of Dec 7, 2026.",
+        "No endorsements found."
+      ],
+      "concerns": [
+        "Ma called the objections to her and Lisa Nee 'misogyny' and alleged the objector was hired by the Giannoulias campaign; that campaign did not respond (Axios, Nov 10, 2026)."
+      ],
+      "axes": {
+        "econ": {
+          "v": -1,
+          "why": "Proposes a new citywide guaranteed income program alongside property tax relief."
+        },
+        "safety": {
+          "v": null,
+          "why": "No public-safety statements found."
+        },
+        "federal": {
+          "v": null,
+          "why": "No immigration or federal-relations statements found."
+        },
+        "union": {
+          "v": null,
+          "why": "Only proposal found is free career tutoring in CPS."
+        },
+        "change": {
+          "v": 1.5,
+          "why": "Never held office; Green Party chair running as an independent progressive."
+        },
+        "growth": {
+          "v": null,
+          "why": "Works in real estate development but no housing policy found."
+        }
+      },
+      "sources": [
+        {
+          "title": "ABC7 Chicago: Community advocate Zoe Ma to run for mayor (Sept 1, 2026)",
+          "url": "https://abc7chicago.com/post/chicago-mayoral-election-2027-community-advocate-zoe-ma-run-mayor/19773962/"
+        },
+        {
+          "title": "Chicago Sun-Times: Who's vying to be mayor of Chicago? (Sept 13, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/13/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "WBEZ: Who's vying to be mayor of Chicago? (Sept 14, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/09/14/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "NBC Chicago: Who is running for Chicago mayor? What to know as nominating petitions are in (Oct 27, 2026)",
+          "url": "https://www.nbcchicago.com/news/local/who-is-running-for-chicago-mayor-what-to-know-as-nominating-period-ends/4008071/"
+        },
+        {
+          "title": "CBS Chicago: Who filed petitions to get on the ballot in the 2027 municipal elections? (Oct 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "Axios Chicago: Chicago mayoral candidate petition challenges begin with rancor (Nov 10, 2026)",
+          "url": "https://www.axios.com/local/chicago/2026/11/10/chicago-mayoral-candidate-petition-challenges-begin"
+        },
+        {
+          "title": "Yahoo News: Chicago mayoral election 2027: Who are the candidates so far? (Oct 27, 2026)",
+          "url": "https://www.yahoo.com/news/politics/articles/chicago-mayoral-election-2027-candidates-154500142.html"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+        }
+      ]
+    },
+    {
+      "name": "John Kitover",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Businessman, Army National Guard veteran and podcast host (former IRS employee)",
+      "ballot_status": {
+        "status": "removed",
+        "detail": "Objector Angela M. Lobo (case 27-EB-MUN-010) argued he filed a single petition sheet with 10 signatures, far below the 12,500 required, and no Statement of Economic Interests receipt. Kitover did not appear at the Nov 9 or Nov 13 hearings; on Nov 24, 2026 the Chicago Electoral Board sustained the objections and ordered his name off the printed ballot. He had said he expected to run as a write-in; no court appeal was found.",
+        "sources": [
+          {
+            "title": "Chicago City Wire: Chicago Electoral Board removes mayoral candidates Jessica \"Jesse\" Maronto and John Kitover (Nov 25, 2026)",
+            "url": "https://chicagocitywire.com/chicago-electoral-board-removes-mayoral-candidates-jessica-jesse-maronto-and-john-kitover"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+          },
+          {
+            "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (as of Dec 4, 2026)",
+            "url": "https://gotbconsulting.com/mayoral-race/"
+          }
+        ]
+      },
+      "bio": "Kitover is a Niles West High School graduate who served four years in the Army National Guard and worked in project and facilities management at the IRS before resigning in May 2025. He lives in Jefferson Park and in 2025 tried to challenge Rep. Darin LaHood in the Republican primary for Illinois' 16th Congressional District, but was removed from that ballot in December 2025 for lacking enough valid signatures. He describes himself as a Republican-Libertarian and hosts a YouTube show called the Meme Podcast.",
+      "qualifications": "Army National Guard veteran; former IRS project/facilities manager; businessman. No elected office.",
+      "positions": {
+        "budget_and_taxes": "Would cut property taxes by more than half, freeze city property taxes, reduce borrowing, and have the city declare bankruptcy over pension debt (Sun-Times, Sept 13, 2026; NBC, Oct 27, 2026).",
+        "immigration_and_federal": "Wants Chicago's sanctuary city laws repealed (Sun-Times, Sept 13, 2026).",
+        "schools_and_cps": "As a 2025 congressional candidate he said education 'gets a free ride' and criticized teachers' unions (WGLT/NPR Illinois, Sept 8, 2025)."
+      },
+      "endorsements": [],
+      "money": "No mayoral fundraising found; Ballotpedia shows $0 in contributions for his 2026 congressional bid.",
+      "gaps": [
+        "No mayoral positions found on public safety, housing or CTA.",
+        "No record found of a court appeal of his Nov 24, 2026 removal (Cook County docket reported offline)."
+      ],
+      "concerns": [
+        "Removed from two ballots in a year for insufficient signatures: IL-16 Republican primary (Dec 2025) and Chicago mayor (Nov 24, 2026).",
+        "In 2025 he repeated unfounded claims linking the U.S. government to a Wuhan lab (WGLT/NPR Illinois, Sept 8, 2025)."
+      ],
+      "axes": {
+        "econ": {
+          "v": 2,
+          "why": "Cut property taxes by over 50%, reduce borrowing, bankruptcy over pensions."
+        },
+        "safety": {
+          "v": null,
+          "why": "No public-safety statements found."
+        },
+        "federal": {
+          "v": 2,
+          "why": "Wants sanctuary city laws repealed."
+        },
+        "union": {
+          "v": 1,
+          "why": "Criticized teachers' unions as a 2025 congressional candidate."
+        },
+        "change": {
+          "v": 2,
+          "why": "Never held office; Republican-Libertarian outsider."
+        },
+        "growth": {
+          "v": null,
+          "why": "No housing statements found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago City Wire: Chicago Electoral Board removes mayoral candidates Jessica \"Jesse\" Maronto and John Kitover (Nov 25, 2026)",
+          "url": "https://chicagocitywire.com/chicago-electoral-board-removes-mayoral-candidates-jessica-jesse-maronto-and-john-kitover"
+        },
+        {
+          "title": "Chicago Sun-Times: Who's vying to be mayor of Chicago? (Sept 13, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/13/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "CBS Chicago: Who filed petitions to get on the ballot in the 2027 municipal elections? (Oct 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        },
+        {
+          "title": "NBC Chicago: Who is running for Chicago mayor? What to know as nominating petitions are in (Oct 27, 2026)",
+          "url": "https://www.nbcchicago.com/news/local/who-is-running-for-chicago-mayor-what-to-know-as-nominating-period-ends/4008071/"
+        },
+        {
+          "title": "WGLT/NPR Illinois: Chicago Republican enters congressional primary against Rep. LaHood (Sept 8, 2025)",
+          "url": "https://www.nprillinois.org/illinois/2025-09-08/chicago-republican-enters-congressional-primary-against-rep-lahood-who-he-calls-a-rino"
+        },
+        {
+          "title": "Ballotpedia: John Kitover",
+          "url": "https://ballotpedia.org/John_Kitover"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Jessica \"Jesse\" Maronto",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Chicago Department of Transportation traffic-signal repair worker (IBEW Local 9)",
+      "ballot_status": {
+        "status": "removed",
+        "detail": "Objector Angela M. Lobo (case 27-EB-MUN-009) argued she filed at most 6,750 signatures against the 12,500 required and lacked a sworn Statement of Candidacy and an economic-interests receipt. At a Nov 13 hearing Maronto, without a lawyer, acknowledged filing fewer than 12,500 valid signatures; on Nov 24, 2026 the Electoral Board sustained the objections and ordered her name off the printed ballot. Her campaign had said it would become a write-in effort; no appeal was found.",
+        "sources": [
+          {
+            "title": "Chicago City Wire: Chicago Electoral Board removes mayoral candidates Jessica \"Jesse\" Maronto and John Kitover (Nov 25, 2026)",
+            "url": "https://chicagocitywire.com/chicago-electoral-board-removes-mayoral-candidates-jessica-jesse-maronto-and-john-kitover"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+          },
+          {
+            "title": "NBC Chicago: Who is running for Chicago mayor? What to know as nominating petitions are in (Oct 27, 2026)",
+            "url": "https://www.nbcchicago.com/news/local/who-is-running-for-chicago-mayor-what-to-know-as-nominating-period-ends/4008071/"
+          }
+        ]
+      },
+      "bio": "Maronto was born in Oak Lawn and grew up near 95th and Cicero before her family moved to Michigan. She trained as a journeyman electrician through the IBEW and earned an associate degree, then a bachelor's in accountancy and an MBA from Western Michigan University. She now repairs traffic signals for CDOT and is vice chair of the Disability Forward CHI city employee resource group. She said she would campaign mainly by providing services, such as her proposed 'Oasis' pop-up grocery sites, rather than traditional campaigning.",
+      "qualifications": "City of Chicago (CDOT) traffic-signal repair worker; journeyman electrician training; B.S. in accountancy and MBA, Western Michigan University. No elected office.",
+      "positions": {
+        "budget_and_taxes": "Argues overtime can sometimes cost less than new hires because of future pension costs; wants departments to work toward monthly goals (Southwest Regional Publishing, Oct 5, 2026).",
+        "public_safety": "Wants better police training and more rest between shifts, plus investment in young people and young parents.",
+        "housing_and_development": "Supports affordable housing through ready-made house plans and rehabbing vacant properties.",
+        "ethics_and_governance": "Supports term limits and a 'Sister Wards' program grouping aldermen in fives to share ideas; tagline 'No politricks.'",
+        "other": "'Oasis' program would put pop-up grocery-ordering sites in empty storefronts in food deserts, doubling as warming/cooling centers; also proposes longer city office hours and disability services."
+      },
+      "endorsements": [],
+      "money": "Reported a $6,000 self-loan (Sept 15, 2026) and a $5,000 contribution from IBEW Illinois (Sept 23, 2026) (Southwest Regional Publishing); a $10,000 loan appears in a Nov 6-10 A-1 filing (GOTB tracker).",
+      "gaps": [
+        "No positions found on immigration, CPS or the CTA.",
+        "No record found of a court appeal of her Nov 24, 2026 removal."
+      ],
+      "concerns": [],
+      "axes": {
+        "econ": {
+          "v": null,
+          "why": "Operational efficiency ideas only; no tax or revenue stance."
+        },
+        "safety": {
+          "v": null,
+          "why": "Only officer training/rest and youth investment; too thin to score."
+        },
+        "federal": {
+          "v": null,
+          "why": "No immigration statements found."
+        },
+        "union": {
+          "v": null,
+          "why": "No schools statements found."
+        },
+        "change": {
+          "v": 1.5,
+          "why": "Rank-and-file city worker who has never held office; 'No politricks' message."
+        },
+        "growth": {
+          "v": 0.5,
+          "why": "Ready-made house plans and vacant-property rehab for affordable housing."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago City Wire: Chicago Electoral Board removes mayoral candidates Jessica \"Jesse\" Maronto and John Kitover (Nov 25, 2026)",
+          "url": "https://chicagocitywire.com/chicago-electoral-board-removes-mayoral-candidates-jessica-jesse-maronto-and-john-kitover"
+        },
+        {
+          "title": "Southwest Regional Publishing: Traffic signal repairman, MBA holder, Jesse Maronto builds Chicago mayoral bid around CONE platform (Oct 5, 2026)",
+          "url": "https://southwestregionalpublishing.com/2026/10/05/traffic-signal-repairman-mba-holder-jesse-maronto-builds-chicago-mayoral-bid-around-cone-platform/"
+        },
+        {
+          "title": "Chicago Sun-Times: Who's vying to be mayor of Chicago? (Sept 13, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/09/13/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "CBS Chicago: Who filed petitions to get on the ballot in the 2027 municipal elections? (Oct 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        },
+        {
+          "title": "NBC Chicago: Who is running for Chicago mayor? What to know as nominating petitions are in (Oct 27, 2026)",
+          "url": "https://www.nbcchicago.com/news/local/who-is-running-for-chicago-mayor-what-to-know-as-nominating-period-ends/4008071/"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb 23, 2027 ballot (status as of Nov 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Objection List by Case Number (Nov 6, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20Objection%20List%20by%20Case%20Number%206Nov2026_0.pdf"
+        }
+      ]
+    }
+  ]
+}
