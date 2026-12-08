@@ -21,7 +21,7 @@ export const ELECTION = {
   dateLabel: 'Tuesday, February 23, 2027',
   where: 'Ward 30 · Precinct 04',
   runoffShort: 'April 6',
-  pitch: 'Chicago picks a mayor in February. About eight quick scenarios, and the whole field lines up against your answers as you go, live. Clerk, treasurer, your alderperson and the citywide ballot questions fill in along the way, and every match shows you which answer put it there.',
+  pitch: 'Chicago picks a mayor in February. About six quick scenarios, and the whole field lines up against your answers as you go, live. Clerk, treasurer, your alderperson and the citywide ballot questions fill in along the way, and every match shows you which answer put it there.',
   note: 'The city election is nonpartisan: no party labels and no primaries. If no one wins more than half the vote for mayor, the top two meet in an April 6, 2027 runoff. Several candidates’ petitions are still being challenged at the Board of Elections, so the field can shrink before ballots are printed.',
   sheetNote: 'Made with Chicago Mayor Match. Ballot order is set by the Board of Elections after petition challenges, so look for your picks by name. Illinois lets you bring notes into the booth.',
   asOf: mayor.generated || city.generated,
@@ -89,15 +89,29 @@ const srcs = (x) => arr(x).filter((s) => s.url && /^https?:/.test(s.url)).map((s
 
 // Names as voters know them (the research spells them as filed).
 const titleCase = (n) => (n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s"“(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : n);
-const SHORT = {};
+const SHORT = { 'William J. (Bill) Quinlan': 'Quinlan', 'Juritzy "Judy" Velez': 'Velez' };
 const shortName = (n) => SHORT[n] || n.replace(/["“][^"”]*["”]\s*/g, '').replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/i, '').trim().split(/\s+/).slice(-1)[0];
 const OFF = /removed|withdr|struck|off the ballot|disqualif|dropped/i;
+// Short status chips from the research's longer status notes.
+const statusChip = (s) => (/objection pending|challenged/i.test(s || '') && !/no objection/i.test(s || '') ? 'Petition challenged' : '');
+// One-line role tags for the leaderboard (each restates the cited bio).
+const TAG = {
+  'Brandon Johnson': 'Mayor since 2023', 'Alexi Giannoulias': 'Illinois Secretary of State', 'Susana Mendoza': 'Illinois Comptroller',
+  'Mike Quigley': 'U.S. Representative', 'Maria Pappas': 'Cook County Treasurer', 'Willie Wilson': 'Businessman',
+  'Matt Brewer': 'Attorney, former CHA board chair', 'George Cardenas': 'Board of Review commissioner', 'John Kelly': 'Lobbyist and businessman',
+  'Joe Holberg': 'Entrepreneur', 'Lisa Nee': 'Cardiologist', 'Danielle Carter-Walters': 'Activist, Chicago Flips Red',
+  'Zoe Ma': 'Cook County Green Party chair', 'William J. (Bill) Quinlan': 'Attorney', 'Anna M. Valencia': 'City Clerk since 2017',
+  'Melissa Conyears-Ervin': 'City Treasurer since 2019', 'Bruce Leon': 'Businessman', 'Ruth Cruz': 'Alderperson since 2023',
+  'Juritzy "Judy" Velez': 'Small-business owner',
+};
+const SCORED_MIN = 2;   // fewer scored issues than this and a candidate isn't matched, just listed
 
 function candidate(c, i) {
   const name = titleCase(c.name);
   return {
     id: slug(name), name, short: shortName(name), order: i, ballot: c.ballot ?? null,
-    incumbent: !!c.incumbent, status: c.status || '', tag: c.tag || '',
+    incumbent: !!c.incumbent, status: statusChip(c.status), tag: TAG[c.name] || c.tag || '',
+    thin: Object.keys(axes(c.axes)).length < SCORED_MIN || undefined,
     bio: c.bio || '', quals: c.qualifications || '', positions: cleanPositions(c.positions),
     johnson: c.johnson || '', endorse: arr(c.endorsements), gaps: arr(c.gaps), axes: axes(c.axes), sources: srcs(c.sources),
   };

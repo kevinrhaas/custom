@@ -71,6 +71,7 @@ function profile(st = S) {
 // ---------------------------------------------------------------- scoring
 function scoreCand(c, race, P) {
   let s = 0, max = 0; const parts = [];
+  if (c.thin) return { c, s: 0, max: 0, pct: null, parts };   // too little on the record to match
   for (const [ax, w] of Object.entries(race.weights || {})) {
     const cv = c.axes && c.axes[ax];
     if (!cv || cv.v == null || !P.conf[ax]) continue;
@@ -246,7 +247,7 @@ function board(E, { limit = 99, compact = false } = {}) {
 }
 
 function candTag(c) {
-  return [c.incumbent ? 'Incumbent' : '', c.tag || '', c.status && !/^on (the )?ballot/i.test(c.status) ? c.status : ''].filter(Boolean).join(' · ');
+  return [c.tag || (c.incumbent ? 'Incumbent' : ''), c.status].filter(Boolean).join(' · ');
 }
 
 function captureBoard() {
@@ -315,7 +316,7 @@ function renderIntro() {
     <div class="intro-facts">
       <div style="--line:var(--red)"><b>${field.length}</b><span>running for mayor</span></div>
       <div style="--line:var(--blue)"><b>${RACES.length}</b><span>${RACES.length === 1 ? 'race' : 'races'} on your ballot</span></div>
-      <div style="--line:var(--green)"><b>~8</b><span>questions, 3 min</span></div>
+      <div style="--line:var(--green)"><b>~6</b><span>questions, 3 min</span></div>
       <div style="--line:var(--purple)"><b>${esc(ELECTION.runoffShort)}</b><span>runoff if no one tops 50%</span></div>
     </div>
     ${others.length ? `<div class="lines">${[...new Set(RACES.map((r) => r.group))].map((g) => `<span style="--line:${LINE[g]}">${esc(g)}${g === 'Mayor' ? '' : `: ${esc(RACES.filter((r) => r.group === g).map((r) => r.short).join(', '))}`}</span>`).join('')}</div>` : ''}
@@ -606,7 +607,7 @@ function candidatesBody(r, ev, focusCand) {
     return `<details class="cand${on ? ' on' : ''}" data-cid="${c.id}"${(on && r.candidates.length < 4) || focusCand === c.id ? ' open' : ''} style="--c:${c.color}">
       <summary>
         ${avatar(c)}
-        <span class="cname"><b>${esc(c.name)}</b><em>${esc([c.incumbent ? 'Incumbent' : '', c.tag].filter(Boolean).join(' · ') || 'Candidate')}</em>${c.status && !/^on (the )?ballot/i.test(c.status) ? `<span class="status">${esc(c.status)}</span>` : ''}</span>
+        <span class="cname"><b>${esc(c.name)}</b><em>${esc([c.tag, c.incumbent ? 'incumbent' : ''].filter(Boolean).join(' · ') || 'Candidate')}</em>${c.status ? `<span class="status">${esc(c.status)}</span>` : ''}</span>
         <span class="match">${x.pct == null ? '<span>not enough<br>on record</span>' : `<b>${x.pct}%</b><span>match</span><div class="mbar"><span style="width:${x.pct}%"></span></div>`}</span>
       </summary>
       <div class="cbody">

@@ -13,7 +13,7 @@ It is a short, adaptive scenario survey for Chicago's **February 23, 2027** city
 
 ## What it does
 
-- **About eight scenario cards**, each measuring one issue axis:
+- **About six scenario cards**, each measuring one issue axis:
   - the budget
   - public safety
   - immigration and Washington

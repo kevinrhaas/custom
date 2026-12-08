@@ -1,0 +1,1183 @@
+{
+  "generated": "2026-12-08",
+  "election": {
+    "date": "2027-02-23",
+    "runoff": "2027-04-06",
+    "notes": "Nonpartisan municipal general election on Tuesday, Feb. 23, 2027; if no candidate wins a majority, the top two meet in a runoff on Tuesday, April 6, 2027 (both dates confirmed). Correction to the brief: the petition filing period was Oct. 19-26, 2026, not late November; objections were due Oct. 27-Nov. 2. 16 people filed for mayor and 12 drew objections. The Board of Election Commissioners, sitting as the Electoral Board, removed John Kitover and Jessica 'Jesse' Maronto on Nov. 24 (too few valid signatures), so they are excluded below. Liam Stanton withdrew in August and endorsed Giannoulias. As of Dec. 8 the ballot is not final: certification is due Dec. 17, and objections remain pending against Johnson (signatures/circulators), Giannoulias, Quigley and Pappas (dual candidacy, from rival Bill Quinlan), Mendoza, Kelly (residency), Nee, Ma, Carter-Walters and Quinlan. Ballot order: candidates in line at the opening (Oct. 19, 9 a.m.) and in the final hour (Oct. 26) went into lotteries for the first and last spots; Johnson filed later in the week and missed the opening lottery. Lottery results were not found, so ballot position is null for everyone. Names are listed as commonly reported; exact printed ballot names were not found. Not running: Paul Vallas (ruled it out in July 2026), Kam Buckner, Rahm Emanuel, Chuy Garcia, Raymond Lopez, Silvana Tabares and others, per Wikipedia. Ja'Mal Green did not file, per the filing lists reviewed.",
+    "sources": [
+      {
+        "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+        "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+      },
+      {
+        "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+        "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+      },
+      {
+        "title": "Candidates - Chicago Board of Election Commissioners (objection period Oct 27-Nov 2 2026)",
+        "url": "https://chicagoelections.gov/getting-ballot/candidates"
+      },
+      {
+        "title": "Will Mayor Brandon Johnson stay on the 2027 election ballot? Signature challenge heads to hearing (NBC Chicago, Dec 7 2026)",
+        "url": "https://www.nbcchicago.com/news/local/will-mayor-brandon-johnson-stay-on-the-2027-election-ballot-signature-challenge-heads-to-hearing/4025677/"
+      },
+      {
+        "title": "It's still not clear whether Mayor Johnson will survive a major campaign petition challenge (Chicago Sun-Times, Dec 4 2026)",
+        "url": "https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign"
+      },
+      {
+        "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+        "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+      },
+      {
+        "title": "Chicago Board of Elections begins hearing challenges to nominating petitions, including Mayor Johnson's (CBS Chicago)",
+        "url": "https://www.cbsnews.com/chicago/news/chicago-board-of-elections-challenges-nominating-petitions-mayor/"
+      },
+      {
+        "title": "The 2027 Chicago mayoral election (Chicago Explainer; dates from Illinois State Board of Elections 2027 calendar)",
+        "url": "https://chicagoexplainer.com/mayors/2027-election"
+      },
+      {
+        "title": "Chicago mayoral hopefuls start jockeying for 2027 race (Axios Chicago, Jun 8 2026)",
+        "url": "https://www.axios.com/local/chicago/2026/06/08/chicago-mayoral-hopefuls-2027-johnson-mendoza-giannoulias-quigley"
+      },
+      {
+        "title": "2027 Chicago mayoral election (Wikipedia, last edited 6 Dec 2026)",
+        "url": "https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election"
+      }
+    ]
+  },
+  "races": [
+    {
+      "id": "mayor",
+      "title": "Mayor",
+      "vote_for": 1,
+      "context": "Chicago's mayor runs a roughly $17.6 billion city government, proposes the annual budget, appoints the police superintendent and department heads, and shapes Chicago Public Schools and housing policy. This cycle turns on an $882 million 2027 budget gap and a standoff with a City Council majority over Johnson's corporate head tax, on public safety after 2025's record homicide decline and a 72% advisory vote to restore ShotSpotter, on CPS finances and the Chicago Teachers Union's influence, and on how hard the city should resist Trump-era immigration enforcement.",
+      "candidates": [
+        {
+          "name": "Brandon Johnson",
+          "status": "objection pending",
+          "status_detail": "Filed ~32,000-33,000 signatures (12,500 valid required). Objection led by former state Sen. Rickey Hendon for Willie Wilson's campaign alleges photocopied sheets, pages from another candidate's petition, and circulator problems; a second objection alleges fraud. Sun-Times (Dec 4) said the first-round records exam put him 'a few thousand signatures above the 12,500 minimum,' with a circulator-compliance phase still to come; a status hearing was set for Dec 7 (outcome not found). Board must certify the ballot by Dec 17.",
+          "ballot": null,
+          "incumbent": true,
+          "minor": false,
+          "bio": "Mayor of Chicago since May 2023. Former CPS teacher and paid Chicago Teachers Union organizer; Cook County commissioner 2018-2023. Announced his reelection bid Sept. 13, 2026, saying he wants Chicago to be 'the safest and most affordable big city' in the U.S.",
+          "qualifications": "One term as mayor; one term as Cook County commissioner. Record he touts: 2025 had 416 murders, the fewest since 1965 per preliminary police data; three reopened city mental-health clinics; affordable-housing construction including the Green Social Housing ordinance (passed 30-18 in May 2025). His 2026 budget's head tax was rejected and the City Council passed its own budget, which he neither signed nor vetoed.",
+          "positions": {
+            "budget": "Proposed a $17.6 billion 2027 budget to close an $882 million gap that revives a corporate head tax he calls the 'Equitable Employer Tax' ($25/month per employee for firms with 125+ workers, est. $101M/yr, with rebates in disadvantaged areas), raises the personal property lease tax from 15% to 20%, and freezes property taxes. A 28-member council bloc says it will not pass a budget with the head tax. Launch video also called for higher taxes on higher-income Chicagoans. Frames the race as 'billionaires' versus 'Brandon's coalition.'",
+            "safety": "Credits the 'People's Plan for Community Safety' (violence prevention, root causes) for the historic 2025 homicide drop; reopened mental-health clinics. Canceled ShotSpotter in 2024, calling it a 'walkie-talkie on a stick'; has proposed a six-district pilot of replacement technology and says the Nov. 2026 advisory referendum (72% for restoring gunshot detection) won't change his approach.",
+            "immigration": "Signed executive orders creating 'ICE-free zones' barring federal immigration agents from staging on city property (Oct 2025); the city and state sued to block the National Guard deployment; later orders bar CPD collaboration on civil immigration enforcement and direct police to collect evidence on federal agents. 'As long as I'm mayor of the city of Chicago, we will never submit to authoritarianism.'",
+            "schools": "Former CTU organizer; endorsed by the CTU. Pushed CPS to borrow and take on a city pension payment (the board adopted a 2025-26 budget without that high-cost loan); his 2026 budget used a record TIF surplus for CPS and his 2027 proposal sends $286M of TIF surplus to CPS.",
+            "housing": "Touts thousands of new affordable units and the Green Social Housing model (a city-backed nonprofit developer). Championed the 2024 Bring Chicago Home real-estate transfer-tax referendum for homelessness, which voters rejected. Launch video called for a moratorium on new data centers and said growth should not come 'at the expense of working people.'",
+            "transit": "No evidence found.",
+            "other": "Pensions: 2027 plan adds a pension payment above the legal minimum, partly from parking-meter deal proceeds. Proposes $480M of borrowing over two years for police-misconduct settlements."
+          },
+          "endorsements": [
+            "Chicago Teachers Union (House of Delegates vote, Sept. 22 2026)",
+            "U.S. Rep. Delia Ramirez",
+            "Ald. Anthony Quezada (35th), Ald. Rossana Rodriguez Sanchez (33rd), state Rep. Lilian Jimenez",
+            "Per Wikipedia (not independently verified here): U.S. Rep. Danny Davis; Alds. Angela Clay, Jason Ervin, Jessie Fuentes, William Hall, Byron Sigcho-Lopez, Chris Taliaferro, Jeanette Taylor; Chicago DSA"
+          ],
+          "gaps": [
+            "Ballot status unresolved: a signature/circulator challenge could still drop him below 12,500 valid signatures.",
+            "Low approval ratings in multiple 2025-26 polls (e.g., 22% in a UChicago Mansueto Institute poll).",
+            "Head tax rejected in 2026 and declared a 'non-starter' again by a council majority for 2027; 2027 budget still unresolved.",
+            "Major labor defections: Chicago Federation of Labor, SEIU Locals 1 and 73, building trades and UNITE HERE Local 1 backed Giannoulias.",
+            "Small war chest: about $631,000 in June 2026 versus ~$22 million for Giannoulias.",
+            "ShotSpotter cancellation is at odds with the 72% referendum vote; no replacement contract signed.",
+            "Critics (e.g., Giannoulias) cite a 'revolving door' of senior leadership, including a CFO resignation and credit downgrades.",
+            "No transit plan found in campaign coverage."
+          ],
+          "axes": {
+            "revenue": {
+              "v": -2,
+              "why": "Proposes a corporate head tax, higher lease taxes and higher taxes on high earners while freezing property taxes."
+            },
+            "safety": {
+              "v": -1.5,
+              "why": "Credits violence prevention and mental-health investment for falling crime and canceled ShotSpotter; rivals say police headcount has shrunk through attrition under him."
+            },
+            "federal": {
+              "v": -2,
+              "why": "Created 'ICE-free zones,' barred CPD cooperation on civil immigration enforcement, and joined the lawsuit against the National Guard deployment."
+            },
+            "schools": {
+              "v": -2,
+              "why": "Former CTU organizer endorsed by the CTU who pushed CPS borrowing and steers TIF surplus to CPS."
+            },
+            "change": {
+              "v": -2,
+              "why": "He is the incumbent running on continuity of his agenda ('we can't go backward')."
+            },
+            "build": {
+              "v": -1,
+              "why": "Prioritizes public/social and affordable housing, backed Bring Chicago Home, and wants a data-center moratorium, while also citing a 'Cut the Tape' red-tape initiative."
+            }
+          },
+          "sources": [
+            {
+              "title": "'We're just getting started': Mayor Brandon Johnson launches reelection bid (NBC Chicago, Sep 13 2026)",
+              "url": "https://www.nbcchicago.com/news/local/chicago-politics/were-just-getting-started-mayor-brandon-johnson-launches-reelection-bid/3988285/"
+            },
+            {
+              "title": "Mayor Johnson renews fight for his failed corporate head tax (Chicago Sun-Times, Oct 20 2026)",
+              "url": "https://chicago.suntimes.com/city-hall/2026/10/20/mayor-brandon-johnson-failed-corporate-head-tax-resurrected-proposed-budget"
+            },
+            {
+              "title": "Chicago City Council majority tells Mayor Brandon Johnson his 2027 budget plan 'is a non-starter' (CBS Chicago, Nov 11 2026)",
+              "url": "https://www.cbsnews.com/chicago/news/chicago-city-council-mayor-budget-plan-2027-nonstarter/"
+            },
+            {
+              "title": "It's still not clear whether Mayor Johnson will survive a major campaign petition challenge (Chicago Sun-Times, Dec 4 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign"
+            },
+            {
+              "title": "Will Mayor Brandon Johnson stay on the 2027 election ballot? Signature challenge heads to hearing (NBC Chicago, Dec 7 2026)",
+              "url": "https://www.nbcchicago.com/news/local/will-mayor-brandon-johnson-stay-on-the-2027-election-ballot-signature-challenge-heads-to-hearing/4025677/"
+            },
+            {
+              "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+            },
+            {
+              "title": "U.S. Rep. Ramirez, other Hispanic politicians endorse Mayor Johnson's reelection bid (WBEZ, Dec 4 2026)",
+              "url": "https://www.wbez.org/government-politics/2026/12/04/delia-ramirez-endorsement-brandon-johnson-2027-mayoral-campaign"
+            },
+            {
+              "title": "Back on 'Team Brandon': CTU endorses mayor's re-election bid (WBBM Newsradio)",
+              "url": "https://www.audacy.com/wbbm780/news/local/chicago-mayor-re-election-2677922939"
+            },
+            {
+              "title": "Chicago Federation of Labor endorses Giannoulias for mayor, dealing Mayor Johnson a major blow (Chicago Sun-Times, Dec 1 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/12/01/chicago-federation-of-labor-endorsement-alexi-giannoulias-mayor"
+            },
+            {
+              "title": "Most Chicago voters said they want ShotSpotter back, but that's unlikely to sway Mayor Johnson (Chicago Sun-Times, Nov 4 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/04/shotspotter-advisory-referendum-gunshot-detection-technology-brandon-johnson-opposition"
+            },
+            {
+              "title": "Chicago sees 30% drop in homicides in 2025, with fewest murders in a year since 1965 (CBS Chicago)",
+              "url": "https://www.cbsnews.com/chicago/news/chicago-murders-violent-crime-drops-2025"
+            },
+            {
+              "title": "Chicago mayor signs executive order on immigration enforcement / 'ICE-free zones' (CBS Chicago, Oct 2025)",
+              "url": "https://www.cbsnews.com/chicago/news/chicago-mayor-executive-order-immigration-enforcement"
+            },
+            {
+              "title": "Chicago and Illinois sue to stop Trump's National Guard deployment plan (PBS NewsHour, Oct 2025)",
+              "url": "https://www.pbs.org/newshour/politics/chicago-and-illinois-sue-to-stop-trumps-national-guard-deployment-plan-after-portland-ruling"
+            },
+            {
+              "title": "City Council Votes 30-18 to Greenlight Mayor's New Approach to Building Affordable Housing (WTTW, May 7 2025)",
+              "url": "https://news.wttw.com/2025/05/07/city-council-votes-30-18-greenlight-mayor-s-new-approach-building-affordable-housing"
+            },
+            {
+              "title": "Bring Chicago Home tax referendum officially fails (CBS Chicago, Mar 2024)",
+              "url": "https://www.cbsnews.com/chicago/news/bring-chicago-home-tax-referendum-fails"
+            },
+            {
+              "title": "CPS adopts $10.2 billion budget without high-cost loan for pensions (Chalkbeat Chicago, Aug 29 2025)",
+              "url": "https://www.chalkbeat.org/chicago/2025/08/29/cps-budget-does-not-include-pension-payment-loan-and-more-debt/"
+            },
+            {
+              "title": "Mayor Johnson faces low approval ratings in new poll as budget battle continues (ABC7 Chicago)",
+              "url": "https://abc7chicago.com/post/chicago-mayor-brandon-johnson-faces-low-approval-ratings-new-poll-budget-battle-continues-election-approaches/20071437/"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Joining the Chicago mayor's race, Giannoulias casts himself as a coalition builder (Sun-Times via NPR Illinois, Aug 3 2026)",
+              "url": "https://www.nprillinois.org/chicago-il/2026-08-03/joining-the-chicago-mayors-race-giannoulias-casts-himself-as-a-coalition-builder"
+            }
+          ]
+        },
+        {
+          "name": "Alexi Giannoulias",
+          "status": "objection pending",
+          "status_detail": "Filed ~60,000 signatures on the first filing day (Oct 19). Faces an objection from rival Bill Quinlan arguing he cannot run for mayor while also having run for reelection as secretary of state (Quinlan's earlier lawsuit was dismissed as premature on Oct 14) plus a second objection; no ruling found as of Dec 7.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Illinois Secretary of State since 2023 (reelected Nov. 3, 2026); Illinois Treasurer 2007-2011; lost the 2010 U.S. Senate race, a campaign hurt by the collapse of his family's Broadway Bank. Launched his mayoral campaign Aug. 2, 2026, casting himself as a coalition builder who says Johnson 'has not met the moment.'",
+          "qualifications": "Two statewide offices (treasurer, secretary of state). Presumed front-runner: led the UChicago Mansueto poll (Sept. 2026) with 24.9% to Johnson's 13.6% (33.9% undecided, per Wikipedia) and had $19-22 million on hand, far more than any rival.",
+          "positions": {
+            "budget": "Opposes the corporate head tax, calling it a 'job-killer' that puts Chicago at a 'competitive disadvantage'; 'We have to grow this economy, grow the tax base.' Has backed a 3% tax on annual income over $1 million (a measure Johnson also supports; details on authority and yield not provided). Calls for property-tax reform and a higher minimum wage (Block Club reports $22 by 2032).",
+            "safety": "Would hire 1,000 additional officers by 2030 (possibly funded by cutting overtime or civilianizing desk jobs) and bring back ShotSpotter ('it's a tool that's useful'); says he would keep working with community violence-intervention groups and wants to 'rebuild morale' in CPD.",
+            "immigration": "'ICE has terrorized our neighborhoods, our communities, our families. It has not made us a safer, better place.' As secretary of state, released an audit finding immigration agents accessed license-plate-reader data in violation of state law. Says the next mayor should remain open to meeting with the White House.",
+            "schools": "Called the Board of Education's nearly $10 billion budget that counts on $150 million not yet appropriated by Springfield 'dangerously irresponsible' and said CTU-linked members are 'calling the shots.' Supports closing severely under-enrolled schools, but through a community- and parent-driven process rather than closures 'imposed from downtown.' Supports universal pre-K.",
+            "housing": "Wants housing people 'can actually afford'; calls himself 'pro economic development.' In 2024 criticized efforts to raise real-estate transfer taxes as 'not good' for business growth.",
+            "transit": "No evidence found.",
+            "other": "Committed to keeping the Bears and other teams in Chicago."
+          },
+          "endorsements": [
+            "Chicago Federation of Labor (first mayoral endorsement since 2003)",
+            "SEIU Locals 1 and 73",
+            "Building trades unions and UNITE HERE Local 1",
+            "Per Wikipedia (not independently verified here): IUOE Local 150, Teamsters Joint Council 25; Alds. Michelle Harris, Brian Hopkins, Emma Mitts; state Sens. Javier Cervantes and Lakesia Collins",
+            "Former candidate Liam Stanton"
+          ],
+          "gaps": [
+            "Ran for reelection as secretary of state while running for mayor; a pending objection challenges whether he can appear on the mayoral ballot.",
+            "Platform light on specifics at launch: millionaire tax lacks detail on legal authority and yield; no transit plan found.",
+            "Heavy reliance on large donors and unions (e.g., $500,000 from developer Neil Bluhm) invites questions about independence.",
+            "Broadway Bank's 2010 collapse remains a past political liability.",
+            "Skipped the Nov. 13 multi-candidate forum."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 0,
+              "why": "Opposes the head tax and favors growth, but supports a new 3% millionaire tax and has not proposed specific spending cuts."
+            },
+            "safety": {
+              "v": 1,
+              "why": "Would add 1,000 officers and restore ShotSpotter while continuing violence-intervention partnerships."
+            },
+            "federal": {
+              "v": -1,
+              "why": "Sharply criticizes ICE and audited illegal data-sharing, but says the mayor should stay open to meeting the White House."
+            },
+            "schools": {
+              "v": 1,
+              "why": "Criticizes the CTU-aligned board budget as 'dangerously irresponsible' and backs community-led consolidation of under-enrolled schools."
+            },
+            "change": {
+              "v": 0,
+              "why": "Two-time statewide officeholder backed by organized labor and business: an experienced establishment alternative."
+            },
+            "build": {
+              "v": 1,
+              "why": "Calls himself 'pro economic development,' opposed transfer-tax hikes, and wants more affordable housing, without detailed zoning plans."
+            }
+          },
+          "sources": [
+            {
+              "title": "Joining the Chicago mayor's race, Giannoulias casts himself as a coalition builder (Sun-Times via NPR Illinois, Aug 3 2026)",
+              "url": "https://www.nprillinois.org/chicago-il/2026-08-03/joining-the-chicago-mayors-race-giannoulias-casts-himself-as-a-coalition-builder"
+            },
+            {
+              "title": "Alexi Giannoulias makes his case for why he should be Chicago's next mayor (CBS Chicago, Sep 13 2026)",
+              "url": "https://www.cbsnews.com/chicago/news/alexi-giannoulias-case-chicago-next-mayor/"
+            },
+            {
+              "title": "Alexi Giannoulias, Illinois' Secretary Of State, Enters Chicago Mayor's Race (Block Club Chicago, Aug 2 2026)",
+              "url": "https://blockclubchicago.org/2026/08/02/illinois-secretary-of-state-alexi-giannoulias-enters-chicago-mayors-race/"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Chicago Federation of Labor endorses Giannoulias for mayor, dealing Mayor Johnson a major blow (Chicago Sun-Times, Dec 1 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/12/01/chicago-federation-of-labor-endorsement-alexi-giannoulias-mayor"
+            },
+            {
+              "title": "SEIU locals endorse Alexi Giannoulias in mayoral race (WBEZ, Oct 20 2026)",
+              "url": "https://www.wbez.org/government-politics/elections/2026/10/20/seiu-endorses-alexi-giannoulias-mayoral-race-brandon-johnson"
+            },
+            {
+              "title": "SOS Giannoulias went off on Mayor Johnson about subminimum wage, Bring Chicago Home and public safety (Capitol Fax, Mar 18 2024)",
+              "url": "https://capitolfax.com/2024/03/18/sos-giannoulias-went-off-on-mayor-johnson-about-subminimum-wage-bring-chicago-home-and-public-safety"
+            },
+            {
+              "title": "Judge tosses suit seeking to force Giannoulias, Quigley, Pappas to choose between re-election or mayoral bid (Chicago Sun-Times, Oct 14 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/14/william-quinlan-lawsuit-giannoulias-quigley-pappas-mayoral-ballot-challenge"
+            },
+            {
+              "title": "Will Mayor Brandon Johnson stay on the 2027 election ballot? Signature challenge heads to hearing (NBC Chicago, Dec 7 2026)",
+              "url": "https://www.nbcchicago.com/news/local/will-mayor-brandon-johnson-stay-on-the-2027-election-ballot-signature-challenge-heads-to-hearing/4025677/"
+            },
+            {
+              "title": "2026 Illinois Secretary of State election (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/2026_Illinois_Secretary_of_State_election"
+            },
+            {
+              "title": "2027 Chicago mayoral election (Wikipedia, last edited 6 Dec 2026)",
+              "url": "https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election"
+            }
+          ]
+        },
+        {
+          "name": "Susana Mendoza",
+          "status": "objection pending",
+          "status_detail": "Filed ~26,000 signatures (self-reported) on Oct 26. An objection was filed against her petitions (Sun-Times identifies rival John Kelly as the objector); no ruling found as of Dec 7.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Outgoing Illinois Comptroller (2016-early 2027; did not seek a fourth term); Chicago City Clerk 2011-2016 (first woman in the post); state representative 2001-2011. Ran for mayor in 2019, finishing fifth with about 9%. Launched June 3, 2026, describing 'a financial crisis, a public safety crisis, and a crisis of confidence.'",
+          "qualifications": "Legislator, city clerk and state comptroller; presents herself as a 'turnaround expert' who managed state payments through the Rauner-era budget impasse and points to Illinois's later credit upgrades.",
+          "positions": {
+            "budget": "Says City Hall spends money it doesn't have and that Chicagoans are 'paying more for less'; promises fiscal discipline. No detailed budget plan found in coverage reviewed.",
+            "safety": "Would fill police vacancies, lift morale, and fully backs Supt. Larry Snelling. Wants to revoke parts of the state SAFE-T Act so people accused of serious violent or sexual crimes are not eligible for electronic monitoring: 'It's deadly dangerous, and it needs to stop.'",
+            "immigration": "Says she does not support President Trump or his policies but would work with any elected official. No detailed position on the welcoming-city ordinance found.",
+            "schools": "Says Johnson is beholden to the CTU. In a Dec. 2024 op-ed opposed a 'predatory, $300 million high-interest loan' for CPS, criticized the ouster of CPS CEO Pedro Martinez, and wrote of Johnson that 'he doesn't work for the CTU anymore.'",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "Ethics: pledged to revamp the city's antisemitism report and 'bring down the temperature.'"
+          },
+          "endorsements": [
+            "Ald. Raymond Lopez (15th)",
+            "Per Wikipedia (not independently verified here): Ald. Silvana Tabares (23rd)"
+          ],
+          "gaps": [
+            "Small war chest: about $1.6 million at launch versus Giannoulias's $18+ million.",
+            "Her 2019 campaign was damaged by ties to former Ald. Ed Burke and former Speaker Michael Madigan; she calls it 'old news.'",
+            "Faces a pending petition objection.",
+            "Few detailed policy plans on budget, housing or transit in coverage reviewed."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 1,
+              "why": "Campaigns on curbing spending and fiscal discipline, though she has not detailed cuts or ruled out specific taxes."
+            },
+            "safety": {
+              "v": 1.5,
+              "why": "Would fill police vacancies and roll back parts of the SAFE-T Act's pretrial-release provisions."
+            },
+            "federal": {
+              "v": -0.5,
+              "why": "Opposes Trump's policies but stresses she would work with any elected official; no detailed immigration plan found."
+            },
+            "schools": {
+              "v": 1.5,
+              "why": "Opposed high-interest CPS borrowing and argues Johnson is beholden to the CTU."
+            },
+            "change": {
+              "v": 0,
+              "why": "Longtime officeholder (legislator, clerk, comptroller): an experienced establishment alternative."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found on housing, zoning or development beyond being described as pro-business."
+            }
+          },
+          "sources": [
+            {
+              "title": "State Comptroller Mendoza enters mayoral race, takes shots at Mayor Johnson, Giannoulias (Chicago Sun-Times, Jun 3 2026)",
+              "url": "https://chicago.suntimes.com/city-hall/2026/06/03/state-comptroller-susana-mendoza-mayoral-campaign-brandon-johnson-alexi-giannoulias"
+            },
+            {
+              "title": "State Comptroller Susana Mendoza Launches Bid For Chicago Mayor: 'We Deserve Better' (Block Club Chicago, Jun 3 2026)",
+              "url": "https://blockclubchicago.org/2026/06/03/state-comptroller-susana-mendoza-launches-bid-for-chicago-mayor/"
+            },
+            {
+              "title": "Op-ed: Our students deserve stable classrooms (Susana Mendoza, Chicago Tribune, Dec 23 2024, reposted on her site)",
+              "url": "https://susanamendoza.com/op-ed-our-students-deserve-stable-classrooms/"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Willie Wilson announces 4th run for Chicago mayor (Chicago Sun-Times, Aug 10 2026)",
+              "url": "https://chicago.suntimes.com/politics/2026/08/10/willie-wilson-announces-4th-run-for-chicago-mayor"
+            }
+          ]
+        },
+        {
+          "name": "Mike Quigley",
+          "status": "objection pending",
+          "status_detail": "Filed ~42,000 signatures on Oct 19. Faces Bill Quinlan's dual-candidacy objection (he won reelection to Congress on Nov. 3, 2026 while running for mayor); no ruling found as of Dec 7.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "U.S. Representative for Illinois' 5th District since 2009 (North Side and northwest suburbs); Cook County commissioner 1998-2009. Formally launched June 27, 2026 at the shuttered Uptown Theatre, calling Chicago a 'city in crisis.'",
+          "qualifications": "17 years in Congress, a decade on the county board; co-chair of the Congressional Ukraine Caucus.",
+          "positions": {
+            "budget": "Pledges not to raise taxes ('can't continue to tax its way out of financial trouble'); would cut thousands of city jobs to return payroll to pre-pandemic levels 'and then some,' consolidating departments and drawing on an Ernst & Young efficiency report. Wants a council budget office modeled on the CBO and a weaker mayor: 'The next mayor has to be willing to be, on paper, weaker.'",
+            "safety": "Has said he would not cut the police department. No detailed policing plan found.",
+            "immigration": "No evidence found.",
+            "schools": "'I don't want to close the schools, I want to fill the schools.' No position on CTU or CPS borrowing found.",
+            "housing": "Promises 50,000 affordable homes over four years in underserved neighborhoods, lowering costs with a 'residential prevailing wage' on smaller projects.",
+            "transit": "Promises to make the CTA safer; no detailed plan found.",
+            "other": "Pensions: acknowledges the state constitution bars cutting benefits but would ask unions to voluntarily accept changes (contributions, retirement ages), warning otherwise 'it will fail.' Says keeping the Bears is mainly the state's job."
+          },
+          "endorsements": [
+            "Per Wikipedia (not independently verified here): Ald. Bennett Lawson (44th)"
+          ],
+          "gaps": [
+            "Ran for reelection to Congress while running for mayor; critics call it 'playing it safe,' and a pending objection challenges his candidacy.",
+            "Low polling (3.6% in the Sept. 2026 Mansueto poll, per Wikipedia).",
+            "Plan for thousands of layoffs may clash with public-sector unions; no immigration position found."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 2,
+              "why": "Pledges no tax increases and thousands of city job cuts to restore pre-pandemic staffing."
+            },
+            "safety": {
+              "v": 0.5,
+              "why": "Says he will not cut police, but has offered little else on public safety."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No position found on the CTU, CPS borrowing or school choice beyond wanting to 'fill' schools."
+            },
+            "change": {
+              "v": 0,
+              "why": "Longtime congressman and former county commissioner: an experienced establishment alternative proposing structural reforms."
+            },
+            "build": {
+              "v": 1,
+              "why": "Promises 50,000 affordable homes and lower construction costs via a residential prevailing wage."
+            }
+          },
+          "sources": [
+            {
+              "title": "U.S. Rep. Mike Quigley launches 2027 Chicago mayoral campaign (CBS Chicago, Jun 27 2026)",
+              "url": "https://www.cbsnews.com/chicago/news/mike-quigley-chicago-mayoral-campaign-kickoff/"
+            },
+            {
+              "title": "Mike Quigley says he's 'willing to risk the job to save the city' if elected mayor (Chicago Sun-Times, Aug 13 2026)",
+              "url": "https://chicago.suntimes.com/fran-spielman-show/2026/08/13/rep-mike-quigley-mayoral-candidate-chicago"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Judge tosses suit seeking to force Giannoulias, Quigley, Pappas to choose between re-election or mayoral bid (Chicago Sun-Times, Oct 14 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/14/william-quinlan-lawsuit-giannoulias-quigley-pappas-mayoral-ballot-challenge"
+            },
+            {
+              "title": "Will Mayor Brandon Johnson stay on the 2027 election ballot? Signature challenge heads to hearing (NBC Chicago, Dec 7 2026)",
+              "url": "https://www.nbcchicago.com/news/local/will-mayor-brandon-johnson-stay-on-the-2027-election-ballot-signature-challenge-heads-to-hearing/4025677/"
+            }
+          ]
+        },
+        {
+          "name": "Maria Pappas",
+          "status": "objection pending",
+          "status_detail": "Filed 'slightly shy of' 40,000 signatures on Oct 26 (entered the closing-hour lottery). Faces Bill Quinlan's dual-candidacy objection (she was on the Nov. 3, 2026 ballot for treasurer); no ruling found as of Dec 7.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Cook County Treasurer since 1998; Cook County commissioner 1990-1998. Age 76 (as of Nov. 2025). Hosts the WVON radio show 'Black Homes Matter' helping callers with property-tax exemptions and refunds. Said in Nov. 2025 she was 'in' the race and would formally launch after the Nov. 2026 election.",
+          "qualifications": "28 years as county treasurer overseeing property-tax billing and collection; known for transparency ordinances requiring taxing bodies to publish their finances.",
+          "positions": {
+            "budget": "No platform found. Her office's study found residential property-tax bills rising fastest in Black South and West Side neighborhoods as downtown commercial values fall: 'When the Loop gets a cold, the rest of the city gets pneumonia.'",
+            "safety": "No evidence found.",
+            "immigration": "No evidence found.",
+            "schools": "No evidence found.",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "'Government should not be a mystery.' Has called Johnson 'Humpty Dumpty' and Giannoulias 'a six-pack with no brains.'"
+          },
+          "endorsements": [],
+          "gaps": [
+            "No published policy platform or campaign website found as of late October 2026.",
+            "Pending dual-candidacy objection.",
+            "Polled 3.3% in the Sept. 2026 Mansueto poll (per Wikipedia), though a 2025 poll she sponsored showed her beating Johnson head-to-head.",
+            "Known for personal insults toward rivals."
+          ],
+          "axes": {
+            "revenue": {
+              "v": null,
+              "why": "No evidence found of a budget or tax platform."
+            },
+            "safety": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 0,
+              "why": "Nearly three decades as an elected county official: an establishment alternative with a maverick persona."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Cook County Treasurer Maria Pappas says she's running for mayor. She'll leave it at that for now. (Chicago Sun-Times, Nov 18 2025)",
+              "url": "https://chicago.suntimes.com/elections/2025/11/18/cook-county-treasurer-maria-pappas-mayoral-campaign-chicago-brandon-johnson"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            },
+            {
+              "title": "Judge tosses suit seeking to force Giannoulias, Quigley, Pappas to choose between re-election or mayoral bid (Chicago Sun-Times, Oct 14 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/14/william-quinlan-lawsuit-giannoulias-quigley-pappas-mayoral-ballot-challenge"
+            },
+            {
+              "title": "Will Mayor Brandon Johnson stay on the 2027 election ballot? Signature challenge heads to hearing (NBC Chicago, Dec 7 2026)",
+              "url": "https://www.nbcchicago.com/news/local/will-mayor-brandon-johnson-stay-on-the-2027-election-ballot-signature-challenge-heads-to-hearing/4025677/"
+            }
+          ]
+        },
+        {
+          "name": "Willie Wilson",
+          "status": "on ballot pending certification (no objection reported)",
+          "status_detail": "Filed on Oct 19; no objection against him reported in the coverage reviewed. Final ballot certification due Dec 17.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Businessman who started at McDonald's and built Omar Medical Supplies; TV producer. Fourth mayoral run (2015, 2019, 2023); also ran for U.S. Senate and president. Declared Aug. 2026. His son was killed in 1995.",
+          "qualifications": "No elected office. Finished fourth in 2019 (10.6%) and fifth in 2023 (9.1%), with strong support on the South and West Sides.",
+          "positions": {
+            "budget": "Favors cutting taxes and fees; would end red-light and speed cameras. No detailed budget plan found.",
+            "safety": "Would raise police pay, hire more officers, appoint 'multiple police superintendents,' and eliminate policies restricting police chases. In 2023 said police should hunt fleeing suspects 'like a rabbit.'",
+            "immigration": "Was among a small group of Chicago figures asking President Trump to send the National Guard to Chicago ('I welcome it'), and praised federal forces deployed in Los Angeles against protests of immigration agents.",
+            "schools": "No evidence found.",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "Ethics: known for giving away gas, groceries and cash at events, which critics say raises ethical questions. His campaign (via Rickey Hendon) filed the petition challenge against Johnson."
+          },
+          "endorsements": [
+            "Per Wikipedia (not independently verified here): former state Sen. Rickey Hendon (also a paid adviser); former Cook County Commissioner Richard Boykin"
+          ],
+          "gaps": [
+            "Three prior mayoral losses, never reaching a runoff.",
+            "Few detailed policy plans beyond policing and tax cuts.",
+            "Giveaways to voters draw ethics criticism.",
+            "Self-funds heavily ($300,000 so far this cycle; $5 million in 2023)."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 1.5,
+              "why": "Campaigns on cutting taxes and fees, including ending traffic cameras, without proposing new revenue."
+            },
+            "safety": {
+              "v": 2,
+              "why": "Enforcement-first: more and better-paid police, fewer chase restrictions."
+            },
+            "federal": {
+              "v": 1.5,
+              "why": "Welcomed a Trump National Guard deployment and praised federal forces in Los Angeles."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 1.5,
+              "why": "Never-elected businessman running as an outsider for the fourth time."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Willie Wilson announces 4th run for Chicago mayor (Chicago Sun-Times, Aug 10 2026)",
+              "url": "https://chicago.suntimes.com/politics/2026/08/10/willie-wilson-announces-4th-run-for-chicago-mayor"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+            },
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            }
+          ]
+        },
+        {
+          "name": "Matt Brewer",
+          "status": "on ballot pending certification (no objection reported)",
+          "status_detail": "Filed on Oct 19. No objection against him reported (he is not named among challenged candidates in Sun-Times coverage); certification due Dec 17.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Attorney (Bartlit Beck partner) from the South Side with degrees from Harvard, Stanford and Yale; Chicago Housing Authority commissioner and former board chair; co-owner of The Wieners Circle and a Black-owned cannabis dispensary. Announced June 25, 2026: 'This is not a spite campaign.'",
+          "qualifications": "No elected office. Appointed to the CHA board under Emanuel and Lightfoot; as chair led the board to hire CEO Keith Pettigrew over Johnson's preferred candidate, after which Johnson moved to remove him as chair.",
+          "positions": {
+            "budget": "Opposes Johnson's push to tax businesses and the wealthy more: 'If the main source of revenue is taxing businesses, then taxing businesses more. Then, we've failed.'",
+            "safety": "No evidence found.",
+            "immigration": "No evidence found.",
+            "schools": "No evidence found.",
+            "housing": "Priority is 'safe and affordable communities'; pitches a city that is affordable to live in and good for business. No detailed housing plan found.",
+            "transit": "No evidence found.",
+            "other": "Accuses Johnson of 'alienating and demonizing' the business community; wants a unified approach with Springfield to keep the Bears."
+          },
+          "endorsements": [],
+          "gaps": [
+            "Campaign grew out of a public feud with Johnson over the CHA CEO pick.",
+            "Modest fundraising (about $106,000 in his first week) and little name recognition.",
+            "Few specific policy proposals in coverage reviewed."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 1,
+              "why": "Opposes raising business taxes and frames reliance on them as failure."
+            },
+            "safety": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 1,
+              "why": "Never elected; an appointed board official and businessman running against City Hall 'dysfunction.'"
+            },
+            "build": {
+              "v": 1,
+              "why": "Pro-business affordability pitch from a former housing-authority chair, without detailed zoning proposals."
+            }
+          },
+          "sources": [
+            {
+              "title": "Former Chicago Housing Authority head Matt Brewer announces run for mayor: 'not a spite campaign' (ABC7 Chicago, Jun 25 2026)",
+              "url": "https://abc7chicago.com/post/former-chicago-housing-authority-cha-ceo-matt-brewer-announces-run-mayor/19381797/"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Who's running for Chicago mayor in 2027? Meet the candidates so far (Chicago Reader, updated Jun 30 2026)",
+              "url": "https://chicagoreader.com/news/mayoral-election-2027/"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            }
+          ]
+        },
+        {
+          "name": "George Cardenas",
+          "status": "on ballot pending certification (no objection reported)",
+          "status_detail": "Filed ~31,500 signatures (self-reported) on Oct 26 (closing-hour lottery entrant). No objection against him reported; certification due Dec 17.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Cook County Board of Review commissioner (1st District) since 2022; 12th Ward alderman 2003-2022, including committee chair and floor leader for Mayor Lightfoot. Immigrated from Mexico as a child; worked at McDonald's and Tenneco. Announced June 16, 2026.",
+          "qualifications": "Two decades on the City Council plus property-tax appeals experience on the Board of Review.",
+          "positions": {
+            "budget": "Fiscal discipline: would cut 'duplicative programs and services,' consolidate vendors ('We've got too many vendors...'), and revamp TIF so subsidized businesses create local jobs. Also lists pension reform and procurement reform.",
+            "safety": "Public safety is a top platform plank; proposes 'Parenting Matters,' a stipend to help working families keep teens in productive programs. No detailed policing plan found.",
+            "immigration": "No evidence found.",
+            "schools": "No evidence found.",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "Families-first agenda and neighborhood investment."
+          },
+          "endorsements": [],
+          "gaps": [
+            "Long-shot standing and little reported fundraising.",
+            "Ran for reelection to the Board of Review while running for mayor (Quinlan did not object to him).",
+            "Few specifics on policing, schools, immigration or housing."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 1.5,
+              "why": "Emphasizes cutting duplicative programs and vendor spending rather than new taxes."
+            },
+            "safety": {
+              "v": 0,
+              "why": "Pairs public safety with a family-support stipend; no clear lean toward more police or more prevention."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 0,
+              "why": "Former 20-year alderman and current county official: an establishment alternative."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence on housing or zoning; his TIF proposal ties subsidies to local hiring."
+            }
+          },
+          "sources": [
+            {
+              "title": "Cook Co. Board of Review Commissioner George Cardenas announces bid for mayor of Chicago (ABC7 Chicago, Jun 16 2026)",
+              "url": "https://abc7chicago.com/post/cook-county-board-review-commissioner-george-cardenas-announces-bid-mayor-chicago/19309817/"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            }
+          ]
+        },
+        {
+          "name": "John Kelly",
+          "status": "objection pending",
+          "status_detail": "Filed ~35,000-36,000 signatures on Oct 19. A voter's objection challenges his residency (he says his Gold Coast condo has been his legal residence since Oct. 2024 and an Orland Park listing was an error); a hearing was set for Dec 7, outcome not found.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": false,
+          "bio": "Veteran lobbyist and owner of All-Circo Inc.; co-founder of the security firm Sentinel Security (with White Sox owner Jerry Reinsdorf as a business partner). Has lobbied for the White Sox, United Center and Bally's casino; says he de-registered as a City Hall lobbyist when he launched. Calls himself a Democrat.",
+          "qualifications": "No elected office. Long experience lobbying in Springfield and City Hall, which he argues makes him a coalition builder.",
+          "positions": {
+            "budget": "Would cut unfunded mayoral-office positions and the mayor's 154-member security detail, seek business sponsorship of ambulances, and use Springfield ties to win Chicago a bigger share of video-gambling tax revenue. Did not say how he would close the $1 billion-scale gap or address pensions.",
+            "safety": "Central focus: hire 1,000+ officers in year one, put more police on the CTA, bring back ShotSpotter, enforce snap curfews against teen takeovers, cut police overtime; add 20 ambulances.",
+            "immigration": "Says he would work with the federal government regardless of who is in the White House.",
+            "schools": "No evidence found.",
+            "housing": "No evidence found.",
+            "transit": "More police on the CTA.",
+            "other": "Ethics: says he would divest from his firm and refuse requests from former clients not in the city's interest: 'Having had those clients is what's going to make me a great mayor.' The city's Board of Ethics is investigating his videotaped firehouse visits for campaign ads."
+          },
+          "endorsements": [
+            "Praised on social media by some Trump allies including Dan Bongino (not a formal endorsement)"
+          ],
+          "gaps": [
+            "Conflict-of-interest questions over former clients (White Sox, United Center, Bally's) that do business with the city.",
+            "Pending residency objection.",
+            "Board of Ethics inquiry into campaign videos shot at firehouses.",
+            "No plan offered for the structural deficit or pensions."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 1,
+              "why": "Targets mayoral-office and security spending and seeks state gambling revenue rather than new local taxes."
+            },
+            "safety": {
+              "v": 2,
+              "why": "Enforcement-first: 1,000+ new officers, ShotSpotter, snap curfews."
+            },
+            "federal": {
+              "v": 0.5,
+              "why": "Says he would work with the federal government regardless of the president; no detailed immigration stance."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 1,
+              "why": "Never elected and running against City Hall, though a longtime political insider as a lobbyist."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Veteran lobbyist with clients who regularly intersect with City Hall weighs run for Chicago mayor (Chicago Sun-Times, Jan 29 2026)",
+              "url": "https://chicago.suntimes.com/the-watchdogs/2026/01/29/lobbyist-john-kelly-possible-chicago-mayor-bid-brandon-johnson-ballys-white-sox-katten-muchin-election"
+            },
+            {
+              "title": "Lobbyist John Kelly, a mayoral candidate, vows to use relationships he's built to save a 'city in decline' (Chicago Sun-Times, Aug 20 2026)",
+              "url": "https://chicago.suntimes.com/fran-spielman-show/2026/08/20/chicago-mayoral-candidate-john-kelly-lobbyist-brandon-johnson-february-2027-election"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Will Mayor Brandon Johnson stay on the 2027 election ballot? Signature challenge heads to hearing (NBC Chicago, Dec 7 2026)",
+              "url": "https://www.nbcchicago.com/news/local/will-mayor-brandon-johnson-stay-on-the-2027-election-ballot-signature-challenge-heads-to-hearing/4025677/"
+            },
+            {
+              "title": "2027 Chicago mayoral election (Wikipedia, last edited 6 Dec 2026)",
+              "url": "https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election"
+            }
+          ]
+        },
+        {
+          "name": "Joe Holberg",
+          "status": "on ballot pending certification (no objection reported)",
+          "status_detail": "Filed ~32,000 signatures (self-reported) on Oct 26 (closing-hour lottery entrant). No objection against him reported; certification due Dec 17.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": true,
+          "bio": "Entrepreneur who founded and sold a Chicago wealth-advisory/fintech firm (acquired by Mariner, per CBS); former West Side teacher (Teach for America); first-generation college student who has said he slept in his car in college. First candidate to enter, in Oct. 2025. Author of 'The Holberg Plan.'",
+          "qualifications": "No elected office; business and classroom experience.",
+          "positions": {
+            "budget": "'Number one, we have to balance the budget.' Freeze and lower property taxes, cut waste (e.g., stop buying underused vehicles, which he says costs ~$25M/yr too much), citing expert recommendations to save $1 billion without cutting jobs; expand after-school programs.",
+            "safety": "Use 'smart' technology for prevention and investigations (including smoke/substance sensors); did not commit on ShotSpotter.",
+            "immigration": "No evidence found.",
+            "schools": "No evidence found.",
+            "housing": "Build 100,000 housing units (25,000 per year).",
+            "transit": "CTA plan: roving mid-route cleaning crews, modernized fare gates against fare evasion, smoke detectors, more security, and a rider-reporting app with rapid response.",
+            "other": "No evidence found."
+          },
+          "endorsements": [],
+          "gaps": [
+            "First-time candidate with low name recognition.",
+            "Claims of $1 billion in no-layoff savings are not independently costed in coverage reviewed."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 1.5,
+              "why": "Would freeze and lower property taxes and fund priorities through efficiency savings rather than new taxes."
+            },
+            "safety": {
+              "v": 0,
+              "why": "Focuses on technology and after-school programs; no clear position on police headcount."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 1.5,
+              "why": "Political newcomer and businessman."
+            },
+            "build": {
+              "v": 1.5,
+              "why": "Calls for 100,000 new housing units at 25,000 per year."
+            }
+          },
+          "sources": [
+            {
+              "title": "Chicago mayoral candidate Joe Holberg (CBS Chicago, Aug 5 2026)",
+              "url": "https://www.cbsnews.com/chicago/news/chicago-mayoral-candidate-joe-holberg/"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            }
+          ]
+        },
+        {
+          "name": "Lisa Nee",
+          "status": "objection pending",
+          "status_detail": "Filed ~31,000 signatures (self-reported) on Oct 26. Listed among challenged candidates; grounds and ruling not found.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": true,
+          "bio": "Interventional cardiologist who began as an ICU nurse and later earned an MBA; grew up in Humboldt Park. In 2011 was a whistleblower at the Edward Hines Jr. VA Hospital, alleging unnecessary bypass surgeries and test backlogs. Entered July 2026; advised by Victor Reyes.",
+          "qualifications": "No elected office; clinical leadership, health-policy advising, led medical teams during COVID-19.",
+          "positions": {
+            "budget": "Emphasizes budget management and 'fiscal responsibility' ('I know how to lead a team'); no specific plan found.",
+            "safety": "Lists safety as a campaign focus; no specific plan found.",
+            "immigration": "No evidence found.",
+            "schools": "No evidence found.",
+            "housing": "Lists affordability/affordable housing as a focus; no specific plan found.",
+            "transit": "No evidence found.",
+            "other": "Presents herself as an 'outsider to machine politics.'"
+          },
+          "endorsements": [],
+          "gaps": [
+            "Few specific policy proposals in coverage reviewed.",
+            "Pending petition objection.",
+            "No elected or government-executive experience."
+          ],
+          "axes": {
+            "revenue": {
+              "v": null,
+              "why": "Only general 'fiscal responsibility' language; no specific revenue or spending position found."
+            },
+            "safety": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 1.5,
+              "why": "Political newcomer running as an outsider to 'machine politics.'"
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            },
+            {
+              "title": "Dr. Lisa Nee joins growing field of candidates for Chicago mayor (Chicago Sun-Times, Jul 7 2026)",
+              "url": "https://chicago.suntimes.com/city-hall/2026/07/07/dr-lisa-nee-joins-growing-field-of-candidates-for-chicago-mayor"
+            },
+            {
+              "title": "Who's running for Chicago mayor in 2027? Meet the candidates so far (Chicago Reader, updated Jun 30 2026)",
+              "url": "https://chicagoreader.com/news/mayoral-election-2027/"
+            },
+            {
+              "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+            }
+          ]
+        },
+        {
+          "name": "Danielle Carter-Walters",
+          "status": "objection pending",
+          "status_detail": "Filed ~13,000 signatures (self-reported, barely above the 12,500 minimum) on Oct 26. Listed among challenged candidates; hearing status unclear.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": true,
+          "bio": "Co-founder of the conservative group Chicago Flips Red, a regular critic of Johnson at City Council meetings and a frequent Fox News guest. Fox 32 describes her as a retired Chicago police officer (Wikipedia lists her as a fitness trainer; not reconciled here). Openly conservative/Republican-leaning.",
+          "qualifications": "No elected office; small-business owner and grassroots organizer.",
+          "positions": {
+            "budget": "Would create a 'Chicago DOGE accountability office' and freeze property taxes.",
+            "safety": "Top priority; would reinstate ShotSpotter and welcome federal help for local law enforcement.",
+            "immigration": "Would end the Welcoming City ordinance; has criticized Democrats' response to federal immigration raids and tied illegal immigration to harm to the Black community.",
+            "schools": "Supports school choice that directs more money toward private schools.",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "No evidence found."
+          },
+          "endorsements": [],
+          "gaps": [
+            "Thin signature margin and a pending objection.",
+            "Positions are at odds with most of Chicago's Democratic electorate.",
+            "Little reported fundraising."
+          ],
+          "axes": {
+            "revenue": {
+              "v": 2,
+              "why": "Proposes a DOGE-style accountability office and a property-tax freeze."
+            },
+            "safety": {
+              "v": 2,
+              "why": "Enforcement-first: ShotSpotter and federal law-enforcement help."
+            },
+            "federal": {
+              "v": 2,
+              "why": "Would end the Welcoming City ordinance and welcome federal enforcement help."
+            },
+            "schools": {
+              "v": 2,
+              "why": "Backs school choice including public money for private schools."
+            },
+            "change": {
+              "v": 2,
+              "why": "Conservative outsider seeking a full break from City Hall's direction."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            },
+            {
+              "title": "The face of the 'Flip Chicago Red' movement is running for mayor (Fox 32 Chicago, video)",
+              "url": "https://www.fox32chicago.com/video/fmc-sat44lxab8d0kvwk"
+            }
+          ]
+        },
+        {
+          "name": "Zoe Ma",
+          "status": "objection pending",
+          "status_detail": "Filed ~17,000 signatures (self-reported) on Oct 26. Listed among challenged candidates; ruling not found.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": true,
+          "bio": "Former real estate developer and community advocate; chair of the Cook County Green Party (per Sun-Times).",
+          "qualifications": "No elected office.",
+          "positions": {
+            "budget": "Backs a universal basic income program for the city; no funding plan found.",
+            "safety": "No evidence found.",
+            "immigration": "No evidence found.",
+            "schools": "No evidence found.",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "No evidence found."
+          },
+          "endorsements": [],
+          "gaps": [
+            "Very little public platform detail; campaign site showed no policy content when checked.",
+            "Pending petition objection."
+          ],
+          "axes": {
+            "revenue": {
+              "v": -1,
+              "why": "Backs a city universal basic income (expanded services), but has offered no revenue plan."
+            },
+            "safety": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "change": {
+              "v": 1.5,
+              "why": "Green Party leader and first-time candidate outside the Democratic establishment."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Last mayoral candidates file signatures for 2027 ballot (Chicago Sun-Times, Oct 26 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/26/chicago-mayoral-race-last-day-of-filing-mendoza-pappas-2027-election"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+            }
+          ]
+        },
+        {
+          "name": "William J. (Bill) Quinlan",
+          "status": "objection pending",
+          "status_detail": "Filed on Oct 26. The Giannoulias campaign objected to his petitions; ruling not found.",
+          "ballot": null,
+          "incumbent": false,
+          "minor": true,
+          "bio": "Attorney; former general counsel to Gov. Rod Blagojevich; election lawyer for Democrats including Obama's 2012 campaign; represented fired CPS CEO Pedro Martinez. Son of Richard J. Daley's corporation counsel. Bills himself as a reformer who 'understands the system, but is not part of the system.'",
+          "qualifications": "No elected office; government legal experience.",
+          "positions": {
+            "budget": "Says the city is 'on the brink of financial collapse' and wants it more affordable and fiscally stable; no specific plan found.",
+            "safety": "Said reducing crime is not as 'simple' as hiring more officers.",
+            "immigration": "No evidence found.",
+            "schools": "Would close under-enrolled schools and renovate or build new ones that operate more like 'rec centers.'",
+            "housing": "No evidence found.",
+            "transit": "No evidence found.",
+            "other": "Sued, then filed board objections, arguing Giannoulias, Quigley and Pappas cannot run for two offices at once; a judge dismissed his suit as premature."
+          },
+          "endorsements": [],
+          "gaps": [
+            "Few specific policies.",
+            "Campaign energy largely spent on trying to remove rivals from the ballot.",
+            "Pending objection to his own petitions."
+          ],
+          "axes": {
+            "revenue": {
+              "v": null,
+              "why": "Only general fiscal-stability rhetoric; no tax or spending position found."
+            },
+            "safety": {
+              "v": -0.5,
+              "why": "Says crime reduction is not as simple as hiring more officers; no fuller plan found."
+            },
+            "federal": {
+              "v": null,
+              "why": "No evidence found."
+            },
+            "schools": {
+              "v": 1,
+              "why": "Would close under-enrolled schools and represented the CPS CEO pushed out under Johnson."
+            },
+            "change": {
+              "v": 1,
+              "why": "Never elected; runs as a reformer 'not part of the system,' though with deep establishment ties."
+            },
+            "build": {
+              "v": null,
+              "why": "No evidence found."
+            }
+          },
+          "sources": [
+            {
+              "title": "Who Is Running For Chicago Mayor? (Block Club Chicago, Oct 26 2026)",
+              "url": "https://blockclubchicago.org/2026/10/26/who-is-running-for-chicago-mayor/"
+            },
+            {
+              "title": "William J. Quinlan, son of Richard J. Daley's corporation counsel, joins crowded race for mayor (Chicago Sun-Times, Sep 15 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/09/15/william-j-quinlan-candidate-chicago-mayoral-race-2027-son-richard-j-daley-corporation-counsel"
+            },
+            {
+              "title": "Judge tosses suit seeking to force Giannoulias, Quigley, Pappas to choose between re-election or mayoral bid (Chicago Sun-Times, Oct 14 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/10/14/william-quinlan-lawsuit-giannoulias-quigley-pappas-mayoral-ballot-challenge"
+            },
+            {
+              "title": "Chicago mayoral candidates make their pitches - and take aim at Brandon Johnson (Chicago Sun-Times, Nov 13 2026)",
+              "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+            },
+            {
+              "title": "Willie Wilson's campaign seeks to knock Mayor Johnson off ballot with petition challenges (Chicago Sun-Times, Nov 2 2026)",
+              "url": "https://chicago.suntimes.com/elections/2026/11/02/willie-wilson-petition-challenges-mayor-brandon-johnson-signatures-mayoral-election"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
