@@ -23,6 +23,11 @@ The published site is only the `site/` folder (curated web content) — the CAD 
 | Project | Description |
 |---------|-------------|
 | [alligator-chess](alligator-chess/) | “Tomorrowland Alligators” — six support-free, mid-century modern alligator chess pieces with pure-Python STL source |
+| [bedjet](bedjet/) | DIY "BedJet-style" modular air diffuser bar for a 4" inline duct fan — Python/trimesh generator, support-free parts |
+| [glessner-house](glessner-house/) | Glessner House 1:250 model print plates |
+| [la-modernism-coasters](la-modernism-coasters/) | LA landmark lattice TPU coasters — one per LA Conservancy building, three options each, plus the companion card set |
+| [sheet-pan-risers](sheet-pan-risers/) | Parametric sheet-pan riser STL generator (Python/trimesh) |
+| [valence-planter](valence-planter/) | Valance wave planter pots with 3MF build script |
 | [bamboo-vase](bamboo-vase/) | Parametric "Wave Ring" fluted vase for lucky bamboo — six variants + centering collar, pure-Python STL generator |
 | [chicago-star](chicago-star/) | Chicago flag six-pointed star coasters and mesh art pieces, modeled in Blender |
 | [garage](garage/) | Custom garage door header trim pieces, modeled in Blender |
