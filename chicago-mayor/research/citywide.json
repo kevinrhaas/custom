@@ -1,0 +1,719 @@
+{
+  "generated": "2026-12-08",
+  "election": {
+    "election_day": {
+      "date": "2027-02-23",
+      "note": "Municipal general election (nonpartisan); polls 6 a.m.-7 p.m.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    },
+    "runoff_day": {
+      "date": "2027-04-06",
+      "note": "Municipal runoff and supplementary aldermanic elections, held only where no candidate wins a majority.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    },
+    "petition_filing": {
+      "date": "2026-10-19 to 2026-10-26",
+      "note": "Petition circulation began July 28, 2026; objections were due Nov. 2, 2026.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    },
+    "ballot_certification": {
+      "date": "2026-12-17",
+      "note": "Last day for the Board to certify the Feb. 23 ballot.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        },
+        {
+          "title": "WBEZ: Race for Chicago mayor revs up with candidates lugging stacks of nominating petitions to elections board (Oct. 20, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/10/20/mayor-race-candidates-stacks-nominating-petitions-chicago-board-of-elections"
+        }
+      ]
+    },
+    "vote_by_mail_applications_open": {
+      "date": "2026-11-25",
+      "note": "Applications accepted from Nov. 25, 2026; deadline Feb. 18, 2027 online/by mail, Feb. 22, 2027 in person.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    },
+    "vote_by_mail_ballots_mailed": {
+      "date": "2027-01-14",
+      "note": "First day mail ballots go out, per the statewide 2027 election calendar (the Board's own pamphlet does not list a mailing date).",
+      "sources": [
+        {
+          "title": "Illinois Association of Park Districts: 2027 abbreviated election calendar",
+          "url": "https://cdn.ymaws.com/www.ilparks.org/resource/resmgr/legislative_material/election_calendar/2027abbreviatedelectioncalen.pdf"
+        }
+      ]
+    },
+    "early_voting": {
+      "date": "2027-01-14 to 2027-02-22",
+      "note": "Early voting period per the Board's calendar; the Board publishes site locations and hours separately, and ward-level sites may open later than the first day.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    },
+    "registration_deadline_regular": {
+      "date": "2027-01-26",
+      "note": "Close of regular in-person/mail registration; grace-period registration and voting runs Jan. 27-Feb. 23, 2027, including at the polls on Election Day.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    },
+    "registration_deadline_online": {
+      "date": "2027-02-07",
+      "note": "Close of online registration per the statewide 2027 calendar, which prints the year as 2026 (an apparent typo); not listed in the Board's own pamphlet.",
+      "sources": [
+        {
+          "title": "Illinois Association of Park Districts: 2027 abbreviated election calendar",
+          "url": "https://cdn.ymaws.com/www.ilparks.org/resource/resmgr/legislative_material/election_calendar/2027abbreviatedelectioncalen.pdf"
+        }
+      ]
+    },
+    "mayoral_signature_requirement": {
+      "value": 12500,
+      "note": "Minimum valid signatures for Mayor, City Clerk and City Treasurer; 473 for alderperson in each ward.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        },
+        {
+          "title": "WBEZ: Race for Chicago mayor revs up with candidates lugging stacks of nominating petitions to elections board (Oct. 20, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/10/20/mayor-race-candidates-stacks-nominating-petitions-chicago-board-of-elections"
+        }
+      ]
+    },
+    "runoff_registration_deadline_regular": {
+      "date": "2027-03-09",
+      "note": "Regular registration closes for the April 6 runoff; grace period Mar. 10-Apr. 6.",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet & Calendar (adopted June 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+        }
+      ]
+    }
+  },
+  "races": {
+    "clerk": {
+      "context": "The City Clerk keeps the City Council's official records and journal, handles FOIA requests for council records, and sells city vehicle stickers, residential parking permits and dog licenses, and runs the CityKey ID. Incumbent Anna Valencia was the only person to file and has no challenge, so she is effectively unopposed for a third full term (as of the Board's Nov. 25, 2026 list).",
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Block Club Chicago: City Clerk Anna Valencia Assured 2nd Term After No Challengers Enter Race (Feb. 7, 2023)",
+          "url": "https://blockclubchicago.org/2023/02/07/city-clerk-anna-valencia-assured-2nd-term-after-no-challengers-enter-race/"
+        },
+        {
+          "title": "Office of the City Clerk: About Clerk Valencia",
+          "url": "https://www.chicityclerk.com/about-office-city-clerk/about-clerk-valencia"
+        },
+        {
+          "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+          "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+        }
+      ]
+    },
+    "treasurer": {
+      "context": "The City Treasurer is custodian of the city's cash and investments (roughly $9-11 billion) and of investments for the city employee pension funds and the Chicago Teachers' Pension Fund, and runs financial-education and small-business programs. Incumbent Melissa Conyears-Ervin, who lost a March 2026 congressional primary and has faced city ethics fines, is seeking re-election against Bruce Leon; neither faces a petition challenge (as of Nov. 25, 2026).",
+      "sources": [
+        {
+          "title": "Wikipedia: City Treasurer of Chicago",
+          "url": "https://en.wikipedia.org/wiki/City_Treasurer_of_Chicago"
+        },
+        {
+          "title": "ABC7 Chicago: Chicago treasurer boycotting US Treasury Bonds; some aldermen concerned (Nov. 13, 2025)",
+          "url": "https://abc7chicago.com/post/chicago-treasurer-melissa-conyears-ervin-boycotting-us-treasury-bonds-saying-she-back-trump-aldermen-concerned/18152624/"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+          "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+        },
+        {
+          "title": "Chicago Tribune (via Yahoo): La Shawn Ford wins Illinois 7th District primary, despite heavy opposition from PACs (Mar. 17-18, 2026)",
+          "url": "https://www.yahoo.com/news/articles/democratic-primary-voters-look-elect-002900150.html"
+        }
+      ]
+    },
+    "alderman-30": {
+      "context": "The 30th Ward covers parts of Portage Park, Belmont Cragin and Irving Park on the Northwest Side. First-term progressive Ald. Ruth Cruz faces one challenger, hospitality manager and CPS parent Judy Velez, who is campaigning on property taxes, police staffing and ward services; Cruz had a large cash lead as of Sept. 30, 2026, and neither candidate is challenged.",
+      "sources": [
+        {
+          "title": "Cook County Chronicle: Belmont Cragin alderman Ruth Cruz to face one challenger in February (Nov. 13, 2026)",
+          "url": "https://cookcountychronicle.com/article/belmont-cragin-alderman-ruth-cruz-to-face-one-challenger-in-february/"
+        },
+        {
+          "title": "Nadig Newspapers: NW Side aldermanic races already heating up (Nov. 11, 2026)",
+          "url": "https://nadignewspapers.com/nw-side-aldermanic-races-already-heating-up/"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+          "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "name": "Anna M. Valencia",
+      "office": "clerk",
+      "incumbent": true,
+      "current_role": "Chicago City Clerk (appointed Jan. 2017; elected 2019 and 2023)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Filed Oct. 20, 2026 and is the only candidate who filed for City Clerk. Filed petitions; the Board's Nov. 25, 2026 ballot-order list shows status 'Candidate' (not 'Challenged'), and Chicago City Wire reported on Nov. 25 that no one in this race was marked as challenged. Ballot certification is due by Dec. 17, 2026. She would be unopposed for a third straight election.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filing Report, Municipal General Election 2027 (printed Oct. 26, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+            "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+          }
+        ]
+      },
+      "bio": "Valencia was born in 1985 in Granite City, Illinois, and is of Mexican descent. She worked on Democratic campaigns (including for Mike Quigley and as Dick Durbin's 2014 campaign manager) and in Mayor Rahm Emanuel's legislative and government-affairs office, which she led from 2016. Emanuel appointed her clerk in December 2016; she won full terms in 2019 and 2023, both times with no opponent on the ballot. In 2022 she ran for Illinois Secretary of State and finished second in the Democratic primary to Alexi Giannoulias, who is now running for mayor.",
+      "qualifications": "City Clerk since 2017; former head of the mayor's legislative counsel and government affairs team; B.A. in international studies, University of Illinois Urbana-Champaign (2007).",
+      "positions": {
+        "budget_and_taxes": "Her office points to City Sticker 'amnesty' months, which it says brought in $1.6 million in 2025, and a Fines, Fees & Access Collaborative created in 2019 to review city fines and collection practices (per her official bio).",
+        "immigration_and_federal": "Championed the CityKey municipal ID (pilot launched Dec. 2017), which her office says has served more than 155,000 residents regardless of immigration status; no specific 2026-27 statements on federal enforcement found.",
+        "schools_and_cps": "In September 2024 she signed an open letter opposing Mayor Johnson's push to remove CPS CEO Pedro Martinez (per Wikipedia).",
+        "ethics_and_governance": "Her office cites City Council modernization, including electronic voting, and digitizing council records.",
+        "other": "No 2027 platform document was found; a July 2026 Lawndale News article on her re-election launch could not be read."
+      },
+      "endorsements": [
+        "No 2027 endorsements found. (She endorsed Treasurer Conyears-Ervin's 2026 congressional bid, per Ballotpedia.)"
+      ],
+      "money": "Not found for 2026. (Block Club reported her campaign had raised $57,000 as of Feb. 2023.)",
+      "gaps": [
+        "Could not find any 2027 campaign platform, debates or questionnaires; with no opponent, coverage of this race is minimal.",
+        "Could not read the Lawndale News article on her July 2026 re-election launch.",
+        "Could not find current campaign-finance figures (Illinois State Board of Elections pages could not be read).",
+        "No 2027 mayoral endorsement by Valencia found."
+      ],
+      "concerns": [
+        "April 2022: Ald. Silvana Tabares asked the city inspector general to investigate whether Valencia helped her husband's consulting firm, Ignite Cities, with New Orleans officials; Valencia denied any involvement in her husband's business and called the request a political stunt. No outcome of any investigation was found (ABC7, Apr. 28, 2022)."
+      ],
+      "axes": {
+        "econ": {
+          "v": null,
+          "why": "No statements on taxes or spending found beyond office fee/amnesty programs."
+        },
+        "safety": {
+          "v": null,
+          "why": "No public-safety positions found."
+        },
+        "federal": {
+          "v": -0.5,
+          "why": "Created and promotes the CityKey municipal ID open to residents regardless of status; no statements on ICE found."
+        },
+        "union": {
+          "v": 1,
+          "why": "Signed a Sept. 2024 open letter opposing Johnson's effort to remove CPS CEO Pedro Martinez, a fight in which the CTU backed Johnson."
+        },
+        "change": {
+          "v": -2,
+          "why": "Ten-year incumbent, former Emanuel aide and longtime Democratic campaign operative, running unopposed."
+        },
+        "growth": {
+          "v": null,
+          "why": "No housing or development positions found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+          "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+        },
+        {
+          "title": "Wikipedia: Anna M. Valencia",
+          "url": "https://en.wikipedia.org/wiki/Anna_M._Valencia"
+        },
+        {
+          "title": "Office of the City Clerk: About Clerk Valencia",
+          "url": "https://www.chicityclerk.com/about-office-city-clerk/about-clerk-valencia"
+        },
+        {
+          "title": "Block Club Chicago: City Clerk Anna Valencia Assured 2nd Term After No Challengers Enter Race (Feb. 7, 2023)",
+          "url": "https://blockclubchicago.org/2023/02/07/city-clerk-anna-valencia-assured-2nd-term-after-no-challengers-enter-race/"
+        },
+        {
+          "title": "ABC7 Chicago: City Clerk Anna Valencia denies she used her position to help husband's company (Apr. 28, 2022)",
+          "url": "https://abc7chicago.com/post/anna-valencia-husband-chicago-secretary-of-state-il/11798236/"
+        },
+        {
+          "title": "Ballotpedia: Anna Valencia",
+          "url": "https://ballotpedia.org/Anna_Valencia"
+        },
+        {
+          "title": "Lawndale News: Anna Valencia Launches Re-Election Bid for Chicago City Clerk (July 2026) (per search result; page not read)",
+          "url": "http://www.lawndalenews.com/2026/07/anna-valencia-launches-re-election-bid-for-chicago-city-clerk/"
+        }
+      ]
+    },
+    {
+      "name": "Melissa Conyears-Ervin",
+      "office": "treasurer",
+      "incumbent": true,
+      "current_role": "Chicago City Treasurer (since May 2019)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Filed Oct. 19, 2026 for re-election. Filed petitions; the Board's Nov. 25, 2026 ballot-order list shows status 'Candidate' (not 'Challenged'), and Chicago City Wire reported on Nov. 25 that no one in this race was marked as challenged. Ballot certification is due by Dec. 17, 2026. The Sun-Times reported on Dec. 4, 2026 that photocopied petition sheets circulated for her were found mixed into Mayor Johnson's petition stack, which Johnson's challengers cite as an error in his filing; no objection to her own petitions was found.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filing Report, Municipal General Election 2027 (printed Oct. 26, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+            "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+          },
+          {
+            "title": "Chicago Sun-Times: It's still not clear whether Mayor Johnson will survive a major campaign petition challenge (Dec. 4, 2026)",
+            "url": "https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign"
+          }
+        ]
+      },
+      "bio": "Conyears-Ervin, born in Chicago in 1975, worked in insurance (Allstate) before serving in the Illinois House (10th District) from 2017 to 2019. She was elected treasurer in 2019, beating Ameya Pawar in a runoff with about 59%. She ran for Congress in Illinois' 7th District in 2024 (second to Danny Davis, about 21%) and again in March 2026, finishing second to La Shawn Ford with about 20% after an AIPAC-affiliated super PAC spent roughly $5 million supporting her. She is married to Ald. Jason Ervin (28th Ward). Her tenure has included ethics findings by the city's Board of Ethics (see concerns).",
+      "qualifications": "City Treasurer since 2019 (oversees city cash and investments, roughly $9-11 billion, and the investments of city pension funds); state representative 2017-2019; B.S., Eastern Illinois University; MBA, Roosevelt University.",
+      "positions": {
+        "budget_and_taxes": "Supported Mayor Johnson's 2027 budget plan to use most of the roughly $58 million Chicago Community Catalyst Fund she chairs for the budget, calling it a 'win-win', after first backing dissolving the fund (Tribune, Nov. 29, 2026). As a 2026 congressional candidate she backed a federal wealth tax on billionaires (Ballotpedia).",
+        "immigration_and_federal": "In November 2025 announced the city would stop buying U.S. Treasury securities to protest what she called President Trump's 'authoritarian regime'; Ald. Scott Waguespack called it a 'political stunt' and Ald. Bill Conway argued Treasuries earn better returns (ABC7, Nov. 13, 2025).",
+        "ethics_and_governance": "Has denied wrongdoing in staff-firing allegations, calling them politically motivated, but in October 2025 agreed to personally pay a $30,000 settlement with the Board of Ethics (per Wikipedia and WTTW search result).",
+        "other": "No 2027 treasurer platform was found."
+      },
+      "endorsements": [
+        "No 2027 treasurer endorsements found. (For her 2026 congressional run: City Clerk Anna Valencia and former Mayor Lori Lightfoot, per Ballotpedia.)"
+      ],
+      "money": "Not found for her city campaign committee. (Federal committee: $223,775 cash on hand as of Sept. 30, 2025, per Ballotpedia, for the 2026 House race she lost.)",
+      "gaps": [
+        "No 2027 treasurer platform, questionnaire or debate found.",
+        "City campaign-finance figures not found (state board pages could not be read).",
+        "No mayoral endorsement by Conyears-Ervin found; the Sun-Times only reports her petition sheets turning up in Johnson's filing."
+      ],
+      "concerns": [
+        "Dec. 2021: the city paid a $100,000 settlement to two former top aides who were fired in 2020 and alleged she misused staff, including assigning an employee as a bodyguard; she denied the allegations (per Wikipedia).",
+        "Apr. 2024: the Chicago Board of Ethics found 12 ethics violations, including using city staff and platforms to promote private prayer services and firing employees who objected, and fined her $60,000 (WTTW, per search result).",
+        "Oct. 2025: she agreed to personally pay $30,000 to settle with the Board of Ethics and city Law Department (WTTW, per search result; Wikipedia).",
+        "Aug. 2026: the city Inspector General flagged administration problems at the dormant $57 million Chicago Community Catalyst Fund she chairs, including missing annual reports; Nov. 29, 2026: the Tribune reported emails showing the fund's portfolio manager warned that retroactive reports overstated investment gains; the article reports no direct response from her on that point."
+      ],
+      "axes": {
+        "econ": {
+          "v": -1,
+          "why": "Backs Johnson's use of the Catalyst Fund to close the 2027 budget gap and supported a federal billionaire wealth tax in her 2026 House run."
+        },
+        "safety": {
+          "v": null,
+          "why": "No city public-safety positions found."
+        },
+        "federal": {
+          "v": -1.5,
+          "why": "Halted city purchases of U.S. Treasuries in Nov. 2025 explicitly to protest the Trump administration."
+        },
+        "union": {
+          "v": null,
+          "why": "No CPS/CTU positions found."
+        },
+        "change": {
+          "v": -1.5,
+          "why": "Two-term incumbent and former state legislator, married to a sitting alderman; establishment Democrat."
+        },
+        "growth": {
+          "v": null,
+          "why": "No housing or development positions found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+          "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+        },
+        {
+          "title": "Wikipedia: Melissa Conyears Ervin",
+          "url": "https://en.wikipedia.org/wiki/Melissa_Conyears_Ervin"
+        },
+        {
+          "title": "Ballotpedia: Melissa Conyears-Ervin",
+          "url": "https://ballotpedia.org/Melissa_Conyears-Ervin"
+        },
+        {
+          "title": "ABC7 Chicago: Chicago treasurer boycotting US Treasury Bonds; some aldermen concerned (Nov. 13, 2025)",
+          "url": "https://abc7chicago.com/post/chicago-treasurer-melissa-conyears-ervin-boycotting-us-treasury-bonds-saying-she-back-trump-aldermen-concerned/18152624/"
+        },
+        {
+          "title": "Chicago Tribune (via Yahoo): Chicago Treasurer Melissa Conyears-Ervin reported big gains for idle city fund despite warnings, emails show (Nov. 29, 2026)",
+          "url": "https://www.yahoo.com/news/us/articles/chicago-treasurer-melissa-conyears-ervin-110000612.html"
+        },
+        {
+          "title": "Chicago Office of Inspector General: Advisory Concerning the Chicago Community Catalyst Fund (Aug. 13, 2026)",
+          "url": "https://igchicago.org/publications/community-catalyst-fund-advisory/"
+        },
+        {
+          "title": "WTTW: Chicago City Treasurer Melissa Conyears-Ervin Agrees to Pay $30K for Firing Whistleblowers, Misusing City Resources (Oct. 2, 2025) (per search result)",
+          "url": "https://news.wttw.com/2025/10/02/chicago-city-treasurer-melissa-conyears-ervin-agrees-pay-30k-firing-whistleblowers"
+        },
+        {
+          "title": "WTTW: Chicago City Treasurer Melissa Conyears-Ervin Fined $60K for Violating Ethics Ordinance (Apr. 15, 2024) (per search result)",
+          "url": "https://news.wttw.com/2024/04/15/chicago-city-treasurer-melissa-conyears-ervin-fined-60k-violating-ethics-ordinance"
+        },
+        {
+          "title": "Chicago Tribune (via Yahoo): La Shawn Ford wins Illinois 7th District primary, despite heavy opposition from PACs (Mar. 17-18, 2026)",
+          "url": "https://www.yahoo.com/news/articles/democratic-primary-voters-look-elect-002900150.html"
+        },
+        {
+          "title": "Chicago Sun-Times: It's still not clear whether Mayor Johnson will survive a major campaign petition challenge (Dec. 4, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/12/04/mayor-brandon-johnson-petition-signature-challenges-chicago-mayoral-campaign"
+        }
+      ]
+    },
+    {
+      "name": "Bruce Leon",
+      "office": "treasurer",
+      "incumbent": false,
+      "current_role": "Likely the Bruce Leon who is 50th Ward Democratic Committeeperson and founder of TandemHR (identity not confirmed by the filing record)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Filed Oct. 19, 2026. Filed petitions; the Board's Nov. 25, 2026 ballot-order list shows status 'Candidate' (not 'Challenged'), and Chicago City Wire reported on Nov. 25 that no one in this race was marked as challenged. Ballot certification is due by Dec. 17, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filing Report, Municipal General Election 2027 (printed Oct. 26, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+            "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+          }
+        ]
+      },
+      "bio": "The Board's filing record lists only the name 'Bruce Leon' with no address, and no news coverage of a treasurer campaign was found, so the following describes a Chicago political figure of that name who is likely, but not confirmed to be, the same person. That Bruce Leon is a West Rogers Park resident and self-described fifth-generation Chicagoan who founded the HR outsourcing firm TandemHR in 1997 and sold it in stages by 2024. He finished second of four in the Nov. 2024 Chicago Board of Education District 2 race (about 20%), and is the elected 50th Ward Democratic Committeeperson. He ran for Congress in Illinois' 9th District in 2025-26 as a self-described 'moderate centrist' and pro-Israel Democrat, then withdrew on Jan. 13, 2026, endorsing Phil Andrew after saying AIPAC-aligned figures had pressured him to exit.",
+      "qualifications": "(If the same person) founder and former CEO of TandemHR (grew from 2 to 200+ employees); 50th Ward Democratic Committeeperson; no prior public office.",
+      "positions": {
+        "budget_and_taxes": "(From his 2025 congressional platform) favored higher taxes on millionaires, billionaires and upper-middle earners to fund small-business grants and affordable-housing subsidies, plus less regulation of small businesses (Loyola Phoenix, Oct. 2025).",
+        "immigration_and_federal": "(2025 congressional platform) proposed a 90-day pause on ICE activity, a registration and 10-year path to citizenship for undocumented people without criminal records, and limiting deportations to criminals (Loyola Phoenix).",
+        "schools_and_cps": "(2024 school board race) said selective-enrollment and charter schools are important, wanted busing restored to selective and magnet schools, and argued the board needed business finance experience (Chalkbeat, Sept. 2024).",
+        "other": "No treasurer-specific platform found."
+      },
+      "endorsements": [
+        "None found for 2027. (2024 school board: Ald. Debra Silverstein, Ald. Gilbert Villegas, state Rep. Kevin John Olickal, state Sen. Ram Villivalam, per Chalkbeat.)"
+      ],
+      "money": "Not found for the treasurer race. (Ballotpedia lists about $610,000 in contributions to his 2026 House campaign; he loaned his 2024 school board campaign $95,000, per Chalkbeat.)",
+      "gaps": [
+        "Could not confirm that the treasurer filer is the same Bruce Leon described here; the filing report lists no address and no news story on his treasurer bid was found.",
+        "No treasurer platform, website, endorsements or finance reports found.",
+        "Some of his statements on Israel and Gaza during the 2025 congressional race were described by the Loyola Phoenix as disputed or contradicted by UN findings."
+      ],
+      "concerns": [],
+      "axes": {
+        "econ": {
+          "v": -0.5,
+          "why": "(If same person) 2025 platform backed higher taxes on high earners alongside small-business deregulation; no city-level fiscal stance found."
+        },
+        "safety": {
+          "v": null,
+          "why": "No public-safety positions found."
+        },
+        "federal": {
+          "v": -1,
+          "why": "(If same person) 2025 platform called for a 90-day ICE pause and a path to citizenship."
+        },
+        "union": {
+          "v": 1,
+          "why": "(If same person) 2024 school board stance favored selective-enrollment and charter schools."
+        },
+        "change": {
+          "v": 1,
+          "why": "Never held public office; businessman challenging an incumbent, though he is an elected ward committeeperson."
+        },
+        "growth": {
+          "v": null,
+          "why": "No housing or development positions found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filing Report, Municipal General Election 2027 (printed Oct. 26, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Ballotpedia: Bruce Leon",
+          "url": "https://ballotpedia.org/Bruce_Leon"
+        },
+        {
+          "title": "Loyola Phoenix: Congressional Catch-up: Bruce Leon (Oct. 29, 2025)",
+          "url": "https://loyolaphoenix.com/2025/10/congressional-catch-up-bruce-leon/"
+        },
+        {
+          "title": "Daily Northwestern: Bruce Leon drops out of congressional race, endorses Phil Andrew (Jan. 14, 2026)",
+          "url": "https://dailynorthwestern.com/2026/01/14/lateststories/bruce-leon-drops-out-of-congressional-race-endorses-phil-andrew/"
+        },
+        {
+          "title": "Chalkbeat Chicago: School board elections 2024 voter guide, District 2 candidates (Sept. 25, 2024)",
+          "url": "https://www.chalkbeat.org/chicago/2024/09/25/school-board-elections-2024-district-2-candidates-voter-guide/"
+        }
+      ]
+    },
+    {
+      "name": "Ruth Cruz",
+      "office": "alderman-30",
+      "incumbent": true,
+      "current_role": "Alderperson, 30th Ward (since May 2023)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Filed Oct. 19, 2026. Filed petitions; the Board's Nov. 25, 2026 ballot-order list shows status 'Candidate' (not 'Challenged'), and Chicago City Wire reported on Nov. 25 that no one in this race was marked as challenged. Ballot certification is due by Dec. 17, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filing Report, Municipal General Election 2027 (printed Oct. 26, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+            "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+          }
+        ]
+      },
+      "bio": "Cruz emigrated from Mexico at age seven, grew up in Logan Square and Avondale, and lives in Belmont Cragin. She graduated from Carl Schurz High School and Robert Morris University and worked in admissions at Robert Morris and Roosevelt University, and served on a local school council. She won the open 30th Ward seat in April 2023, beating Jessica Gutiérrez in a runoff with about 51.5% after retiring Ald. Ariel Reboyras backed her. She is a member of the City Council's Progressive Reform Caucus and is seeking a second term.",
+      "qualifications": "30th Ward alderperson since 2023; former university admissions director; bachelor's and master's in management, Robert Morris University.",
+      "positions": {
+        "budget_and_taxes": "Voted for the City Council's alternative 2026 budget over Mayor Johnson's in Dec. 2025, saying a budget had to pass; said she had 'no problem' with Johnson's proposed corporate head tax and that large corporations should pay their fair share (her Dec. 20, 2025 statement).",
+        "public_safety": "In 2023 she backed more police officers alongside the Treatment Not Trauma mental-health response plan and violence prevention; in Dec. 2025 she objected to removing Council approval of police overtime above $200 million.",
+        "immigration_and_federal": "At a Nov. 4, 2026 candidate forum she thanked residents who helped immigrant neighbors during federal immigration enforcement (Nadig Newspapers); in 2025 she led a Council resolution urging Congress to pass Medicare for All (Cook County Chronicle).",
+        "housing_and_development": "Created a community zoning committee (2024) so residents review zoning proposals, and in 2023 called preventing displacement 'the most important thing'; secured $13 million in state funds for a shelter for older adults.",
+        "transit_and_cta": "Has emphasized pedestrian and traffic safety and helped add bike lanes in Portage Park.",
+        "ethics_and_governance": "Brought participatory budgeting to the ward's roughly $1.5 million annual infrastructure ('menu') money in 2023."
+      },
+      "endorsements": [
+        "No 2027 endorsements found. (2023: City Clerk Anna Valencia, U.S. Rep. Delia Ramirez, AFSCME Council 31, retiring Ald. Ariel Reboyras.)"
+      ],
+      "money": "Raised $72,699 in Q3 2026 and had $120,607 cash on hand as of Sept. 30, 2026 (Nadig Newspapers, citing state reports).",
+      "gaps": [
+        "Could not read Chicagopolitics.org's 30th Ward record page or the Block Club Nov. 13, 2026 story directly.",
+        "No 2027 endorsements or position on the mayoral race found.",
+        "Challenger Velez, citing an unnamed 'ward service report card', says the 30th Ward ranks 41st in pothole repairs, 36th in rat baiting and 47th in sidewalk repairs; this ranking was not independently verified."
+      ],
+      "concerns": [],
+      "axes": {
+        "econ": {
+          "v": -1,
+          "why": "Said she supports a corporate head tax and 'fair share' taxes on large firms, though she voted for the Council's alternative budget without it (Dec. 2025)."
+        },
+        "safety": {
+          "v": -0.5,
+          "why": "Backs Treatment Not Trauma and violence prevention but also called for more officers in 2023; wants Council oversight of police overtime."
+        },
+        "federal": {
+          "v": -1,
+          "why": "Progressive Caucus member who publicly thanked residents for aiding immigrants during federal enforcement (Nov. 2026); no specific Welcoming City votes found."
+        },
+        "union": {
+          "v": null,
+          "why": "No CPS/CTU positions found."
+        },
+        "change": {
+          "v": -0.5,
+          "why": "First-term incumbent; was a first-time candidate in 2023 backed by the retiring alderman."
+        },
+        "growth": {
+          "v": -1,
+          "why": "Community zoning committee and an anti-displacement focus favor neighborhood control over development."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Cook County Chronicle: Belmont Cragin alderman Ruth Cruz to face one challenger in February (Nov. 13, 2026)",
+          "url": "https://cookcountychronicle.com/article/belmont-cragin-alderman-ruth-cruz-to-face-one-challenger-in-february/"
+        },
+        {
+          "title": "Block Club Chicago: Ald. Ruth Cruz Faces 1 Challenger In 30th Ward Race (Nov. 13, 2026) (per search result)",
+          "url": "https://blockclubchicago.org/2026/11/13/ald-ruth-cruz-faces-1-challenger-in-30th-ward-race/"
+        },
+        {
+          "title": "Nadig Newspapers: NW Side aldermanic races already heating up (Nov. 11, 2026)",
+          "url": "https://nadignewspapers.com/nw-side-aldermanic-races-already-heating-up/"
+        },
+        {
+          "title": "30th Ward office: Ald. Cruz statement on my vote in favor of the Council's alternative budget (Dec. 20, 2025)",
+          "url": "https://www.30thward.org/es/statements/statement-on-my-vote-in-favor-of-the-council%E2%80%99s-alternative-budget"
+        },
+        {
+          "title": "Wikipedia: Ruth Cruz",
+          "url": "https://en.wikipedia.org/wiki/Ruth_Cruz"
+        },
+        {
+          "title": "Wikipedia: Chicago City Council Progressive Reform Caucus",
+          "url": "https://en.wikipedia.org/wiki/Chicago_City_Council_Progressive_Reform_Caucus"
+        },
+        {
+          "title": "Block Club Chicago: Ruth Cruz, Jessica Gutierrez In Head-To-Head Bid To Represent Retiring Ald. Ariel Reboyras In 30th Ward (Mar. 24, 2023)",
+          "url": "https://blockclubchicago.org/2023/03/24/ruth-cruz-jessica-gutierrez-in-head-to-head-bid-to-represent-retiring-ald-ariel-reboyras-in-30th-ward/"
+        },
+        {
+          "title": "Block Club Chicago: Ruth Cruz Grew Up As A Young Immigrant During The Bulls Dynasty. Now, She's Leading The 30th Ward (Apr./May 2023)",
+          "url": "https://blockclubchicago.org/2023/05/10/ruth-cruz-grew-up-as-a-young-immigrant-during-the-bulls-dynasty-now-shes-leading-the-30th-ward/"
+        }
+      ]
+    },
+    {
+      "name": "Juritzy \"Judy\" Velez",
+      "office": "alderman-30",
+      "incumbent": false,
+      "current_role": "Hospitality executive and CPS parent (per Block Club / Cook County Chronicle)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Filed Oct. 19, 2026. Filed petitions; the Board's Nov. 25, 2026 ballot-order list shows status 'Candidate' (not 'Challenged'), and Chicago City Wire reported on Nov. 25 that no one in this race was marked as challenged. Ballot certification is due by Dec. 17, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filing Report, Municipal General Election 2027 (printed Oct. 26, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Sixteen candidates file for Chicago mayor; 11 City Council races have one candidate (Nov. 25, 2026)",
+            "url": "https://chicagocitywire.com/sixteen-candidates-file-for-chicago-mayor-11-city-council-races-have-one-candidate"
+          }
+        ]
+      },
+      "bio": "Velez has lived in the 30th Ward for 14 years and works in hospitality; her LinkedIn lists her as director of food and beverage at Hotel Zachary and her campaign site calls her a small business owner (per Cook County Chronicle). She has served on her child's local school council. In April 2026 she spoke as a CPS parent against the district's agreement with the Chicago Teachers Union around May Day, saying it was made without parents' input and calling for 'an end to the political indoctrination of our children at the hands of CTU and CPS' (ABC7).",
+      "qualifications": "Hospitality management; local school council member; no prior elected office found.",
+      "positions": {
+        "budget_and_taxes": "Campaigns on fighting rising property taxes and questions how the ward spends its roughly $1.5 million yearly infrastructure money and whether it is spread fairly.",
+        "public_safety": "Calls for 'proper police staffing and resources'.",
+        "schools_and_cps": "Sharply criticized the CPS-CTU agreement around the May 1, 2026 protest day, calling it 'not only wrong, it is irresponsible and perhaps even, illegal.'",
+        "housing_and_development": "Wants to revitalize local business corridors.",
+        "other": "Argues city services in the ward lag, citing an unnamed report card ranking the ward low on potholes, rat baiting and sidewalks."
+      },
+      "endorsements": [
+        "None found."
+      ],
+      "money": "Raised $8,715 in Q3 2026 and had $6,013 cash on hand as of Sept. 30, 2026 (Nadig Newspapers).",
+      "gaps": [
+        "Could not read her Chicagopolitics.org profile or her campaign website; positions come from news summaries of it.",
+        "No endorsements, questionnaire answers or immigration/housing specifics found."
+      ],
+      "concerns": [],
+      "axes": {
+        "econ": {
+          "v": 1,
+          "why": "Platform centers on fighting property tax increases and scrutinizing ward spending."
+        },
+        "safety": {
+          "v": 1,
+          "why": "Calls for proper police staffing and resources as a core plank."
+        },
+        "federal": {
+          "v": null,
+          "why": "No immigration statements found."
+        },
+        "union": {
+          "v": 1.5,
+          "why": "Publicly opposed the CPS-CTU May Day deal and accused CTU and CPS of 'political indoctrination' (Apr. 2026)."
+        },
+        "change": {
+          "v": 1.5,
+          "why": "First-time candidate and outsider challenging the incumbent on ward services."
+        },
+        "growth": {
+          "v": null,
+          "why": "Supports reviving business corridors; no housing or zoning positions found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order, Feb. 23, 2027 (status as of Nov. 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Cook County Chronicle: Belmont Cragin alderman Ruth Cruz to face one challenger in February (Nov. 13, 2026)",
+          "url": "https://cookcountychronicle.com/article/belmont-cragin-alderman-ruth-cruz-to-face-one-challenger-in-february/"
+        },
+        {
+          "title": "Block Club Chicago: Ald. Ruth Cruz Faces 1 Challenger In 30th Ward Race (Nov. 13, 2026) (per search result)",
+          "url": "https://blockclubchicago.org/2026/11/13/ald-ruth-cruz-faces-1-challenger-in-30th-ward-race/"
+        },
+        {
+          "title": "Nadig Newspapers: NW Side aldermanic races already heating up (Nov. 11, 2026)",
+          "url": "https://nadignewspapers.com/nw-side-aldermanic-races-already-heating-up/"
+        },
+        {
+          "title": "ABC7 Chicago: Chicago Public Schools parents threaten legal action as confusion abounds over May Day plans (Apr. 20, 2026)",
+          "url": "https://abc7chicago.com/post/chicago-public-schools-parents-threaten-legal-action-confusion-abounds-may-day-plans/18929099/"
+        },
+        {
+          "title": "Judy Velez for 30th Ward (campaign donation page)",
+          "url": "https://donorbox.org/judy-velez-for-30th-ward"
+        }
+      ]
+    }
+  ]
+}
