@@ -1,0 +1,357 @@
+{
+  "generated": "2026-12-08",
+  "election": {
+    "date": "2027-02-23",
+    "runoff": "2027-04-06",
+    "ward30_notes": "Both dates are verified against the Chicago Board of Election Commissioners (CBOE) 2027 calendar (published June 9, 2026). February 23, 2027 is the nonpartisan Municipal General Election for mayor, city clerk, city treasurer, alderperson and members of police district councils. April 6, 2027 is the runoff and supplementary election, held only for races where no candidate wins a majority. CORRECTION TO THE BRIEF: petitions were filed Oct 19-26, 2026, not in late November. Objections to candidates were due Nov 2, 2026. The CBOE status list dated Nov 25, 2026 is the most recent official one. The Board certifies the ballot, and candidates can withdraw, until Dec 17, 2026. A voter in Ward 30, Precinct 04 will see: Mayor (excluded here); Clerk, where Anna M. Valencia is unopposed; Treasurer, Melissa Conyears-Ervin vs. Bruce Leon; Alderperson, 30th Ward, Ruth Cruz (incumbent) vs. Juritzy 'Judy' Velez; one Police District Council race (vote for up to 3); and three citywide advisory questions. None of these candidates was challenged as of Nov 25. The official list has NO question specific to the 30th Ward or any of its precincts. The 30th Ward is believed to overlap CPD districts 16, 17 and 25, but that comes from a secondary source, and I did not verify which district Precinct 04 is in. Check it with the CBOE 'Your Voter Information' lookup. On that list the 25th District council candidates are Carlos J. Vasquez Jr., Gumersindo 'David' Rivera, Angelica Green, Geary Yonker, Allyssa Bujdoso and Patrick J. Gibbons II. The 16th District candidates are Colleen Murphy, Goran Davidovac, Amelia Kabat and William 'Brian' Wardman (Wardman challenged). The 17th District candidates are Elizabeth 'Beth' Rochford, Lisa Levy, Patrick 'Paddy' Lindley, John Murphy and Christina Pilto (Linda Rogel removed). Those races are not researched here. The incumbent alderperson is confirmed as Ruth Cruz, in office since May 15, 2023. The ward covers parts of Belmont Cragin, Portage Park, Dunning, Avondale and Irving Park.",
+    "key_dates": {
+      "petition_circulation_began": "2026-07-28",
+      "candidate_filing": "2026-10-19 to 2026-10-26",
+      "objection_deadline": "2026-11-02",
+      "citizen_public_question_petition_deadline": "2026-11-23",
+      "last_day_for_council_to_initiate_public_questions": "2026-12-07",
+      "candidate_withdrawal_and_ballot_certification": "2026-12-17",
+      "write_in_declaration_deadline": "2026-12-24",
+      "public_question_notice_begins": "2026-12-28",
+      "early_voting_may_begin": "2027-01-14"
+    },
+    "sources": [
+      {"title": "CBOE 2027 Election Information Pamphlet & Calendar (adopted, published June 9, 2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"},
+      {"title": "CBOE Candidate Filings in Ballot Order, Feb 23, 2027 (status as of 11/25/2026), includes Referenda and Local Options", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+      {"title": "CBOE Candidate Filing Report, Municipal General Election 2027 (printed 10/26/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"},
+      {"title": "Chicago Sun-Times: Race for Chicago mayor revs up with candidates lugging stacks of nominating petitions (Oct 19, 2026)", "url": "https://chicago.suntimes.com/elections/2026/10/19/mayor-race-candidates-stacks-nominating-petitions-chicago-board-of-elections"},
+      {"title": "Block Club Chicago: Ald. Ruth Cruz Faces 1 Challenger In 30th Ward Race (Nov 13, 2026)", "url": "https://blockclubchicago.org/2026/11/13/ald-ruth-cruz-faces-1-challenger-in-30th-ward-race/"},
+      {"title": "Wikipedia: 2027 Chicago mayoral election", "url": "https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election"}
+    ]
+  },
+  "races": [
+    {
+      "id": "clerk",
+      "title": "City Clerk",
+      "vote_for": 1,
+      "context": "The City Clerk keeps the City Council's official record and legislation. The office also sells city vehicle stickers and runs the CityKey municipal ID. Incumbent Anna Valencia was appointed in 2017 and filed for another term. She is the only candidate on the official list, so she is effectively unopposed unless someone wins as a write-in.",
+      "candidates": [
+        {
+          "name": "Anna M. Valencia",
+          "status": "On ballot (CBOE status 'Candidate', no objection, as of 11/25/2026). Filed 10/20/2026. Only filer for Clerk. Final certification is Dec 17, 2026.",
+          "ballot": null,
+          "incumbent": true,
+          "unopposed": true,
+          "bio": "Born in 1985 in Granite City, Illinois; of Mexican descent; BA in international studies from the University of Illinois Urbana-Champaign (2007). She was a congressional campaign staffer for Mike Quigley (2009) and Gary Peters (2010) and Dick Durbin's 2014 campaign manager. She joined Mayor Rahm Emanuel's legislative counsel and government affairs team in 2011 and led it from 2016 to 2017. Emanuel appointed her City Clerk in December 2016 (sworn in January 2017). She won full terms in 2019, when both challengers were removed from the ballot, and in 2023, when no one ran against her. She lost the 2022 Democratic primary for Illinois Secretary of State to Alexi Giannoulias with about 35% of the vote.",
+          "qualifications": "About 10 years as City Clerk, plus earlier City Hall legislative-affairs and campaign-management experience.",
+          "positions": {
+            "municipal_id": "Created CityKey, Chicago's municipal ID, which also works as a library and transit card and was designed to include residents who lack other ID.",
+            "fines_and_fees": "After ProPublica Illinois/WBEZ reporting, she started the Fines, Fees and Access Collaborative in December 2018. She also pushed city-sticker ticket reforms, including amnesty, a prorated sticker and debt relief for low-income drivers.",
+            "2027_platform": "No evidence found of a detailed 2027 platform beyond her July 2026 launch video."
+          },
+          "endorsements": [
+            "2027 launch (July 2026): Cook County Commissioner Donna Miller, Ald. Michelle Harris (8th), Ald. Andre Vasquez (40th), per Lawndale News",
+            "Past (2022 Secretary of State race): Jesse White, Gov. JB Pritzker, Sens. Dick Durbin and Tammy Duckworth"
+          ],
+          "gaps": [
+            "2022: After NBC 5 raised questions, she admitted an 'honest mistake' in not disclosing on city ethics filings that her husband, Reyahd Kazmi, lobbied for Monterrey Security, a company with city business. She amended the filings and added three more of his clients.",
+            "2022: Accused of trying to help her husband's firm, Ignite Cities, get business in New Orleans. She denied wrongdoing, and former Chicago Inspector General Joe Ferguson said the allegations warranted evaluation.",
+            "Feb 2025: Her office briefly took down video of a contentious City Council committee meeting at the mayor's office's request. She called the removal improper and the video was reposted.",
+            "Oct 2023: She acknowledged an error by her office that delayed a council vote on ending the tipped minimum wage.",
+            "Uptake of the sticker-debt relief program was low: ProPublica reported about 11,400 applicants out of roughly 500,000 eligible drivers.",
+            "Unopposed, so no 2027 debate or platform scrutiny was found."
+          ],
+          "johnson": "neutral. She signed a September 2024 open letter opposing Mayor Johnson's push to remove CPS CEO Pedro Martinez. In February 2025 she publicly called the mayor's office's video-takedown request improper. Her 2026 launch endorsers come from both camps: Ald. Michelle Harris signed the November 2026 28-alderperson letter against Johnson's 2027 budget, and Ald. Andre Vasquez co-chairs the Progressive Caucus. No votes, because the clerk does not vote in Council.",
+          "axes": {
+            "revenue": {"v": null, "why": "No evidence found of a position on city taxes or spending. Her fines-and-fees reforms are about collections fairness, not revenue."},
+            "safety": {"v": null, "why": "No evidence found."},
+            "federal": {"v": -1, "why": "Built the CityKey municipal ID, which was designed to include residents, including undocumented immigrants, who lack state ID. No direct statement on ICE was found."},
+            "schools": {"v": 0.5, "why": "Signed the 2024 letter backing CPS CEO Pedro Martinez against Johnson and the CTU-aligned push to remove him. That is her only school-related evidence."},
+            "change": {"v": 0, "why": "An Emanuel appointee and roughly 10-year incumbent, the model experienced establishment figure."},
+            "build": {"v": null, "why": "No evidence found."}
+          },
+          "sources": [
+            {"title": "CBOE Candidate Filings in Ballot Order (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+            {"title": "CBOE Candidate Filing Report (10/26/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"},
+            {"title": "Wikipedia: Anna M. Valencia", "url": "https://en.wikipedia.org/wiki/Anna_M._Valencia"},
+            {"title": "Lawndale News: Anna Valencia Launches Re-Election Bid for Chicago City Clerk (July 2026)", "url": "http://www.lawndalenews.com/2026/07/anna-valencia-launches-re-election-bid-for-chicago-city-clerk/"},
+            {"title": "NBC Chicago: Valencia admits 'honest mistake' on ethics statements after NBC 5 questions", "url": "https://nbcchicago.com/news/local/chicago-politics/valencia-admits-honest-mistake-on-ethics-statements-after-nbc-5-questions/2784566"},
+            {"title": "ABC7: Former IG Joe Ferguson says Valencia allegations 'raise questions that warrant evaluation'", "url": "https://abc7chicago.com/anna-valencia-husband-chicago-inspector-general/11805305/"},
+            {"title": "WTTW: City Clerk Briefly Removed Video of Contentious City Council Committee Meeting at Mayor's Office Request (Feb 5, 2025)", "url": "https://news.wttw.com/2025/02/05/city-clerk-briefly-removed-video-contentious-city-council-committee-meeting-mayor-s"},
+            {"title": "ProPublica: Chicago City Clerk Anna Valencia sticker program reforms", "url": "https://www.propublica.org/article/chicago-city-clerk-anna-valencia-sticker-program-reforms"},
+            {"title": "ProPublica: Chicago sticker ticket debt amnesty program", "url": "https://www.propublica.org/article/chicago-sticker-ticket-debt-amnesty-program"},
+            {"title": "Politico Illinois Playbook: Taking sides against the mayor (Sept 25, 2024), cited by Wikipedia for the Martinez letter", "url": "https://www.politico.com/newsletters/illinois-playbook/2024/09/25/taking-sides-against-the-mayor-00180906"},
+            {"title": "Block Club Chicago: Anna Valencia Wins City Clerk Reelection Bid After Facing No Challengers (2023)", "url": "https://blockclubchicago.org/2023/03/01/anna-valencia-wins-city-clerk-reelection-bid-after-facing-no-challengers/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treasurer",
+      "title": "City Treasurer",
+      "vote_for": 1,
+      "context": "The City Treasurer manages and invests the city's cash, an investment portfolio worth roughly $9-11 billion, and the city's pension-fund custodial accounts. Incumbent Melissa Conyears-Ervin lost a March 2026 run for Congress and filed for a third term. She faces businessman Bruce Leon, who is the 50th Ward Democratic committeeperson. Her ethics record is the central issue: a city whistleblower settlement and Board of Ethics findings that ended in a $30,000 settlement in 2025.",
+      "candidates": [
+        {
+          "name": "Melissa Conyears-Ervin",
+          "status": "On ballot (CBOE status 'Candidate', no objection, as of 11/25/2026). Filed 10/19/2026, 9:00 a.m. Final certification is Dec 17, 2026.",
+          "ballot": null,
+          "incumbent": true,
+          "unopposed": false,
+          "bio": "Born in 1975 in Chicago; MBA from Roosevelt University; worked in insurance at Allstate and CS Insurance Strategies. She was state representative for the 10th District from 2017 to 2019. Elected City Treasurer in 2019, beating Ald. Ameya Pawar 59%-41% in the runoff, and re-elected unopposed in 2023. She ran for Congress in IL-7 in 2024, challenging Rep. Danny Davis, and lost. She ran again for the open IL-7 seat in March 2026 and lost the Democratic primary to state Rep. La Shawn Ford, finishing second; she conceded. Her husband is Ald. Jason Ervin (28th).",
+          "qualifications": "Two terms (about 7.5 years) as City Treasurer, two years in the Illinois House, and private-sector insurance and finance experience.",
+          "positions": {
+            "investments_and_trump": "In November 2025 she announced the city would stop buying U.S. Treasury securities as a protest against what she called President Trump's 'authoritarian' administration. She said returns would not suffer. Aldermen including Scott Waguespack called it a political stunt, and Bill Conway disputed her return figures.",
+            "2027_platform": "No evidence found of a published 2027 treasurer platform."
+          },
+          "endorsements": [
+            "No evidence found of 2027 treasurer endorsements.",
+            "Context (2026 congressional race, not this race): the AIPAC-affiliated United Democracy Project super PAC spent about $5 million supporting her."
+          ],
+          "gaps": [
+            "Whistleblower case: two top aides fired in late 2020 accused her of misusing city resources and staff, including allegedly pressuring BMO Harris over a mortgage on a building housing her husband's ward office. The city paid $100,000 to settle in December 2021, and the deal initially barred the aides from speaking publicly.",
+            "The Board of Ethics found probable cause in November 2023 and then found 12 ethics violations, with $60,000 in fines and a separate $10,000 fine for retaliatory firings. In October 2025 she agreed to personally pay $30,000 to settle the charges.",
+            "The Inspector General's office seized computers from the treasurer's office in 2023, per CBS Chicago.",
+            "Her November 2025 Treasury-bond boycott drew bipartisan criticism as a political move with city money while she was running for Congress.",
+            "She has sought other offices twice during her current term (Congress in 2024 and 2026), which critics may cite as lack of focus.",
+            "No 2027 platform or treasurer-race coverage found."
+          ],
+          "johnson": "neutral. Their relationship has been uneven. The Johnson administration removed her security detail and later released a 2020 misconduct letter the Lightfoot administration had fought to keep secret; reporting says the two later 'mended' the dispute. Her husband, Ald. Jason Ervin, is a Johnson ally who opposed the council opposition's July 2026 referendum push. No direct 2026 endorsement either way was found.",
+          "axes": {
+            "revenue": {"v": null, "why": "No evidence found of a position on city taxes or spending."},
+            "safety": {"v": null, "why": "No evidence found."},
+            "federal": {"v": -0.5, "why": "Her Treasury-bond boycott was framed as resistance to Trump's 'authoritarian' administration, but no specific stance on immigration enforcement was found."},
+            "schools": {"v": null, "why": "No evidence found."},
+            "change": {"v": 0, "why": "A two-term incumbent and former state legislator from an established political family."},
+            "build": {"v": null, "why": "No evidence found."}
+          },
+          "sources": [
+            {"title": "CBOE Candidate Filings in Ballot Order (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+            {"title": "CBOE Candidate Filing Report (10/26/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"},
+            {"title": "Wikipedia: Melissa Conyears-Ervin", "url": "https://en.wikipedia.org/wiki/Melissa_Conyears-Ervin"},
+            {"title": "WTTW: La Shawn Ford Declares Victory in Race to Replace Danny Davis (Mar 17, 2026)", "url": "https://news.wttw.com/2026/03/17/ford-conyears-ervin-tight-race-replace-danny-davis-illinois-7th-district-primary"},
+            {"title": "WTTW: Conyears-Ervin Agrees to Pay $30K for Firing Whistleblowers, Misusing City Resources (Oct 2, 2025)", "url": "https://news.wttw.com/2025/10/02/chicago-city-treasurer-melissa-conyears-ervin-agrees-pay-30k-firing-whistleblowers"},
+            {"title": "WTTW: Conyears-Ervin Fined $10K for Firing Whistleblowers (May 13, 2024)", "url": "https://news.wttw.com/2024/05/13/chicago-city-treasurer-melissa-conyears-ervin-fined-10k-firing-whistleblowers"},
+            {"title": "Chicago Tribune: Ethics board finds probable cause Treasurer wrongfully fired 2 whistleblowers (Nov 14, 2023)", "url": "https://www.chicagotribune.com/2023/11/14/ethics-board-finds-probable-cause-treasurer-melissa-conyears-ervin-wrongfully-fired-2-whistleblowers/"},
+            {"title": "CBS Chicago: Chicago Treasurer running for Danny Davis' seat amid ethics concerns (Oct 13, 2023)", "url": "https://www.cbsnews.com/chicago/news/chicago-treasurer-danny-davis-seat-ethics-concerns"},
+            {"title": "ABC7: Chicago treasurer boycotting US Treasury bonds; some aldermen concerned (Nov 13, 2025)", "url": "https://abc7chicago.com/amp/post/chicago-treasurer-melissa-conyears-ervin-boycotting-us-treasury-bonds-saying-she-back-trump-aldermen-concerned/18152624/"},
+            {"title": "WTTW: Chicago Will Stop Investing in US Treasury Securities to Protest 'Authoritarian' Trump (Nov 12, 2025)", "url": "https://news.wttw.com/2025/11/12/chicago-will-stop-investing-us-treasury-securities-protest-authoritarian-trump-treasurer"},
+            {"title": "Chicago Tribune via Yahoo: Mayor Brandon Johnson says elected officials held to high standard (release of misconduct letter)", "url": "https://news.yahoo.com/mayor-brandon-johnson-says-elected-003900466.html"},
+            {"title": "Chicago Tribune via Yahoo: City settlement deal demands silence from whistleblowers fired by Treasurer", "url": "https://news.yahoo.com/city-settlement-deal-demands-silence-100000606.html"}
+          ]
+        },
+        {
+          "name": "Bruce Leon",
+          "status": "On ballot (CBOE status 'Candidate', no objection, as of 11/25/2026). Filed 10/19/2026, 9:00 a.m. Final certification is Dec 17, 2026.",
+          "ballot": null,
+          "incumbent": false,
+          "unopposed": false,
+          "bio": "A fifth-generation Chicagoan living in West Rogers Park, and the 50th Ward Democratic committeeperson. He founded the HR outsourcing firm TandemHR in 1997-98 and grew it to more than 200 employees before selling it (majority in 2020, the rest in 2024). He ran for Chicago Board of Education District 2 in 2024 and finished third of four with about 20%. He launched a 2025 campaign for Congress in IL-9 and withdrew. He was a 2026 candidate for school board District 2A and withdrew from that race too.",
+          "qualifications": "About 25 years founding and running a mid-size private business. No prior government finance or elected office, other than the party post of ward committeeperson.",
+          "positions": {
+            "schools_2024": "In his 2024 school-board run he wanted to restore full busing to selective-enrollment and magnet schools and split funding equally among magnet, selective and neighborhood schools. He said selective and charter schools are important and warned against 'cut[ting] down other schools to make everybody equal.' He stressed financial experience for overseeing a $10.2 billion district.",
+            "treasurer_2027": "No evidence found of a published treasurer platform. The only reported description is 'businessman and 50th Ward Democratic committee person' (Sun-Times)."
+          },
+          "endorsements": [
+            "No evidence found of 2027 treasurer endorsements.",
+            "2024 school board race: Urban Center Action and Illinois Policy PAC (NBC Chicago); Chicago Tribune Editorial Board (per Tribune editorial); Ald. Debra Silverstein (50th), Ald. Gilbert Villegas (36th), state Rep. Kevin John Olickal, state Sen. Ram Villivalam (Chalkbeat/Block Club)"
+          ],
+          "gaps": [
+            "Thin public platform for treasurer, with no investment, pension or banking policy found.",
+            "Pattern of starting and dropping campaigns: IL-9 Congress in 2025 and the 2026 District 2A school board race.",
+            "Lost his only previous election (2024 school board, about 20%).",
+            "In 2024 he largely self-funded, lending his campaign $95,000.",
+            "No prior experience in public finance."
+          ],
+          "johnson": "critic (inferred; no direct statement found). His 2024 backers were Urban Center Action, a pro-school-choice group linked to Paul Vallas and Juan Rangel, plus Illinois Policy PAC and the Tribune editorial board. His aldermanic endorsers Silverstein and Villegas both signed the November 2026 letter against Johnson's 2027 budget.",
+          "axes": {
+            "revenue": {"v": null, "why": "No evidence found of a stated tax or spending position. His backing from fiscally conservative Illinois Policy PAC is an endorsement, not his own position."},
+            "safety": {"v": null, "why": "No evidence found."},
+            "federal": {"v": null, "why": "No evidence found."},
+            "schools": {"v": 1.5, "why": "In 2024 he championed selective, magnet and charter options and equal funding across school types, and was endorsed by school-choice, anti-CTU groups."},
+            "change": {"v": 1, "why": "A business owner who has never held public office, though he is an insider as a Democratic ward committeeperson."},
+            "build": {"v": null, "why": "No evidence found."}
+          },
+          "sources": [
+            {"title": "CBOE Candidate Filings in Ballot Order (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+            {"title": "CBOE Candidate Filing Report (10/26/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"},
+            {"title": "Chicago Sun-Times: Race for Chicago mayor revs up... (photo caption on Leon's treasurer filing, Oct 19, 2026)", "url": "https://chicago.suntimes.com/elections/2026/10/19/mayor-race-candidates-stacks-nominating-petitions-chicago-board-of-elections"},
+            {"title": "Chalkbeat/Block Club: Chicago school board election 2024 voter guide, District 2 (Sept 25, 2024)", "url": "https://www.chalkbeat.org/chicago/2024/09/25/school-board-elections-2024-district-2-candidates-voter-guide/"},
+            {"title": "NBC Chicago: Endorsement guide for the 2024 CPS Board elections", "url": "https://www.nbcchicago.com/news/local/endorsement-guide-for-the-2024-chicago-public-schools-board-elections/3590441/"},
+            {"title": "Loyola Phoenix: Chicago's First Fully Elected School Board: A Guide to the 2A, 2B and 4A Races (Sept 2026)", "url": "https://loyolaphoenix.com/2026/09/chicagos-first-fully-elected-school-board-a-guide-to-the-2a-2b-and-4a-races/"},
+            {"title": "Wikipedia: 2024 Chicago Board of Education election", "url": "https://en.wikipedia.org/wiki/2024_Chicago_Board_of_Education_election"},
+            {"title": "Block Club Chicago: City Budget Hits Latest Stalemate As Council Bloc Demands Mayor Go 'Back To The Drawing Board' (Nov 10, 2026)", "url": "https://blockclubchicago.org/2026/11/10/city-budget-hits-latest-stalemate-as-council-bloc-demands-mayor-go-back-to-the-drawing-board/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alderman-30",
+      "title": "Alderperson, 30th Ward",
+      "vote_for": 1,
+      "context": "The 30th Ward alderperson casts one of 50 City Council votes on budgets, taxes and borrowing. They also control ward zoning, ward menu infrastructure money and constituent services across parts of Belmont Cragin, Portage Park, Dunning, Avondale and Irving Park. First-term Ald. Ruth Cruz, a Progressive Caucus member, faces one challenger, Juritzy 'Judy' Velez, who is running on property taxes, police staffing and city services. Twenty-eight of 50 alderpersons signed a November 2026 letter opposing Mayor Johnson's 2027 budget, and Cruz was not one of them, so this seat affects the Council's balance.",
+      "candidates": [
+        {
+          "name": "Ruth Cruz",
+          "status": "On ballot (CBOE status 'Candidate', no objection, as of 11/25/2026). Filed 10/19/2026, 9:00 a.m. Final certification is Dec 17, 2026.",
+          "ballot": null,
+          "incumbent": true,
+          "unopposed": false,
+          "bio": "Born in Mexico around 1983-84 and immigrated to Chicago at age 7. She grew up in Logan Square and Avondale and now lives in Belmont Cragin. Graduate of Carl Schurz High School; BA and master's in management from Robert Morris University. She was director of admissions at Robert Morris, then assistant admissions director at Roosevelt University. She volunteered at a restorative-justice court and served on a local school council. She won the open seat in 2023 after Ald. Ariel Reboyras retired, taking 27% in the first round and about 51% in the runoff against Jessica Gutierrez. She is the ward's first female alderperson.",
+          "qualifications": "One term (2023-2027) as alderperson; vice chair of the Committee on Pedestrian and Traffic Safety; years in higher-education administration.",
+          "positions": {
+            "budget_and_revenue": "In December 2025 she voted for the Council's alternative 2026 budget, which dropped Johnson's corporate head tax. The spending plan passed 29-19 on Dec 19 and the final revenue piece passed 30-18 on Dec 20. She said she had 'no problem' with the head tax and supports large corporations paying their fair share, and praised the alternative budget's full advance pension payment. She said it was the only clear path forward.",
+            "policing": "She objected to the alternative budget removing the requirement for extra Council approval of police overtime above $200 million. In 2023 she ran on 'Treatment not Trauma,' reopening mental-health clinics, block safety assessments and youth and violence-prevention investment. The Sun-Times also reported in 2023 that she would push for more police officers in the ward.",
+            "debt_collection": "She said she had serious concerns about the alternative budget's expanded debt-collection measures and would push for safeguards for vulnerable families.",
+            "zoning_and_development": "Created a community zoning committee in 2024 that reviews development with residents, and brought participatory budgeting to the ward in 2023.",
+            "health_care": "Lead sponsor of the March 2026 City Council resolution urging Congress to pass Medicare for All.",
+            "immigration": "During the 2025 federal immigration surge she said it was 'difficult to believe' DHS's accounts of agents' activities, citing a U.S. citizen stopped by agents in her ward. She organized about 10,000 Halloween goodie bags handed out at school dismissal amid the enforcement. No roll-call vote on Welcoming City amendments was found.",
+            "transportation": "Advocated for pedestrian safety and helped bring a bike-lane network to Portage Park.",
+            "housing": "Helped secure $13 million in state funding for a homeless shelter for older adults in the ward."
+          },
+          "endorsements": [
+            "No evidence found of 2027 endorsements (UWG, CTU, Chicago DSA, SEIU, Johnson or newspapers) as of Dec 8, 2026.",
+            "2023 runoff: Chicago Laborers' District Council / LiUNA (which backed Paul Vallas for mayor) and the Chicago Federation of Labor's runoff endorsement list"
+          ],
+          "gaps": [
+            "Broke with most of the Progressive Caucus and with the mayor on the December 2025 budget vote, which could cost her support on the left. WTTW misidentified her as 31st Ward in that story.",
+            "No 2027 endorsements or detailed 2027 platform found.",
+            "Velez cites a report ranking the 30th Ward 41st of 50 in pothole repairs, 36th in rat baiting and 47th in sidewalk repairs. I have not independently verified that report.",
+            "Her vote on the December 2024 (2025) budget, which passed 27-23, and her votes on CPS borrowing and pension fights were not found in available roll-call reporting."
+          ],
+          "johnson": "ally, with a notable break. She is a member of the Progressive Caucus and did NOT sign the 28-alderperson November 2026 letter declaring Johnson's 2027 budget lacked the votes. However, in December 2025 she was one of three Progressive Caucus members who voted for the Council's alternative budget without Johnson's head tax, though she said she supported the head tax itself.",
+          "axes": {
+            "revenue": {"v": -1, "why": "She backs the corporate head tax and Medicare for All, but voted for the alternative budget that dropped the head tax and relied on fees."},
+            "safety": {"v": -1, "why": "Her platform emphasizes Treatment not Trauma, mental-health clinics and violence prevention, and she opposed loosening Council control of police overtime, though in 2023 she also called for more officers in the ward."},
+            "federal": {"v": -1, "why": "As an immigrant alderperson she publicly questioned DHS accounts and organized community support during the 2025 enforcement surge. No direct vote on ICE cooperation was found."},
+            "schools": {"v": null, "why": "No evidence found of positions on CPS, CTU or borrowing beyond her past LSC service."},
+            "change": {"v": -1, "why": "A first-term Progressive Caucus incumbent generally aligned with the mayor's coalition, with one high-profile break."},
+            "build": {"v": -1, "why": "Created a community zoning committee that gives residents a say over development, so leans community control rather than build-fast."}
+          },
+          "sources": [
+            {"title": "CBOE Candidate Filings in Ballot Order (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+            {"title": "Block Club Chicago: Ald. Ruth Cruz Faces 1 Challenger In 30th Ward Race (Nov 13, 2026)", "url": "https://blockclubchicago.org/2026/11/13/ald-ruth-cruz-faces-1-challenger-in-30th-ward-race/"},
+            {"title": "Wikipedia: Ruth Cruz", "url": "https://en.wikipedia.org/wiki/Ruth_Cruz"},
+            {"title": "30th Ward: Statement on My Vote in Favor of the Council's Alternative Budget (Dec 20, 2025)", "url": "https://www.30thward.org/es/statements/statement-on-my-vote-in-favor-of-the-council%E2%80%99s-alternative-budget"},
+            {"title": "WTTW: City Council Votes 29-19 to Approve Rival Spending Plan, Rebuking Mayor Johnson (Dec 19, 2025)", "url": "https://news.wttw.com/2025/12/19/city-council-votes-29-19-approve-rival-spending-plan-rebuking-mayor-johnson"},
+            {"title": "WTTW: City Council Votes 30-18 to Approve Final Part of 2026 Budget (Dec 20, 2025)", "url": "https://news.wttw.com/2025/12/20/city-council-votes-30-18-approve-final-part-2026-budget-will-mayor-veto-it"},
+            {"title": "Block Club Chicago: Council bloc demands mayor go 'back to the drawing board' (28 signers, Nov 10, 2026)", "url": "https://blockclubchicago.org/2026/11/10/city-budget-hits-latest-stalemate-as-council-bloc-demands-mayor-go-back-to-the-drawing-board/"},
+            {"title": "Wikipedia: Chicago City Council Progressive Reform Caucus (membership table)", "url": "https://en.wikipedia.org/wiki/Chicago_City_Council_Progressive_Reform_Caucus"},
+            {"title": "Chicago Sun-Times: 30th Ward runoff candidates (Apr 3, 2023)", "url": "https://chicago.suntimes.com/elections/2023/4/3/23663125/chicago-30th-ward-candidates-runoff-jessica-gutierrez-ruth-cruz"},
+            {"title": "Public Citizen: Chicago passes Medicare for All resolution", "url": "https://www.citizen.org/news/chicago-passes-medicare-for-all-resolution/"},
+            {"title": "ABC7: Federal agents detain multiple people on Northwest Side (Halloween 2025; Cruz quote)", "url": "https://abc7chicago.com/post/ice-chicago-news-federal-agents-detain-people-irving-park-albany-push-ald-rossana-rodriguez-sanchez-halloween-2025/18096451/"},
+            {"title": "Chicago Tribune via Yahoo: Federal officers' presence at Puerto Rican museum draws criticism (Cruz quote)", "url": "https://www.yahoo.com/news/federal-officers-presence-puerto-rican-001300110.html"},
+            {"title": "LiUNA Chicago Laborers' District Council 2023 runoff endorsements (PDF)", "url": "https://www.liunachicago.org/content/documents/cldc23cityendorsements_mayor_runoff.pdf"},
+            {"title": "Chicago Federation of Labor 2023 runoff endorsement list (PDF)", "url": "https://chicagolabor.org/wp-content/uploads/S2023_Runoff_EndorsementList_v5.pdf"},
+            {"title": "Chicago Sun-Times / inkl: Open City Council seats in two Northwest Side wards spark call for open minds addressing crime (Feb 2023)", "url": "https://inkl.com/news/open-city-council-seats-in-two-northwest-side-wards-spark-call-for-open-minds-addressing-crime"}
+          ]
+        },
+        {
+          "name": "Juritzy \"Judy\" Velez",
+          "status": "On ballot (CBOE status 'Candidate', no objection, as of 11/25/2026). Filed 10/19/2026, 9:00 a.m. Final certification is Dec 17, 2026.",
+          "ballot": null,
+          "incumbent": false,
+          "unopposed": false,
+          "bio": "A 14-year resident of the 30th Ward (address on file: N. Melvina Ave., 60634). She has worked in hospitality, including as director of food and beverage at the Hotel Zachary per her LinkedIn as reported by Block Club, and her campaign describes her as a small business owner. She is a CPS parent and Local School Council member at Mary Lyon Elementary in Belmont Cragin. First run for office.",
+          "qualifications": "Hospitality and food-and-beverage management, small-business ownership and Local School Council service. No prior elected office.",
+          "positions": {
+            "property_taxes": "Fighting rising property taxes is a top platform item (per her campaign website as reported by Block Club).",
+            "public_safety": "Wants to increase public safety through proper police staffing and resources.",
+            "economy": "Wants to revitalize local business corridors and support local businesses.",
+            "city_services": "Promises responsive, timely city services, and has attacked the ward's rankings on potholes, rat baiting and sidewalk repairs.",
+            "schools": "In April 2026 she joined an Urban Center-organized parent news conference against the CPS-CTU May Day 'day of civic action' deal. She called it 'not civics, this is indoctrination' and the deal 'wrong... irresponsible and perhaps even, illegal.' She was part of a parent group that retained attorney William Quinlan.",
+            "spending": "Her donation page cites 'responsible use of taxpayer money', transparency and safer neighborhoods."
+          },
+          "endorsements": [
+            "No evidence found of any endorsements as of Dec 8, 2026."
+          ],
+          "gaps": [
+            "Thin, general platform: her Donorbox page lists no specific proposals, and no full campaign website was located.",
+            "First-time candidate with no government experience.",
+            "Small campaign: about $8,715 raised in Q3 2026 and $6,013 cash on hand as of Sept 30, 2026, per an aggregator citing state filings. I did not verify this against Illinois State Board of Elections records.",
+            "Asked by the Tribune in April 2026, she did not identify specific May Day content that concerned her; her objection was to the lack of clarity about what would be taught."
+          ],
+          "johnson": "critic (inferred). She publicly attacked the Johnson-era CPS-CTU May Day agreement alongside the Urban Center, a pro-school-choice group linked to Juan Rangel and Paul Vallas. She runs on property-tax relief and police staffing. No direct statement about the mayor was found.",
+          "axes": {
+            "revenue": {"v": 1, "why": "Runs on fighting rising property taxes and 'responsible use of taxpayer money'; no specific cuts proposed."},
+            "safety": {"v": 1, "why": "Her platform calls for more public safety through police staffing and resources; no prevention proposals found."},
+            "federal": {"v": null, "why": "No evidence found."},
+            "schools": {"v": 1.5, "why": "Called the CPS-CTU May Day deal 'indoctrination' and stood with a pro-school-choice, CTU-critical group."},
+            "change": {"v": 1.5, "why": "A first-time, outsider candidate challenging a sitting alderperson."},
+            "build": {"v": null, "why": "No evidence found on housing or zoning; her corridor-revitalization pledge is not specific."}
+          },
+          "sources": [
+            {"title": "CBOE Candidate Filings in Ballot Order (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+            {"title": "CBOE Candidate Filing Report (10/26/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-10/Candidate%20Filing%20Report_20261026174516936.pdf"},
+            {"title": "Block Club Chicago: Ald. Ruth Cruz Faces 1 Challenger In 30th Ward Race (Nov 13, 2026)", "url": "https://blockclubchicago.org/2026/11/13/ald-ruth-cruz-faces-1-challenger-in-30th-ward-race/"},
+            {"title": "Chicago Tribune via Yahoo: Some Chicago Public Schools parents push back against May Day agreement (Apr 20, 2026)", "url": "https://www.yahoo.com/news/articles/chicago-public-schools-parents-push-223100177.html"},
+            {"title": "ABC7: CPS parents deliver legal letter over May Day agreement (Apr 2026)", "url": "https://abc7chicago.com/post/chicago-board-education-meet-thursday-cps-parents-voice-may-day-concerns/18949132/"},
+            {"title": "Donorbox: Judy Velez for 30th Ward", "url": "https://donorbox.org/judy-velez-for-30th-ward"},
+            {"title": "chicagopolitics.org candidate profile (aggregator; source of fundraising and signature figures, not independently verified)", "url": "https://www.chicagopolitics.org/candidate/juritzy-velez"}
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "chi-2027-music-arts-monument",
+      "title": "Create Permanent Music and Arts Monument",
+      "jurisdiction": "City of Chicago (citywide, including all Ward 30 precincts)",
+      "wording": "Should the City create a permanent monument celebrating Chicago's global contributions to music and the arts?",
+      "binding": false,
+      "sponsor": "City Council resolution R2026-0025438, introduced May 20, 2026. Lead sponsor Ald. Samantha Nugent (39th), part of the Council's anti-administration opposition coalition. Co-sponsors reportedly Ald. Nicole Lee (11th), Pat Dowell (3rd) and Matt O'Shea (19th). Placed on the ballot July 22, 2026 by a 24-23 vote.",
+      "yes_means": "An advisory statement that voters want the City to build a permanent monument to Chicago's music and arts. It does not legally require the City to build or fund one.",
+      "no_means": "An advisory statement that voters do not want such a monument. It has no legal effect.",
+      "for": ["Ald. Samantha Nugent and the Council opposition coalition that put the questions on the ballot (Chicago Tribune)"],
+      "against": ["Progressive aldermen, who objected to it, in part because the opposition used the state's three-question limit to fill the citywide slots and shut out Johnson's millionaire-tax question and the CPOP police-accountability question (Chicago Tribune; Fight Back! News, an advocacy outlet)"],
+      "yes_axes": {},
+      "notes": "Illinois allows no more than three public questions per political subdivision on one ballot. These three citywide questions fill Chicago's slots for Feb 23, 2027. No ideological axis applies to this question.",
+      "sources": [
+        {"title": "CBOE Candidate Filings in Ballot Order, 'Referenda and Local Options' section (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+        {"title": "Chicago Tribune via Yahoo: Aldermanic opposition rams through referendum questions for 2027 city election ballot (July 22, 2026)", "url": "https://www.yahoo.com/news/politics/articles/aldermanic-opposition-rams-referendum-questions-210600792.html"},
+        {"title": "Chicago Councilmatic: Resolution R2026-0025438", "url": "https://chicago.councilmatic.org/legislation/r2026-0025438/"},
+        {"title": "Fight Back! News: Chicago city council buries people's referendum measures (July 27, 2026; advocacy outlet)", "url": "https://fightbacknews.org/articles/chicago-city-council-buries-peoples-referendum-measures-despite-public-wishes"}
+      ]
+    },
+    {
+      "id": "chi-2027-council-independent-counsel",
+      "title": "Establish Independent Legal Counsel for City Council",
+      "jurisdiction": "City of Chicago (citywide, including all Ward 30 precincts)",
+      "wording": "Should the Chicago City Council establish and fully fund its own independent legal counsel separate from the City's Law Department?",
+      "binding": false,
+      "sponsor": "City Council resolution R2026-0025457, brought to the floor by Ald. Samantha Nugent (39th) and the opposition coalition. Placed on the ballot July 22, 2026 by a 32-16 vote.",
+      "yes_means": "An advisory statement that voters want the City Council to have its own independent, fully funded lawyers separate from the mayor-controlled Law Department.",
+      "no_means": "An advisory statement that the Council should keep relying on the City's Law Department (Corporation Counsel).",
+      "for": ["Ald. Samantha Nugent and the opposition coalition", "Ald. Andre Vasquez (40th, Progressive Caucus co-chair), who said 'there's nothing more urgent' given conflicts between the Council and the mayor's office"],
+      "against": ["Mayor Brandon Johnson, who said only the General Assembly can create such a position", "Ald. Jason Ervin (28th), who said the corporation counsel 'represents the corporation, of which we are part'"],
+      "yes_axes": {
+        "change": {"v": 1, "why": "Pushed by the Council's anti-administration coalition to weaken the mayor's legal control over the Council; Johnson opposed it."}
+      },
+      "sources": [
+        {"title": "CBOE Candidate Filings in Ballot Order, 'Referenda and Local Options' section (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+        {"title": "Chicago Tribune via Yahoo: Aldermanic opposition rams through referendum questions for 2027 city election ballot (July 22, 2026)", "url": "https://www.yahoo.com/news/politics/articles/aldermanic-opposition-rams-referendum-questions-210600792.html"},
+        {"title": "Chicago Councilmatic: Resolution R2026-0025457", "url": "https://chicago.councilmatic.org/legislation/r2026-0025457/"}
+      ]
+    },
+    {
+      "id": "chi-2027-withhold-sister-agency-funding",
+      "title": "Withhold City Funding for Unenforced Agency Outstanding Debt",
+      "jurisdiction": "City of Chicago (citywide, including all Ward 30 precincts)",
+      "wording": "Should the City of Chicago withhold funding from its sister agencies, namely, the Chicago Public Schools, Chicago Housing Authority, Chicago Park District, City Colleges, and the Chicago Transit Authority, that do not enforce employee debt repayment plans for outstanding debt owed to the City?",
+      "binding": false,
+      "sponsor": "City Council resolution R2026-0025460, from Ald. Samantha Nugent's (39th) opposition coalition. Placed on the ballot July 22, 2026 by a 29-20 vote.",
+      "yes_means": "An advisory statement that the City should cut off funding to CPS, CHA, the Park District, City Colleges and CTA if they do not make their employees repay debts owed to the City, such as unpaid fines and fees.",
+      "no_means": "An advisory statement against using City funding as leverage over sister agencies on employee debt collection.",
+      "for": ["Ald. Samantha Nugent and the opposition coalition (Chicago Tribune)"],
+      "against": ["Progressive aldermen, who opposed it per the Chicago Tribune; no named opponent quotes found"],
+      "yes_axes": {
+        "revenue": {"v": 1, "why": "It favors stricter collections and using City funding to pressure sister agencies, rather than new revenue."},
+        "schools": {"v": 0.5, "why": "It would put financial pressure on CPS among other agencies, a tool the CTU-aligned bloc opposed. The question itself is about debt collection, not school policy."}
+      },
+      "notes": "Related context: Ald. Cruz said in December 2025 that she had 'serious concerns' about the alternative budget's added debt-collection measures. Earlier, in 2025, aldermen floated withholding CPS funding over a separate $175 million pension reimbursement dispute (Block Club Chicago, Mar 17, 2025).",
+      "sources": [
+        {"title": "CBOE Candidate Filings in Ballot Order, 'Referenda and Local Options' section (11/25/2026)", "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"},
+        {"title": "Chicago Tribune via Yahoo: Aldermanic opposition rams through referendum questions for 2027 city election ballot (July 22, 2026)", "url": "https://www.yahoo.com/news/politics/articles/aldermanic-opposition-rams-referendum-questions-210600792.html"},
+        {"title": "Chicago Councilmatic: Resolution R2026-0025460", "url": "https://chicago.councilmatic.org/legislation/r2026-0025460/"},
+        {"title": "Block Club Chicago: City Council Members Pressure School Board To Pay Up, Or Risk Losing Other Financial Support (Mar 17, 2025)", "url": "https://blockclubchicago.org/2025/03/17/chicago-city-council-members-pressure-school-board-to-pay-up-or-risk-losing-other-financial-support/"}
+      ]
+    }
+  ],
+  "questions_notes": "Status: the CBOE's Nov 25, 2026 list shows three citywide advisory questions for Feb 23, 2027 and NO question for the 30th Ward or any of its precincts. Ward-specific questions appear only for Wards 3, 5, 7, 8, 20, 29, 48, 49 and 50. Ward 29 Precincts 4-8 have a Mars-Wrigley site question; that is a different ward from the voter's Ward 30, Precinct 04. Deadlines: citizen-initiated questions were due Nov 23, 2026, with objections due Dec 2. The last day for governing boards to adopt resolutions putting questions on the ballot was Dec 7, 2026. The Board certifies the ballot by Dec 17, 2026 and begins publishing notice of public questions Dec 28, 2026. The list says it 'will be updated if filing change[s]', so check the certified ballot after Dec 17. Mayor Johnson's millionaire-tax question was blocked from the citywide ballot in July 2026. His question on recouping immigration-enforcement costs was placed on the November 2026 ballot, not this one."
+}

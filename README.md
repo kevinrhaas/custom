@@ -11,6 +11,7 @@ The public landing page (field tools, Chicago research, and the printed-object c
 - **Porchfest Planner:** `https://kevinrhaas.github.io/custom/porchfest/`
 - **Stay Finder:** `https://kevinrhaas.github.io/custom/stay/`
 - **Chicago Atlas / 4D Chicago:** moved on 2026-09-23 to its own repo, [kevinrhaas/chicago](https://github.com/kevinrhaas/chicago), at **https://chicago.polecat.live/** (the walkthrough is `/4d/`). The old `/chicago/…` addresses here forward there, keeping the rest of the link. Its history up to the move stays in this repo.
+- **Chicago Mayor Match:** `https://kevinrhaas.github.io/custom/chicago-mayor/`
 - **Chicago Voter:** `https://kevinrhaas.github.io/custom/chicago-voter/`
 - **Zion + Bryce Field Guide:** `https://kevinrhaas.github.io/custom/zion-bryce/`
 - **Wau-Bun:** `https://kevinrhaas.github.io/custom/wau-bun/`
@@ -30,6 +31,7 @@ The published site is only the `site/` folder (curated web content) — the CAD 
 | [ordovician-sandstone](ordovician-sandstone/) | Parametric sandstone strata lamp shade generator — organic geology-inspired cylindrical forms with a Python/OpenSCAD pipeline |
 | [peachtree-city-bowl](peachtree-city-bowl/) | Parametric wavy-rim decorative bowl designed in OpenSCAD |
 | [stand](stand/) | Parametric three-rail adjustable display stand with removable axle and locking pins |
+| [chicago-mayor](chicago-mayor/) | Chicago Mayor Match — an adaptive scenario survey for the Feb. 23, 2027 city election that ranks the whole mayoral field live as you answer (a re-ranking leaderboard, a "where you stand" issue map, your runoff pick) and fills in clerk, treasurer, 30th Ward alderperson and the citywide ballot questions, every candidate researched and cited. Builds `site/chicago-mayor/js/data.js` |
 | [chicago-voter](chicago-voter/) | Chicago Voter · Ballot Match — an adaptive scenario survey that fills in every race on a Nov. 3, 2026 Ward 30 ballot (Senate to the water district, the first elected school board president, six public questions, sixty judges), each pick showing the answer behind it and every candidate researched and cited. Builds `site/chicago-voter/js/data.js` |
 | [porchfest](porchfest/) | Uptown Porchfest 2026 walking-route planner — 91 bands rated across ten dimensions, an orienteering solver over the real street grid, self-contained map, and shareable plans. Builds `site/porchfest/app/` |
 | [pentaho](pentaho/) | Pentaho logo 3D prints, modeled in Blender from SVG source |
