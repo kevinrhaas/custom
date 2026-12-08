@@ -1,0 +1,589 @@
+{
+  "generated": "2026-12-08",
+  "candidates": [
+    {
+      "name": "Willie L. Wilson",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Businessman; founder and chairman of Omar Medical Supplies",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Wilson filed petitions on Oct 19, 2026, and no objection was filed against him; the Board of Election Commissioners listed him as an unchallenged 'Candidate' on its Nov 9 and Nov 25, 2026 lists. He should appear on the ballot when the board certifies it, expected around Dec 17, 2026. His paid adviser, former state Sen. Rickey Hendon, is a lead objector against Mayor Brandon Johnson's petitions.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 9, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261109-1.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "The Hip Hop Democrat: The Petition Wars (Nov 7, 2026)",
+            "url": "https://thehiphopdemocrat.com/2026/11/07/the-petition-wars-how-chicagos-2027-ballot-gets-decided-before-anyone-votes/"
+          },
+          {
+            "title": "Fox 32: Chicago mayoral election: Brandon Johnson, John Kelly face ballot challenges Monday (Dec 7, 2026)",
+            "url": "https://www.fox32chicago.com/news/chicago-mayor-ballot-challenges"
+          }
+        ]
+      },
+      "bio": "Wilson, 78, was born in 1948 to a sharecropping family in Louisiana, left school after seventh grade, and moved to Chicago in 1965. He worked his way from a McDonald's crew job to owning five franchises, then founded Omar Medical Supplies, which distributes gloves and other medical supplies. He also produces the gospel TV show Singsation. This is his fourth run for mayor. He finished with about 10.7% in 2015, 10.6% in 2019 and 9.1% in 2023, and he is known for giving away food, gas and cash, which is popular with older Black voters.",
+      "qualifications": "Has never held elected office. He is a longtime business owner and has run for mayor (2015, 2019, 2023), for president (2016 Democratic primaries) and for U.S. Senate (2020, on the 'Willie Wilson Party' line). He chaired a governor's task force on fair contracting and served on Gov. Bruce Rauner's 2014 transition team.",
+      "positions": {
+        "budget_and_taxes": "At a City Club speech on Nov 10, 2026, Wilson proposed cutting $1 billion a year in city costs, including $225 million he says a department-by-department contract audit would find, and raising $500 million a year in new revenue, with few details. He says Chicago's taxes are too high and that he would shrink government without raising taxes.",
+        "public_safety": "Wilson calls himself 'pro policeman.' In past campaigns he backed higher police pay, ending limits on police chases and eliminating red-light and speed cameras. In August 2025 he urged President Trump to send the National Guard to Chicago, citing his son's 1995 shooting death, and said 'I welcome it.'",
+        "immigration_and_federal": "No direct statement on ICE or the Welcoming City ordinance found. He has said he welcomes federal National Guard deployment in Chicago and praised Trump's 2025 Guard deployment to Los Angeles during protests over immigration arrests.",
+        "schools_and_cps": "Wilson said he would close under-enrolled schools, citing Frederick Douglass Academy (about 30 students in a building built for 1,000). He wants a bigger focus on the trades and stricter reading, writing and math standards. The Tribune noted that CPS has its own budget and an elected board, so the mayor's power over schools is limited.",
+        "housing_and_development": "Wilson would push thousands of city-owned vacant lots toward development (Nov 2026). A consultant's tracker also lists affordable housing among his themes.",
+        "ethics_and_governance": "Wilson says 'white-collar crime' causes most of the city's problems. He would rebid city contracts more often and steer more spending to locally owned firms. He says 'I'm not bought,' pointing to his self-funding.",
+        "other": "He wants to keep the Bears in Chicago. In past races he backed a Chicago casino and reopening Meigs Field."
+      },
+      "endorsements": [
+        "None found for 2027 as of Dec 8, 2026. Wikipedia lists former state Sen. Rickey Hendon and former Cook County Commissioner Richard Boykin, but Hendon is described in news reports as a paid adviser, and the Boykin endorsement could not be confirmed in news coverage."
+      ],
+      "money": "Cash on hand: $48,453 as of Sep 30, 2026 (Illinois D-2 quarterly report, per NBC Chicago). He had put $300,000 of his own money in by Aug 2026 (Chicago Sun-Times, Aug 10, 2026). A consultant's tracker reports about $400,000 in further self-loans between Oct 27 and Nov 30, 2026 (GOTB Consulting, not independently verified). He self-funded $5 million in 2023 and $1.2 million in 2019.",
+      "gaps": [
+        "No 2026 statement found on ICE, sanctuary or Welcoming City policy, CTA or the CTU.",
+        "No independent 2026 poll numbers found. Wikipedia's poll table is garbled, but it appears to show about 6% in a Sept 2026 Mansueto/NORC poll.",
+        "Self-loan figures after Sep 30, 2026 come only from a consultant's tracker, not from a news report or the state board's own site."
+      ],
+      "concerns": [
+        "In 2019 Wilson handed out cash to churchgoers during his campaign. The Illinois State Board of Elections found no violation because the money came from his nonprofit foundation, and he says it was not vote-buying (per Wikipedia).",
+        "In 2019 he challenged the petitions of several Black candidates, and the Electoral Board chair publicly criticized his campaign's ballot tactics (per Wikipedia). In 2026, his adviser Rickey Hendon is challenging Mayor Johnson's petitions on Wilson's behalf.",
+        "At a 2023 debate he said police should 'take the handcuffs off' and that people who flee police should be 'hunted down like rabbits' (per Wikipedia).",
+        "He voted for Donald Trump in 2016, later said he would not do so again, and in 2025 urged Trump to send the National Guard to Chicago (Chicago Sun-Times, Aug 27, 2025)."
+      ],
+      "axes": {
+        "econ": {
+          "v": 1.5,
+          "why": "Proposes $1B in annual cuts and says taxes are too high, though he also floats $500M in unspecified new revenue (Tribune, Nov 10, 2026)."
+        },
+        "safety": {
+          "v": 2,
+          "why": "'Pro policeman'; backs more police pay and fewer chase limits; welcomed a National Guard deployment (Sun-Times, Aug 2025 and Aug 2026)."
+        },
+        "federal": {
+          "v": 1.5,
+          "why": "Urged Trump to deploy the National Guard to Chicago and praised the 2025 Los Angeles deployment; no direct ICE stance found."
+        },
+        "union": {
+          "v": 1,
+          "why": "Would close under-enrolled schools and tighten standards; no CTU alignment found (Tribune, Nov 10, 2026)."
+        },
+        "change": {
+          "v": 1.5,
+          "why": "Has never held office, says he is 'not a politician' and self-funds, though this is his fourth mayoral run."
+        },
+        "growth": {
+          "v": 0.5,
+          "why": "Would push city-owned vacant lots toward development; no zoning or density stance found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Sun-Times: Willie Wilson announces 4th run for Chicago mayor (Aug 10, 2026)",
+          "url": "https://chicago.suntimes.com/politics/2026/08/10/willie-wilson-announces-4th-run-for-chicago-mayor"
+        },
+        {
+          "title": "Chicago Tribune via Yahoo: Willie Wilson says he would cut spending, close schools if elected Chicago mayor (Nov 10, 2026)",
+          "url": "https://www.yahoo.com/news/politics/articles/willie-wilson-says-cut-spending-234800514.html"
+        },
+        {
+          "title": "Chicago Sun-Times: Willie Wilson urges Trump to send National Guard to Chicago (Aug 27, 2025)",
+          "url": "https://chicago.suntimes.com/politics/2025/08/27/willie-wilson-trump-national-guard"
+        },
+        {
+          "title": "WTTW: Willie Wilson on Public Safety in Chicago, National Guard Troops (Oct 1, 2025)",
+          "url": "https://news.wttw.com/2025/10/01/willie-wilson-public-safety-chicago-national-guard-troops-very-personal-me"
+        },
+        {
+          "title": "Wikipedia: Willie Wilson (businessman)",
+          "url": "https://en.wikipedia.org/wiki/Willie_Wilson_(businessman)"
+        },
+        {
+          "title": "WBEZ: Who's vying to be mayor of Chicago? (Sep 14, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/09/14/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "NBC Chicago: Chicago mayoral candidate campaign cash totals (Q3 2026)",
+          "url": "https://www.nbcchicago.com/news/local/how-much-campaign-cash-do-chicago-mayoral-candidates-have-one-has-a-big-lead/4003584/"
+        },
+        {
+          "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (updated Dec 4, 2026)",
+          "url": "https://gotbconsulting.com/mayoral-race/"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        },
+        {
+          "title": "Axios Chicago: Chicago mayoral petition challenges spark anger (Nov 10, 2026)",
+          "url": "https://www.axios.com/local/chicago/2026/11/10/chicago-mayoral-candidate-petition-challenges-begin"
+        }
+      ]
+    },
+    {
+      "name": "George A. Cardenas",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Cook County Board of Review commissioner, 1st District (since Dec 2022); former 12th Ward alderman (2003-2022)",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Cardenas filed petitions on Oct 26, 2026 (about 31,500 signatures, by his campaign's count), and no objection was filed against him. The board listed him as an unchallenged 'Candidate' on its Nov 9 and Nov 25, 2026 lists. He was not named in Bill Quinlan's lawsuit against candidates running for two offices, which a judge dismissed on Oct 14, 2026. Board certification is expected around Dec 17, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 9, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261109-1.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "The Hip Hop Democrat: The Petition Wars (Nov 7, 2026)",
+            "url": "https://thehiphopdemocrat.com/2026/11/07/the-petition-wars-how-chicagos-2027-ballot-gets-decided-before-anyone-votes/"
+          },
+          {
+            "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (updated Dec 4, 2026)",
+            "url": "https://gotbconsulting.com/mayoral-race/"
+          },
+          {
+            "title": "Wikipedia: 2027 Chicago mayoral election",
+            "url": "https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election"
+          }
+        ]
+      },
+      "bio": "Cardenas, 61, was born in Durango, Mexico, and moved to Chicago with his family in 1978. He attended Lane Tech, served four years in the U.S. Navy, and earned bachelor's and master's degrees in political science from Northeastern Illinois University. He worked in corporate accounting, auditing and consulting roles before winning the 12th Ward seat in 2003. He served on the Council for about 20 years, including as Mayor Lori Lightfoot's floor leader. He has sat on the Board of Review, which hears property-tax appeals, since 2022, and he launched his mayoral bid on June 16, 2026, in Back of the Yards.",
+      "qualifications": "12th Ward alderman, 2003-2022: deputy floor leader, chair of the Environmental Protection and Energy committee, and chair of the Latino Caucus. Cook County Board of Review commissioner since Dec 2022. U.S. Navy veteran with a B.A. and M.A. from Northeastern Illinois University.",
+      "positions": {
+        "budget_and_taxes": "Cardenas would cap city spending growth at inflation, freeze exempt hiring, run a citywide position audit, and consolidate and rebid health-insurance contracts. He says that last step could save $245 million. On pensions, he says employee contribution levels 'will have to increase' and calls for 'permanent replacement revenue' for the four city pension funds (Sun-Times, Jun 16, 2026). A consultant's tracker says his Nov 24 'Structural Fix' plan would replace Johnson's four proposed taxes with savings. That claim comes from the campaign and is not independently verified.",
+        "public_safety": "Would hire 500 more police officers, paid for partly by freezing professional-services contracts over $500,000. His launch also stressed crime prevention and youth outreach.",
+        "ethics_and_governance": "Calls himself a 'procurement expert.' He would sort contracts over $1 million into red, yellow and green tiers, end the 'red' ones, and publish a public vendor performance scorecard.",
+        "other": "He frames his campaign around taxpayers facing rising property-tax bills. He is seeking re-election to the Board of Review while running for mayor and won the March 2026 Democratic primary for that seat."
+      },
+      "endorsements": [
+        "None found as of Dec 8, 2026."
+      ],
+      "money": "Cash on hand: $106,174 as of Sep 30, 2026 (Illinois D-2 quarterly report, per NBC Chicago). In June 2026 he said he would need 'a couple million dollars' to compete (Chicago Sun-Times).",
+      "gaps": [
+        "No 2026 statements found on immigration or ICE, CPS or the CTU, CTA, or housing and zoning.",
+        "Could not confirm the result of his November 2026 Board of Review general election.",
+        "The 'Structural Fix' budget plan (Nov 24, 2026) could only be found in a consultant's tracker, not in news coverage."
+      ],
+      "concerns": [
+        "As an alderman in 2008 he abstained on Mayor Daley's parking-meter privatization, saying he 'didn't have the numbers.' He defends the abstention (Sun-Times, Jun 16, 2026).",
+        "He is running for mayor while also seeking re-election to the Board of Review. Rivals have criticized other candidates for seeking two offices at once, but no objection was filed against him on that ground.",
+        "He narrowly gathered enough signatures to survive a petition challenge in his current office (per Sun-Times, Jun 16, 2026)."
+      ],
+      "axes": {
+        "econ": {
+          "v": 1,
+          "why": "Would cap spending at inflation, freeze hiring and cut contracts, but would also raise employee pension contributions and seek 'replacement revenue' (Sun-Times, Jun 2026)."
+        },
+        "safety": {
+          "v": 1,
+          "why": "Would add 500 police officers, alongside youth outreach and prevention."
+        },
+        "federal": {
+          "v": null,
+          "why": "No 2026 statement found; he once vice-chaired the Council's immigrant and refugee rights committee."
+        },
+        "union": {
+          "v": null,
+          "why": "No statement found on CPS or the CTU."
+        },
+        "change": {
+          "v": -1.5,
+          "why": "Spent 20 years as an alderman, was Lightfoot's floor leader, and holds county office now; he runs on that experience."
+        },
+        "growth": {
+          "v": null,
+          "why": "No housing or zoning position found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Sun-Times: Former Ald. George Cardenas enters crowded race for Chicago mayor (Jun 16, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/06/16/george-cardenas-mayoral-candidate-announcement-cook-county-board-of-review-commissioner"
+        },
+        {
+          "title": "CBS Chicago: Former Ald. George Cardenas set to launch bid for mayor of Chicago (Jun 16, 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/former-ald-george-cardenas-to-run-for-mayor/"
+        },
+        {
+          "title": "Wikipedia: George Cardenas",
+          "url": "https://en.wikipedia.org/wiki/George_Cardenas"
+        },
+        {
+          "title": "The Real Deal: Property tax official Cardenas explores Chicago mayoral run (May 5, 2026)",
+          "url": "https://therealdeal.com/chicago/2026/05/05/property-tax-official-cardenas-explores-chicago-mayoral-run/"
+        },
+        {
+          "title": "WBEZ: Who's vying to be mayor of Chicago? (Sep 14, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/09/14/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "NBC Chicago: Chicago mayoral candidate campaign cash totals (Q3 2026)",
+          "url": "https://www.nbcchicago.com/news/local/how-much-campaign-cash-do-chicago-mayoral-candidates-have-one-has-a-big-lead/4003584/"
+        },
+        {
+          "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (updated Dec 4, 2026)",
+          "url": "https://gotbconsulting.com/mayoral-race/"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Matt Brewer",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Chicago Housing Authority board commissioner (former operating chair); attorney and business owner",
+      "ballot_status": {
+        "status": "filed",
+        "detail": "Brewer filed petitions on Oct 19, 2026 (about 32,000 signatures, self-reported), and no objection was filed against him. The board listed him as an unchallenged 'Candidate' on its Nov 9 and Nov 25, 2026 lists. Board certification is expected around Dec 17, 2026.",
+        "sources": [
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 9, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261109-1.pdf"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "The Hip Hop Democrat: The Petition Wars (Nov 7, 2026)",
+            "url": "https://thehiphopdemocrat.com/2026/11/07/the-petition-wars-how-chicagos-2027-ballot-gets-decided-before-anyone-votes/"
+          },
+          {
+            "title": "GOTB Consulting: Chicago Mayoral Race 2027 tracker (updated Dec 4, 2026)",
+            "url": "https://gotbconsulting.com/mayoral-race/"
+          }
+        ]
+      },
+      "bio": "Brewer, 46, grew up on the South Side, where his mother raised him and his brother alone. He was student body president at Stanford, then earned a law degree from Yale and an MBA from Harvard at the same time. He is a partner at the law firm Bartlit Beck and co-owns the Wieners Circle hot dog stand. He also owns a cannabis dispensary (the Grasshopper Club) with his family. He has sat on the CHA board since 2013 and became operating chair in Sept 2025. He clashed with Mayor Johnson in 2026 when the board hired Keith Pettigrew as CEO over the mayor's objection, then launched his campaign on June 25, 2026.",
+      "qualifications": "CHA board commissioner since 2013 (appointed under Mayors Emanuel and Lightfoot, by his account) and CHA operating chair from 2025 to 2026. Law partner at Bartlit Beck; nonprofit founder; small-business owner. B.A. from Stanford, J.D. from Yale, MBA from Harvard. Has never held elected office.",
+      "positions": {
+        "budget_and_taxes": "Brewer opposes Johnson's push to raise taxes on wealthy residents and businesses and says relying mainly on business taxes would signal failure (ABC7, Jun 25, 2026). He would look for efficiencies, collect unpaid city fees and fines, and grow the tax base. He also wants an independent budget office so the mayor and the Council work from the same numbers (Hyde Park Herald, Nov 20, 2026).",
+        "public_safety": "Would bring back ShotSpotter and focus police and services on the roughly 5% of blocks he says account for about half of violent crime (Hyde Park Herald, Nov 2026). Wikipedia describes his approach as prevention, intervention and enforcement.",
+        "housing_and_development": "Would redevelop tens of thousands of vacant lots owned by the city, county and CHA for market-rate and affordable housing, and streamline affordable-housing approvals with something like a 'Common App.' On the former Michael Reese hospital site, he says replacement housing should be built before anyone is displaced from Prairie Shores (Hyde Park Herald, Nov 2026).",
+        "ethics_and_governance": "Brewer calls the mayor's office 'a toxic workplace' and 'dysfunction.' He says he would hire a competent leadership team and use his relationships with the Council, the governor and Springfield.",
+        "other": "Wants to keep the Bears in Chicago, working with Springfield, and backs the Quantum Shore campus on the Far South Side as a jobs hub."
+      },
+      "endorsements": [
+        "None found as of Dec 8, 2026."
+      ],
+      "money": "Raised $402,237 in individual contributions in Jul-Sep 2026 and spent nearly two-thirds of it (Chicago Sun-Times, Oct 16, 2026). Cash on hand as of Sep 30, 2026 was not found.",
+      "gaps": [
+        "No statements found on immigration or ICE, CPS or the CTU, or the CTA.",
+        "Sep 30, 2026 cash-on-hand figure not found.",
+        "Accounts differ on how he left the CHA operating-chair role. Johnson tried to remove him, and the Sun-Times says he later stepped down from that role while staying on the board."
+      ],
+      "concerns": [
+        "In 2026 Mayor Johnson called Brewer's appointment as CHA operating chair illegal, accused the board of violating the Open Meetings Act when it hired CEO Keith Pettigrew, and declared Brewer's actions 'null and void.' Brewer says the facts and the law support the board. He says his campaign is 'not a spite campaign' (CBS Chicago and ABC7, Jun 25, 2026)."
+      ],
+      "axes": {
+        "econ": {
+          "v": 1,
+          "why": "Opposes taxes on the wealthy and businesses as the main fix; would cut costs and grow the tax base (ABC7, Jun 2026; Hyde Park Herald, Nov 2026)."
+        },
+        "safety": {
+          "v": 0.5,
+          "why": "Would restore ShotSpotter and focus police and services on violent hot spots; describes a mix of prevention and enforcement."
+        },
+        "federal": {
+          "v": null,
+          "why": "No statement found."
+        },
+        "union": {
+          "v": null,
+          "why": "No statement found on CPS or the CTU."
+        },
+        "change": {
+          "v": 0.5,
+          "why": "Has never held elected office and calls himself 'not a career politician,' but has been a mayoral appointee to the CHA board since 2013."
+        },
+        "growth": {
+          "v": 1.5,
+          "why": "Would build on tens of thousands of public vacant lots and streamline approvals, while saying replacement housing should come first to limit displacement."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Sun-Times: CHA's Matthew Brewer joins the race for mayor (Jun 25, 2026)",
+          "url": "https://chicago.suntimes.com/fran-spielman-show/2026/06/25/cha-operating-chair-matthew-brewer-candidate-chicago-mayor-brandon-johnson"
+        },
+        {
+          "title": "ABC7 Chicago: Former CHA head Matt Brewer launches 2027 mayor bid, citing 'dysfunction' at City Hall (Jun 25, 2026)",
+          "url": "https://abc7chicago.com/post/former-chicago-housing-authority-cha-ceo-matt-brewer-announces-run-mayor/19381797/"
+        },
+        {
+          "title": "CBS Chicago: Matt Brewer, former chair of Chicago Housing Authority, running for Chicago mayor (Jun 25, 2026)",
+          "url": "https://www.cbsnews.com/chicago/news/matt-brewer-chicago-housing-authority-chicago-mayor/"
+        },
+        {
+          "title": "Hyde Park Herald: Matt Brewer courts Hyde Park voters as mayoral field takes shape (Nov 20, 2026)",
+          "url": "https://www.hpherald.com/news/matt-brewer-courts-hyde-park-voters-as-mayoral-field-takes-shape/article_22262b07-5845-4fd1-bee7-2b35e53a80e7.html"
+        },
+        {
+          "title": "WBEZ: Who's vying to be mayor of Chicago? (Sep 14, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/09/14/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "Chicago Sun-Times: Mayor Johnson's campaign cash dips below $380,000, while Giannoulias has $19 million (Oct 16, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/10/16/brandon-johnson-alexi-giannoulias-campaign-cash-chicago-mayor"
+        },
+        {
+          "title": "Wikipedia: 2027 Chicago mayoral election",
+          "url": "https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election"
+        },
+        {
+          "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+          "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+        }
+      ]
+    },
+    {
+      "name": "John Kelly",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Lobbyist; owner of All-Circo Inc. and co-owner of Sentinel Security",
+      "ballot_status": {
+        "status": "challenged",
+        "detail": "Objector Gary Hail, represented by election lawyer Burt Odelson, argues that Kelly does not meet the one-year Chicago residency requirement and really lives in a new home in Homer Glen. Kelly says his Gold Coast condo on East Bellevue has been his legal residence since he bought it in Aug 2024 and changed his license and voter registration that October. His wife, Julie Kelly, testified under subpoena that they live there. The Board of Elections held a daylong hearing on Dec 7, 2026; the hearing officer's ruling is not expected before the week of Dec 14, and the case could end up in court.",
+        "sources": [
+          {
+            "title": "ABC7 Chicago: John Kelly faces residency challenge amid objections to petitions (Dec 7, 2026)",
+            "url": "https://abc7chicago.com/post/chicago-mayoral-election-2027-john-kelly-running-mayor-faces-residency-challenge-amid-objections-petitions/20129318/"
+          },
+          {
+            "title": "Yahoo News: John Kelly residency challenge heard as objections to mayoral petitions continue (Dec 7, 2026)",
+            "url": "https://www.yahoo.com/news/politics/articles/john-kelly-residency-challenge-heard-235306847.html"
+          },
+          {
+            "title": "Chicago City Wire: Board sets Sunday Johnson petition exam and Dec. 7 hearing (Nov 29, 2026)",
+            "url": "https://chicagocitywire.com/board-sets-sunday-johnson-petition-exam-and-dec-7-hearing-as-consultant-puts-invalidation-rate-at-70-9"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          }
+        ]
+      },
+      "bio": "Kelly, 53, has lobbied City Hall and Springfield for about 28 years. His clients have included the White Sox, the United Center and Bally's, whose Chicago casino deal he negotiated. He co-owns a security company with White Sox chair Jerry Reinsdorf. He studied political science at Illinois Wesleyan and worked in the Illinois Attorney General's office before lobbying. He launched his first run for office on July 29, 2026, calling himself a moderate Democrat. His wife, Julie Kelly, is a conservative commentator who supports President Trump, and he says the couple disagree on many things.",
+      "qualifications": "Has never held elected office. Lobbyist for about three decades (All-Circo Inc.), co-founder of Sentinel Security, and former Illinois Attorney General's office staffer. B.A. in political science from Illinois Wesleyan University.",
+      "positions": {
+        "budget_and_taxes": "Kelly would pay for his plans partly by cutting unfunded mayoral-office positions, police overtime and the mayor's security detail. He would lobby Springfield for a larger city share of video-gambling revenue and floated business sponsorship of ambulances (Sun-Times, Aug 20, 2026). He pledges to stabilize property taxes through economic growth. The Sun-Times noted he did not say how he would close the projected $1 billion budget gap.",
+        "public_safety": "Kelly would hire 1,000 police officers in his first year by filling vacancies, put police back on CTA trains, and cut the mayor's 154-member security detail by at least 75%, moving about 100 officers to CTA patrols. He also backs ShotSpotter and would add 20 ambulances and replace aging fire trucks.",
+        "transit_and_cta": "Kelly wants a safer, more reliable CTA, with more police on trains.",
+        "schools_and_cps": "His platform pledges to 'strengthen schools' without detail. He has called Mayor Johnson a 'tool' of the Chicago Teachers Union (Sun-Times, Aug 2026).",
+        "housing_and_development": "Kelly promised Bridgeport residents he would use his ties to the White Sox and Reinsdorf to stop a proposed Amtrak railyard there (City Club, Oct 1, 2026). He also wants to win back business leaders such as Ken Griffin.",
+        "ethics_and_governance": "Kelly says he would divest from his lobbying firm if elected and would refuse former clients, including Reinsdorf and Bally's, if their requests conflicted with the city's interests. He says he has de-registered as a City Hall lobbyist (per a consultant's tracker)."
+      },
+      "endorsements": [
+        "None found as of Dec 8, 2026."
+      ],
+      "money": "Raised $544,750 in Jul-Sep 2026 and had about $2.52 million cash on hand as of Sep 30, 2026, the most among the candidates covered here (Chicago Sun-Times, Oct 16, 2026; NBC Chicago). Chicago Explainer, using state board data through Nov 10, 2026, lists his largest donor as Michael Brennan of Brennan Investment Group, at $300,000.",
+      "gaps": [
+        "No statement found on ICE, sanctuary or Welcoming City policy. His wife publicly supports the 'Operation Midway Blitz' deportation campaign; he says they disagree on many issues but has not stated his own view.",
+        "Could not read the Block Club Chicago Dec 7, 2026 story, in which his campaign says investigators 'hid in bushes' to try to show he lives outside Chicago. The claim is known only from the headline.",
+        "The outcome of the city Board of Ethics inquiry into campaign videos he filmed at firehouses was not found."
+      ],
+      "concerns": [
+        "Residency objection pending before the Board of Elections as of Dec 8, 2026. In a Dec 2025 court filing, Kelly stated that he and his wife lived in Orland Park; he says that was an error. His wife registered to vote in Will County in April 2026 (NBC Chicago, Aug 27, 2026). She testified on Dec 7, 2026 that they live in Chicago.",
+        "The Chicago Board of Ethics opened an inquiry in Aug 2026 into campaign videos Kelly recorded at city fire stations. City ethics rules bar candidates from intentionally using city property for political purposes (Sun-Times and WTTW, Aug 2026).",
+        "The Kellys are co-defendants in a Will County lawsuit in which a contractor says about $648,000 is owed on their Homer Glen home (Sun-Times, Aug 20, 2026).",
+        "As a longtime lobbyist, Kelly has represented clients with business before City Hall, including Bally's, the White Sox and the United Center. He also co-owns a company with White Sox chair Jerry Reinsdorf."
+      ],
+      "axes": {
+        "econ": {
+          "v": 0.5,
+          "why": "Would fund plans through cuts to mayoral staff, overtime and the security detail plus more state gambling revenue; offers no new-tax proposal and no detailed fiscal plan."
+        },
+        "safety": {
+          "v": 1.5,
+          "why": "Would hire 1,000 officers in year one, put police on the CTA and bring back ShotSpotter (campaign launch, Jul 29, 2026)."
+        },
+        "federal": {
+          "v": null,
+          "why": "No statement of his own found."
+        },
+        "union": {
+          "v": 1,
+          "why": "Called Johnson the CTU's 'tool'; no school-funding plan found (Sun-Times, Aug 2026)."
+        },
+        "change": {
+          "v": 0,
+          "why": "Has never held office and says he is outside the system, but is a 30-year City Hall lobbyist ('We've worked the system for 30 years')."
+        },
+        "growth": {
+          "v": -0.5,
+          "why": "His main land-use stance is opposing an Amtrak railyard in Bridgeport on behalf of neighbors; evidence is thin."
+        }
+      },
+      "sources": [
+        {
+          "title": "Chicago Sun-Times: Lobbyist John Kelly vows to use relationships he's built to save a 'city in decline' (Aug 20, 2026)",
+          "url": "https://chicago.suntimes.com/fran-spielman-show/2026/08/20/chicago-mayoral-candidate-john-kelly-lobbyist-brandon-johnson-february-2027-election"
+        },
+        {
+          "title": "Chicago Sun-Times: Mayoral candidate John Kelly vows to use lobbyist clout to block Amtrak move to Bridgeport (Oct 1, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/10/01/mayoral-candidate-john-kelly-lobbyist-promise-block-amtrak-move-to-bridgeport"
+        },
+        {
+          "title": "Newswire (campaign press release): John Kelly Launches Campaign for Mayor of Chicago (Jul 29, 2026)",
+          "url": "https://www.newswire.com/news/john-kelly-launches-campaign-for-mayor-of-chicago-pledges-to-restore-22835571"
+        },
+        {
+          "title": "NBC Chicago: Documents raise questions about Chicago mayoral candidate John Kelly's residency (Aug 27, 2026)",
+          "url": "https://www.nbcchicago.com/news/local/documents-raise-questions-about-chicago-mayoral-candidate-john-kellys-residency/3981444/"
+        },
+        {
+          "title": "ABC7 Chicago: John Kelly faces residency challenge amid objections to petitions (Dec 7, 2026)",
+          "url": "https://abc7chicago.com/post/chicago-mayoral-election-2027-john-kelly-running-mayor-faces-residency-challenge-amid-objections-petitions/20129318/"
+        },
+        {
+          "title": "WTTW: Ethics Board Investigating Mayoral Hopeful John Kelly for Filming Campaign Videos in Chicago Fire Stations (Aug 18, 2026; per search result)",
+          "url": "https://news.wttw.com/2026/08/18/ethics-board-investigating-mayoral-hopeful-john-kelly-filming-campaign-videos-chicago"
+        },
+        {
+          "title": "Chicago Explainer: John Kelly, 2027 candidate for mayor",
+          "url": "https://chicagoexplainer.com/mayors/2027-election/kelly"
+        },
+        {
+          "title": "Chicago Sun-Times: Chicago mayoral candidates make their pitches and take aim at Brandon Johnson (Nov 13, 2026)",
+          "url": "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        },
+        {
+          "title": "Chicago Sun-Times: Mayor Johnson's campaign cash dips below $380,000, while Giannoulias has $19 million (Oct 16, 2026)",
+          "url": "https://chicago.suntimes.com/elections/2026/10/16/brandon-johnson-alexi-giannoulias-campaign-cash-chicago-mayor"
+        },
+        {
+          "title": "NBC Chicago: Chicago mayoral candidate campaign cash totals (Q3 2026)",
+          "url": "https://www.nbcchicago.com/news/local/how-much-campaign-cash-do-chicago-mayoral-candidates-have-one-has-a-big-lead/4003584/"
+        }
+      ]
+    },
+    {
+      "name": "Lisa Nee",
+      "office": "mayor",
+      "incumbent": false,
+      "current_role": "Cardiologist and former health-care executive; first-time candidate",
+      "ballot_status": {
+        "status": "challenged",
+        "detail": "Objector Jade C. Greenwood (case 27-EB-MUN-005) challenged 16,912 of the 29,204 signatures Nee filed, according to figures posted by consultant Frank Calabrese and not published by the board; 12,500 valid signatures are required. Records examinations ran in late November 2026, and Calabrese put the invalidation rate on lines ruled so far at 71.4% as of Nov 24. As of early December, no ruling or hearing-officer recommendation had been published.",
+        "sources": [
+          {
+            "title": "Chicago City Wire: Board continues Johnson and Nee petition exams, still has not published a tally (Nov 24, 2026)",
+            "url": "https://chicagocitywire.com/board-continues-johnson-and-nee-petition-exams-still-has-not-published-a-tally"
+          },
+          {
+            "title": "Chicago City Wire: Board sets Sunday Johnson petition exam and Dec. 7 hearing (Nov 29, 2026)",
+            "url": "https://chicagocitywire.com/board-sets-sunday-johnson-petition-exam-and-dec-7-hearing-as-consultant-puts-invalidation-rate-at-70-9"
+          },
+          {
+            "title": "Axios Chicago: Chicago mayoral petition challenges spark anger (Nov 10, 2026)",
+            "url": "https://www.axios.com/local/chicago/2026/11/10/chicago-mayoral-candidate-petition-challenges-begin"
+          },
+          {
+            "title": "Chicago Board of Election Commissioners: Candidate Filings in Ballot Order (status as of Nov 25, 2026)",
+            "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261125-2.pdf"
+          },
+          {
+            "title": "Chicago City Wire: Electoral Board removes mayoral candidates Maronto and Kitover (Nov 25, 2026)",
+            "url": "https://chicagocitywire.com/chicago-electoral-board-removes-mayoral-candidates-jessica-jesse-maronto-and-john-kitover"
+          }
+        ]
+      },
+      "bio": "Nee, 59, grew up in Humboldt Park, graduated from Loyola University, where she ran Division I track, and started her career as a nurse before becoming an interventional cardiologist. At the Hines VA Hospital she reported patient-care failures, including a backlog of unread heart tests. She went to the inspector general and testified before a U.S. Senate subcommittee in 2015, while also being treated for breast cancer. She later worked as a policy adviser and health-equity executive and led medical teams during COVID-19. She announced her first run for office on July 7, 2026.",
+      "qualifications": "Has never held public office. She is an interventional cardiologist and former nurse, a former health-care equity executive and policy adviser, and a federal whistleblower at the Hines VA. She is a Loyola University graduate.",
+      "positions": {
+        "budget_and_taxes": "Lists 'fiscal responsibility' as a top priority and wants to protect the next generation from inherited debt. No specific budget or tax proposals found.",
+        "public_safety": "Promises a 'problem-solving approach' and 'trusted leadership for a safer city,' with decisions based on evidence. No specific plan found.",
+        "housing_and_development": "Lists affordability for working families as a top priority. No specific housing plan found.",
+        "ethics_and_governance": "Says she is running to 'bring public trust back to the city' and would be a 'collaborator in chief.' She criticizes Johnson for making decisions 'in isolation' and calls the petition process outdated and wasteful."
+      },
+      "endorsements": [
+        "None found as of Dec 8, 2026."
+      ],
+      "money": "Cash on hand: $50,697.51 as of Sep 30, 2026 (Illinois D-2 quarterly report, per NBC Chicago).",
+      "gaps": [
+        "No detailed positions found on taxes, police, immigration, CPS or the CTU, CTA, or zoning. A WTTW interview on housing, fiscal responsibility and public safety (Jul 29, 2026) could not be read.",
+        "No ruling yet on the objection to her petitions as of Dec 8, 2026. If Calabrese's 71.4% invalidation rate held across all 16,912 challenged lines, she would keep roughly 17,000 valid signatures, above the 12,500 minimum. That is an outside estimate, not an official count.",
+        "Reports differ on where she lives now: ABC7 says she launched from her Lincoln Park home, while other outlets describe her as from Humboldt Park, where she grew up."
+      ],
+      "concerns": [],
+      "axes": {
+        "econ": {
+          "v": 0.5,
+          "why": "Stresses 'fiscal responsibility' and avoiding debt for the next generation; no specifics."
+        },
+        "safety": {
+          "v": null,
+          "why": "Only general statements found."
+        },
+        "federal": {
+          "v": null,
+          "why": "No statement found."
+        },
+        "union": {
+          "v": null,
+          "why": "No statement found."
+        },
+        "change": {
+          "v": 2,
+          "why": "Political newcomer who has never held office and runs as an outsider to 'machine politics.'"
+        },
+        "growth": {
+          "v": null,
+          "why": "Names affordability as a priority but gives no housing or zoning specifics."
+        }
+      },
+      "sources": [
+        {
+          "title": "ABC7 Chicago: Former cardiologist Dr. Lisa Nee enters contest (Jul 7, 2026)",
+          "url": "https://abc7chicago.com/post/chicago-mayoral-election-dr-lisa-nee-enters-race-mayor-joining-mike-quigley-susana-mendoza/19462744/"
+        },
+        {
+          "title": "Fox 32: Chicago cardiologist Dr. Lisa Nee joins race for mayor (Jul 7, 2026)",
+          "url": "https://www.fox32chicago.com/news/chicago-lisa-nee-mayor"
+        },
+        {
+          "title": "Chicago Defender: Dr. Lisa Nee launches campaign for mayor of Chicago",
+          "url": "https://chicagodefender.com/dr-lisa-nee-launches-campaign-for-mayor-of-chicago-vowing-a-city-where-public-service-actually-serves-the-public/"
+        },
+        {
+          "title": "ABC7 Chicago: Chicago mayor candidates, including Dr. Lisa Nee, file petitions (Oct 26, 2026)",
+          "url": "https://abc7chicago.com/post/chicago-mayor-candidates-including-brandon-johnson-alexi-gianoulias-susana-mendoza-maria-pappas-dr-lisa-nee-file-petitions/19982564/"
+        },
+        {
+          "title": "WBEZ: Who's vying to be mayor of Chicago? (Sep 14, 2026)",
+          "url": "https://www.wbez.org/government-politics/elections/2026/09/14/who-is-running-for-chicago-mayor-2027-election"
+        },
+        {
+          "title": "NBC Chicago: Chicago mayoral candidate campaign cash totals (Q3 2026)",
+          "url": "https://www.nbcchicago.com/news/local/how-much-campaign-cash-do-chicago-mayoral-candidates-have-one-has-a-big-lead/4003584/"
+        },
+        {
+          "title": "Chicago City Wire: Board continues Johnson and Nee petition exams (Nov 24, 2026)",
+          "url": "https://chicagocitywire.com/board-continues-johnson-and-nee-petition-exams-still-has-not-published-a-tally"
+        },
+        {
+          "title": "Newzino: Lisa Nee",
+          "url": "https://newzino.com/person/lisa-nee"
+        }
+      ]
+    }
+  ]
+}
