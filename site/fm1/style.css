@@ -1605,3 +1605,80 @@ h1.long {
   height: 38px;
   margin-top: 8px;
 }
+#subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 7px;
+}
+.themeChip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 8px;
+  background: #111117;
+  border: 1px solid #36353f;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.themeChip b,
+.themeChip small {
+  color: var(--tint);
+}
+.themeChip b {
+  font-weight: 600;
+}
+.themeChip small {
+  margin-left: auto;
+}
+.themeChip.away {
+  opacity: 0.62;
+}
+.miniNotes {
+  width: 29px;
+  display: flex;
+  gap: 2px;
+  height: 20px;
+}
+.miniNotes i {
+  background: var(--tint);
+  height: 4px;
+  flex: 1;
+  border-radius: 3px;
+  position: relative;
+  align-self: end;
+}
+#beatLine,
+#beats,
+#phraseBars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#phraseBars i {
+  background: #393943;
+  height: 7px;
+  flex: 1;
+  opacity: 0.4;
+  border-radius: 2px;
+}
+#phraseBars i:nth-child(2n) {
+  margin-right: 3px;
+}
+#phraseBars i.sounded {
+  opacity: 1;
+}
+#beatLine {
+  justify-content: space-between;
+  font-size: 0.86rem;
+  margin-top: 12px;
+}
+#beats i {
+  border-radius: 100%;
+  width: 9px;
+  height: 9px;
+  background: #45444d;
+}
+#beats .on {
+  background: var(--orange);
+}

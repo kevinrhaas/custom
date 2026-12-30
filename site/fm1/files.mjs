@@ -131,7 +131,7 @@ function variable(n) {
   while ((n >>>= 7)) a.unshift(128 | (n & 127))
   return a
 }
-function track(label, events) {
+function track(label, events, endBeat = 0) {
   const name = [...new TextEncoder().encode(label)]
   let last = 0,
     d = [0, 255, 3, ...variable(name.length), ...name]
@@ -140,7 +140,7 @@ function track(label, events) {
     d.push(...variable(tick - last), ...msg)
     last = tick
   }
-  d.push(0, 255, 47, 0)
+  d.push(...variable(Math.max(0, Math.round(endBeat * 480) - last)), 255, 47, 0)
   return [77, 84, 114, 107, ...be(d.length), ...d]
 }
 export function midi(s, route = 2, fxCh = 1, seconds = 60) {
@@ -175,4 +175,38 @@ export function midi(s, route = 2, fxCh = 1, seconds = 60) {
     bytes.push(...track(t.role, events))
   }
   return new Uint8Array(bytes)
+}
+
+// For an external Core MIDI player. Keep the FM-1's current sound and
+// effects, and send only channel-one notes with a tempo and 4/4 metre.
+export function portableMidi(scene, hookOnly = false) {
+  const events = [
+    [0, 255, 81, 3, ...be(Math.round(60000000 / scene.bpm)).slice(1)],
+    [0, 255, 88, 4, 4, 2, 24, 8],
+  ]
+  const beats = hookOnly ? 8 : scene.camera ? scene.bars * 4 : 0
+  const source = hookOnly
+    ? {
+        ...scene,
+        tracks: scene.tracks.map((t, i) => ({ ...t, solo: i === 4, mute: false, vol: t.vol || 80 })),
+        intensity: scene.intensity || 64,
+      }
+    : scene
+  for (const e of score(source, 0, hookOnly ? 480 / scene.bpm : scene.duration || 60)) {
+    events.push([e.at, 144, e.note, e.vel], [e.off, 128, e.note, 0])
+  }
+  return new Uint8Array([
+    77,
+    84,
+    104,
+    100,
+    ...be(6),
+    0,
+    0,
+    0,
+    1,
+    1,
+    224,
+    ...track(scene.name, events, beats),
+  ])
 }

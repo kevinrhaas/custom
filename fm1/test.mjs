@@ -169,3 +169,81 @@ for (const [i, p] of parts.entries()) {
   assert.ok(p.notes.filter((e) => e.track === 1).every((e) => e.off - e.at > 1.9))
 }
 console.log('All 108 historical scores use the chamber parts and match cue timing.')
+
+import { coloredSave, styles } from '../site/fm1/melody.mjs'
+// Recognition is approximate. The same box must survive a change of guess.
+const guesses = new Subjects()
+for (const categoryName of ['donut', 'donut', 'clock', 'bowl', 'frisbee']) {
+  guesses.observe(
+    [
+      {
+        categories: [{ categoryName }],
+        boundingBox: { originX: 170, originY: 50, width: 130, height: 124 },
+      },
+    ],
+    640,
+    480,
+    0.5,
+  )
+}
+assert.equal(guesses.items.length, 1)
+const old = coloredSave({
+  camera: {
+    labels: ['donut 1', 'bowl 2'],
+    themes: [{ label: 'donut 1' }],
+    form: [{ theme: 'donut 1', reply: 'bowl 2', subjects: ['bowl 2'] }],
+  },
+})
+assert.ok(!/donut|bowl/.test(JSON.stringify(old)))
+assert.equal(old.camera.form[0].reply, old.camera.labels[1])
+const castA = cast.snapshot()
+const castB = guesses.snapshot().map((o) => ({ ...o, id: 3 }))
+let gridBars = 0
+for (const bars of [8, 16, 32])
+  for (let style = 0; style < 4; style++)
+    for (let key = 0; key < 12; key++) {
+      const { scene, bar } = arranger(cast, style, key, bars, 84, 'Counterpoint')
+      const held = new Map()
+      let lastNote
+      for (let i = 0; i < bars; i++) {
+        const current = i === 0 ? castA.slice(0, 1) : i < 5 ? [...castA, ...castB] : i < 9 ? [] : castB
+        bar(i, current)
+        const f = scene.camera.form[i]
+        if (i % 2 === 1) {
+          const prior = scene.camera.form[i - 1]
+          assert.equal(f.theme, prior.theme)
+          assert.equal(f.reply, prior.reply)
+        }
+        const events = allocate(scene, i, 3, held)
+        const rhythm = events.filter((e) => e.track === 0).map((e) => e.at - i * 4)
+        assert.deepEqual(rhythm, i === bars - 1 ? [0] : [0, 1, 2, 3])
+        const line = events.filter((e) => e.track === 4)
+        const spec = styles[style]
+        const pattern = line.map((e) => e.at - i * 4)
+        if (i === bars - 1) assert.deepEqual(pattern, [0])
+        else if (i % 2) assert.deepEqual(pattern, spec.answer)
+        else if (line.length === 5)
+          assert.deepEqual(
+            pattern,
+            scene.camera.rows[0].filter((e) => e.track === 4).map((e) => e.at),
+          )
+        else assert.deepEqual(pattern, spec.call)
+        for (const e of line) {
+          if (lastNote !== undefined) assert.ok(Math.abs(e.note - lastNote) <= 7)
+          lastNote = e.note
+        }
+        assert.ok(events.every((e) => Number.isInteger(2 * e.at) && e.off > e.at))
+        gridBars++
+      }
+      assert.ok(!/person|clock|donut|frisbee|bowl|boundingBox/.test(JSON.stringify(scene.camera)))
+      assert.equal(lastNote % 12, key)
+      assert.equal(scene.bpm, 84)
+      assert.equal(scene.duration, (240 * bars) / 84)
+      const tune = (k) =>
+        scene.camera.rows[k].filter((e) => e.track === 4).map((e) => [e.at, e.note, e.beats])
+      for (const i of [0, 1]) {
+        assert.deepEqual(tune(i), tune(i + 2))
+        if (bars >= 16) assert.deepEqual(tune(i), tune(bars * 0.75 + i))
+      }
+    }
+console.log(gridBars, 'camera bars passed grid, phrasing, pitch, color and privacy checks.')

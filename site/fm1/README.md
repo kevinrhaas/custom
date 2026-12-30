@@ -64,15 +64,21 @@ Run the scheduler and manifest checks with `node fm1/test.mjs` from the reposito
 
 ## Camera composer
 
-Choose **Camera** to audition [Theme and return](theme-and-return.mp3), a sixteen-bar example recorded from the FM-1 over USB. [Download its MIDI score](theme-and-return.mid) with markers for the four sections. A controlled video shows two subjects, then one, then both again.
+Choose **Camera** to audition [Coral and Aqua](coral-and-aqua.mp3), a 16-bar performance captured over FM-1 USB at 96 BPM. [Download the eight-track score](coral-and-aqua.mid), [the single-channel version](coral-and-aqua-portable.mid) or [the hook](coral-and-aqua-hook.mid). A controlled video shows two subjects, then one, then both again. The earlier [Theme and return](theme-and-return.mp3) example is still available.
 
-1. Choose Weightless, Nocturne, Glass pulse or Film score. Set the key, tempo and length. The default 16 bars gives each section four bars. Choose 32 for a second phrase in each section.
-2. Select **Turn on camera** and grant camera access. The labels show each subject's motif in the home key. The pitch changes with the harmony.
-3. **Compose & save** maps your recent camera session onto the selected length. For **Perform live & save**, connect MIDI before opening Camera. The FM-1 plays as the scene changes. Keep the window open through the ending. Closing it early cancels the take.
-4. The finished piece appears in **Saved** in this browser. You can replay it with your camera off, change the mix or export the MIDI. To capture a WAV, enable FM-1 USB audio and record a replay.
+1. Choose Weightless, Nocturne, Glass pulse or Film score and a key, tempo and length. On touch devices select Front or Rear before turning on the camera.
+2. Select **Turn on camera** and allow camera access. Each colored box has a matching four-note figure below the picture. These notes show its starting shape in the home key. The actual phrase adapts to the chord.
+3. **Compose & save** turns recent changes into a repeatable score. For **Perform live & save**, connect MIDI first, then open Camera. The normal three-part studio setting switches to Chamber for the camera, with a custom melody and pulse on channel 1 and sustained strings on channel 2. One-part and eight-part routing are also available. Keep the window open through the ending. Closing it early cancels the take.
+4. Open the finished piece under **Saved** in the same browser. Replay with the camera off, change the mix or export MIDI. Choose **Export → Two-bar hook** to save the opening melody as an eight-beat MIDI clip. To capture a WAV, enable USB audio and record a replay.
 
-A bass line, open harmony, inner voices and a recurring pulse support the subject themes. The opening establishes a theme. Development exchanges fragments between the lead and its answer. Contrast gives the melody more room, inverts responses and changes the harmony. Return brings back the opening figure and resolves to the home key. The arranger chooses leads at phrase boundaries. Subjects can become brief echoes after leaving, and even an empty frame allows the piece to continue.
+The opening two-bar hook repeats immediately. A steady quarter-note pulse and a shared eighth-note grid keep the answers in time. New colors can take the next two-bar phrase, answer in a lower register or wait. The 16- and 32-bar forms bring the hook back after the contrasting section. The eight-bar sketch brings back its head before the final resolution.
 
-The detector recognizes common COCO categories. The tracker considers up to six current subjects and uses label, position, size and approximate colors for continuity within this session. Labels can be wrong and similar people or objects can trade places. There is no facial identification. Detection runs in the tab. Saved pieces include notes, labels, form and instrument settings. Video, color data and positions stay out of the score.
+Tracking uses approximate category, position, size and color. Similar subjects can trade places. No facial identification is performed. The detector runs in the tab. The boxes and scores use assigned musical colors. The saved piece does not include camera frames, detector categories or measured colors. Older saved scores display musical colors while retaining their existing notes.
+
+### iPhone playback
+
+[M-VAVE lists iOS support](https://www.cuvave.com/product?id=fm-1). Use a USB data cable. A browser needs Web MIDI with SysEx for live control, which [iPhone Safari does not provide](https://caniuse.com/midi). Browser support for the camera is separate from MIDI support.
+
+For playback through a connected FM-1, choose **Export → Portable MIDI**. Use **Share MIDI** if offered, or download to Files. Open the file in an iOS player with Core MIDI output, for example [NS MIDI Player](https://apps.apple.com/us/app/ns-midi-player/id1514225088) with the paid MIDI output feature. Select FM-1 as the hardware destination. Enable Voice 1 on channel 1 and choose a sound on the instrument. Portable MIDI uses one track and sends notes on channel 1. It contains no SysEx, controller or program changes. The current sound on the unit will differ from the layered recording.
 
 The browser assets in vision/ include [MediaPipe Tasks Vision 1.5.0](https://www.npmjs.com/package/@mediapipe/tasks-vision), its license and notices, and Google's [EfficientDet Lite0 int8 COCO detector](https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector). The model comes from the [versioned MediaPipe release](https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite).

@@ -2,7 +2,7 @@ import { sketch } from './patterns.mjs?v=chamber1'
 import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=chamber1'
 import { Hardware, delay, programFor } from './hardware.mjs?v=chamber1'
 import { Player } from './player.mjs?v=chamber1'
-import { wav, midi, download, USB, score } from './files.mjs?v=chamber1'
+import { wav, midi, download, USB, score, portableMidi } from './files.mjs?v=phrases1'
 import {
   $,
   keys,
@@ -475,9 +475,8 @@ function render() {
   $('cover').innerHTML = art(scene.id)
   $('sceneTitle').textContent = scene.name
   $('sceneTitle').classList.toggle('long', scene.name.length > 21)
-  $('description').textContent = scene.camera
-    ? scene.camera.style + ' · ' + scene.bars + ' bars · ' + scene.camera.labels.join(', ')
-    : titles[scene.id]
+  if (scene.camera) cameraCaption()
+  else $('description').textContent = titles[scene.id]
   library()
   setupParameters()
   mixer()
@@ -646,7 +645,9 @@ function device() {
     '<p>' +
       (connected
         ? 'Verified FM-1_016 over USB MIDI. The selected voice and global FX were copied before playback.'
-        : 'Use Chrome or Edge on your Mac. Connect the FM-1 over USB-C and allow MIDI with SysEx. The studio checks for official V16 before sending edits.') +
+        : !navigator.requestMIDIAccess
+          ? 'This browser has no Web MIDI connection. To use an iPhone, compose and save here, then choose Export → Portable MIDI. Open the file in a player with Core MIDI output and select the USB-connected FM-1 on channel 1.'
+          : 'Use Chrome or Edge on your Mac. Connect the FM-1 over USB-C and allow MIDI with SysEx. The studio checks for official V16 before sending edits.') +
       '</p>' +
       '<div class="dialogActions"><button class="primary" id="link">' +
       (connected ? 'Use live FM-1' : 'Connect MIDI') +
@@ -661,6 +662,7 @@ function device() {
       '<p>Live FM design changes the selected edit buffer. Avoid SAVE on the synth. Press Stop to restore the original buffer and shared effects. Program changes on other channels are temporary selections and may need to be reselected manually.</p>' +
       '<button class="outline" id="setup">Routing and standalone guide</button>',
   )
+  $('link').disabled = !navigator.requestMIDIAccess
   $('link').onclick = () =>
     guard(async () => {
       if (!hw.ready) await hw.connect()
@@ -914,7 +916,7 @@ function editor() {
 $('patch').onclick = editor
 function list() {
   try {
-    return JSON.parse(localStorage.getItem(savedKey) || '[]')
+    return JSON.parse(localStorage.getItem(savedKey) || '[]').map(coloredSave)
   } catch {
     return []
   }
@@ -1210,6 +1212,7 @@ $('export').onclick = () => {
     'Export soundscape',
     '<h3>Arrangement</h3><p>MIDI includes the tempo, eight tracks, program changes, shared effects and the active custom voice when selected. SysEx contains the edited voice only.</p>' +
       '<div class="dialogActions"><button class="primary" id="mid">8-track MIDI</button><button class="outline" id="routed">Routed MIDI</button><button class="outline" id="syx">Voice SysEx</button><button id="steps" class="outline">64-step chart</button></div>' +
+      '<h3>Portable MIDI</h3><p>Open in an iPhone MIDI player with Core MIDI output. Choose FM-1 and use channel 1. The file keeps the current synth sound and effects.</p><div class="dialogActions"><button class="outline" id="mobileMidi">Download MIDI</button><button class="outline" id="hookMidi" hidden>Two-bar hook</button><button class="primary" id="shareMidi" hidden>Share MIDI</button></div>' +
       '<h3>Audio</h3><p>Preview WAV decodes the original audition copy. Use USB recording to capture your current edits directly from the FM-1.</p><div class="dialogActions"><button class="outline" id="pwav">Preview WAV</button><button class="outline" id="rwav">' +
       (usb.recording ? 'Finish WAV' : 'Record USB') +
       '</button></div>' +
@@ -1222,6 +1225,24 @@ $('export').onclick = () => {
     download(scene.name + '.mid', midi(scene, r, hw.effectCh ?? 1, scene.duration || 60), 'audio/midi')
   $('mid').onclick = () => saveMidi(2)
   $('routed').onclick = () => saveMidi(route)
+  const portable = new File(
+    [portableMidi(scene)],
+    scene.name.replace(/[/\\]/g, '-') + ' - portable.mid',
+    { type: 'audio/midi' },
+  )
+  $('mobileMidi').onclick = () => download(portable.name, portable)
+  $('hookMidi').hidden = !scene.camera?.form?.[0]?.hook
+  $('hookMidi').onclick = () =>
+    download(scene.name + ' - hook.mid', portableMidi(scene, true), 'audio/midi')
+  const share = { files: [portable] }
+  $('shareMidi').hidden = !(navigator.share && navigator.canShare?.(share))
+  $('shareMidi').onclick = async () => {
+    try {
+      await navigator.share(share)
+    } catch (e) {
+      if (e.name !== 'AbortError') notice('Sharing unavailable. Choose Download MIDI to save to Files.')
+    }
+  }
   $('pwav').hidden = !!scene.camera
   $('pwav').onclick = () => guard(previewWav)
   $('rwav').onclick = () =>
@@ -1242,6 +1263,28 @@ canvas.onkeydown = (e) => {
   if (['ArrowLeft', 'ArrowRight'].includes(e.key))
     seek((preview.currentTime + (e.key === 'ArrowRight' ? 3 : -3)) / displayDuration())
 }
+let captionSource, captionBar
+function cameraCaption(k = -1) {
+  const el = $('description'),
+    c = scene.camera,
+    part = c.form?.[k]
+  if (captionSource === c && captionBar === k) return
+  captionSource = c
+  captionBar = k
+  el.textContent = part
+    ? k + 1 + ' / ' + scene.bars + ' · ' + part.movement + ' · '
+    : c.style + ' · ' + scene.bars + ' bars · '
+  const names = part ? [part.theme, part.reply].filter(Boolean) : c.labels
+  names.forEach((name, i) => {
+    if (i) el.append(part ? ' + ' : ', ')
+    const span = document.createElement('span')
+    span.textContent = name
+    span.style.color = c.colors?.find((t) => t.name === name)?.hex || 'inherit'
+    el.append(span)
+  })
+  if (part?.memory) el.append(' · echo')
+  else if (part?.returning) el.append(' · variation')
+}
 let lastFrame = 0
 function paint(now) {
   requestAnimationFrame(paint)
@@ -1250,24 +1293,8 @@ function paint(now) {
   const t = live ? player.elapsed : preview.currentTime,
     d = displayDuration()
   $('time').textContent = time(t)
-  if (scene.camera?.form) {
-    const k = Math.floor(player.beat / scene.span) % scene.bars
-    const part = scene.camera.form[k]
-    const description =
-      part && (playing || player.paused)
-        ? k +
-          1 +
-          ' / ' +
-          scene.bars +
-          ' · ' +
-          part.movement +
-          ' · ' +
-          part.theme +
-          (part.reply ? ' + ' + part.reply : '') +
-          (part.memory ? ' · echo' : part.returning ? ' · variation' : '')
-        : scene.camera.style + ' · ' + scene.bars + ' bars · ' + scene.camera.labels.join(', ')
-    if ($('description').textContent !== description) $('description').textContent = description
-  }
+  if (scene.camera?.form)
+    cameraCaption(playing || player.paused ? Math.floor(player.beat / scene.span) % scene.bars : -1)
   if ($('scrub') && dialog.open) {
     $('position').textContent = time(t)
     const el = $('scrub')
@@ -1337,15 +1364,17 @@ $('chicago').onclick = () =>
   })
 if (location.hash === '#chicago') $('chicago').click()
 
-import { openCamera } from './camera.mjs?v=chamber1'
+import { openCamera } from './camera.mjs?v=phrases1'
+import { coloredSave } from './melody.mjs'
 $('camera').onclick = () =>
   guard(async () => {
     if (usb.recording) return notice('Finish the USB recording first.')
     await stop()
+    const cameraRoute = studioRoute === 1 ? 3 : studioRoute
     openCamera(
       modal,
       async (piece) => {
-        const saved = { ...piece, route: studioRoute, savedAt: Date.now() }
+        const saved = { ...piece, route: cameraRoute, savedAt: Date.now() }
         localStorage.setItem(savedKey, JSON.stringify([saved, ...list()]))
         close()
         await choose(piece.id, false, saved)
@@ -1357,6 +1386,6 @@ $('camera').onclick = () =>
         )
       },
       hw,
-      studioRoute,
+      cameraRoute,
     )
   })
