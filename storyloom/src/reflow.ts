@@ -207,12 +207,14 @@ export function review(
       (w) => !ignore.has(w),
     ),
   );
-  const decisions = new Map<string, { label: string; actor: string }>();
+  const decisions = new Map<string, { label: string; actor: string }[]>();
   const echoes = new Map<string, string[]>();
   for (const c of s.scenes) {
     const a = c.alternative;
     if (a?.step === 0) {
-      decisions.set(a.from, { label: a.original, actor: c.refs[0] });
+      const options = decisions.get(a.from) ?? [];
+      options.push({ label: a.original, actor: c.refs[0] });
+      decisions.set(a.from, options);
       const list = echoes.get(a.from) ?? [];
       list.push(a.target);
       echoes.set(a.from, list);
@@ -322,10 +324,17 @@ export function review(
     };
     if (!change) return { ...row, proposal: c.text, title: c.title };
     const castHere = c.refs.filter(isActor);
+    // A later scene can have several decisions. Prefer an affected participant
+    // and avoid staging a reported decision as an appearance.
+    const options = decisions
+      .get(c.id)
+      ?.filter((d) => castHere.includes(d.actor));
+    const decision =
+      options?.find((d) => d.actor === t.actor) ??
+      options?.find((d) => cast.has(d.actor)) ??
+      options?.[0];
     const lead =
-      decisions.get(c.id)?.actor ||
-      castHere.find((k) => cast.has(k)) ||
-      castHere[0];
+      decision?.actor || castHere.find((k) => cast.has(k)) || castHere[0];
     const second = castHere.find((k) => k !== lead);
     const fact =
       after.has(c.id) && t.later && edits.get(target) !== "keep"
@@ -349,7 +358,7 @@ export function review(
             name(lead) || actor || "A witness",
             name(second),
             fact,
-            decisions.get(c.id)?.label || "",
+            decision?.label || "",
             name(c.refs.find((k) => props.has(k))),
             i,
           );

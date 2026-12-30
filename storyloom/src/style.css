@@ -1921,6 +1921,23 @@ article footer {
   height: 15px;
   flex: none;
 }
+.pathScope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pathScope button {
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.pathScope button[aria-pressed="true"] {
+  background: #213e40;
+  color: #8cf1dd;
+  border-color: #48b7a1;
+}
 .pathFilters,
 .pathSplit {
   display: grid;

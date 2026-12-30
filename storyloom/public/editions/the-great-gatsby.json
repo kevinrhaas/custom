@@ -1724,7 +1724,24 @@
         17,
         18
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Confide her hopes for her daughter",
+          "alternate": "Ask Nick to help her set up a separate household",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 68,
+          "beats": [
+            "Nick promises to find out what a house would cost.",
+            "Jordan’s request for tea sounds like an invitation to complicate Daisy’s escape.",
+            "Daisy takes Pammy west on her own ticket, leaving both men waiting for a call."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1781,7 +1798,24 @@
       "objects": [
         "green light"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Leave the neighbour to his solitude",
+          "alternate": "Call out across the lawn",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 36,
+          "beats": [
+            "Nick meets Gatsby with his arm still raised toward the light.",
+            "The formal invitation follows a conversation about the house across the bay.",
+            "When the parties end Nick can tell Henry Gatz exactly what his son was reaching for."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1888,7 +1922,24 @@
       "attributions": {
         "Tom": 3
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Arrange to meet Tom away from the garage",
+          "alternate": "Make Tom come back after closing",
+          "cast": [
+            5,
+            3
+          ],
+          "target": 117,
+          "beats": [
+            "Tom risks encountering George on his own ground.",
+            "George recognizes the visitor who has been discussing the sale of the car.",
+            "The argument over going west happens with all three present and Myrtle learns what Tom will actually promise."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1960,7 +2011,24 @@
         "Mrs. Wilson": 5,
         "Tom": 3
       },
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Buy Myrtle a puppy",
+          "alternate": "Refuse to pay and let her walk away",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 147,
+          "beats": [
+            "Myrtle spends her own money and keeps the seller’s address.",
+            "The collar has an ordinary purchase George can trace.",
+            "The seller identifies the man who accompanied Myrtle and turns suspicion away from Gatsby."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -2045,7 +2113,24 @@
         "Tom": 3,
         "Catherine": 13
       },
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Blame the failed divorce on religion",
+          "alternate": "Ask Nick whether Daisy really is Catholic",
+          "cast": [
+            13,
+            0
+          ],
+          "target": 62,
+          "beats": [
+            "Nick punctures Tom’s excuse within earshot of Myrtle.",
+            "Jordan’s wedding story now answers a question Nick has promised to settle.",
+            "Myrtle asks Daisy herself what keeps the marriage intact."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -2270,7 +2355,24 @@
         8
       ],
       "mentions": [],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Put the volume back on the shelf",
+          "alternate": "Borrow a volume and leave a receipt",
+          "cast": [
+            8,
+            0
+          ],
+          "target": 165,
+          "beats": [
+            "Gatsby acquires a guest who owes him a return visit.",
+            "Owl Eyes brings the book to the funeral and gives it to Gatsby’s father.",
+            "The old man finds his son’s first library card tucked inside the cover."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -2592,7 +2694,24 @@
         38
       ],
       "mentions": [],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Flash the commissioner’s card",
+          "alternate": "Accept a speeding ticket",
+          "cast": [
+            1,
+            38
+          ],
+          "target": 128,
+          "beats": [
+            "The officer records the yellow car’s registration.",
+            "The accident inquiry can identify its owner without asking Tom.",
+            "The paper trail brings police to the pool before Wilson arrives."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -2699,7 +2818,25 @@
       "mentions": [
         2
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Introduce Tom to Gatsby at lunch",
+          "alternate": "Let Gatsby leave without an introduction",
+          "cast": [
+            0,
+            3,
+            1
+          ],
+          "target": 92,
+          "beats": [
+            "Tom hears no mention of Nick’s neighbour that day.",
+            "The riding party arrives to meet a stranger who knows too much about Daisy.",
+            "Tom starts investigating his host before Daisy has a chance to attend the party."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2796,7 +2933,24 @@
         4
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Help Daisy dress after the bath",
+          "alternate": "Save the letter before it dissolves",
+          "cast": [
+            4,
+            2
+          ],
+          "target": 68,
+          "beats": [
+            "Jordan keeps a record of what Gatsby asked before the wedding.",
+            "She can hand Daisy the old words instead of sending a message through Nick.",
+            "Daisy answers the letter in writing and closes the years of waiting without a reunion."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2987,7 +3141,24 @@
         1,
         3
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Tell Daisy to come without Tom",
+          "alternate": "Tell her who else is coming",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 73,
+          "beats": [
+            "Daisy has time to decide what the meeting means.",
+            "She arrives with questions for Gatsby instead of discovering him at the door.",
+            "Nick refuses a second secret appointment and the lovers have to plan in daylight."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -3075,7 +3246,24 @@
         23
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Nearly abandon the awkward reunion",
+          "alternate": "Tell Daisy what the five years cost",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 84,
+          "beats": [
+            "Gatsby describes the work and debts behind the house.",
+            "Daisy sees the shirts as evidence of an obligation she never accepted.",
+            "She asks him to sell the mansion and he must choose between her and his proof of success."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -3227,7 +3415,24 @@
       "objects": [
         "shirts"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Display the shirts in a cascade",
+          "alternate": "Show Daisy the first shirt he could afford",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 98,
+          "beats": [
+            "An old cuff brings back a memory neither has embellished.",
+            "Daisy asks him to keep one imperfect year in the story of their love.",
+            "Gatsby gives up the demand that she erase her marriage and waits for a present answer."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -3416,7 +3621,24 @@
         "Tom": 3,
         "Mr. Sloane": 28
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Ride away without waiting for Gatsby",
+          "alternate": "Insist the invitation be honoured",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 94,
+          "beats": [
+            "The riders have to introduce Gatsby at dinner.",
+            "Daisy meets people who have already decided what her former lover is worth.",
+            "She challenges the dinner guests in public and exposes her allegiance before the Plaza."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -3687,7 +3909,24 @@
       "attributions": {
         "Jordan": 4
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Kiss Gatsby while Tom is out",
+          "alternate": "Ask Jordan to take Pammy out for the day",
+          "cast": [
+            2,
+            4
+          ],
+          "target": 118,
+          "beats": [
+            "Jordan realizes Daisy expects a confrontation.",
+            "She takes the child to Nick’s cottage and misses the hotel argument.",
+            "Daisy must give her daughter an account of the day before agreeing to disappear with Tom."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3777,7 +4016,24 @@
       "attributions": {
         "Daisy": 2
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Propose a trip into town",
+          "alternate": "Send the guests home and stay with Tom",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 118,
+          "beats": [
+            "Gatsby leaves without Daisy in his car.",
+            "The argument moves to the Buchanan dining room without an audience.",
+            "The yellow car is parked in West Egg when Myrtle tries to leave the garage."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3834,7 +4090,24 @@
       "attributions": {
         "Tom": 3
       },
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Fetch whisky for the drive",
+          "alternate": "Ask Nick to drive everyone sober in one car",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 118,
+          "beats": [
+            "The party leaves the yellow car at the house.",
+            "Nobody at the garage sees Tom driving Gatsby’s car.",
+            "Myrtle has no reason to flag down the returning strangers."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -4146,7 +4419,24 @@
         16
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Leave George’s office to return to work",
+          "alternate": "Stay until Myrtle can come downstairs",
+          "cast": [
+            16,
+            6
+          ],
+          "target": 125,
+          "beats": [
+            "George has a witness to the quarrel.",
+            "Michaelis opens the street door and walks Myrtle away from traffic.",
+            "The roadside witness becomes the person who can tell Daisy about Tom’s other life."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 19,
@@ -4251,7 +4541,24 @@
       "objects": [
         "yellow car"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Describe the yellow car to police",
+          "alternate": "Stay to retrace the car’s route",
+          "cast": [
+            37,
+            38
+          ],
+          "target": 151,
+          "beats": [
+            "The witness helps an officer locate a second sighting.",
+            "Wilson hears that a woman was driving before he looks for the owner.",
+            "The search ends at the Buchanan door while Gatsby still waits for a call."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 20,
@@ -4285,7 +4592,24 @@
       "mentions": [
         2
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Decline Tom’s invitation to come inside",
+          "alternate": "Wait in the kitchen for Daisy",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 133,
+          "beats": [
+            "Nick sees the couple arranging their departure.",
+            "He can ask directly why Gatsby is keeping watch outside.",
+            "Nick becomes a witness to their agreement and refuses to let the inquest close quietly."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -4354,7 +4678,25 @@
         3
       ],
       "mentions": [],
-      "type": "Narration"
+      "type": "Narration",
+      "paths": [
+        {
+          "original": "Withdraw from the kitchen window",
+          "alternate": "Knock and ask Daisy to telephone Gatsby now",
+          "cast": [
+            0,
+            1,
+            2
+          ],
+          "target": 144,
+          "beats": [
+            "Daisy must decide what to say while Tom listens.",
+            "Gatsby gets an answer before deciding whether to stay by the pool.",
+            "The call gives Nick a last chance to put his friend on a train."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -4580,7 +4922,24 @@
         1,
         2
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Let the telephone quarrel end things",
+          "alternate": "Ask Jordan to meet him at the garage",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 167,
+          "beats": [
+            "Jordan joins Nick while witnesses can still be found.",
+            "Their final conversation concerns what they owe the Wilsons as well as each other.",
+            "The pair give separate statements and discover whose account survives comparison."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 27,
@@ -4794,7 +5153,24 @@
         38
       ],
       "mentions": [],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Deny that Myrtle knew Gatsby",
+          "alternate": "Name the man who actually visited Myrtle",
+          "cast": [
+            13,
+            5
+          ],
+          "target": 168,
+          "beats": [
+            "Catherine puts Tom’s apartment into the investigation.",
+            "Nick meets Tom with a sworn contradiction of his story.",
+            "The last word about Myrtle belongs to her sister rather than her lover."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 30,
@@ -4886,7 +5262,24 @@
         1,
         7
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Call about a pair of shoes",
+          "alternate": "Accept Nick’s invitation to play at the funeral",
+          "cast": [
+            9,
+            0
+          ],
+          "target": 164,
+          "beats": [
+            "Nick finds someone who remembers the sound of the house.",
+            "Klipspringer sits at the piano as the small procession gathers.",
+            "Henry Gatz asks for the tune again and the house holds one gathering nobody crashes."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 31,
@@ -4954,7 +5347,24 @@
         1,
         21
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Show Nick the childhood schedule",
+          "alternate": "Give the book to Nick for safekeeping",
+          "cast": [
+            10,
+            0
+          ],
+          "target": 169,
+          "beats": [
+            "Nick leaves with a document in Jimmy’s own hand.",
+            "He reads the list again in front of the empty mansion.",
+            "His account ends with the boy’s unfinished programme and a blank line for tomorrow."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 32,

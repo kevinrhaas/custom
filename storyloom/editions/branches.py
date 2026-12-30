@@ -4,6 +4,32 @@ from collections import Counter
 from pathlib import Path
 
 
+def scene_index(groups, address, default=0):
+    """Look up a passage or an explicit passage.part in the reviewed scene map."""
+    number, dot, part = address.partition(".")
+    if not 1 <= int(number) <= len(groups):
+        raise ValueError(f"Unknown passage {address}")
+    group = groups[int(number) - 1]
+    if dot:
+        if not 1 <= int(part) <= len(group):
+            raise ValueError(f"Unknown scene {address}")
+        return group[int(part) - 1][0]
+    return group[default][0]
+
+
+def reachable(cards, start, target):
+    seen = set()
+    pending = [start]
+    while pending:
+        i = pending.pop()
+        if i == target:
+            return True
+        if i not in seen:
+            seen.add(i)
+            pending.extend(cards[i]["next"])
+    return False
+
+
 def ink_routes(cards, units, groups):
     # Ink knots may contain several rooms, including mutually exclusive
     # outcomes. Numbers address base passages, suffixes their one-based parts.
@@ -20,10 +46,6 @@ def ink_routes(cards, units, groups):
         "21.3": ["23", "25"],
         "21.4": ["22"],
     }
-    def resolve(label):
-        number, _, part = label.partition(".")
-        return groups[int(number)-1][int(part or "1")-1][0]
-
     for n, group in enumerate(groups, 1):
         exits = set()
         for pos, (i, _) in enumerate(group, 1):
@@ -31,7 +53,7 @@ def ink_routes(cards, units, groups):
             unit = units[card["unit"]]
             key = f"{n}.{pos}"
             if key in forks:
-                targets = [resolve(dest) for dest in forks[key]]
+                targets = [scene_index(groups, dest) for dest in forks[key]]
             elif pos < len(group):
                 targets = [i + 1]
             else:
@@ -59,19 +81,29 @@ def compile_paths(meta, cards, units, cast, groups):
     for row in source.read_text().splitlines():
         location, original, alternate, now, later, ending = row.split("|")
         start, people, target = location.split()
-        number, changed = int(start), int(target)
-        assert 1 <= number <= changed <= len(groups), row
         actors = [int(n) for n in people.split(",")]
         assert len(set(actors)) == len(actors) and all(
             0 <= n < len(cast) for n in actors
         ), row
         assert all(v.strip() for v in (original, alternate, now, later, ending)), row
-        assert (number, alternate) not in seen and original != alternate, row
-        seen.add((number, alternate))
-        occurrences[number] += 1
-        pivot = anchors.pop((number, str(occurrences[number])), groups[number-1][-1][0])
-        destination = anchors.get((changed, "t"), groups[changed-1][0][0])
+        pivot = scene_index(groups, start, -1)
+        destination = scene_index(groups, target)
         c = cards[pivot]
+        if "." in start or "." in target:
+            # Explicit addresses never consume numbered anchors from older rows.
+            assert "." in start and "." in target and destination > pivot, row
+            assert actors[0] in c["cast"] or c["kind"] == "Letter", row
+            if "next" in c:
+                assert reachable(cards, pivot, destination), row
+        else:
+            number, changed = int(start), int(target)
+            assert number <= changed, row
+            occurrences[number] += 1
+            pivot = anchors.pop((number, str(occurrences[number])), pivot)
+            destination = anchors.get((changed, "t"), destination)
+            c = cards[pivot]
+        assert (pivot, alternate) not in seen and original != alternate, row
+        seen.add((pivot, alternate))
         assert c["kind"] != "Front matter"
         c.setdefault("paths", []).append(
             dict(
@@ -80,6 +112,7 @@ def compile_paths(meta, cards, units, cast, groups):
                 cast=actors,
                 target=max(pivot, destination),
                 beats=[now, later, ending],
+                **({"expanded": True} if "." in start else {}),
             )
         )
     assert all(key == "t" for _, key in anchors), anchors

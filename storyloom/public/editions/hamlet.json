@@ -739,7 +739,24 @@
         "Bernardo": 13,
         "Horatio": 3
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Challenge the apparition to speak",
+          "alternate": "Follow its gaze to the armoury",
+          "cast": [
+            3,
+            30
+          ],
+          "target": 10,
+          "beats": [
+            "Horatio finds a guard who knew the dead king’s habits.",
+            "Hamlet receives a description of the armour that only his father could confirm.",
+            "Horatio’s evidence forces the court to confront the murder even if Hamlet falls."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -785,7 +802,24 @@
         "Horatio": 3,
         "Bernardo": 13
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Offer to strike the ghost",
+          "alternate": "Lay down the halberd",
+          "cast": [
+            12,
+            3
+          ],
+          "target": 15,
+          "beats": [
+            "The guards let the apparition approach without a threat.",
+            "Hamlet can invite the spirit to speak before three witnesses.",
+            "An account signed by the watch outlives the prince and challenges any convenient official story."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -851,7 +885,24 @@
       "speakers": {
         "King": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Appeal to Fortinbras’s uncle",
+          "alternate": "Summon Fortinbras to negotiate in person",
+          "cast": [
+            0,
+            18
+          ],
+          "target": 67,
+          "beats": [
+            "Norway sends its young commander to Elsinore.",
+            "The foreign army needs no passage through Denmark while its leader is a guest.",
+            "Fortinbras must answer for his own ambitions before claiming the empty throne."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,
@@ -907,6 +958,21 @@
             "Mother and son can speak without a hidden listener.",
             "Their return becomes a challenge to the king’s legitimacy."
           ]
+        },
+        {
+          "original": "Ask leave to return to France",
+          "alternate": "Stay until Ophelia can speak freely",
+          "cast": [
+            4,
+            22
+          ],
+          "target": 13,
+          "beats": [
+            "Laertes hears the instructions his sister receives.",
+            "Ophelia can turn to her brother when Polonius demands her letters.",
+            "Laertes witnesses the surveillance himself and refuses to become the King’s instrument."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -969,7 +1035,24 @@
         "Laertes": 4,
         "Ophelia": 22
       },
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Warn Laertes against hypocrisy",
+          "alternate": "Ask him to swear mutual honesty",
+          "cast": [
+            22,
+            4
+          ],
+          "target": 74,
+          "beats": [
+            "The siblings agree to exchange letters without their father’s help.",
+            "Laertes comes home with Ophelia’s record of the court’s pressure.",
+            "He takes the letters to the Danes and demands a public inquest."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1166,7 +1249,24 @@
         "Marcellus": 12,
         "Horatio": 3
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Withhold the ghost’s story",
+          "alternate": "Tell Horatio exactly how the king died",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 42,
+          "beats": [
+            "Horatio starts checking who had access to the orchard.",
+            "The play tests a specific account already corroborated by servants.",
+            "The surviving witness can accuse Claudius with evidence independent of a ghost."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1227,7 +1327,25 @@
         "Polonius": 2,
         "Reynaldo": 15
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Have Reynaldo spread hints about Laertes",
+          "alternate": "Send a candid account of trouble at home",
+          "cast": [
+            2,
+            15,
+            4
+          ],
+          "target": 73,
+          "beats": [
+            "Reynaldo carries news of Hamlet’s conduct instead of fishing for scandal.",
+            "Laertes returns before the crowd can recruit him as a rival king.",
+            "A brother at court helps Ophelia survive the loss of their father."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1383,7 +1501,24 @@
         "Queen": 21,
         "King": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Read Hamlet’s private letter aloud",
+          "alternate": "Ask the Queen to date the letter first",
+          "cast": [
+            2,
+            22
+          ],
+          "target": 37,
+          "beats": [
+            "Gertrude recognizes a note written before the funeral.",
+            "Ophelia can show that Hamlet’s change of manner came long after the courtship began.",
+            "The Queen presses for an inquiry into the old king’s death and becomes the first person Hamlet shows his evidence."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1448,7 +1583,25 @@
         "Rosencrantz": 7,
         "Hamlet": 1
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Admit the King sent them",
+          "alternate": "Offer to carry false reports back",
+          "cast": [
+            8,
+            7,
+            1
+          ],
+          "target": 51,
+          "beats": [
+            "Hamlet tests his friends with a harmless invention.",
+            "The two ask to see the sealed commission before sailing.",
+            "They return the death warrant to the queen and survive the voyage."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1569,7 +1722,24 @@
         "Hamlet": 1,
         "Rosencrantz": 7
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Accept Hamlet’s extra lines",
+          "alternate": "Insist on the company’s original version",
+          "cast": [
+            34,
+            1
+          ],
+          "target": 46,
+          "beats": [
+            "The players refuse responsibility for a political accusation.",
+            "Claudius can watch the performance without facing Hamlet’s precise reconstruction.",
+            "The troupe leaves safely while Hamlet must find a living witness."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1651,7 +1821,24 @@
         "Ophelia": 22,
         "Polonius": 2
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Leave Ophelia to meet Hamlet",
+          "alternate": "Stay beside Ophelia",
+          "cast": [
+            21,
+            22
+          ],
+          "target": 37,
+          "beats": [
+            "Hamlet addresses his mother instead of testing Ophelia’s honesty.",
+            "The hidden listeners hear his accusation against the marriage directly.",
+            "Gertrude must choose a side before Polonius can arrange a second trap."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1729,7 +1916,24 @@
         "King": 0,
         "Polonius": 2
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Delay departure for one more interview",
+          "alternate": "Send Hamlet to the harbour at once",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 52,
+          "beats": [
+            "The players lose their patron just before the performance.",
+            "Polonius has no reason to hide in the queen’s room that night.",
+            "Hamlet returns with the intercepted order to find Polonius alive and able to testify."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1789,7 +1993,24 @@
         "Hamlet": 1,
         "Horatio": 3
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Watch the King during the play",
+          "alternate": "Watch Gertrude instead",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 47,
+          "beats": [
+            "Horatio sees which line makes the queen reach for her husband.",
+            "He cannot independently confirm Hamlet’s reading of the King’s exit.",
+            "Hamlet seeks his mother’s account before approaching the praying King."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -2062,7 +2283,24 @@
         "Polonius": 2,
         "King": 0
       },
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Plan to overhear the queen’s interview",
+          "alternate": "Ask Gertrude to report afterward",
+          "cast": [
+            2,
+            21
+          ],
+          "target": 56,
+          "beats": [
+            "The arras conceals nobody.",
+            "Hamlet’s thrust tears cloth and Gertrude sees how close he came to murder.",
+            "Polonius lives to expose the warrant and Laertes has no blood debt."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -2231,7 +2469,24 @@
         "Hamlet": 1,
         "Ghost": 30
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Appear only to Hamlet",
+          "alternate": "Make the warning audible to Gertrude",
+          "cast": [
+            30,
+            21
+          ],
+          "target": 61,
+          "beats": [
+            "Mother and son hear the same injunction to spare her.",
+            "Gertrude can describe the apparition to Claudius and watch his response.",
+            "Her corroboration strips the King of his defence that Hamlet imagined everything."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2357,7 +2612,24 @@
         "Rosencrantz": 7,
         "Guildenstern": 8
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Riddle about the body",
+          "alternate": "Lead the courtiers to Polonius",
+          "cast": [
+            1,
+            7
+          ],
+          "target": 73,
+          "beats": [
+            "The household recovers the body before the King can arrange a secret burial.",
+            "Laertes finds an identified grave and named witnesses.",
+            "His challenge becomes a demand for a hearing where Hamlet must answer for the killing."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -2504,7 +2776,24 @@
         "Gentleman": 10,
         "Horatio": 3
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Admit Ophelia after persuasion",
+          "alternate": "Give Ophelia a room beside her own",
+          "cast": [
+            21,
+            22
+          ],
+          "target": 80,
+          "beats": [
+            "The queen takes personal responsibility for her safety.",
+            "An attendant intercepts the walk to the brook and returns the flowers to Laertes.",
+            "Ophelia confronts her brother with the cost of avenging one death by another."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -2600,7 +2889,24 @@
         "Queen": 21,
         "King": 0
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Send the crowd back outside",
+          "alternate": "Keep two citizens as witnesses",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 79,
+          "beats": [
+            "Claudius must answer questions in public.",
+            "A poisoned fencing match would implicate the men who heard the King promise justice.",
+            "The citizens insist on inspecting the weapons and the conspirators part company."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -2942,7 +3248,25 @@
         "Hamlet": 1,
         "Horatio": 3
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Substitute his friends’ names on the warrant",
+          "alternate": "Order the English to detain the couriers",
+          "cast": [
+            1,
+            7,
+            8
+          ],
+          "target": 91,
+          "beats": [
+            "The seal condemns nobody to death.",
+            "The ambassadors arrive with two living witnesses and the altered letter.",
+            "Horatio must defend Hamlet’s deception in a court that can question both messengers."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 20,
@@ -3005,7 +3329,24 @@
         "Hamlet": 1,
         "Lord": 36
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Yield to Hamlet’s sense of readiness",
+          "alternate": "Call the match off on health grounds",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 88,
+          "beats": [
+            "Horatio tells the court the prince is unwell.",
+            "The prepared cup must be removed before anyone drinks.",
+            "A servant who sees the King demand its destruction gives Laertes a chance to confess."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 20,
@@ -3032,7 +3373,24 @@
         "Laertes": 4,
         "Osric": 9
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Reserve honour despite the apology",
+          "alternate": "Accept Hamlet’s apology without a bout",
+          "cast": [
+            4,
+            1
+          ],
+          "target": 89,
+          "beats": [
+            "Laertes lowers the foil and offers his hand.",
+            "Hamlet never takes up the poisoned blade.",
+            "Laertes trades the weapon for a public admission of responsibility for Polonius."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 20,
@@ -3111,7 +3469,24 @@
       "objects": [
         "poison"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Name the King after being wounded",
+          "alternate": "Warn Hamlet before the foils change hands",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 90,
+          "beats": [
+            "Laertes identifies the poison while he can still stand.",
+            "Horatio secures the weapon and calls for a physician.",
+            "The surviving conspirator faces Fortinbras with the proof of Claudius’s design."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 20,

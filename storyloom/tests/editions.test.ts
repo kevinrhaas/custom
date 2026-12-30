@@ -100,6 +100,14 @@ test("Full editions survive loading, export and reopening", () => {
       );
     const paths = alternatives(s);
     assert.equal(paths.length, meta.decisions, key);
+    const added = paths.filter((p) => p.expanded);
+    assert.ok(added.length > 0, key);
+    for (const p of added) {
+      assert.ok(
+        p.from.refs.includes(p.actor!.id) || p.from.source?.kind === "Letter",
+      );
+      assert.ok(original.indexOf(p.target!) > original.indexOf(p.from));
+    }
     assert.ok(
       flow.route.every((c) => !c.alternative || c.alternative.step === -1),
     );
@@ -375,4 +383,25 @@ test("Ink choices inside a room skip mutually exclusive events and reconnect", (
   assert.deepEqual(cards[guard].next, [officers]);
   assert.ok(!cards[officers].next.includes(tools));
   assert.ok(cards[tools].next.includes(ix("Smash the glass")));
+});
+
+test("Split scenes keep independent decisions and affected scenes", () => {
+  const load = (slug: string) =>
+    JSON.parse(readFileSync("public/editions/" + slug + ".json", "utf8"));
+  const count = load("the-count-of-monte-cristo");
+  const julie = count.cards[253].paths[0];
+  assert.equal(count.cast[julie.cast[0]].name, "Julie Morrel");
+  assert.match(julie.alternate, /Send Emmanuel/);
+  assert.equal(julie.target, 258);
+  const play = load("romeo-and-juliet");
+  assert.deepEqual(
+    play.cards[70].paths.map(
+      (p: { cast: number[] }) => play.cast[p.cast[0]].name,
+    ),
+    ["Paris", "Balthasar"],
+  );
+  const ink = load("the-intercept");
+  assert.equal(ink.cards[21].paths[0].target, 23);
+  assert.equal(ink.cards[22].paths[0].target, ink.cards[23].next[0]);
+  assert.equal(ink.cards[21].unit, ink.cards[23].unit);
 });

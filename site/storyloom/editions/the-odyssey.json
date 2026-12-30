@@ -2017,7 +2017,24 @@
         0,
         25
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Seat the stranger apart from the suitors",
+          "alternate": "Present the visitor at the high table",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 8,
+          "beats": [
+            "Athena has to offer counsel before hostile listeners.",
+            "Eurymachus knows exactly who has urged the prince to travel.",
+            "The voyage begins as a public embassy and the ambush risks a quarrel with allies."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -2132,6 +2149,22 @@
             "Nestor never tells him about his father’s peers.",
             "He must learn kingship without a voyage."
           ]
+        },
+        {
+          "original": "Defend the singer’s choice of song",
+          "alternate": "Ask Phemius to sing what Penelope requests",
+          "cast": [
+            2,
+            1,
+            39
+          ],
+          "target": 259,
+          "beats": [
+            "The queen stays to hear a song of returns.",
+            "When the singer pleads for his life the queen can testify that he served her too.",
+            "Phemius sings the restoration with Penelope choosing the first name he honours."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -2278,7 +2311,24 @@
       "attributions": {
         "Telemachus": 2
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Mock the interpretation of the eagles",
+          "alternate": "Demand a second public reading of the omen",
+          "cast": [
+            16,
+            78
+          ],
+          "target": 43,
+          "beats": [
+            "The elders debate the danger before the assembly disperses.",
+            "Antinoüs struggles to recruit men for a voyage the elders have condemned.",
+            "More families owe their sons’ survival to an omen they almost laughed away."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,
@@ -2623,7 +2673,24 @@
         75,
         120
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Offer the travellers horses and a guide",
+          "alternate": "Go to Sparta with Telemachus himself",
+          "cast": [
+            17,
+            2
+          ],
+          "target": 41,
+          "beats": [
+            "Nestor can question Menelaus as an equal.",
+            "The two veterans compare dates before Telemachus asks to leave.",
+            "Their joint testimony gives Penelope grounds to delay the contest without another deception."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -2798,7 +2865,24 @@
         85,
         127
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Ease the guests’ sorrow with a drug",
+          "alternate": "Let the prince hear the veterans grieve",
+          "cast": [
+            19,
+            2
+          ],
+          "target": 41,
+          "beats": [
+            "Helen’s memory of Troy meets questions from a fully alert table.",
+            "Telemachus leaves with two conflicting portraits of his father.",
+            "He demands a private sign before accepting the stranger’s claim in the hut."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -2954,7 +3038,24 @@
       "mentions": [
         76
       ],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Decline the gift of horses",
+          "alternate": "Request a ship and escort for the gifts",
+          "cast": [
+            2,
+            18
+          ],
+          "target": 193,
+          "beats": [
+            "Menelaus sends sailors who owe the suitors nothing.",
+            "The returning prince can leave his treasure aboard a guarded ship.",
+            "The port becomes a second stronghold from which to challenge the palace."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -3057,7 +3158,24 @@
         74,
         75
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Warn Penelope about the ambush",
+          "alternate": "Alert the harbour families first",
+          "cast": [
+            46,
+            1
+          ],
+          "target": 48,
+          "beats": [
+            "The sailors’ relatives hurry to the shore.",
+            "The ambush party has to explain its provisions to the crowd.",
+            "Medon can name the men who tried to save the heir when the household is judged."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -3078,7 +3196,24 @@
         4,
         74
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Admit she helped provision the voyage",
+          "alternate": "Bring the queen the sailing inventory",
+          "cast": [
+            14,
+            1
+          ],
+          "target": 50,
+          "beats": [
+            "Penelope can estimate how long her son meant to be away.",
+            "She asks the dream visitor about a specific port instead of begging for reassurance.",
+            "A messenger meets the returning prince with his mother’s warning."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -3400,6 +3535,21 @@
             "He reaches the palace without depending on Nausicaä.",
             "The Phaeacians meet a captain instead of a castaway."
           ]
+        },
+        {
+          "original": "Lend Ulysses a veil against drowning",
+          "alternate": "Guide him directly to the river mouth",
+          "cast": [
+            70,
+            0
+          ],
+          "target": 62,
+          "beats": [
+            "The swimmer follows a visible guide through the surf.",
+            "He reaches fresh water with enough daylight to seek shelter inland.",
+            "The stranger arrives at the palace without the princess’s clothes to explain."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -3617,7 +3767,24 @@
       "objects": [
         "bow"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Send the stranger into town separately",
+          "alternate": "Escort him openly to her mother",
+          "cast": [
+            11,
+            0
+          ],
+          "target": 74,
+          "beats": [
+            "The crowd watches the princess claim responsibility for a guest.",
+            "Aretè hears her daughter’s account before questioning the stranger.",
+            "The queen sends her own gift to Penelope in recognition of another woman waiting."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -3704,7 +3871,24 @@
         27,
         45
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Clasp the queen’s knees first",
+          "alternate": "Ask the assembled elders for refuge",
+          "cast": [
+            0,
+            10
+          ],
+          "target": 76,
+          "beats": [
+            "The council must decide whether a stranger can claim transport.",
+            "Alcinoüs makes his promise subject to a public vote.",
+            "The sailors accept the voyage as their own decision when Neptune exacts his price."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -3865,7 +4049,24 @@
         73
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Interrupt the singing for games",
+          "alternate": "Ask privately why the guest weeps",
+          "cast": [
+            9,
+            38
+          ],
+          "target": 89,
+          "beats": [
+            "Ulysses names the war before the athletes assemble.",
+            "The king protects the name until the guest is ready to speak.",
+            "The story of Troy begins as a confidence between hosts and reaches the people with permission."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -3918,7 +4119,24 @@
         "bow",
         "arrows"
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Answer the insult with a heavier throw",
+          "alternate": "Ask Euryalus to compete as his partner",
+          "cast": [
+            0,
+            44
+          ],
+          "target": 86,
+          "beats": [
+            "The young man must help a stranger win or admit his insult.",
+            "A shared prize replaces the sword given in apology.",
+            "Euryalus volunteers for the homeward crew and sees the cost of hospitality."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -4042,7 +4260,24 @@
         98,
         102
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Request the song of the wooden horse",
+          "alternate": "Ask the bard to sing of the men left behind",
+          "cast": [
+            0,
+            38
+          ],
+          "target": 90,
+          "beats": [
+            "The survivors’ losses bring the hall to silence.",
+            "Ulysses begins his account with the names of the missing crew.",
+            "He carries a record of their fates home and must answer their families before claiming peace."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -4498,7 +4733,24 @@
         76
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Ask Neptune to ruin the voyage",
+          "alternate": "Ask his father to bring the offender to trial",
+          "cast": [
+            27,
+            5
+          ],
+          "target": 157,
+          "beats": [
+            "A witness to the blinding must survive the sea.",
+            "Neptune has reason to preserve a sailor when the last ship breaks apart.",
+            "Ulysses returns with a witness who remembers both the escape and the boast."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -4586,7 +4838,24 @@
         76
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Turn the returning fleet away",
+          "alternate": "Offer a second wind under a crew oath",
+          "cast": [
+            26,
+            0
+          ],
+          "target": 112,
+          "beats": [
+            "Each captain learns the conditions of the gift.",
+            "A direct passage keeps the ships clear of the Laestrygonian harbour.",
+            "A fleet reaches Ithaca and the suitors face the very men whose estates they consume."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -4689,7 +4958,24 @@
         66,
         87
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Divide the expedition by lot",
+          "alternate": "Lead the first scouting party",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 117,
+          "beats": [
+            "Eurylochus stays responsible for the ship.",
+            "Ulysses has to decide whether to enter the singing woman’s house before anyone is transformed.",
+            "The captain must trust his deputy to negotiate his release."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -4759,7 +5045,24 @@
       "objects": [
         "bow"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Plead against returning to the house",
+          "alternate": "Volunteer to guide the rescue as far as the door",
+          "cast": [
+            36,
+            0
+          ],
+          "target": 120,
+          "beats": [
+            "Ulysses has a companion who knows where the men disappeared.",
+            "Someone outside hears the oath Circè swears.",
+            "Eurylochus can remind the captain of his purpose long before a year passes."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -4924,7 +5227,24 @@
       "mentions": [
         56
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Hurry down from the roof half awake",
+          "alternate": "Call down for a ladder",
+          "cast": [
+            37,
+            0
+          ],
+          "target": 128,
+          "beats": [
+            "The last man reaches the ship alive.",
+            "Elpenor tends the offerings instead of begging for burial.",
+            "There is no unfinished funeral to force a return to Aeaea."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -4985,7 +5305,24 @@
         67,
         121
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Promise to return for Elpenor’s burial",
+          "alternate": "Send a burial party back immediately",
+          "cast": [
+            0,
+            37
+          ],
+          "target": 148,
+          "beats": [
+            "The dead sailor’s friends leave with instructions for the mound.",
+            "The returning ship finds an oar already planted above the grave.",
+            "A custom of accounting for every lost sailor follows the survivors past the Sirens."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -5222,7 +5559,24 @@
         129,
         131
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Warn Ulysses to conceal his return",
+          "alternate": "Distinguish Penelope’s loyalty from his own betrayal",
+          "cast": [
+            20,
+            0
+          ],
+          "target": 229,
+          "beats": [
+            "Ulysses resolves to judge his wife by fresh evidence.",
+            "He offers a private sign in place of the traveller’s invented history.",
+            "The couple plan the contest together and share responsibility for its outcome."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -5642,7 +5996,24 @@
         12,
         76
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Demand payment for the cattle",
+          "alternate": "Accept restitution at an Ithacan shrine",
+          "cast": [
+            57,
+            4
+          ],
+          "target": 157,
+          "beats": [
+            "Jove binds the sailors to carry the debt home.",
+            "The thunderbolt spares the ship while the men swear their pledge.",
+            "The crew must recover the estates from the suitors to pay the Sun."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -5812,7 +6183,24 @@
       "mentions": [
         3
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Leave the sleeping passenger ashore",
+          "alternate": "Wake Ulysses and show him the landmarks",
+          "cast": [
+            73,
+            0
+          ],
+          "target": 169,
+          "beats": [
+            "He thanks the crew and marks where the gifts lie.",
+            "He recognizes the harbour before Athena questions him.",
+            "Their first conversation becomes a negotiation about his family’s safety instead of a test of identity."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -6304,7 +6692,24 @@
       "attributions": {
         "Telemachus": 2
       },
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Bypass Nestor’s house at the prince’s request",
+          "alternate": "Insist on one last meeting with Nestor",
+          "cast": [
+            48,
+            2
+          ],
+          "target": 188,
+          "beats": [
+            "A second night at Pylos changes the departure hour.",
+            "The fugitive meets a king who can hear his case on land.",
+            "Telemachus brings a formal ally into the palace instead of a stranger under his protection."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 15,
@@ -6349,7 +6754,24 @@
         75,
         76
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Give the fugitive passage",
+          "alternate": "Ask the seer to prophesy before boarding",
+          "cast": [
+            2,
+            47
+          ],
+          "target": 244,
+          "beats": [
+            "The crew hears an omen before committing to the crossing.",
+            "When the hall falls dark the sailors can corroborate the warning.",
+            "The suitors must choose whether to defy two public predictions."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 15,
@@ -6521,7 +6943,24 @@
         3,
         12
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Send the swineherd to reassure Penelope",
+          "alternate": "Send a sealed invitation to the hut",
+          "cast": [
+            2,
+            13
+          ],
+          "target": 202,
+          "beats": [
+            "Eumaeus can bring the queen back by a private path.",
+            "Penelope hears her son’s news beyond the reach of the suitors.",
+            "The family tests the stranger together without exposing him to the hall."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -6692,7 +7131,24 @@
         49,
         75
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Make the murder depend on divine approval",
+          "alternate": "Warn Telemachus about the renewed plot",
+          "cast": [
+            50,
+            15
+          ],
+          "target": 222,
+          "beats": [
+            "The prince gains a source inside the company.",
+            "Ulysses recognizes the informant and offers him a concrete escape route.",
+            "Amphinomus survives to identify the leaders to the bereaved families."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -6862,7 +7318,24 @@
         74,
         77
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Insult the swineherd’s guest",
+          "alternate": "Offer the stranger a place beside the herdsmen",
+          "cast": [
+            41,
+            13
+          ],
+          "target": 256,
+          "beats": [
+            "Ulysses hears which servants fear the suitors.",
+            "Melanthius can be trusted to bar the armoury instead of raiding it.",
+            "The herdsmen stand together at the household reckoning."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -7134,7 +7607,24 @@
         2,
         3
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Return to his seat despite the warning",
+          "alternate": "Walk out while the stranger still permits it",
+          "cast": [
+            50,
+            0
+          ],
+          "target": 255,
+          "beats": [
+            "One conspicuous guest leaves the feast.",
+            "The man who might have rushed Ulysses is already warning the families.",
+            "A survivor can negotiate an end to the feud before Laertes takes up a spear."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -7286,7 +7776,24 @@
       "attributions": {
         "Telemachus": 2
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Help hide the weapons",
+          "alternate": "Give Eurycleia the key and a watch schedule",
+          "cast": [
+            2,
+            14
+          ],
+          "target": 256,
+          "beats": [
+            "The nurse knows exactly which door must stay shut.",
+            "Melanthius encounters a locked store and a witness.",
+            "The loyal servants can prove who armed the attackers without another execution."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 19,
@@ -7680,7 +8187,24 @@
         109,
         126
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Laugh off the seer’s vision",
+          "alternate": "Dismiss the company for purification",
+          "cast": [
+            16,
+            47
+          ],
+          "target": 246,
+          "beats": [
+            "The hall empties before Penelope fetches the bow.",
+            "The contest becomes a formal gathering with invited witnesses.",
+            "The witnesses recognize the returning king and make a surrender possible."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -7830,7 +8354,25 @@
       "objects": [
         "bow"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Show the two herdsmen the scar",
+          "alternate": "Give each man a different test of loyalty",
+          "cast": [
+            0,
+            13,
+            125
+          ],
+          "target": 256,
+          "beats": [
+            "One guards the courtyard while the other watches the stores.",
+            "The open armoury reveals exactly which promise failed.",
+            "Ulysses rewards service according to what each man actually did."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -8143,7 +8685,25 @@
       "attributions": {
         "Telemachus": 2
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Plead for the singer and herald",
+          "alternate": "Ask them to bring Penelope down at once",
+          "cast": [
+            2,
+            39,
+            46
+          ],
+          "target": 264,
+          "beats": [
+            "The two survivors run upstairs together.",
+            "The queen hears about the fighting from men who faced the bow.",
+            "She can question the witnesses separately before testing the stranger with the bed."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 22,
@@ -8528,7 +9088,24 @@
         53,
         66
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Test Laertes with a stranger’s story",
+          "alternate": "Begin with the names of the orchard trees",
+          "cast": [
+            0,
+            12
+          ],
+          "target": 281,
+          "beats": [
+            "Laertes recognizes the boy who counted each gift.",
+            "Father and son have time to meet the armed families outside the farm.",
+            "The orchard becomes the place where the two generations settle their debts."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 24,
@@ -8596,7 +9173,24 @@
         74,
         75
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Lead the families toward the farm",
+          "alternate": "Demand Medon name the men who were spared",
+          "cast": [
+            49,
+            46
+          ],
+          "target": 281,
+          "beats": [
+            "The bereaved hear how the prince protected two witnesses.",
+            "The families arrive with questions instead of a single purpose.",
+            "A hearing at the farm replaces the battle that would cost Eupeithes his life."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 24,

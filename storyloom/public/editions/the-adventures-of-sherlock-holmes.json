@@ -280,7 +280,24 @@
       "attributions": {
         "Holmes": 0
       },
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Identify the paper as Bohemian",
+          "alternate": "Let the visitor explain the stationery",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 5,
+          "beats": [
+            "Watson records the deductions in a sealed envelope.",
+            "The masked client gives a false name before learning what Holmes knows.",
+            "The envelope convinces the King to admit how much he concealed about Irene."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 0,
@@ -295,7 +312,24 @@
         1
       ],
       "mentions": [],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Offer to leave Holmes with his client",
+          "alternate": "Insist on recording the terms",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 8,
+          "beats": [
+            "Watson takes formal notes at the interview.",
+            "The King has to specify whether he wants recovery or merely discretion.",
+            "Watson can prove that Irene’s undertaking fulfils the commission without theft."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 0,
@@ -558,7 +592,24 @@
       "mentions": [
         11
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Hurry from Briony Lodge to the church",
+          "alternate": "Bring a household witness to the wedding",
+          "cast": [
+            4,
+            2
+          ],
+          "target": 18,
+          "beats": [
+            "Norton takes the maid in a second cab.",
+            "The clergyman has no reason to recruit the stranger in the aisle.",
+            "Holmes misses his closest view of the couple and mistakes their joint departure for an abduction."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -607,7 +658,24 @@
       "mentions": [
         1
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Follow the pair to church",
+          "alternate": "Keep watch on the empty house",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 18,
+          "beats": [
+            "Holmes observes the staff preparing luggage.",
+            "He misses the ceremony but knows Irene may leave that night.",
+            "Watson intercepts the couple at the station with a proposal for safe custody."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -656,6 +724,21 @@
             "Adler anticipates a second disguise.",
             "She plants a decoy photograph before the alarm."
           ]
+        },
+        {
+          "original": "Reward the stranger with a sovereign",
+          "alternate": "Ask the witness to sign his address",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 28,
+          "beats": [
+            "Holmes has to supply a plausible identity on the spot.",
+            "Irene can compare the witness’s handwriting with a Baker Street inquiry.",
+            "She sends the wedding witness an invitation to negotiate before he stages a fire."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -736,7 +819,24 @@
         "photograph",
         "letter"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Approach dressed as a clergyman",
+          "alternate": "Send Watson as a physician",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 23,
+          "beats": [
+            "A real doctor has a reason to stay after the scuffle.",
+            "The maid brings him through the servants’ entrance, far from the hiding place.",
+            "Watson’s refusal to betray a patient forces Holmes to ask Irene directly."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -755,7 +855,24 @@
       "mentions": [
         13
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Fall apparently wounded in the street",
+          "alternate": "Break up the fight and accept Irene’s thanks",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 24,
+          "beats": [
+            "Holmes enters as a guest with no wound to tend.",
+            "Watson cannot justify opening the window for the signal.",
+            "Irene offers the visitor a signed assurance once he admits who hired him."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -919,7 +1036,24 @@
       "mentions": [
         3
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Arrange for the King to come along",
+          "alternate": "Keep the King away from Briony Lodge",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 31,
+          "beats": [
+            "Holmes promises to report back without an audience.",
+            "The housekeeper has no royal visitor to embarrass and gives Holmes the travel address.",
+            "The couple receive a private apology through Watson."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -992,7 +1126,24 @@
       "attributions": {
         "Holmes": 0
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Dismiss the marriage as a safeguard",
+          "alternate": "Recognize Norton as a negotiating partner",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 33,
+          "beats": [
+            "The King sends a message to the lawyer’s chambers.",
+            "Irene’s letter has a ready recipient for a counteroffer.",
+            "Norton seals the photograph in escrow for the duration of the royal engagement."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,
@@ -1035,7 +1186,24 @@
         "photograph",
         "letter"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Open the hiding place in front of the King",
+          "alternate": "Let Watson read the letter privately",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 34,
+          "beats": [
+            "Watson withholds the personal postscript.",
+            "Holmes asks for the portrait without revealing Irene’s disguise to his client.",
+            "The King believes his secret safe while Watson keeps the only record of how Holmes lost."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,

@@ -11,6 +11,7 @@ import {
 } from "./model";
 
 export type PathSpec = {
+  expanded?: boolean;
   cast: number[];
   original: string;
   alternate: string;
@@ -18,6 +19,7 @@ export type PathSpec = {
   beats: [string, string, string];
 };
 export type Alternative = {
+  expanded?: boolean;
   from: string;
   target: string;
   original: string;
@@ -94,6 +96,7 @@ export function addAlternatives(
         node.alternative = {
           from: from.id,
           target: s.scenes[p.target].id,
+          ...(p.expanded && !step ? { expanded: true } : {}),
           original: p.original,
           root,
           step,
@@ -160,6 +163,7 @@ export function alternatives(s: Story) {
         from,
         actor,
         beats,
+        expanded: a.expanded,
         original: a.original,
         target: byId.get(a.target),
         label: beats[0].title,

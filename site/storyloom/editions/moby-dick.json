@@ -2364,7 +2364,24 @@
       "mentions": [
         53
       ],
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Describe the absent harpooneer in riddles",
+          "alternate": "Tell Ishmael exactly whom to expect",
+          "cast": [
+            12,
+            0
+          ],
+          "target": 20,
+          "beats": [
+            "Ishmael learns his roommate’s name and occupation before bedtime.",
+            "He greets Queequeg without mistaking a returning lodger for an intruder.",
+            "Their first joke on the voyage is about the landlord who failed to frighten either of them."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -2557,7 +2574,24 @@
       "objects": [
         "coffin"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Invite the frightened stranger back to bed",
+          "alternate": "Offer him the room and sleep elsewhere",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 39,
+          "beats": [
+            "Ishmael wakes without his unexpected companion.",
+            "He must seek out Queequeg after chapel to apologize.",
+            "The men sign together only after Ishmael learns what the other gave up for him."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -2890,7 +2924,24 @@
         20
       ],
       "mentions": [],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Join Queequeg’s worship of Yojo",
+          "alternate": "Ask to watch and learn before participating",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 69,
+          "beats": [
+            "Queequeg explains when silence is part of worship.",
+            "Ishmael waits outside the locked room without trying to end the fast.",
+            "He defends his friend’s right to a different observance when Bildad offers a tract."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -3001,7 +3052,24 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Dive after the man who mocked him",
+          "alternate": "Direct the ferry crew to throw a line",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 73,
+          "beats": [
+            "The crew must cooperate to save their companion.",
+            "Queequeg arrives with witnesses to his command under pressure.",
+            "When Ahab lowers in a storm the men ask the harpooneer whose orders will bring them home."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -3092,7 +3160,24 @@
       "objects": [
         "harpoon"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Take custody of the harpoon overnight",
+          "alternate": "Make Queequeg promise to sheath it instead",
+          "cast": [
+            18,
+            3
+          ],
+          "target": 67,
+          "beats": [
+            "Mrs Hussey leaves the weapon in the room.",
+            "When the door stays locked she sends for help before forcing it.",
+            "The delay costs the men their first appointment at the wharf and puts them aboard in daylight."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -3108,7 +3193,24 @@
         20
       ],
       "mentions": [],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Leave the choice of ship to Ishmael",
+          "alternate": "Reserve judgment until both men inspect the captain’s terms",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 62,
+          "beats": [
+            "Ishmael can bargain but cannot sign for the pair.",
+            "Peleg has to answer the question about Ahab with Queequeg present.",
+            "Their joint contract gives Starbuck support when the voyage changes purpose."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -3260,7 +3362,24 @@
         "Peleg": 13,
         "Bildad": 14
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Offer the seven hundred and seventy-seventh lay",
+          "alternate": "Offer a bonus for a safe return",
+          "cast": [
+            14,
+            0
+          ],
+          "target": 61,
+          "beats": [
+            "Ishmael hears a price attached to survival.",
+            "Peleg puts a return clause in the articles to keep the new hand.",
+            "Starbuck can cite a signed promise when the captain risks the ship for a single whale."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -3547,7 +3666,24 @@
         "Peleg": 13,
         "Bildad": 14
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Press a tract on Queequeg",
+          "alternate": "Ask what oath Queequeg considers binding",
+          "cast": [
+            14,
+            3
+          ],
+          "target": 127,
+          "beats": [
+            "Bildad learns the harpooneer will answer first for his boatmate.",
+            "Queequeg refuses to swear away a duty he has already accepted.",
+            "The whaleboat crews claim the same right to bring one another back."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -3691,7 +3827,24 @@
       "mentions": [
         16
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Board despite the figures in the mist",
+          "alternate": "Count the figures and tell Starbuck",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 158,
+          "beats": [
+            "The mate checks the discrepancy against his list of hands.",
+            "The strangers cannot launch before accounting for the extra boat.",
+            "Ahab keeps his private crew only by accepting the mate’s authority over stores."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 23,
@@ -4107,7 +4260,24 @@
       "attributions": {
         "Stubb": 5
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Retreat after Ahab’s rebuke",
+          "alternate": "Take the insult to Starbuck",
+          "cast": [
+            5,
+            1
+          ],
+          "target": 129,
+          "beats": [
+            "The mates compare their experiences of the captain’s temper.",
+            "Starbuck knows before the oath that he can count on one other officer.",
+            "Two mates can refuse the last lowering without asking the crew to mutiny."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 32,
@@ -4840,7 +5010,24 @@
         5,
         6
       ],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Dismiss Archy’s report of noise below",
+          "alternate": "Take a second watch beside the hatch",
+          "cast": [
+            27,
+            26
+          ],
+          "target": 158,
+          "beats": [
+            "The hands hear the hidden company moving together.",
+            "Archy can identify where the secret crew slept when they emerge.",
+            "The foremast hands demand to know what else was loaded without their knowledge."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 47,
@@ -5260,7 +5447,24 @@
       "attributions": {
         "Flask": 6
       },
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Settle his affairs after the first lowering",
+          "alternate": "Enter the near loss in the ship’s log",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 341,
+          "beats": [
+            "Starbuck countersigns a dated account of the boat left in the dark.",
+            "He can cite a documented failure of command when Ahab resists repairs.",
+            "The owners receive a record of the captain’s choices even if the men disagree on blame."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 54,
@@ -5338,7 +5542,24 @@
       "objects": [
         "coffin"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Call out the mysterious spout at night",
+          "alternate": "Wait for a daylight bearing",
+          "cast": [
+            9,
+            1
+          ],
+          "target": 172,
+          "beats": [
+            "The ship holds course instead of pursuing a glimmer.",
+            "The first question put to the passing ship concerns position.",
+            "Fedallah loses his reputation as the one man who can see the invisible quarry."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 56,
@@ -5548,7 +5769,24 @@
         54
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Strike Radney when provoked",
+          "alternate": "Make the Canallers witness the insult",
+          "cast": [
+            44,
+            45
+          ],
+          "target": 187,
+          "beats": [
+            "Steelkilt steps away with two men willing to speak.",
+            "The captain has to hear a complaint before threatening a flogging.",
+            "The Town-Ho reaches harbour with a grievance to settle instead of a missing crew."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 59,
@@ -5691,7 +5929,24 @@
       "mentions": [
         52
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Take the rope when the captain hesitates",
+          "alternate": "Accept the captain’s refusal to strike",
+          "cast": [
+            45,
+            44
+          ],
+          "target": 194,
+          "beats": [
+            "Steelkilt survives the punishment without a new injury from Radney.",
+            "He has no private execution planned when the white whale appears.",
+            "The survivors tell a story about a dangerous chase without claiming the whale dispensed justice."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 59,
@@ -5805,7 +6060,24 @@
       "attributions": {
         "Lakeman": 44
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Compel the captain to delay his voyage",
+          "alternate": "Offer to return under new articles",
+          "cast": [
+            44,
+            46
+          ],
+          "target": 197,
+          "beats": [
+            "The captain has to choose between a pledge and an empty ship.",
+            "He keeps the experienced hands by promising them a hearing.",
+            "The men carry their dispute home and Ishmael can cite a verdict at the inn."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 59,
@@ -6200,7 +6472,24 @@
       "mentions": [
         24
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Order Fleece to preach to the sharks",
+          "alternate": "Invite the cook to share the steak",
+          "cast": [
+            5,
+            21
+          ],
+          "target": 224,
+          "beats": [
+            "Fleece sits level with the man who ordered his supper.",
+            "He can explain why the sharks below are behaving just like the officers above.",
+            "Stubb’s next division of a catch gives the men who cut it a share before the cabin."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 70,
@@ -6572,7 +6861,25 @@
         "Starbuck": 4,
         "Dough-Boy": 22
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Rebuke Dough-Boy over the ginger",
+          "alternate": "Ask Queequeg what he wants after the work",
+          "cast": [
+            5,
+            22,
+            3
+          ],
+          "target": 252,
+          "beats": [
+            "The exhausted swimmer chooses his own recovery time.",
+            "A rested rescuer has a line and a second swimmer ready when Tashtego falls.",
+            "Starbuck makes the relief watch a standing order for work beside a carcass."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 79,
@@ -6850,7 +7157,24 @@
         "Stubb": 5,
         "Flask": 6
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Leave with the borrowed oil",
+          "alternate": "Offer the Americans first call on the next whale",
+          "cast": [
+            38,
+            5
+          ],
+          "target": 259,
+          "beats": [
+            "Derick signals an agreement before the lookout cries.",
+            "The boats take turns approaching instead of racing into one another’s lines.",
+            "Two ships return with a divided catch and a reason to answer each other’s distress signals."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 87,
@@ -7413,7 +7737,24 @@
       "mentions": [
         2
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Help Stubb mislead the French captain",
+          "alternate": "Translate every word exactly",
+          "cast": [
+            43,
+            5
+          ],
+          "target": 295,
+          "beats": [
+            "The captain learns why the Americans want the carcass.",
+            "The two crews negotiate the value of what lies inside.",
+            "The sailor receives a translator’s share and Stubb loses the profit from the trick."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 97,
@@ -7580,7 +7921,24 @@
         52
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Threaten to abandon Pip for another jump",
+          "alternate": "Give Pip a different place in the boat",
+          "cast": [
+            5,
+            10
+          ],
+          "target": 302,
+          "beats": [
+            "Tashtego shows Pip where to sit clear of the line.",
+            "Pip can remain aboard when the boat jerks a second time.",
+            "The boy who keeps time for the rowers never becomes Ahab’s mirror of solitude."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 99,
@@ -8399,7 +8757,24 @@
         "harpoon",
         "coffin"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Use the coffin as a sea chest",
+          "alternate": "Ask the carpenter to seal it for emergencies",
+          "cast": [
+            3,
+            24
+          ],
+          "target": 376,
+          "beats": [
+            "The carpenter tests the empty box over the side.",
+            "A buoy is ready the instant a sailor falls from the rigging.",
+            "The saved sailor helps Ishmael lash a second float together before the chase."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 118,
@@ -8573,7 +8948,24 @@
       "attributions": {
         "Ahab": 1
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Decline the Bachelor’s invitation",
+          "alternate": "Send letters home aboard the full ship",
+          "cast": [
+            1,
+            40
+          ],
+          "target": 379,
+          "beats": [
+            "The men write down their position and intentions for Nantucket.",
+            "The Rachel learns where to look for the Pequod from a homeward captain.",
+            "A search for one missing boy starts with a chart instead of a guess."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 123,
@@ -8617,7 +9009,24 @@
       "objects": [
         "coffin"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Describe the hearses as a prophecy",
+          "alternate": "Explain the warning as a sailor’s fear",
+          "cast": [
+            9,
+            1
+          ],
+          "target": 387,
+          "beats": [
+            "Ahab hears his closest companion admit the danger.",
+            "Starbuck can ask Fedallah to join his plea for the families ashore.",
+            "The captain has to dismiss two human witnesses before calling his death inevitable."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 125,
@@ -8777,7 +9186,24 @@
         4
       ],
       "mentions": [],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Order everything lashed and keep sail",
+          "alternate": "Let Starbuck shorten sail before the gale",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 365,
+          "beats": [
+            "The mate secures a smaller spread of canvas.",
+            "Fewer men are needed to repair the steering gear during the night.",
+            "A rested watch can check the reversed compass before the ship loses another day."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 128,
@@ -8893,7 +9319,24 @@
         5
       ],
       "mentions": [],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Send Stubb to wake Ahab",
+          "alternate": "Tell Stubb why he could not wake Ahab himself",
+          "cast": [
+            4,
+            5
+          ],
+          "target": 369,
+          "beats": [
+            "Stubb hears how close the mate came to using the musket.",
+            "Both officers insist on a second reading when the heading reverses.",
+            "They agree on a signal for assuming joint command if Ahab endangers the ship again."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 131,
@@ -8979,7 +9422,24 @@
       "objects": [
         "quadrant"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Take Pip under personal protection",
+          "alternate": "Give Pip a regular place with the watch",
+          "cast": [
+            1,
+            10
+          ],
+          "target": 380,
+          "beats": [
+            "The boy receives a task and companions beyond the captain.",
+            "Ahab can leave him with people Pip trusts.",
+            "Pip helps the lookout count the men returning from the broken boats."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 133,
@@ -9256,7 +9716,24 @@
         52
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Trust Starbuck with the rope that holds him",
+          "alternate": "Give the line to Fedallah",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 389,
+          "beats": [
+            "Starbuck is free to compare courses with the other mates.",
+            "When Ahab claims the sighting the officers already have a homeward bearing.",
+            "Starbuck can keep the ship clear while the captain’s boat pursues the whale."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 138,
@@ -9282,7 +9759,24 @@
         "harpoon",
         "coffin"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Show the wrecked boat and warn Ahab",
+          "alternate": "Ask Ahab to take wounded survivors aboard",
+          "cast": [
+            41,
+            1
+          ],
+          "target": 390,
+          "beats": [
+            "The captain must clear deck space for injured whalemen.",
+            "The first day’s boats launch short of hands unless Ahab waits.",
+            "The rescued men persuade the crew to escort the Delight to port."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 139,
@@ -9772,7 +10266,24 @@
       "attributions": {
         "Ahab": 1
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Let Ahab depart after the handshake",
+          "alternate": "Require a final order for the ship’s survival",
+          "cast": [
+            4,
+            1
+          ],
+          "target": 410,
+          "beats": [
+            "Ahab names a minimum distance the ship must keep.",
+            "Starbuck has grounds to stand offshore when the whale turns toward the hull.",
+            "The Pequod survives to lower a rescue boat for the men left in the water."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 142,

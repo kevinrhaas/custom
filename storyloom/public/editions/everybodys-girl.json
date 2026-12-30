@@ -1832,7 +1832,24 @@
         5
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Raise the parlor question during the signing",
+          "alternate": "Put the tenants’ petition on top of the papers",
+          "cast": [
+            5,
+            1
+          ],
+          "target": 31,
+          "beats": [
+            "Blinker must read the names before he can sign.",
+            "Florence and Ella get a meeting room instead of lessons in street introductions.",
+            "Blinker first meets Florence as the tenant who insists he keep his promise."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -1880,7 +1897,24 @@
       "mentions": [
         2
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Follow Florence from the shop",
+          "alternate": "Ask for an introduction at the counter",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 31,
+          "beats": [
+            "Florence can decide while her coworkers are present.",
+            "She disputes Ella’s claim that strangers have to meet in the street.",
+            "Florence asks Blinker to provide a public reception room for girls leaving work."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 23,
@@ -1911,7 +1945,24 @@
       "mentions": [
         6
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Run from Frank in silence",
+          "alternate": "Call Ella and the neighbours to the doorway",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 28,
+          "beats": [
+            "Frank must explain himself in front of the tenants.",
+            "Ella hears what happened from witnesses as well as Florence.",
+            "The women organize a doorstep watch that later identifies Bill’s pursuers."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 25,
@@ -2176,7 +2227,24 @@
         2
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Spend her savings on a solo outing",
+          "alternate": "Buy two tickets and bring Ella",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 51,
+          "beats": [
+            "Florence has company on the steamer.",
+            "Ella can introduce the stranger who keeps looking over.",
+            "Blinker hears about the missing parlors from both tenants before he falls in love."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 40,
@@ -2375,7 +2443,24 @@
         1
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Ask about Coney Island",
+          "alternate": "Introduce himself by his full name",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 74,
+          "beats": [
+            "Florence gains a name she can take back to Ella.",
+            "At the gate she dares him to say whether he knows Brickdust Row.",
+            "The owner sees his property before he judges his tenant’s habits."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 50,
@@ -2460,7 +2545,24 @@
         1
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Endure the crowded show",
+          "alternate": "Give the family their seats and leave",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 74,
+          "beats": [
+            "The couple spend the price of a show on a quiet walk.",
+            "They have time to trade addresses before the park closes.",
+            "Blinker visits the house as a caller and discovers what his tenants lack."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 56,
@@ -2665,7 +2767,24 @@
         1
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Agree to part at the gate",
+          "alternate": "Ask to wait outside until she signals safety",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 87,
+          "beats": [
+            "Blinker notices the pursuit through the street.",
+            "He knows which doorway Bill enters and can warn Florence.",
+            "Bill’s later defence of Florence must persuade a man who saw him arrive."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 69,
@@ -2896,7 +3015,24 @@
       "mentions": [
         2
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Ask a stranger for shelter",
+          "alternate": "Explain the fight before asking for help",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 93,
+          "beats": [
+            "Florence hears Bill’s part in the violence immediately.",
+            "She can offer to accompany him downstairs instead of inventing a brother.",
+            "Her testimony wins Bill a hearing and his gratitude takes a public form."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 81,
@@ -2928,7 +3064,24 @@
       "mentions": [
         2
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Explain his fear of the gun being found",
+          "alternate": "Give Florence the gun for safekeeping",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 101,
+          "beats": [
+            "Florence knows exactly what she is protecting.",
+            "The loose cartridge confirms Bill’s story instead of testing her trust.",
+            "She sets surrendering the gun as the price of his friendship."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 83,
@@ -3090,7 +3243,24 @@
       "mentions": [
         2
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Go downstairs to check the street",
+          "alternate": "Ask the injured man for his version",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 103,
+          "beats": [
+            "Florence returns with a different account of the fight.",
+            "The returning officers find her questioning Bill about the discrepancy.",
+            "Bill earns her trust by making restitution before he can become her protector."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 91,
@@ -3259,7 +3429,24 @@
         3
       ],
       "mentions": [],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Express gratitude with a kiss on the hand",
+          "alternate": "Ask what help Florence actually wants",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 108,
+          "beats": [
+            "Florence asks him to respect her privacy.",
+            "Bill keeps his distance on the outing instead of shadowing the couple.",
+            "On the burning boat Florence must call for Bill herself and introduce him to Blinker."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 98,
@@ -3549,7 +3736,24 @@
         1
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Question Florence about meeting men",
+          "alternate": "Ask where visitors can sit at home",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 127,
+          "beats": [
+            "Florence describes the room she shares with Ella.",
+            "Blinker recognizes the business Oldport tried to discuss.",
+            "His apology comes with the keys to a common room before Bill has to intervene."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 114,
@@ -3744,7 +3948,24 @@
         11
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Turn the pair toward another boat",
+          "alternate": "Assign Blinker to the lowering crew",
+          "cast": [
+            11,
+            1
+          ],
+          "target": 140,
+          "beats": [
+            "Florence waits in the officer’s line while Blinker works.",
+            "Bill finds a place at the ropes instead of in a fight.",
+            "A passenger roll tells both men where Florence was taken."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 125,
@@ -3916,7 +4137,24 @@
         10
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Search the smoke beside Blinker",
+          "alternate": "Agree to meet at the hospital if separated",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 145,
+          "beats": [
+            "The men exchange names before losing sight of each other.",
+            "Oldport knows which ward to search for witnesses.",
+            "Bill summons Blinker to Florence’s bedside while the rescue is still fresh."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 135,
@@ -3990,7 +4228,24 @@
         5
       ],
       "mentions": [],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Explain the father’s plan in private",
+          "alternate": "Bring a tenant to explain the missing parlors",
+          "cast": [
+            5,
+            1
+          ],
+          "target": 154,
+          "beats": [
+            "Ella tells the owner how callers are received.",
+            "Bill arrives to find Blinker already listening to Florence’s neighbours.",
+            "The tenants choose the rules for their own rooms before the romance resumes."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 140,
@@ -4069,7 +4324,24 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Slip out while Ella comforts Florence",
+          "alternate": "Ask Florence to dictate a message",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 158,
+          "beats": [
+            "Bill carries her exact conditions to Blinker.",
+            "Blinker has to answer her questions before he can visit.",
+            "Florence opens the door on her own terms and Bill hands back the letter."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 145,

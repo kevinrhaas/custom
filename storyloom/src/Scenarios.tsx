@@ -28,11 +28,14 @@ export function ScenarioBrowser({
     paths[0];
   const [picked, pick] = useState(initial?.root),
     [query, search] = useState(""),
-    [who, filter] = useState("");
-  const actors = [...new Map(paths.map((v) => [v.actor?.id, v.actor])).values()]
+    [who, filter] = useState(""),
+    [newOnly, setNewOnly] = useState(false);
+  const added = paths.filter((p) => p.expanded);
+  const scope = newOnly ? added : paths;
+  const actors = [...new Map(scope.map((v) => [v.actor?.id, v.actor])).values()]
     .filter((p) => p !== undefined)
     .sort((a, b) => a.name.localeCompare(b.name));
-  const results = paths.filter(
+  const results = scope.filter(
     (p) =>
       (!who || p.actor?.id === who) &&
       [
@@ -79,9 +82,23 @@ export function ScenarioBrowser({
     (p.actor?.name || "Choice") + " · " + p.label;
   return (
     <div className="scenarios">
-      <small>
-        {s.title} · {paths.length} alternate paths
-      </small>
+      <div className="pathScope">
+        <small>
+          {s.title} · {paths.length} alternate paths
+        </small>
+        {added.length > 0 && (
+          <button
+            aria-pressed={newOnly}
+            onClick={() => {
+              if (!newOnly && !added.some((p) => p.actor?.id === who))
+                filter("");
+              setNewOnly(!newOnly);
+            }}
+          >
+            New branches · {added.length}
+          </button>
+        )}
+      </div>
       <div className="pathFilters">
         <select
           aria-label="Decision maker"
@@ -91,7 +108,7 @@ export function ScenarioBrowser({
           <option value="">All decision makers</option>
           {actors.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.name} · {paths.filter((v) => v.actor === p).length}
+              {p.name} · {scope.filter((v) => v.actor === p).length}
             </option>
           ))}
         </select>
@@ -109,6 +126,7 @@ export function ScenarioBrowser({
             onClick={() => {
               filter("");
               search("");
+              setNewOnly(false);
             }}
           >
             Clear filters
@@ -214,6 +232,7 @@ export function ScenarioBrowser({
                     onClick={() => {
                       filter("");
                       search("");
+                      setNewOnly(false);
                       pick(p.root);
                     }}
                   >

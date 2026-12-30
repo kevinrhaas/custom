@@ -801,7 +801,24 @@
         "Sampson": 12,
         "Gregory": 13
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Bite a thumb and deny the insult",
+          "alternate": "Accept Abraham’s challenge to explain",
+          "cast": [
+            12,
+            15
+          ],
+          "target": 5,
+          "beats": [
+            "Sampson apologizes before swords are drawn.",
+            "The Prince has no new riot to justify a death decree.",
+            "When Tybalt later seeks a duel, the families must negotiate their own restraint."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,
@@ -824,7 +841,24 @@
         "Benvolio": 7,
         "Tybalt": 8
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Turn on the peacemaker",
+          "alternate": "Help Benvolio separate the servants",
+          "cast": [
+            8,
+            7
+          ],
+          "target": 18,
+          "beats": [
+            "Both households see the cousins work together.",
+            "Tybalt calls Benvolio aside at the feast to escort Romeo out quietly.",
+            "The cousins carry the first proposal for peace on the lovers’ behalf."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,
@@ -963,7 +997,25 @@
         "Capulet": 3,
         "Paris": 1
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Tell Paris to win Juliet’s consent",
+          "alternate": "Ask Juliet privately for her answer now",
+          "cast": [
+            3,
+            1,
+            23
+          ],
+          "target": 48,
+          "beats": [
+            "Juliet tells her father she wants time.",
+            "Paris cannot treat silence after Tybalt’s death as consent.",
+            "The postponed wedding gives the friar time to bring the secret marriage before the Prince."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1268,7 +1320,24 @@
         "Benvolio": 7,
         "Capulet": 3
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Interrupt the kiss for her mistress",
+          "alternate": "Take the pair to Lady Capulet together",
+          "cast": [
+            24,
+            23
+          ],
+          "target": 20,
+          "beats": [
+            "The lovers give their names in front of Juliet’s mother.",
+            "Juliet learns the danger while Romeo is still there to answer.",
+            "Lady Capulet becomes the first adult forced to choose between the feud and her daughter."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1290,7 +1359,24 @@
         "Juliet": 23,
         "Nurse": 24
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Hide her interest behind a rhyme",
+          "alternate": "Tell the Nurse how serious the kiss was",
+          "cast": [
+            23,
+            24
+          ],
+          "target": 31,
+          "beats": [
+            "The Nurse begins asking about Romeo before he sends a message.",
+            "She insists on meeting the friar before promising to carry wedding plans.",
+            "A second adult knows the full plan when the potion goes missing."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1386,7 +1472,24 @@
         "Romeo": 5,
         "Juliet": 23
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Reveal himself beneath the balcony",
+          "alternate": "Leave before Juliet discovers him",
+          "cast": [
+            5,
+            23
+          ],
+          "target": 27,
+          "beats": [
+            "Romeo hears the confession but makes no vow.",
+            "The friar receives a request for an introduction instead of a wedding.",
+            "Romeo must renounce the feud in daylight to earn another meeting."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1507,7 +1610,24 @@
       "objects": [
         "letter"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Discuss the challenge with Mercutio",
+          "alternate": "Intercept Romeo with Tybalt’s letter",
+          "cast": [
+            7,
+            5
+          ],
+          "target": 39,
+          "beats": [
+            "Romeo learns the terms before the street encounter.",
+            "He can arrange a private answer and send Mercutio elsewhere.",
+            "Tybalt learns the new kinship before either family has another death to avenge."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1553,7 +1673,24 @@
         "Peter": 14,
         "Romeo": 5
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Mock the Nurse and depart",
+          "alternate": "Apologize and ask why she came",
+          "cast": [
+            6,
+            24
+          ],
+          "target": 38,
+          "beats": [
+            "The Nurse lets slip that Romeo is courting a Capulet.",
+            "Mercutio recognizes the reason for Romeo’s restraint.",
+            "He uses his wit to get both parties before the Prince alive."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1675,7 +1812,24 @@
         "Friar Laurence": 9,
         "Romeo": 5
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Counsel restraint but proceed",
+          "alternate": "Require a day of reflection",
+          "cast": [
+            9,
+            5
+          ],
+          "target": 36,
+          "beats": [
+            "Romeo and Juliet exchange promises without vows.",
+            "The friar can still ask for parental consent.",
+            "The feud is tested by a public betrothal instead of a secret marriage."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -1732,7 +1886,24 @@
         "Benvolio": 7,
         "Mercutio": 6
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Stay in the square despite the heat",
+          "alternate": "Accept Benvolio’s invitation to retire",
+          "cast": [
+            6,
+            7
+          ],
+          "target": 39,
+          "beats": [
+            "Tybalt finds no audience for an insult.",
+            "Romeo can pass alone and ask for a private conversation.",
+            "Mercutio lives to tell the Prince who kept issuing challenges."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -1849,7 +2020,24 @@
         "Romeo": 5,
         "Benvolio": 7
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Bring Romeo news of Mercutio’s death",
+          "alternate": "Take Romeo to the Prince first",
+          "cast": [
+            7,
+            5
+          ],
+          "target": 41,
+          "beats": [
+            "Benvolio leads his friend away from the street.",
+            "Tybalt returns to face the citizens alone.",
+            "Romeo can testify at the hearing and claim Juliet without returning from exile."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -1958,6 +2146,21 @@
             "Juliet visits him under guard.",
             "Their marriage comes out in court."
           ]
+        },
+        {
+          "original": "Give the Prince the full account",
+          "alternate": "Ask the citizens to testify first",
+          "cast": [
+            7,
+            8
+          ],
+          "target": 52,
+          "beats": [
+            "The Capulets hear an account from outside the feud.",
+            "Juliet can cite independent witnesses when defending her husband.",
+            "The Prince reviews the sentence with testimony both families trust."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -2004,7 +2207,24 @@
       "objects": [
         "poison"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Send the ring as reassurance",
+          "alternate": "Send a request to meet her parents",
+          "cast": [
+            23,
+            24
+          ],
+          "target": 47,
+          "beats": [
+            "The Nurse takes a demand for disclosure to the cell.",
+            "Romeo must decide whether to appear at the Capulet house with the friar.",
+            "The parents discover a son-in-law before contracting a second marriage."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -2116,7 +2336,24 @@
         "Juliet": 23,
         "Romeo": 5
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Concede that the bird is the lark",
+          "alternate": "Ask Romeo to stay and face the household",
+          "cast": [
+            23,
+            5
+          ],
+          "target": 50,
+          "beats": [
+            "Romeo remains inside when the Nurse calls.",
+            "Lady Capulet finds a husband beside Juliet.",
+            "The Prince has to reconcile the banishment order with a marriage performed in Verona."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2164,7 +2401,24 @@
       "objects": [
         "poison"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Announce the wedding as good news",
+          "alternate": "Offer to intercede with Capulet",
+          "cast": [
+            22,
+            23
+          ],
+          "target": 53,
+          "beats": [
+            "Mother and daughter seek a delay in mourning.",
+            "The Nurse has an ally and no need to recommend a second husband.",
+            "Juliet can send a reliable message to Mantua before choosing a remedy."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2191,7 +2445,24 @@
         "Juliet": 23,
         "Nurse": 24
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Threaten to disown Juliet",
+          "alternate": "Ask for her objection before Paris",
+          "cast": [
+            3,
+            23
+          ],
+          "target": 56,
+          "beats": [
+            "Juliet names the friar as the man who can answer.",
+            "Paris hears the marriage confession at the cell.",
+            "The rejected suitor bargains for safe passage for his rival to save his own honour."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2251,7 +2522,24 @@
         "Friar Laurence": 9,
         "Paris": 1
       },
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Accept a hurried wedding",
+          "alternate": "Ask the friar to establish consent",
+          "cast": [
+            1,
+            9
+          ],
+          "target": 58,
+          "beats": [
+            "Paris promises to wait for a signed answer.",
+            "Capulet cannot bring the ceremony forward without the bridegroom.",
+            "Juliet leaves Verona with an ordinary travel permit and an extraordinary debt to Paris."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 19,
@@ -2398,7 +2686,24 @@
         "Juliet": 23,
         "Lady Capulet": 22
       },
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Send the Nurse away",
+          "alternate": "Leave the Nurse instructions for waking",
+          "cast": [
+            23,
+            24
+          ],
+          "target": 63,
+          "beats": [
+            "The Nurse learns when to expect a pulse.",
+            "She stations herself at the bier and stops Balthasar spreading the news.",
+            "A living Juliet arrives at the friar’s cell with her oldest confidante."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -2688,6 +2993,21 @@
             "Paris meets Romeo before witnesses.",
             "The Prince opens the vault in time."
           ]
+        },
+        {
+          "original": "Return the undelivered letter",
+          "alternate": "Send a runner by a second road",
+          "cast": [
+            10,
+            9
+          ],
+          "target": 72,
+          "beats": [
+            "The friar learns a duplicate may yet reach Mantua.",
+            "A messenger catches Balthasar at the cemetery gate.",
+            "Romeo reads the explanation before opening the vial."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -2708,7 +3028,24 @@
         "Paris": 1,
         "Page": 38
       },
-      "type": "Resolution"
+      "type": "Resolution",
+      "paths": [
+        {
+          "original": "Set his page to watch in hiding",
+          "alternate": "Send the page to fetch the friar",
+          "cast": [
+            1,
+            38
+          ],
+          "target": 75,
+          "beats": [
+            "Paris waits by the tomb without a lookout.",
+            "The friar reaches the watch with a witness to Paris’s intentions.",
+            "The families learn why both suitors came before the Prince hears an accusation."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 26,
@@ -2752,6 +3089,21 @@
             "Paris notices colour in Juliet’s face.",
             "Both suitors hear her choose."
           ]
+        },
+        {
+          "original": "Linger near the tomb in secret",
+          "alternate": "Take Romeo’s letter straight to the watch",
+          "cast": [
+            11,
+            5
+          ],
+          "target": 72,
+          "beats": [
+            "The guards see a farewell in Romeo’s hand.",
+            "They open the tomb with the friar while the lovers can still be reached.",
+            "The letter becomes evidence for clemency instead of an epitaph."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -2877,7 +3229,24 @@
         "poison",
         "dagger"
       ],
-      "type": "Resolution"
+      "type": "Resolution",
+      "paths": [
+        {
+          "original": "Use Romeo’s dagger",
+          "alternate": "Walk out and tell the watch herself",
+          "cast": [
+            23,
+            9
+          ],
+          "target": 76,
+          "beats": [
+            "Juliet surrenders the dagger with the empty vial.",
+            "The Prince hears the only surviving lover describe the pressure to marry.",
+            "Juliet refuses a gold monument and asks for a home for children driven out by the feud."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 26,

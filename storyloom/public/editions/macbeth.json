@@ -941,7 +941,24 @@
         "Second Witch": 44,
         "Third Witch": 48
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Punish the sailor for his wife’s refusal",
+          "alternate": "Spend the wind on Macbeth’s journey",
+          "cast": [
+            38,
+            3
+          ],
+          "target": 5,
+          "beats": [
+            "A storm separates the returning captains.",
+            "Banquo misses the greeting and cannot compare prophecies.",
+            "Macbeth’s fear of Banquo’s descendants never takes root and Fleance grows up at court."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1001,7 +1018,24 @@
         "Banquo": 4,
         "Macbeth": 3
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Warn that evil can tell small truths",
+          "alternate": "Agree to test the prophecy together",
+          "cast": [
+            4,
+            3
+          ],
+          "target": 18,
+          "beats": [
+            "The captains promise to share every message.",
+            "Banquo asks to see the letter when Macbeth denies thinking of the sisters.",
+            "The host must choose between his sworn friend and the plan upstairs."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1131,7 +1165,24 @@
       "objects": [
         "crown"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Resolve to harden Macbeth’s purpose",
+          "alternate": "Write down the doubts she sees in him",
+          "cast": [
+            21,
+            3
+          ],
+          "target": 16,
+          "beats": [
+            "Lady Macbeth keeps a private record of the prediction.",
+            "She asks Macbeth to name a lawful path to the throne.",
+            "The couple become guardians of Malcolm’s succession while waiting for fate."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1220,7 +1271,24 @@
         "Duncan": 0,
         "Banquo": 4
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Praise the peaceful air of Inverness",
+          "alternate": "Inspect the guest rooms before supper",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 28,
+          "beats": [
+            "Banquo asks Fleance to take a watch outside Duncan’s door.",
+            "Macduff finds a witness who saw the daggers carried back.",
+            "The princes can accuse the hosts without running from Scotland."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1368,7 +1436,24 @@
       "objects": [
         "sword"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Make loyalty a condition of support",
+          "alternate": "Feign agreement to learn the plan",
+          "cast": [
+            4,
+            3
+          ],
+          "target": 34,
+          "beats": [
+            "Macbeth mistakes caution for consent.",
+            "Banquo knows what the new king offered and has to explain his own silence.",
+            "He trades his testimony for Fleance’s safety at Malcolm’s court."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1427,7 +1512,24 @@
         "Lady Macbeth": 21,
         "Macbeth": 3
       },
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Spare Duncan because he resembles her father",
+          "alternate": "Wake him and confess the plan",
+          "cast": [
+            21,
+            0
+          ],
+          "target": 23,
+          "beats": [
+            "Duncan hears the bell meant for his killer.",
+            "Macbeth enters a lit room with a king expecting him.",
+            "Duncan must judge a treason prevented by one of its authors."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1519,7 +1621,24 @@
       "speakers": {
         "Porter": 19
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Delay opening the gate",
+          "alternate": "Let Macduff in at the first knock",
+          "cast": [
+            19,
+            5
+          ],
+          "target": 30,
+          "beats": [
+            "The visitors meet the hosts before they wash.",
+            "Macduff sees blood on a hand that later points to the guards.",
+            "An ordinary porter becomes the crown’s chief witness."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -1605,7 +1724,24 @@
         "Macbeth": 3,
         "Lennox": 6
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Call the household to the murder scene",
+          "alternate": "Seal the chamber and guard the grooms",
+          "cast": [
+            5,
+            3
+          ],
+          "target": 30,
+          "beats": [
+            "Only Macduff and Lennox can enter.",
+            "Macbeth cannot kill the only men able to describe the drugged wine.",
+            "The grooms’ testimony blocks his election at Scone."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -1791,7 +1927,24 @@
       "speakers": {
         "Banquo": 4
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Keep suspicions to himself",
+          "alternate": "Send a sealed accusation to Malcolm",
+          "cast": [
+            4,
+            1
+          ],
+          "target": 41,
+          "beats": [
+            "Fleance carries a second copy under his saddle.",
+            "The ambush becomes a race to get the document out of Scotland.",
+            "Malcolm rallies the thanes around Banquo’s own account."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1834,6 +1987,21 @@
             "The murderers cannot report where the heir escaped.",
             "Fleance becomes a credible claimant abroad."
           ]
+        },
+        {
+          "original": "Ask for the details of Banquo’s ride",
+          "alternate": "Keep Banquo beside him at the feast",
+          "cast": [
+            3,
+            4
+          ],
+          "target": 40,
+          "beats": [
+            "The riders never take the forest road.",
+            "The murderers wait for guests already seated at the table.",
+            "A living Banquo challenges Macbeth to explain why Macduff is absent."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -1901,6 +2069,22 @@
             "The banquet passes without a bloody apparition.",
             "Macbeth keeps the crown at the price of sharing power."
           ]
+        },
+        {
+          "original": "Take the king’s commission",
+          "alternate": "Demand a written warrant",
+          "cast": [
+            37,
+            43,
+            3
+          ],
+          "target": 41,
+          "beats": [
+            "Macbeth must put his seal to the crime or release the men.",
+            "One attacker keeps the warrant when Fleance escapes.",
+            "The paper buys a murderer a pardon and costs Macbeth his remaining allies."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -1947,7 +2131,24 @@
         "Lady Macbeth": 21,
         "Macbeth": 3
       },
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Keep his wife ignorant of the ambush",
+          "alternate": "Tell her the hour and place",
+          "cast": [
+            3,
+            21
+          ],
+          "target": 45,
+          "beats": [
+            "Lady Macbeth sends a servant to recall the men.",
+            "Banquo arrives late and finds his place set beside the king.",
+            "The couple break ranks over whether Banquo can be trusted with the truth."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -2060,7 +2261,24 @@
         "Macbeth": 3,
         "First Murderer": 37
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Report Fleance’s escape at the door",
+          "alternate": "Wait until the banquet ends",
+          "cast": [
+            37,
+            3
+          ],
+          "target": 44,
+          "beats": [
+            "Macbeth greets his guests believing the line extinct.",
+            "He takes his own seat before looking for Banquo.",
+            "The feast ends in apparent unity and the reckoning comes in private with the messenger."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 15,
@@ -2159,7 +2377,24 @@
         "Macbeth": 3,
         "Lady Macbeth": 21
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Return to the witches",
+          "alternate": "Ride to Fife under a flag of truce",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 56,
+          "beats": [
+            "Macbeth leaves the castle without the apparitions’ assurances.",
+            "Macduff’s absence leaves his wife to answer for the household.",
+            "Her refusal to kneel draws the thanes to Fife before England intervenes."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -2316,7 +2551,24 @@
         "First Witch": 38,
         "First Apparition": 36
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Treat the warning as a threat to eliminate",
+          "alternate": "Recall Macduff’s family as honoured guests",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 57,
+          "beats": [
+            "Ross carries a royal invitation to Fife.",
+            "Lady Macduff recognizes the hostage bargain and asks Ross for an escort north.",
+            "Malcolm inherits a network of safe houses built by the threatened families."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2367,7 +2619,24 @@
         "Second Witch": 44,
         "Third Witch": 48
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Dismiss the possibility of a moving wood",
+          "alternate": "Post scouts inside Birnam Wood",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 69,
+          "beats": [
+            "The sentries mark how many soldiers enter the trees.",
+            "Malcolm’s camouflage conceals the advance but loses its surprise.",
+            "Macbeth withdraws before the siege and forces a pursuit through hostile country."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2458,7 +2727,24 @@
         "Lady Macduff": 22,
         "Ross": 7
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Leave Lady Macduff after comforting her",
+          "alternate": "Stay to escort the household away",
+          "cast": [
+            7,
+            22
+          ],
+          "target": 60,
+          "beats": [
+            "Ross puts the boy on his own horse.",
+            "The killers find the castle empty and trace the family toward England.",
+            "Macduff fights for a future with his family and can take Macbeth alive."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 19,
@@ -2535,7 +2821,24 @@
         "Lady Macduff": 22,
         "Son": 15
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Defend his father against the murderer",
+          "alternate": "Run for the messenger",
+          "cast": [
+            15,
+            22
+          ],
+          "target": 63,
+          "beats": [
+            "The boy reaches the road with the killers behind him.",
+            "Ross can bring Macduff a living account of the raid.",
+            "The son identifies the men responsible at Malcolm’s first council."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 20,
@@ -2624,7 +2927,24 @@
       "objects": [
         "sword"
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Turn grief into a personal challenge",
+          "alternate": "Ask Malcolm to reserve judgment for a court",
+          "cast": [
+            5,
+            1
+          ],
+          "target": 74,
+          "beats": [
+            "The English commanders receive orders to capture Macbeth.",
+            "Macduff searches with witnesses and carries restraints.",
+            "A public trial reveals which thanes paid for the slaughter."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -2643,7 +2963,24 @@
         "Doctor": 17,
         "Gentlewoman": 23
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Refuse to repeat unwitnessed words",
+          "alternate": "Give the doctor the first confession in writing",
+          "cast": [
+            23,
+            17
+          ],
+          "target": 65,
+          "beats": [
+            "The doctor can compare two nights of speech.",
+            "He recognizes a pattern and removes the queen from the castle watch.",
+            "She survives to give Malcolm an account of the night Duncan died."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -2759,7 +3096,24 @@
         "Macbeth": 3,
         "Doctor": 17
       },
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Demand a cure and put on armour",
+          "alternate": "Go to the queen’s bedside",
+          "cast": [
+            3,
+            17
+          ],
+          "target": 70,
+          "beats": [
+            "Seyton must issue the defence orders alone.",
+            "Macbeth hears the queen relive the killing before receiving news of the wood.",
+            "He opens the gates to spare his household another night of blood."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 24,
@@ -2908,7 +3262,24 @@
       "objects": [
         "sword"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Fight Macbeth alone",
+          "alternate": "Signal Siward before engaging",
+          "cast": [
+            13,
+            3
+          ],
+          "target": 77,
+          "beats": [
+            "The English surround the challenger.",
+            "Siward counts his son alive among the soldiers at the castle.",
+            "Young Siward must tell the court why the king yielded only at Macduff’s name."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 27,

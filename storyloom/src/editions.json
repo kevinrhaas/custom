@@ -11,10 +11,10 @@
     "sha256": "3ead48f1410661d0f022e0f2382a9df1ea623b975ab91696be2c2bc5078fe6ab",
     "cards": 80,
     "anecdotes": 7,
-    "decisions": 20,
-    "pivots": 20,
+    "decisions": 36,
+    "pivots": 36,
     "endpoints": 0,
-    "graphSize": 140,
+    "graphSize": 188,
     "baseCards": 52
   },
   "Frankenstein": {
@@ -29,10 +29,10 @@
     "sha256": "54e291875c5f3900bf8fd139b1c03e4ad19df2e7d5748b1b5c96f813dc56b1c3",
     "cards": 220,
     "anecdotes": 56,
-    "decisions": 28,
-    "pivots": 28,
+    "decisions": 54,
+    "pivots": 54,
     "endpoints": 0,
-    "graphSize": 304,
+    "graphSize": 382,
     "baseCards": 119
   },
   "Hamlet": {
@@ -47,10 +47,10 @@
     "sha256": "c50d226dee7d0130cf46fad74d3b9458ae01ab10640d786ceb5c343fcb93308a",
     "cards": 92,
     "anecdotes": 2,
-    "decisions": 25,
-    "pivots": 23,
+    "decisions": 47,
+    "pivots": 44,
     "endpoints": 0,
-    "graphSize": 167,
+    "graphSize": 233,
     "baseCards": 25
   },
   "Macbeth": {
@@ -65,10 +65,10 @@
     "sha256": "7484cd02607a19fce6ac26635c393199c4ecb25e9f89d0b1a51c918b9cfae7ea",
     "cards": 79,
     "anecdotes": 2,
-    "decisions": 25,
-    "pivots": 25,
+    "decisions": 47,
+    "pivots": 45,
     "endpoints": 0,
-    "graphSize": 154,
+    "graphSize": 220,
     "baseCards": 31
   },
   "Moby-Dick": {
@@ -83,10 +83,10 @@
     "sha256": "d839113b1d43011b21b0647ad8bad80dd4de661b05976407bf4608cbd45a6322",
     "cards": 414,
     "anecdotes": 52,
-    "decisions": 30,
-    "pivots": 30,
+    "decisions": 60,
+    "pivots": 60,
     "endpoints": 0,
-    "graphSize": 504,
+    "graphSize": 594,
     "baseCards": 357
   },
   "Pride and Prejudice": {
@@ -101,10 +101,10 @@
     "sha256": "c862ff53a756bfa22926a737cc4f22dcd58b94f59905adace856dd9d76e4f3e9",
     "cards": 301,
     "anecdotes": 3,
-    "decisions": 34,
-    "pivots": 33,
+    "decisions": 73,
+    "pivots": 72,
     "endpoints": 0,
-    "graphSize": 403,
+    "graphSize": 520,
     "baseCards": 195
   },
   "Romeo and Juliet": {
@@ -119,10 +119,10 @@
     "sha256": "9a5a7984997d75df1206b5e4b63300513f98f762dad0230bb1f439a0de302a68",
     "cards": 77,
     "anecdotes": 1,
-    "decisions": 26,
-    "pivots": 24,
+    "decisions": 48,
+    "pivots": 43,
     "endpoints": 0,
-    "graphSize": 155,
+    "graphSize": 221,
     "baseCards": 29
   },
   "Sherlock Holmes": {
@@ -137,10 +137,10 @@
     "sha256": "eb6a31cc78ca35699971619d2cb4a5d876f5c896a10f66f000df173bef3eb010",
     "cards": 36,
     "anecdotes": 10,
-    "decisions": 15,
-    "pivots": 14,
+    "decisions": 25,
+    "pivots": 23,
     "endpoints": 0,
-    "graphSize": 81,
+    "graphSize": 111,
     "baseCards": 22
   },
   "The Count of Monte Cristo": {
@@ -155,10 +155,10 @@
     "sha256": "55b7e07533a26b21ec4edd5fafa066884e04f3f61d184cd3b1ab731e9e126cc2",
     "cards": 965,
     "anecdotes": 76,
-    "decisions": 77,
-    "pivots": 77,
+    "decisions": 151,
+    "pivots": 151,
     "endpoints": 1,
-    "graphSize": 1197,
+    "graphSize": 1419,
     "baseCards": 762
   },
   "The Great Gatsby": {
@@ -173,10 +173,10 @@
     "sha256": "e4bbe43d326fdbd139ed8d303aec65ea567f55cb520e87041d8f2f8bc53c1150",
     "cards": 171,
     "anecdotes": 27,
-    "decisions": 31,
-    "pivots": 29,
+    "decisions": 55,
+    "pivots": 53,
     "endpoints": 0,
-    "graphSize": 264,
+    "graphSize": 336,
     "baseCards": 85
   },
   "The Odyssey": {
@@ -191,10 +191,10 @@
     "sha256": "fef1d7c8cf65b86bada5ceeb701ea1f85476a1816870180e1079f87948717f9c",
     "cards": 283,
     "anecdotes": 86,
-    "decisions": 39,
-    "pivots": 38,
+    "decisions": 74,
+    "pivots": 71,
     "endpoints": 1,
-    "graphSize": 401,
+    "graphSize": 506,
     "baseCards": 192
   },
   "The Wizard of Oz": {
@@ -209,10 +209,10 @@
     "sha256": "d2e256c2b5d993e964b2fc311cce96f4042eb5ae8c86b3d4e9b52d51555b27e8",
     "cards": 148,
     "anecdotes": 4,
-    "decisions": 26,
-    "pivots": 26,
+    "decisions": 48,
+    "pivots": 46,
     "endpoints": 0,
-    "graphSize": 226,
+    "graphSize": 292,
     "baseCards": 72
   },
   "Without Reward": {
@@ -227,10 +227,10 @@
     "sha256": "a9b3b30d38953e09d29ae2e49d9dc686145d57ca668e850386170eea4690b109",
     "cards": 41,
     "anecdotes": 0,
-    "decisions": 16,
-    "pivots": 14,
+    "decisions": 27,
+    "pivots": 25,
     "endpoints": 0,
-    "graphSize": 89,
+    "graphSize": 122,
     "baseCards": 33
   },
   "Everybody’s Girl": {
@@ -245,10 +245,10 @@
     "sha256": "df9d410d8697d9c3919e6b6c1cabfc8f2fb8976f823e0f49f69269ebddac42e6",
     "cards": 166,
     "anecdotes": 0,
-    "decisions": 22,
-    "pivots": 22,
+    "decisions": 38,
+    "pivots": 38,
     "endpoints": 0,
-    "graphSize": 232,
+    "graphSize": 280,
     "baseCards": 157
   },
   "Let’s Learn English": {
@@ -263,10 +263,10 @@
     "sha256": "803d91bfa719025cf2c72998454e357bed2348cdcc6c753b16d890a7835f1a8d",
     "cards": 11,
     "anecdotes": 0,
-    "decisions": 8,
-    "pivots": 7,
+    "decisions": 13,
+    "pivots": 8,
     "endpoints": 0,
-    "graphSize": 35,
+    "graphSize": 50,
     "baseCards": 6
   },
   "The Intercept": {
@@ -281,10 +281,10 @@
     "sha256": "505cece3ff2e4b22ded4e4c93f9feca8c2d6f253bade7e15669114ed6093758e",
     "cards": 56,
     "anecdotes": 0,
-    "decisions": 17,
-    "pivots": 23,
+    "decisions": 31,
+    "pivots": 34,
     "endpoints": 0,
-    "graphSize": 107,
+    "graphSize": 149,
     "baseCards": 31
   }
 }

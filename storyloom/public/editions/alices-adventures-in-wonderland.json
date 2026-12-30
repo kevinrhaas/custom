@@ -732,7 +732,24 @@
       "mentions": [
         3
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Put the marmalade jar back safely",
+          "alternate": "Drop the jar as a signal",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 9,
+          "beats": [
+            "The crash sends the Rabbit racing back up the passage.",
+            "Alice can ask him about the garden before he loses his fan.",
+            "Her sister wakes her with a spoon against a jar, the sound that started the chase."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -875,7 +892,24 @@
         "fan",
         "gloves"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Run from Alice and drop the fan",
+          "alternate": "Stop and answer the giant girl",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 11,
+          "beats": [
+            "The Rabbit keeps his gloves and fan.",
+            "Alice cannot shrink into the pool and must negotiate for a way out.",
+            "The Rabbit earns his pardon at court by introducing the only witness tall enough to see over the hedge."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 2,
@@ -1011,7 +1045,24 @@
         "Dodo": 5,
         "Eaglet": 7
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Try to dry everyone with history",
+          "alternate": "Ask the birds to fan the swimmers",
+          "cast": [
+            4,
+            5
+          ],
+          "target": 15,
+          "beats": [
+            "The birds take turns while the Mouse assigns shelter.",
+            "The Dodo loses his audience for the race and Alice keeps her sweets.",
+            "The animals ask the Mouse to chair the trial when the King cannot keep order."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1114,7 +1165,24 @@
         "Mouse": 4,
         "Lory": 8
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Walk away over the knot misunderstanding",
+          "alternate": "Stay to finish the tale",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 19,
+          "beats": [
+            "Alice finally hears why the Mouse distrusts judges.",
+            "The Mouse warns her that the Rabbit has mistaken her for a servant.",
+            "At the trial she recognizes the Mouse’s story and asks the jury who chose their judge."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1218,7 +1286,24 @@
         "fan",
         "gloves"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Taste the unlabelled bottle",
+          "alternate": "Deliver the gloves unopened",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 24,
+          "beats": [
+            "Alice leaves the room small enough to use the stairs.",
+            "Bill never needs to climb the chimney and can escort her to the palace.",
+            "Bill recognizes his companion in the witness box and lends her his slate to challenge the verdict."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1350,7 +1435,24 @@
       "attributions": {
         "Alice": 0
       },
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Escape while the puppy rests",
+          "alternate": "Train the puppy to follow the stick",
+          "cast": [
+            0,
+            16
+          ],
+          "target": 53,
+          "beats": [
+            "A giant playmate follows Alice through the wood.",
+            "The puppy retrieves runaway hedgehogs and wrecks the Queen’s scoring.",
+            "The jury hears barking before Alice wakes to Dinah washing her hand."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1462,7 +1564,24 @@
       "objects": [
         "mushroom"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Explain the mushroom in a riddle",
+          "alternate": "Demonstrate a measured bite",
+          "cast": [
+            17,
+            0
+          ],
+          "target": 34,
+          "beats": [
+            "Alice learns how to change height without stretching her neck.",
+            "She passes the nest without frightening the Pigeon.",
+            "At the trial she grows deliberately to demonstrate how unreliable a witness’s view can be."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1571,7 +1690,24 @@
       "attributions": {
         "Alice": 0
       },
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Go in without an invitation",
+          "alternate": "Wait for the Footman to deliver the summons",
+          "cast": [
+            0,
+            20
+          ],
+          "target": 38,
+          "beats": [
+            "Alice learns the Duchess is due at croquet.",
+            "She offers to watch the baby outside the kitchen before the crockery flies.",
+            "The Duchess repays the favour by speaking up for Alice when the Queen orders her execution."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1763,7 +1899,24 @@
         "Hatter": 26,
         "Dormouse": 27
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Sit down despite the cries of no room",
+          "alternate": "Make room for the Dormouse first",
+          "cast": [
+            0,
+            26
+          ],
+          "target": 46,
+          "beats": [
+            "The Dormouse wakes beside Alice instead of under an elbow.",
+            "He finishes the story of the three sisters before anyone changes seats.",
+            "He recognizes Alice in court and volunteers his account before the cook can vanish."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1899,7 +2052,24 @@
         "golden key",
         "mushroom"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Unlock the door and enter the garden",
+          "alternate": "Prop the door open for the others",
+          "cast": [
+            0,
+            31
+          ],
+          "target": 51,
+          "beats": [
+            "The animals from the pool follow her through.",
+            "The gardeners have an escape route when the Queen arrives.",
+            "A procession of witnesses from outside the court forces the King to hear both sides."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -2055,7 +2225,24 @@
         "Alice": 0,
         "King": 29
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Refuse to kiss the King’s hand",
+          "alternate": "Offer the King a gracious bow",
+          "cast": [
+            23,
+            29
+          ],
+          "target": 56,
+          "beats": [
+            "The King accepts the gesture from the disembodied head.",
+            "The Duchess stays in custody because nobody needs to settle ownership of the Cat.",
+            "The Cat guides Alice to the prison and the trial opens with an unexpected defence witness."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -2194,7 +2381,24 @@
         "Alice": 0,
         "Queen": 28
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Pardon the condemned players quietly",
+          "alternate": "Announce the pardons before the Queen",
+          "cast": [
+            29,
+            28
+          ],
+          "target": 70,
+          "beats": [
+            "The soldiers hear two contradictory orders.",
+            "The players attend the trial demanding to know whose orders count.",
+            "The King must defend his power to pardon before he can sentence the Knave."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -2413,7 +2617,24 @@
         "Gryphon": 36,
         "Mock Turtle": 37
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Rush Alice to the trial",
+          "alternate": "Let the Turtle finish the song",
+          "cast": [
+            36,
+            0
+          ],
+          "target": 70,
+          "beats": [
+            "Alice misses the reading of the charge.",
+            "The Rabbit must repeat the accusation when she asks what the Knave actually did.",
+            "The jurors compare two different versions of the charge and demand a fresh hearing."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2556,7 +2777,24 @@
       "objects": [
         "tarts"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Refuse to give evidence",
+          "alternate": "Produce the kitchen inventory",
+          "cast": [
+            22,
+            30
+          ],
+          "target": 75,
+          "beats": [
+            "The cook accounts for every tart baked that morning.",
+            "The Rabbit’s unsigned verses must compete with a dated list of deliveries.",
+            "A missing tray turns up at the tea table and the Knave walks free."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -2583,7 +2821,24 @@
         "King": 29,
         "Queen": 28
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Challenge the height rule",
+          "alternate": "Shrink to satisfy the court",
+          "cast": [
+            0,
+            29
+          ],
+          "target": 76,
+          "beats": [
+            "Alice fits under the limit and stays on the stand.",
+            "The King cannot expel her and has to answer questions about the evidence.",
+            "The jury learns to object without growing tall, a lesson Alice takes home."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -2615,7 +2870,24 @@
       "objects": [
         "tarts"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Read the unsigned verses as evidence",
+          "alternate": "Ask for proof of authorship",
+          "cast": [
+            2,
+            30
+          ],
+          "target": 76,
+          "beats": [
+            "The Rabbit refuses to attach the Knave’s name to the page.",
+            "The King has no poem to interpret into a confession.",
+            "The Knave calls the Rabbit as his witness and the court dissolves in a quarrel over handwriting."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,

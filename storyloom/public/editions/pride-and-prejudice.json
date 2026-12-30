@@ -1700,7 +1700,24 @@
         29,
         53
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Press Mr Bennet to call on the new tenant",
+          "alternate": "Arrange an introduction through Lady Lucas",
+          "cast": [
+            5,
+            4
+          ],
+          "target": 3,
+          "beats": [
+            "The Lucases acquire the social advantage of making the match.",
+            "Bingley’s return call must include formal thanks to Sir William.",
+            "Mrs Bennet owes Charlotte’s family the introduction she hoped to monopolize."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 1,
@@ -1948,7 +1965,24 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Give Bingley’s sisters the benefit of the doubt",
+          "alternate": "Ask Elizabeth to watch how they treat outsiders",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 14,
+          "beats": [
+            "The sisters agree on a test of Caroline’s friendship.",
+            "Jane notices the difference between warmth in company and attention in private.",
+            "She goes to London with fewer illusions and writes to Bingley directly."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 3,
@@ -2098,7 +2132,24 @@
       "attributions": {
         "Charlotte": 11
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Give Elizabeth the advice about showing affection",
+          "alternate": "Give the advice to Jane herself",
+          "cast": [
+            11,
+            2
+          ],
+          "target": 96,
+          "beats": [
+            "Jane learns how reserve looks from the other side of the room.",
+            "She answers Caroline’s letter with an explicit invitation for Charles.",
+            "Bingley returns knowing he was missed and Charlotte has evidence for her theory."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -2144,7 +2195,24 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Refuse Sir William’s attempt to pair them",
+          "alternate": "Take Darcy’s hand for one dance",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 75,
+          "beats": [
+            "Darcy hears Elizabeth make a joke at his expense without an intermediary.",
+            "Their next dance begins with a private reference instead of an argument about silence.",
+            "He learns earlier that she laughs at him and has to earn the right to laugh with her."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 6,
@@ -2482,7 +2550,24 @@
         "Miss Bingley": 12,
         "Darcy": 1
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Mock Elizabeth’s muddy arrival",
+          "alternate": "Praise her devotion where Charles can hear",
+          "cast": [
+            12,
+            3
+          ],
+          "target": 51,
+          "beats": [
+            "Bingley quotes Caroline when Jane worries about imposing.",
+            "The sisters leave Netherfield believing the invitation to return is sincere.",
+            "Caroline cannot shut Jane out in London without accounting for her own assurances."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -2597,7 +2682,24 @@
         3,
         12
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Resist moving Jane while she is ill",
+          "alternate": "Accept a carriage as soon as Jones allows",
+          "cast": [
+            5,
+            2
+          ],
+          "target": 48,
+          "beats": [
+            "The household prepares for an early departure.",
+            "Jane misses the evening in the drawing room and Bingley comes to Longbourn instead.",
+            "Charles learns the family’s worst habits at close quarters and chooses for himself which matter."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -2684,7 +2786,24 @@
         32,
         35
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Remind Bingley of the promised ball",
+          "alternate": "Ask for a small officers’ supper",
+          "cast": [
+            8,
+            3
+          ],
+          "target": 73,
+          "beats": [
+            "Bingley invites a short list from the regiment.",
+            "Wickham must decline personally and explain why Darcy’s presence matters.",
+            "Jane hears the competing accounts before her sister can commit to one."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -2789,7 +2908,24 @@
       "mentions": [
         2
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Decline Darcy’s invitation to a reel",
+          "alternate": "Ask him to teach her his favourite step",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 46,
+          "beats": [
+            "Caroline has to finish the tune for the pair.",
+            "Darcy seeks out Elizabeth on the garden walk to finish their conversation.",
+            "The memory of being taught without condescension unsettles Elizabeth’s first account of Wickham."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -2848,7 +2984,25 @@
         "Miss Bingley": 12,
         "Mrs. Hurst": 13
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Suggest a wider path",
+          "alternate": "Step out of the party and walk with Elizabeth",
+          "cast": [
+            1,
+            0,
+            12
+          ],
+          "target": 51,
+          "beats": [
+            "Caroline watches Darcy deliberately abandon the favoured group.",
+            "She hurries the sisters’ departure to separate them.",
+            "Her interference exposes her own hopes to Charles before she can advise him about Jane."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3109,7 +3263,24 @@
         "Mrs. Bennet": 5,
         "Mr. Bennet": 4
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Read a sermon to the sisters",
+          "alternate": "Ask Lydia to choose the family reading",
+          "cast": [
+            10,
+            8
+          ],
+          "target": 59,
+          "beats": [
+            "Collins discovers which daughters will challenge him openly.",
+            "He hesitates when Mrs Bennet directs his attention toward Elizabeth.",
+            "A less certain suitor consults Charlotte about compatibility before proposing to anyone."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -3163,7 +3334,25 @@
         10
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Steer Collins away from Jane",
+          "alternate": "Tell him to wait for Jane’s own answer",
+          "cast": [
+            5,
+            10,
+            2
+          ],
+          "target": 84,
+          "beats": [
+            "Jane learns what her mother expects from Netherfield.",
+            "Collins approaches Jane with an offer of security just as Bingley leaves.",
+            "Jane’s refusal forces the family to reckon with the entail without blaming Elizabeth."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -3242,7 +3431,24 @@
         34
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Pass Wickham with a strained greeting",
+          "alternate": "Ask Denny to witness a civil exchange",
+          "cast": [
+            1,
+            9
+          ],
+          "target": 68,
+          "beats": [
+            "Darcy asks after Wickham’s promised career in the church.",
+            "Elizabeth has heard enough to question why the commission replaced a living.",
+            "She asks her uncle to check the dates before the regiment goes to Brighton."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -3535,7 +3741,24 @@
         9,
         16
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Promise Collins the first dances",
+          "alternate": "Tell Collins that one set is enough",
+          "cast": [
+            0,
+            10
+          ],
+          "target": 75,
+          "beats": [
+            "Collins has to seek a second partner and turns to Charlotte.",
+            "Elizabeth is free when Denny explains Wickham’s absence.",
+            "Charlotte’s interest develops in public and surprises her friend less when she announces it."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3641,7 +3864,25 @@
         "Miss Bingley": 12,
         "Jane": 2
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Discredit Wickham by his parentage",
+          "alternate": "Offer to introduce Elizabeth to a Derbyshire witness",
+          "cast": [
+            12,
+            0,
+            9
+          ],
+          "target": 80,
+          "beats": [
+            "Caroline gives Elizabeth a name she can verify.",
+            "Elizabeth asks Jane to carry a question to Bingley before the party disperses.",
+            "Darcy’s later letter confirms a warning Elizabeth had dismissed for its source."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3662,7 +3903,24 @@
         16,
         17
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Introduce himself to Darcy without leave",
+          "alternate": "Ask for a formal introduction at Rosings",
+          "cast": [
+            10,
+            1
+          ],
+          "target": 164,
+          "beats": [
+            "Elizabeth avoids explaining her cousin’s approach to Darcy.",
+            "Collins presents both guests to Lady Catherine as acquaintances from the ball.",
+            "Lady Catherine begins questioning the connection while Elizabeth is still within reach."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3681,7 +3939,24 @@
         21
       ],
       "mentions": [],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Celebrate Jane’s prospects within Darcy’s hearing",
+          "alternate": "Ask Lady Lucas to keep speculation quiet",
+          "cast": [
+            5,
+            2
+          ],
+          "target": 96,
+          "beats": [
+            "Darcy hears a mother protecting her daughter’s reputation.",
+            "Caroline must persuade her brother to leave without evidence of a family scheme.",
+            "Jane’s quiet courtship survives the journey to London and Darcy has less to confess."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3706,7 +3981,24 @@
       "attributions": {
         "Mr. Collins": 10
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Cut Mary’s performance short in public",
+          "alternate": "Offer to turn the pages for her final song",
+          "cast": [
+            4,
+            6
+          ],
+          "target": 89,
+          "beats": [
+            "Mary finishes without public embarrassment.",
+            "She stands beside her father when he defends Elizabeth’s right to refuse.",
+            "The two younger sisters begin consulting a father who can help without making them ridiculous."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -4124,7 +4416,24 @@
         11
       ],
       "mentions": [],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Occupy Collins without revealing her purpose",
+          "alternate": "Tell Elizabeth she intends to encourage him",
+          "cast": [
+            11,
+            0
+          ],
+          "target": 103,
+          "beats": [
+            "Elizabeth can ask whether Charlotte sees any other prospect.",
+            "The announcement becomes a discussion of practical terms between friends.",
+            "At Hunsford Elizabeth helps Charlotte protect time and money of her own."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -4540,7 +4849,24 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Warn Elizabeth privately about an imprudent match",
+          "alternate": "Offer to inquire about Wickham in Derbyshire",
+          "cast": [
+            25,
+            0
+          ],
+          "target": 179,
+          "beats": [
+            "Mrs Gardiner writes to an old acquaintance in Lambton.",
+            "Elizabeth has a creditor’s name when Wickham boasts of Darcy’s treatment.",
+            "The Gardiners can give Colonel Forster a reason to supervise the officer before Brighton."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 25,
@@ -4776,7 +5102,24 @@
       "attributions": {
         "Mrs. Gardiner": 25
       },
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Invite Elizabeth on a northern tour",
+          "alternate": "Let Jane choose who most needs the holiday",
+          "cast": [
+            25,
+            0
+          ],
+          "target": 186,
+          "beats": [
+            "Jane takes Elizabeth’s place to escape Longbourn’s questions.",
+            "The Gardiners reach Derbyshire with the woman Darcy advised his friend to forget.",
+            "Darcy has to ask Jane about her own feelings before he can repair either courtship."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 27,
@@ -4953,7 +5296,24 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Resist Lady Catherine’s questions about age",
+          "alternate": "Ask Anne what she is allowed to decide",
+          "cast": [
+            0,
+            16
+          ],
+          "target": 276,
+          "beats": [
+            "Anne must choose whether to speak in front of her mother.",
+            "Lady Catherine’s claim of a longstanding engagement can be tested against Anne’s answer.",
+            "Anne’s refusal frees Darcy without requiring Elizabeth to defend him."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 28,
@@ -5190,7 +5550,24 @@
       "objects": [
         "letter"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Make an awkward solitary call",
+          "alternate": "Explain why Bingley left Netherfield",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 147,
+          "beats": [
+            "Elizabeth hears Darcy’s defence before the colonel’s disclosure.",
+            "She can ask Fitzwilliam whether Darcy knew Jane was in London.",
+            "Her refusal addresses a deliberate concealment and Darcy has a specific wrong to put right."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 31,
@@ -5476,7 +5853,24 @@
       "objects": [
         "letter"
       ],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Hand Elizabeth a letter and leave",
+          "alternate": "Offer to answer questions after she reads",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 161,
+          "beats": [
+            "Elizabeth asks him to return to the grove at noon.",
+            "Darcy must explain why he trusted his reading of Jane over Bingley’s.",
+            "Their next meeting at Pemberley begins with the answer he promised to obtain."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 34,
@@ -5806,7 +6200,24 @@
         "Elizabeth": 0,
         "Jane": 2
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Join Lydia’s gossip about the officers",
+          "alternate": "Tell Jane what Lydia says in private",
+          "cast": [
+            7,
+            8
+          ],
+          "target": 176,
+          "beats": [
+            "Jane starts listening for plans that go beyond flirting.",
+            "She asks Mrs Forster for the Brighton arrangements in writing.",
+            "Kitty becomes the sister trusted to raise an alarm when a letter fails to arrive."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 38,
@@ -5989,7 +6400,24 @@
         "Lydia": 8,
         "Kitty": 7
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Invite Lydia as a companion",
+          "alternate": "Invite both younger sisters under separate supervision",
+          "cast": [
+            33,
+            8
+          ],
+          "target": 210,
+          "beats": [
+            "Kitty travels with Lydia and knows when she leaves the lodgings.",
+            "The alarm reaches Colonel Forster before the travellers change horses.",
+            "Kitty’s testimony saves Lydia from a hurried marriage and costs the colonel a friend."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 40,
@@ -6068,7 +6496,24 @@
         "Wickham": 9,
         "Elizabeth": 0
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Hint that Darcy improves on acquaintance",
+          "alternate": "Tell Wickham she knows about the money",
+          "cast": [
+            0,
+            9
+          ],
+          "target": 210,
+          "beats": [
+            "Wickham knows his account of the living can be contradicted.",
+            "He cannot count on Lydia believing he has friends at Longbourn.",
+            "His attempt to recover his reputation exposes his debts before a marriage can conceal them."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 40,
@@ -6208,7 +6653,24 @@
         1,
         9
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Check that the family is away",
+          "alternate": "Send a request to view the house by appointment",
+          "cast": [
+            0,
+            25
+          ],
+          "target": 193,
+          "beats": [
+            "A servant records the visitors’ names.",
+            "Darcy has time to decide whether to welcome the Gardiners deliberately.",
+            "Elizabeth receives a considered invitation instead of wondering how to interpret a chance encounter."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 42,
@@ -6307,7 +6769,24 @@
         "Mrs. Gardiner": 25,
         "Elizabeth": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Praise Darcy as master and brother",
+          "alternate": "Show the visitors a tenant’s account book",
+          "cast": [
+            40,
+            0
+          ],
+          "target": 197,
+          "beats": [
+            "Mrs Gardiner recognizes a family that received help.",
+            "Her husband thanks Darcy for an act his wife can confirm.",
+            "Elizabeth sees how Darcy spends money long before learning what he paid for Lydia."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 42,
@@ -6433,7 +6912,24 @@
         3,
         15
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Invite Mr Gardiner to fish",
+          "alternate": "Ask the Gardiners to dine with the Bingleys",
+          "cast": [
+            1,
+            24
+          ],
+          "target": 201,
+          "beats": [
+            "Elizabeth sees both families seated at one table.",
+            "Charles can ask Mrs Gardiner when Jane last visited London.",
+            "The aunt who knows how often Jane waited for a call becomes the witness who reunites them."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 42,
@@ -6655,7 +7151,24 @@
       "attributions": {
         "Darcy": 1
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Defend Elizabeth’s beauty to Caroline",
+          "alternate": "Tell Caroline that he intends to renew his suit",
+          "cast": [
+            1,
+            12
+          ],
+          "target": 252,
+          "beats": [
+            "Caroline warns Charles before the party breaks up.",
+            "Bingley returns to Longbourn prepared to ask about two sisters.",
+            "Darcy has to acknowledge his hopes before Lady Catherine can use a rumour to force the issue."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 45,
@@ -7099,7 +7612,24 @@
       "objects": [
         "letter"
       ],
-      "type": "Narration"
+      "type": "Narration",
+      "paths": [
+        {
+          "original": "Go to London to help search",
+          "alternate": "Keep Mr Bennet in London as a partner",
+          "cast": [
+            24,
+            4
+          ],
+          "target": 233,
+          "beats": [
+            "The brothers divide the search between creditors and lodgings.",
+            "Mr Bennet sees who actually pays the settlement.",
+            "He thanks Darcy himself before Elizabeth can mistake gratitude for another proposal."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 48,
@@ -7200,7 +7730,24 @@
         "Elizabeth": 0,
         "Kitty": 7
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Threaten to restrict Kitty’s outings",
+          "alternate": "Ask Kitty to help rebuild trust",
+          "cast": [
+            4,
+            7
+          ],
+          "target": 249,
+          "beats": [
+            "Kitty agrees to show her father the letters she receives.",
+            "She can question Lydia privately before the Wickhams leave.",
+            "Kitty’s future visits become a choice she negotiated with her father."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 49,
@@ -7419,7 +7966,24 @@
         8,
         9
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Resist receiving the newlyweds",
+          "alternate": "Invite Lydia alone before receiving Wickham",
+          "cast": [
+            4,
+            8
+          ],
+          "target": 241,
+          "beats": [
+            "Lydia has to discuss the future without her husband answering for her.",
+            "The family hears how little money she controls.",
+            "The sisters arrange an allowance payable to Lydia alone and Wickham loses access to it."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 51,
@@ -7574,7 +8138,24 @@
       "objects": [
         "letter"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Write to her aunt for an explanation",
+          "alternate": "Ask Lydia to reconstruct the wedding morning",
+          "cast": [
+            0,
+            25
+          ],
+          "target": 246,
+          "beats": [
+            "Lydia remembers who spoke to Wickham before the ceremony.",
+            "Elizabeth can ask her aunt to confirm a specific intervention.",
+            "She thanks Darcy for what he did without asking Mrs Gardiner to betray his entire confidence."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 53,
@@ -7677,7 +8258,24 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Part from Wickham on civil terms",
+          "alternate": "Insist on a written plan for Lydia’s support",
+          "cast": [
+            0,
+            9
+          ],
+          "target": 249,
+          "beats": [
+            "Wickham must name the income he expects from his commission.",
+            "The couple leave with fewer promises of help from Longbourn.",
+            "When debts recur Lydia can ask for what was agreed instead of begging from Jane."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 54,
@@ -7948,7 +8546,24 @@
       "mentions": [
         7
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Try to clear the room for Jane",
+          "alternate": "Let Jane choose a private moment",
+          "cast": [
+            5,
+            2
+          ],
+          "target": 264,
+          "beats": [
+            "Elizabeth stays until Jane asks for a walk.",
+            "Bingley hears the question about his absence before making an offer.",
+            "Jane accepts with an agreement that future separations will be explained directly."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 57,
@@ -8387,7 +9002,24 @@
       "objects": [
         "letter"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Laugh over Collins’s warning",
+          "alternate": "Ask whether the report troubles Elizabeth",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 284,
+          "beats": [
+            "Elizabeth admits her feelings have changed.",
+            "She can tell Darcy her father is willing to hear him.",
+            "The consent interview becomes a reckoning about Wickham’s debts instead of a test of love."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 60,
@@ -8460,7 +9092,24 @@
       "mentions": [
         22
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Leave the walking party to call on Maria",
+          "alternate": "Stay beside Elizabeth for the whole walk",
+          "cast": [
+            7,
+            0
+          ],
+          "target": 289,
+          "beats": [
+            "Darcy cannot speak to Elizabeth alone.",
+            "Elizabeth tells Jane why the missed conversation mattered.",
+            "Jane returns the favour of privacy by inviting Kitty to help plan her own wedding."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 61,
@@ -8603,7 +9252,24 @@
       "attributions": {
         "Jane": 2
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Keep Elizabeth’s confidence overnight",
+          "alternate": "Offer to speak to their father first",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 293,
+          "beats": [
+            "Jane explains how Elizabeth’s judgment changed at Pemberley.",
+            "Mr Bennet knows what questions to ask Darcy before agreeing.",
+            "The sisters share responsibility for correcting the family’s long misunderstanding."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 63,

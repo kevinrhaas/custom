@@ -966,6 +966,22 @@
             "The Witch has less reason to keep her captive.",
             "The balloon becomes her best chance of returning."
           ]
+        },
+        {
+          "original": "Kiss Dorothy goodbye",
+          "alternate": "Send a written safe conduct instead",
+          "cast": [
+            9,
+            0,
+            10
+          ],
+          "target": 86,
+          "beats": [
+            "Dorothy carries a seal that anyone can take.",
+            "The Monkeys find no protective mark and deliver Dorothy’s shoes with her.",
+            "The Witch controls the way home until the Winkies steal back the seal and rally the North."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -1215,7 +1231,24 @@
         2
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Stand watch through the night",
+          "alternate": "Practice carrying Dorothy while she sleeps",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 40,
+          "beats": [
+            "The Scarecrow discovers how to balance a sleeping passenger.",
+            "He can lift Dorothy at the poppy field while the Woodman guides the Lion.",
+            "The friends reach Oz without a debt to the mice and must find their own way back from the West."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1430,6 +1463,22 @@
             "The party cannot jump the ditch.",
             "They arrive late and the Lion never finds a kingdom."
           ]
+        },
+        {
+          "original": "Admit to being a coward",
+          "alternate": "Bluff about hunting the travellers",
+          "cast": [
+            4,
+            0,
+            1
+          ],
+          "target": 29,
+          "beats": [
+            "Dorothy insists the Lion keep his distance.",
+            "At the first ditch pride keeps him from offering his back.",
+            "He wins a place in the party by coming back with a crossing he has tested alone."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -1537,7 +1586,24 @@
         "Lion": 4,
         "Dorothy": 0
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Suggest felling a tree across the ditch",
+          "alternate": "Build a rope crossing from vines",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 31,
+          "beats": [
+            "The Woodman ties the line and the Lion carries the loose end across.",
+            "The last traveller can cut the rope while the Kalidahs are still on the bank.",
+            "The Scarecrow presents his working knots to Oz as evidence he already has brains."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1668,7 +1734,24 @@
         "Dorothy": 0,
         "Lion": 4
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Pull the raft to shore",
+          "alternate": "Tow the raft back to the pole",
+          "cast": [
+            4,
+            2
+          ],
+          "target": 37,
+          "beats": [
+            "The Lion spends his strength reaching the Scarecrow.",
+            "The Stork finds a soaked crew in need of directions instead of a stranded passenger.",
+            "Following her flight around the poppies saves the Lion and leaves him convinced of his own courage."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1799,7 +1882,24 @@
         "Lion": 4,
         "Scarecrow": 2
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Tell the Lion to outrun the flowers",
+          "alternate": "Tie a guide line to the Lion",
+          "cast": [
+            2,
+            4
+          ],
+          "target": 45,
+          "beats": [
+            "The travellers can locate him even after he falls.",
+            "The mice use the line to haul him straight out of the shortest edge of the field.",
+            "The Lion keeps the rope as a reminder that asking for help saved him."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -2325,7 +2425,24 @@
       "attributions": {
         "Scarecrow": 2
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Agree to the beautiful lady’s terms",
+          "alternate": "Ask why Dorothy saw a head",
+          "cast": [
+            2,
+            5
+          ],
+          "target": 68,
+          "beats": [
+            "Oz contradicts his first description of the audience.",
+            "The four friends compare accounts and request a joint meeting before leaving.",
+            "Exposed early, Oz must send help west to earn their silence."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2383,7 +2500,24 @@
       "attributions": {
         "Woodman": 3
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Accept the beast’s demand",
+          "alternate": "Refuse a heart bought with a death",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 74,
+          "beats": [
+            "The Woodman promises to defend his friends but will not hunt the Witch.",
+            "He builds a barricade to stop the wolves without killing them.",
+            "The Winkies recruit a ruler whose first law protects creatures under orders."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2437,7 +2571,24 @@
       "attributions": {
         "Lion": 4
       },
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Submit to the Ball of Fire",
+          "alternate": "Challenge the voice to come closer",
+          "cast": [
+            4,
+            5
+          ],
+          "target": 82,
+          "beats": [
+            "The Lion hears the operator retreat behind a screen.",
+            "He recognizes another frightened ruler when the Winkies advance and offers them terms.",
+            "A delegation of Winkies confronts the humbug alongside Dorothy."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2612,7 +2763,24 @@
       "attributions": {
         "Woodman": 3
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Face the wolves alone",
+          "alternate": "Lead the pack away from camp",
+          "cast": [
+            3,
+            10
+          ],
+          "target": 77,
+          "beats": [
+            "The wolves follow the clatter of the axe.",
+            "The Scarecrow must protect Dorothy from the crows without the Woodman nearby.",
+            "The returning Woodman leads the wolves against their mistress in exchange for their freedom."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -2752,7 +2920,24 @@
         27
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Frighten the Winkies into flight",
+          "alternate": "Ask the Winkies why they fight",
+          "cast": [
+            4,
+            27
+          ],
+          "target": 84,
+          "beats": [
+            "A prisoner tells the Lion about the Golden Cap.",
+            "The party hides before the Witch can identify a target for her last command.",
+            "The Lion bargains for the Winkies’ freedom with knowledge of the Cap."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -2927,7 +3112,24 @@
       "mentions": [
         0
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Refuse to draw the Witch’s carriage",
+          "alternate": "Pretend to submit to the harness",
+          "cast": [
+            4,
+            10
+          ],
+          "target": 92,
+          "beats": [
+            "The Witch opens the enclosure herself.",
+            "The Lion runs for the gate with Dorothy before the struggle over the shoe.",
+            "The escaped prisoners return with the Winkies to demand emancipation."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -2947,7 +3149,24 @@
       "mentions": [
         6
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Feed the Lion in secret",
+          "alternate": "Enlist a Winkie to share the watch",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 93,
+          "beats": [
+            "A second keeper learns the Lion is friendly.",
+            "The keeper can open the cage while Dorothy confronts the Witch.",
+            "The first rebel becomes the Winkies’ elected speaker when the castle changes hands."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -3084,7 +3303,24 @@
         27
       ],
       "mentions": [],
-      "type": "Narration"
+      "type": "Narration",
+      "paths": [
+        {
+          "original": "Carry the battered Woodman home",
+          "alternate": "Set up a forge where he fell",
+          "cast": [
+            27,
+            3
+          ],
+          "target": 99,
+          "beats": [
+            "The smiths find scattered parts and a trail to the Scarecrow.",
+            "The party departs with a travelling repair crew.",
+            "The Woodman asks the smiths to govern beside him when he returns."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 13,
@@ -3227,7 +3463,24 @@
       "attributions": {
         "Dorothy": 0
       },
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Call the mice for directions",
+          "alternate": "Follow the setting sun in reverse",
+          "cast": [
+            0,
+            18
+          ],
+          "target": 103,
+          "beats": [
+            "The travellers mark a route east over several days.",
+            "They reach the city on foot and save a command of the Cap.",
+            "Dorothy spends the extra flight reuniting her friends before she leaves Oz."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -3407,7 +3660,24 @@
       "attributions": {
         "green girl": 17
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Threaten to summon the Monkeys",
+          "alternate": "Ask the green girl to find the wizard",
+          "cast": [
+            2,
+            5
+          ],
+          "target": 109,
+          "beats": [
+            "She knows which servants’ passage leads behind the throne.",
+            "The Scarecrow meets the operator before the public audience.",
+            "Oz trades the secret of his stagecraft for a chance to retire quietly."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 15,
@@ -3624,7 +3894,24 @@
         "little man": 5,
         "Woodman": 3
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Accept the silk heart",
+          "alternate": "Ask Oz to teach him to mend one",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 138,
+          "beats": [
+            "The Woodman leaves with sewing tools and a lesson in repair.",
+            "He patches the Scarecrow after the fighting trees and helps the injured forest animals.",
+            "His workshop becomes the first public building the Winkies ask him to open."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -3661,7 +3948,24 @@
         "little man": 5,
         "Lion": 4
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Drink the courage potion",
+          "alternate": "Save the bottle for a real emergency",
+          "cast": [
+            4,
+            5
+          ],
+          "target": 137,
+          "beats": [
+            "The Lion carries the unopened liquid south.",
+            "He must face the spider before he can get the stopper out.",
+            "He gives the sealed bottle to his subjects as proof that courage came first."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 16,
@@ -3720,7 +4024,24 @@
         "little man": 5,
         "Dorothy": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Plan a balloon for two",
+          "alternate": "Train Dorothy to handle the balloon herself",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 122,
+          "beats": [
+            "Dorothy learns to anchor and release the basket.",
+            "She secures it while looking for Toto and chooses the moment of departure.",
+            "Oz stays behind to teach the Scarecrow how the city works."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 17,
@@ -3853,7 +4174,24 @@
         "Monkey King": 21,
         "Dorothy": 0
       },
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Ask the Monkeys to cross the desert",
+          "alternate": "Ask what the Monkeys can do before giving orders",
+          "cast": [
+            0,
+            21
+          ],
+          "target": 140,
+          "beats": [
+            "Dorothy learns the limits of the charm and saves a wish.",
+            "A second crossing remains available after the Hammer-Heads.",
+            "Dorothy uses the spare flight to say goodbye in the Emerald City before going home."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -3975,7 +4313,24 @@
         "Lion": 4,
         "Woodman": 3
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Chop a path past the trees",
+          "alternate": "Build a moving wooden shield",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 131,
+          "beats": [
+            "The trees strike the shield while the party crawls through.",
+            "The shield becomes a ramp against the porcelain wall.",
+            "The friends leave China Country without breaking a house and are invited back."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 19,
@@ -4185,7 +4540,24 @@
         4
       ],
       "mentions": [],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Promise to return as king",
+          "alternate": "Ask the animals to choose their own council",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 143,
+          "beats": [
+            "The forest elects a guard while the Lion travels.",
+            "Glinda has no need to send him back to take a throne.",
+            "He escorts the Scarecrow home and becomes a travelling protector of the roads."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 22,

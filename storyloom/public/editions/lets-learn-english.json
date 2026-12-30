@@ -89,7 +89,24 @@
         "Pete": 1,
         "Anna": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Check Anna’s identity with a question",
+          "alternate": "Introduce himself before guessing her name",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 2,
+          "beats": [
+            "Anna hears Pete’s name before giving hers.",
+            "She can introduce Pete to Jonathan in her own words.",
+            "Anna ends her first day teaching the neighbours how to introduce a newcomer."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 0,
@@ -176,6 +193,22 @@
             "She already knows where to buy food.",
             "She invites her guide to dinner."
           ]
+        },
+        {
+          "original": "Give Jonathan her apartment and roommate’s name",
+          "alternate": "Ask Jonathan to show her the building directory",
+          "cast": [
+            0,
+            2,
+            3
+          ],
+          "target": 6,
+          "beats": [
+            "Anna learns how the neighbours find each other.",
+            "She can check Marsha’s work number against the directory before calling.",
+            "Dinner ends with a new entry under Anna’s own name."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -215,6 +248,21 @@
             "Anna has the right number stored.",
             "The lesson ends with an invitation instead of a wrong number."
           ]
+        },
+        {
+          "original": "Give his apartment number in passing",
+          "alternate": "Ask Anna to repeat all three apartment numbers",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 7,
+          "beats": [
+            "Anna practises matching each neighbour to a door.",
+            "She uses the same read-back trick when the stranger answers the phone.",
+            "Anna makes a welcome card pairing names and numbers for the next arrival."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -283,6 +331,21 @@
             "Jonathan walks her to the supermarket.",
             "Anna introduces her roommate to a new friend over dinner."
           ]
+        },
+        {
+          "original": "Decide to cook dinner alone",
+          "alternate": "Plan a welcome dinner with Marsha",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 9,
+          "beats": [
+            "Anna needs a shopping list as well as an address.",
+            "Marsha describes what is already in the kitchen and Anna reads back the list.",
+            "The roommates divide the cooking and each learns the other’s favourite dish."
+          ],
+          "expanded": true
         }
       ]
     },
@@ -320,6 +383,21 @@
             "She repeats the same mistake.",
             "A neighbour helps her compare the numbers aloud."
           ]
+        },
+        {
+          "original": "Repeat the number she meant to dial",
+          "alternate": "Ask the man to read his number slowly",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 8,
+          "beats": [
+            "Anna writes the two numbers side by side.",
+            "She spots exactly which digits changed places before dialling again.",
+            "Anna leaves clear number groups by the phone for the next roommate."
+          ],
+          "expanded": true
         }
       ]
     },

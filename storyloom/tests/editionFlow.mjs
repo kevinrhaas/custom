@@ -82,6 +82,25 @@ try {
     const decisions = p.getByLabel("Compare a decision");
     await decisions.waitFor();
     assert.equal(await decisions.locator("option").count(), m.decisions);
+    const expanded = map
+      .flatMap((c) => c.paths || [])
+      .filter((v) => v.expanded);
+    assert.ok(expanded.length > 0);
+    const toggle = p.getByRole("button", {
+      name: "New branches · " + expanded.length,
+      exact: true,
+    });
+    await toggle.click();
+    assert.equal(await decisions.locator("option").count(), expanded.length);
+    const selected = Math.floor(expanded.length / 2);
+    await decisions.selectOption({ index: selected });
+    await p.getByText("Story milestones", { exact: true }).click();
+    assert.deepEqual(
+      await p.locator(".pathSteps p").allTextContents(),
+      expanded[selected].beats,
+    );
+    await p.getByText("Story milestones", { exact: true }).click();
+    await toggle.click();
     await decisions.selectOption({ index: m.decisions - 1 });
     assert.equal(await p.locator(".pathSteps p").count(), 3);
     assert.match(

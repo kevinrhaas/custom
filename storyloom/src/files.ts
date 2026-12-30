@@ -70,6 +70,7 @@ const schema = z.object({
           target: id,
           original: str,
           root: id,
+          expanded: z.boolean().optional(),
           step: num.int().min(-1).max(2),
         })
         .optional(),

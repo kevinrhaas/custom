@@ -988,7 +988,24 @@
         2
       ],
       "mentions": [],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Record Victor’s account at night",
+          "alternate": "Ask the ship’s surgeon to keep a second record",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 210,
+          "beats": [
+            "An independent listener notes changes in Victor’s condition.",
+            "Walton can compare the edited account with the first telling.",
+            "Margaret receives two versions and must decide where the warning ends and the defence begins."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1033,7 +1050,24 @@
         8
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Bring the orphaned Caroline to Geneva",
+          "alternate": "Give Caroline control of her father’s remaining affairs",
+          "cast": [
+            6,
+            7
+          ],
+          "target": 19,
+          "beats": [
+            "Caroline learns to negotiate support in her own name.",
+            "She asks the foster family what Elizabeth wants before arranging a home.",
+            "Elizabeth inherits a model of guardianship that lets her question Victor’s authority."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1191,7 +1225,24 @@
         6
       ],
       "mentions": [],
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Dismiss Agrippa without explanation",
+          "alternate": "Show Victor a failed experiment",
+          "cast": [
+            6,
+            0
+          ],
+          "target": 32,
+          "beats": [
+            "Victor learns to keep records of predictions that prove false.",
+            "Krempe sees a notebook of questions instead of a disciple of alchemy.",
+            "When Victor claims the impossible, his father knows how to ask for evidence."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1240,7 +1291,24 @@
         10
       ],
       "mentions": [],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Nurse Elizabeth despite the risk",
+          "alternate": "Direct the care from a separate room",
+          "cast": [
+            7,
+            4
+          ],
+          "target": 29,
+          "beats": [
+            "Caroline avoids the worst exposure to fever.",
+            "She sees Victor off without a deathbed promise binding the children.",
+            "Elizabeth can ask for a different future without seeming to betray her mother."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -1339,7 +1407,24 @@
         6,
         14
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Ridicule Victor’s reading",
+          "alternate": "Assign a public demonstration of its errors",
+          "cast": [
+            13,
+            0
+          ],
+          "target": 35,
+          "beats": [
+            "Victor has to defend his conclusions in front of students.",
+            "Waldman inherits a pupil used to showing his work.",
+            "An assistant notices the scale of the laboratory supplies and demands an explanation."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 10,
@@ -1389,7 +1474,24 @@
       "attributions": {
         "M. Waldman": 14
       },
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Give Victor access to instruments",
+          "alternate": "Require a signed equipment register",
+          "cast": [
+            14,
+            0
+          ],
+          "target": 39,
+          "beats": [
+            "Each borrowed instrument leaves a dated entry.",
+            "The professor notices months of unreturned apparatus.",
+            "A search for the missing equipment brings help to the creature before he has to flee."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1581,7 +1683,24 @@
         4,
         6
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Follow Victor back to his rooms",
+          "alternate": "Fetch Waldman at the first sign of illness",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 48,
+          "beats": [
+            "Henry returns with someone able to recognize the apparatus.",
+            "Victor cannot pass the fever off as ordinary exhaustion.",
+            "A university inquiry puts responsibility for the abandoned being on more than one man."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1835,7 +1954,24 @@
       "attributions": {
         "Henry": 5
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Help Victor prepare to leave",
+          "alternate": "Make the journey to Geneva beside him",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 64,
+          "beats": [
+            "Henry shares the delay outside the city gates.",
+            "Two men can describe the figure on the mountain.",
+            "Justine’s defence calls a witness with no family interest in the verdict."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 14,
@@ -2045,7 +2181,24 @@
       "mentions": [
         9
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Explain the portrait as a mystery",
+          "alternate": "Demand a search of the barn where she slept",
+          "cast": [
+            11,
+            4
+          ],
+          "target": 73,
+          "beats": [
+            "A search party finds an unusual trail in the straw.",
+            "Justine can point to another visitor when pressed to confess.",
+            "The portrait becomes evidence of a frame rather than a motive for murder."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 15,
@@ -2064,7 +2217,24 @@
       "mentions": [
         1
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Testify to Justine’s character",
+          "alternate": "Demand an adjournment to trace the miniature",
+          "cast": [
+            4,
+            11
+          ],
+          "target": 72,
+          "beats": [
+            "Elizabeth offers to reconstruct William’s last evening.",
+            "The family learns of the confession while the evidence can still be challenged.",
+            "Elizabeth takes the case to a higher court and Victor must decide whether to sign the appeal."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 15,
@@ -2473,7 +2643,24 @@
         1
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Watch the cottage through a gap",
+          "alternate": "Knock during the first snowfall",
+          "cast": [
+            1,
+            16
+          ],
+          "target": 95,
+          "beats": [
+            "The blind father hears a hungry stranger before anyone sees him.",
+            "The family learns who stacked the firewood from the first day.",
+            "Work earns the newcomer a place at the hearth before fear can define him."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2684,7 +2871,25 @@
         16,
         18
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Use Safie’s hand to secure help",
+          "alternate": "Promise Felix only a monetary reward",
+          "cast": [
+            20,
+            17,
+            19
+          ],
+          "target": 109,
+          "beats": [
+            "Felix has to decide what he owes a condemned stranger.",
+            "Safie can negotiate her own passage without enforcing her father’s bargain.",
+            "The exiles welcome her as the woman who chose them without a debt."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -2804,7 +3009,24 @@
       "mentions": [
         17
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Order Safie to forget Felix",
+          "alternate": "Pay for her journey to the cottage",
+          "cast": [
+            20,
+            19
+          ],
+          "target": 111,
+          "beats": [
+            "Safie travels with money and a reliable escort.",
+            "She can secure care for her sick attendant on the way.",
+            "The arriving party includes a witness able to clear Felix’s name in Paris."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 21,
@@ -2864,7 +3086,24 @@
         1
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Study the found books alone",
+          "alternate": "Ask the blind man to explain a page through the wall",
+          "cast": [
+            1,
+            16
+          ],
+          "target": 117,
+          "beats": [
+            "A daily reading lesson begins without a meeting.",
+            "De Lacey recognizes his pupil’s voice at the door.",
+            "When Felix returns, his father can introduce a friend of months instead of a stranger."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 22,
@@ -2968,7 +3207,24 @@
         "old man": 16,
         "De Lacey": 16
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Offer sympathy before learning the names",
+          "alternate": "Arrange a second meeting before the family returns",
+          "cast": [
+            16,
+            1
+          ],
+          "target": 119,
+          "beats": [
+            "The visitor leaves without having to seize the old man’s knees.",
+            "Felix hears his father’s description before seeing the creature.",
+            "The household offers a trial winter of shelter and the demand for a companion changes."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 22,
@@ -3065,7 +3321,24 @@
         1
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Return to watch the abandoned home",
+          "alternate": "Follow Felix to ask why the family fled",
+          "cast": [
+            1,
+            17
+          ],
+          "target": 124,
+          "beats": [
+            "The creature learns how the encounter looked to Agatha.",
+            "He offers to keep away in exchange for letters and spares the house.",
+            "Victor later finds correspondence proving that his creation can honour a boundary."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 23,
@@ -3167,7 +3440,25 @@
         29
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Shoot the girl’s rescuer",
+          "alternate": "Ask the girl who pulled her out",
+          "cast": [
+            29,
+            1,
+            28
+          ],
+          "target": 131,
+          "beats": [
+            "The girl takes the stranger’s hand before her companion can fire.",
+            "The creature approaches William with a rescue story he can verify.",
+            "The girl leads Victor to a living witness to his creation’s kindness."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 23,
@@ -3297,7 +3588,24 @@
         1
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Demand a companion of the same kind",
+          "alternate": "Ask Victor to live beside him for a year",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 160,
+          "beats": [
+            "Victor owes time and attention instead of another body.",
+            "The island becomes a shared refuge where they can test whether either can be trusted.",
+            "Victor returns with a dependant he has agreed to acknowledge publicly."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 24,
@@ -3829,7 +4137,24 @@
         32,
         33
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Threaten the wedding night",
+          "alternate": "Name Henry as the next person at risk",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 191,
+          "beats": [
+            "Victor sends an urgent warning to his friend.",
+            "The wedding party knows the threat extends beyond the groom.",
+            "A living Henry organizes a guarded meeting at which Victor must answer for the second creation."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 27,
@@ -3863,7 +4188,24 @@
         1,
         5
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Delay joining Henry to dispose of the remains",
+          "alternate": "Take the fishing boat back with its crew",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 173,
+          "beats": [
+            "Victor leaves the workshop locked and travels with witnesses.",
+            "He can account for his whereabouts when Henry’s body is identified.",
+            "The Irish inquiry follows the other traveller back to the abandoned room."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 27,
@@ -3997,7 +4339,24 @@
       "mentions": [
         24
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Test Victor by showing him the corpse",
+          "alternate": "Take a deposition before revealing the name",
+          "cast": [
+            15,
+            0
+          ],
+          "target": 175,
+          "beats": [
+            "Kirwin records Victor’s route while he is lucid.",
+            "The nurse can compare his feverish accusations with a signed account.",
+            "The evidence clears Victor of one killing while opening an inquiry into the others."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 28,
@@ -4205,7 +4564,24 @@
         1,
         4
       ],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Offer Victor release from the engagement",
+          "alternate": "Require a full answer before setting a date",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 187,
+          "beats": [
+            "Elizabeth asks for an explanation that reassurance cannot satisfy.",
+            "The ceremony is postponed while Victor decides what she has a right to know.",
+            "Elizabeth chooses whether to share the danger after reading his journal."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 29,
@@ -4427,7 +4803,24 @@
         4
       ],
       "mentions": [],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Fire at the figure in the window",
+          "alternate": "Call the inn guests to the window",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 200,
+          "beats": [
+            "Several guests see the creature and the direction of flight.",
+            "The magistrate hears corroborating descriptions of the suspect.",
+            "A public search replaces the private oath that consumes Victor’s remaining life."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 30,
@@ -4549,7 +4942,24 @@
         1,
         26
       ],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Doubt that the fugitive can be caught",
+          "alternate": "Circulate Victor’s description to every port",
+          "cast": [
+            24,
+            0
+          ],
+          "target": 204,
+          "beats": [
+            "Dispatches reach the Rhône ahead of the pursuer.",
+            "A harbour official recognizes the traveller and records his passage.",
+            "Walton receives an official request to bring back both parties alive."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 31,
@@ -4771,7 +5181,24 @@
         23
       ],
       "mentions": [],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Urge the sailors to persist",
+          "alternate": "Tell the crew what his own ambition cost",
+          "cast": [
+            0,
+            23
+          ],
+          "target": 213,
+          "beats": [
+            "The sailors hear the warning from the man Walton admires.",
+            "Walton turns south with Victor’s blessing.",
+            "The captain’s last promise is to deliver the testimony instead of finishing the pursuit."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 31,
@@ -4835,7 +5262,24 @@
         1,
         3
       ],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Leave Walton the burden of pursuit",
+          "alternate": "Ask Walton to hear the other account",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 217,
+          "beats": [
+            "Walton promises the dying man a fair hearing.",
+            "He invites the visitor by the coffin to speak without interruption.",
+            "Margaret receives the creature’s own words beside Victor’s corrected manuscript."
+          ],
+          "expanded": true
+        }
+      ]
     },
     {
       "unit": 31,
