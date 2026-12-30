@@ -1030,3 +1030,175 @@
 .condensed .flowCopy > span + span {
   -webkit-line-clamp: 2;
 }
+
+/* Multi-choice preview */
+.flowGuide:has(.planBar) {
+  gap: 8px;
+  max-height: 35vh;
+  overflow: auto;
+}
+.flowBody:has(.planBar) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.planBar {
+  display: grid;
+  gap: 7px;
+  flex: 1 0 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.planInputs,
+.planCounts,
+.planChips,
+.planChips > div,
+.planInputs label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.planInputs,
+.planCounts {
+  flex-wrap: wrap;
+}
+.planBar small,
+.planInputs label,
+.planChips {
+  color: #b5bad0;
+  font-size: 11px;
+}
+.planInputs input[type="search"] {
+  width: 185px;
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.planInputs select {
+  flex: 1;
+  min-width: 145px;
+}
+.planInputs label {
+  flex-direction: row;
+  white-space: nowrap;
+}
+.planInputs input[type="range"] {
+  width: 76px;
+  padding: 0;
+}
+.planBar .primary {
+  background: #744ad0;
+  color: white;
+}
+.planChips,
+.planCounts {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex-wrap: nowrap;
+}
+.planChips > div {
+  padding-right: 3px;
+  border: 1px solid #58487c;
+  background: #29223f;
+  border-radius: 9px;
+}
+.planChips > div.parked {
+  border-color: #e97a83;
+  background: #44252f;
+}
+.planChips > div button {
+  background: transparent;
+  color: #eee1ff;
+  border: 0;
+}
+.planChips > div button:first-child {
+  max-width: 235px;
+  overflow: hidden;
+  white-space: nowrap;
+  display: block;
+  text-overflow: ellipsis;
+}
+.planChips input[type="number"] {
+  width: 45px;
+  font-size: 11px;
+  padding: 3px;
+}
+.planChips button,
+.planCounts small {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.flowGuide .planCounts select {
+  width: auto;
+  flex: 0 0 134px;
+  font-size: 11px;
+  padding: 4px 6px;
+  background: #1f2030;
+}
+.flowPage .flowNode[data-impact].chosen {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.flowPage .flowNode[data-impact="Off route"] {
+  background: #291b29;
+  color: #dfb5c2;
+}
+.flowNode[data-impact="Off route"] strong {
+  text-decoration: line-through;
+}
+.impactDetail {
+  padding: 10px;
+  background: #202134;
+  border: 1px solid #373853;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.impactDetail .proposed {
+  white-space: pre-wrap;
+  color: #e6e7f7;
+}
+.impactDetail button {
+  margin-top: 6px;
+}
+.impactDetail textarea {
+  width: 100%;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .flowGuide:has(.planBar) > small {
+    display: none;
+  }
+  .planInputs input[type="search"] {
+    width: 37%;
+  }
+  .planInputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+  }
+  .planInputs input[type="search"] {
+    width: 100%;
+    min-width: 0;
+  }
+  .flowGuide .planInputs select {
+    grid-column: span 2;
+    width: 100%;
+    min-width: 0;
+  }
+  .planInputs input[type="range"] {
+    min-width: 0;
+    width: 40px;
+  }
+  .planInputs label {
+    font-size: 10px;
+  }
+  .planChips > div button:first-child {
+    max-width: 150px;
+  }
+  .flowGuide .planCounts select {
+    flex-basis: 126px;
+  }
+  .flowDetail:has(.impactDetail) {
+    display: flex;
+    flex-direction: column;
+  }
+  .flowDetail:has(.impactDetail) .flowConnections {
+    order: -1;
+  }
+}

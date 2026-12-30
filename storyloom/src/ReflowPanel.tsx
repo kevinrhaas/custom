@@ -98,12 +98,14 @@ export function ReflowPanel({
   chooseEngine,
   save,
   action,
+  queue,
   disabled = false,
 }: WriterOptions & {
   s: Story;
   t: Turn;
   save: (draft: Story) => void;
   action: string;
+  queue?: (strength: number) => void;
   disabled?: boolean;
 }) {
   const [strength, impact] = useState(65);
@@ -242,6 +244,17 @@ export function ReflowPanel({
         Higher strength includes weaker links. The original stays in Versions.
         Offline changes are short scene outlines.
       </small>
+      {queue && (
+        <button disabled={!!busy} onClick={() => queue(strength)}>
+          Add choice to multi-reflow
+        </button>
+      )}
+      {queue && edits.size > 0 && (
+        <small>
+          Multi-reflow uses this choice and strength. Single-choice text edits
+          stay in this preview.
+        </small>
+      )}
       <div className="reflowStrip" aria-label="Scene impact map">
         {segments.map((group) => {
           const v =

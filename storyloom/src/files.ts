@@ -22,6 +22,15 @@ const str = z.string(),
   num = z.number(),
   pos = num.nonnegative();
 const schema = z.object({
+  planSource: id.optional(),
+  simulation: z
+    .object({
+      picks: z.array(z.object({ key: id, strength: num.min(1).max(100) })),
+      edits: z.array(
+        z.object({ id, text: str.optional(), context: str.optional() }),
+      ),
+    })
+    .optional(),
   threads: z.array(z.object({ person: id, from: id, to: id })).optional(),
   iconPack: z.enum(packs).optional(),
   staged: z.boolean().optional(),

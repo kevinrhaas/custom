@@ -137,12 +137,14 @@ export function Specs({
   );
 }
 export function Create({
+  mix,
   templates,
   create,
   preview,
   empty,
   upload,
 }: {
+  mix: (ids: number[]) => void;
   templates: boolean;
   create: (s: Story) => void;
   preview: (s: Story) => void;
@@ -237,6 +239,10 @@ export function Create({
           </button>
         ))}
       </div>
+      <button disabled={busy} onClick={() => mix(o.templates)}>
+        <Shuffle /> Combine stories
+        {selected.length ? " · " + selected.length + " selected" : ""}
+      </button>
       {choices}
       <div className="library">
         {library.map((t, i) => {
@@ -336,7 +342,7 @@ export function Create({
         )}
         <button
           disabled={busy || !selected.length}
-          className={full || sample ? "" : "primary"}
+          className={full || sample || selected.length > 1 ? "" : "primary"}
           onClick={() => show(false)}
         >
           {selected.length > 1
@@ -346,6 +352,11 @@ export function Create({
               : "Use sample"}
           <ArrowRight />
         </button>
+        {selected.length > 1 && (
+          <button className="primary" onClick={() => mix(o.templates)}>
+            Open story mixer
+          </button>
+        )}
         {sample && (
           <button
             className="primary"

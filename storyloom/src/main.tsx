@@ -1,6 +1,8 @@
 import { stageEdition, setting } from "./places";
 import { Meter } from "./Meter";
 import { ReflowPanel, type WriterOptions } from "./ReflowPanel";
+import { Mixer } from "./StoryMixer";
+import { selectOption, emptyPlan, optionsFor } from "./simulation";
 import { ScenarioBrowser } from "./Scenarios";
 import { DecisionMaker } from "./DecisionMaker";
 import { SceneType } from "./sceneTypes";
@@ -392,6 +394,7 @@ function Studio({ user }: { user: User | null }) {
       "Version saved · " + name,
     );
   }
+  const planSource = stories.find((v) => v.id === s.planSource && v.simulation);
   const cast = s.items.filter((p) => p.kind === "Characters");
   const versions = stories.filter(
     (v) => (v.parent || v.id) === (s.parent || s.id),
@@ -406,6 +409,7 @@ function Studio({ user }: { user: User | null }) {
     play: "Play through",
     create: "New story",
     templates: "Story templates",
+    mixer: "Combine stories",
     overview: "Story overview",
     account: "Your account",
     scene: "Scene editor",
@@ -578,6 +582,7 @@ function Studio({ user }: { user: User | null }) {
           <div className="homebody">
             <div className="row wrap">
               <h1>My stories</h1>
+              <button onClick={() => open("mixer")}>Combine stories</button>
               <div className="grow" />
               <button
                 className="secondary"
@@ -827,6 +832,18 @@ function Studio({ user }: { user: User | null }) {
           )}
           {view === "Flow" ? (
             <Flow
+              resume={
+                planSource
+                  ? () => {
+                      switchTo(planSource);
+                      show("Flow");
+                    }
+                  : undefined
+              }
+              savePlan={(draft) => {
+                version(draft, draft.title);
+                show("Flow");
+              }}
               start={passage.current}
               readPassage={(id) => {
                 passage.current = id;
@@ -911,9 +928,14 @@ function Studio({ user }: { user: User | null }) {
           <dialog
             open
             className={
-              ["create", "templates", "play", "scenarios", "decision"].includes(
-                type,
-              )
+              [
+                "create",
+                "templates",
+                "mixer",
+                "play",
+                "scenarios",
+                "decision",
+              ].includes(type)
                 ? "large"
                 : ""
             }
@@ -927,8 +949,19 @@ function Studio({ user }: { user: User | null }) {
             </div>
             <div className="body">
               {err && <p className="warn">{err}</p>}
+              {type === "mixer" && (
+                <Mixer
+                  stories={stories}
+                  initial={id ? id.split(",").map(Number) : []}
+                  create={(v) => {
+                    create(v);
+                    show("Flow");
+                  }}
+                />
+              )}
               {["create", "templates"].includes(type) && (
                 <Create
+                  mix={(ids) => open("mixer", ids.join(","))}
                   templates={type === "templates"}
                   preview={(v) => {
                     create(v);
@@ -1180,6 +1213,24 @@ function Studio({ user }: { user: User | null }) {
               )}
               {type === "scenarios" && (
                 <ScenarioBrowser
+                  add={(key, strength) => {
+                    const options = optionsFor(s);
+                    const option = options.find((o) => o.key === key);
+                    if (!option) return;
+                    change((d) => {
+                      d.simulation = selectOption(
+                        s.simulation ?? emptyPlan(),
+                        options,
+                        option,
+                        strength,
+                      );
+                    });
+                    passage.current = option.t.from.id;
+                    light("");
+                    close();
+                    show("Flow");
+                    refreshPassage((k) => k + 1);
+                  }}
                   engine={{ provider, token, model }}
                   chooseEngine={chooseEngine}
                   s={s}

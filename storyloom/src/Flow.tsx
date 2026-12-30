@@ -1,3 +1,12 @@
+import { PlanBar, ImpactDetail } from "./Impact";
+import {
+  selectOption,
+  emptyPlan,
+  optionsFor,
+  simulate,
+  palette as impactColors,
+  type Simulation,
+} from "./simulation";
 import { setting, describe } from "./places";
 import { sceneTypes } from "./sceneTypes";
 import { FlowTools, type Tool } from "./FlowTools";
@@ -37,6 +46,8 @@ import {
 import type { Story, Scene } from "./model";
 
 type Props = {
+  resume?: () => void;
+  savePlan: (s: Story) => void;
   generate: (id: string, paths: RouteMap) => void;
   change: (fn: (d: Story) => void) => void;
   toast: (message: string) => void;
@@ -54,6 +65,8 @@ function Dot({ p }: { p: Person }) {
 const clamp = (v: number, min: number, max: number) =>
   Math.min(max, Math.max(min, v));
 export function Flow({
+  resume,
+  savePlan,
   s,
   open,
   reveal,
@@ -83,7 +96,25 @@ export function Flow({
     }),
     [mainOnly, only] = useState(false),
     [compact, condense] = useState(false);
-  const g = useMemo(() => graph(s, paths, mainOnly), [s, paths, mainOnly]);
+  const [planning, preview] = useState(!!s.simulation?.picks.length);
+  const options = useMemo(() => optionsFor(s), [s]);
+  const result = useMemo(
+    () => (planning ? simulate(s, options) : undefined),
+    [s, options, planning],
+  );
+  const g = useMemo(
+    () =>
+      result
+        ? graph(result.graph, Object.fromEntries(result.route), false)
+        : graph(s, paths, mainOnly),
+    [s, paths, mainOnly, result],
+  );
+  function updatePlan(plan: Simulation) {
+    change((d) => {
+      if (plan.picks.length) d.simulation = plan;
+      else delete d.simulation;
+    });
+  }
   const [picked, pick] = useState(initial ? "" : startScene || ""),
     [filter, setFilter] = useState<string[]>(initial ? [initial] : []),
     [pairsMode, pairsTab] = useState(false),
@@ -110,6 +141,14 @@ export function Flow({
     .sort((a, b) => a.col - b.col || a.lane - b.lane);
   const n = g.byId.get(picked) ?? matches[0] ?? g.nodes[0],
     c = n?.c;
+  const impact = result?.impacts.get(c?.id);
+  function goTo(id: string) {
+    if (!id) return;
+    pick(id);
+    pending.current = id;
+    if (z < 0.54) setZoom(0.92);
+    setFilter([]);
+  }
   const cast = g.casts.get(c?.id) ?? [];
   const clips = useMemo(() => (c ? exchanges(c, cast) : []), [c, cast]);
   const filteredClips = clips.filter(({ turn, reply }) =>
@@ -190,6 +229,7 @@ export function Flow({
       (x(v) + width / 2) * scale - el.clientWidth / 2,
       (y(v) + row / 2) * scale - el.clientHeight / 2,
     );
+    read();
   }
   const pending = useRef(initial ? (matches[0]?.c.id ?? "") : startScene || "");
   useLayoutEffect(() => {
@@ -385,8 +425,9 @@ export function Flow({
         </button>
         <div className="flowSwitch">
           <button
-            aria-pressed={!mainOnly}
+            aria-pressed={!planning && !mainOnly}
             onClick={() => {
+              preview(false);
               only(false);
               pending.current = c.id;
             }}
@@ -394,8 +435,9 @@ export function Flow({
             All branches
           </button>
           <button
-            aria-pressed={mainOnly}
+            aria-pressed={!planning && mainOnly}
             onClick={() => {
+              preview(false);
               only(true);
               pending.current = c.id;
             }}
@@ -617,13 +659,32 @@ export function Flow({
       </section>
       <div className="flowBody">
         <div className="flowGuide">
+          {resume && <button onClick={resume}>Resume plan</button>}
           {!!branchCount && (
             <button className="whatIf" onClick={() => open("scenarios", c.id)}>
               <GitBranch />
               What if · {branchCount}
             </button>
           )}
-          {focus.length ? (
+          {(options.length > 0 || s.simulation || planning) && (
+            <button
+              aria-pressed={planning}
+              onClick={() => {
+                preview(!planning);
+                only(false);
+                choose({});
+                goTo(c.alternative?.from ?? c.id);
+              }}
+            >
+              Multi-reflow
+              {s.simulation?.picks.length
+                ? " · " + s.simulation.picks.length
+                : ""}
+            </button>
+          )}
+          {planning ? (
+            <small>Source map · Offline preview</small>
+          ) : focus.length ? (
             <>
               {focus.map((p) => (
                 <button key={p.id} onClick={() => trace(p.id)}>
@@ -659,7 +720,7 @@ export function Flow({
             </>
           )}
           <div className="grow" />
-          {Object.keys(paths).length > 0 && (
+          {!planning && Object.keys(paths).length > 0 && (
             <button
               onClick={() => {
                 choose({});
@@ -683,6 +744,16 @@ export function Flow({
               </option>
             ))}
           </select>
+          {result && (
+            <PlanBar
+              s={s}
+              options={options}
+              r={result}
+              update={updatePlan}
+              visit={goTo}
+              save={savePlan}
+            />
+          )}
         </div>
         <div
           className="flowPane"
@@ -890,7 +961,8 @@ export function Flow({
                 const people = visible.get(v.c.id)!,
                   all = g.casts.get(v.c.id)!,
                   place = setting(s, v.c),
-                  description = describe(v.c, s);
+                  mark = result?.impacts.get(v.c.id),
+                  description = mark?.change ? mark.proposal : describe(v.c, s);
                 const count = all.length - people.length;
                 return (
                   <button
@@ -905,6 +977,7 @@ export function Flow({
                       compact ? "condensed" : "",
                       narrow ? "mini" : "",
                     ].join(" ")}
+                    data-impact={mark?.status}
                     aria-label={code(v.number) + " " + v.c.title}
                     title={[
                       v.c.title,
@@ -916,6 +989,13 @@ export function Flow({
                       .filter(Boolean)
                       .join(" · ")}
                     style={{
+                      ...(mark
+                        ? {
+                            borderColor: impactColors[mark.status],
+                            boxShadow:
+                              "inset 0 4px " + impactColors[mark.status],
+                          }
+                        : {}),
                       left: x(v),
                       top: y(v),
                       width,
@@ -940,11 +1020,18 @@ export function Flow({
                   >
                     <span className="flowNumber">
                       {code(v.number)}{" "}
-                      <span>
-                        {(v.c.alternative ? v.c.beat : v.c.sceneType) ||
+                      <span
+                        style={mark ? { color: impactColors[mark.status] } : {}}
+                      >
+                        {mark?.status ||
+                          (v.c.alternative ? v.c.beat : v.c.sceneType) ||
                           s.acts.find((a) => a.id === v.c.act)?.name}
                       </span>
-                      {v.links.length > 1 ? (
+                      {result && v.c.choices?.length ? (
+                        <em className="flowFork">
+                          <GitBranch />
+                        </em>
+                      ) : v.links.length > 1 ? (
                         <em className="flowFork">
                           <GitBranch />
                           {v.links.length}
@@ -953,7 +1040,7 @@ export function Flow({
                         <span>End</span>
                       ) : null}
                     </span>
-                    <strong>{v.c.title}</strong>
+                    <strong>{mark?.change ? mark.title : v.c.title}</strong>
                     {!narrow && (
                       <span className="flowCopy">
                         <span>
@@ -1077,9 +1164,11 @@ export function Flow({
                 fill={
                   v === n
                     ? "white"
-                    : !match(v)
-                      ? "#33364c"
-                      : (focus[0]?.color ?? (v.main ? "#a688ed" : "#737e9b"))
+                    : result?.impacts.has(v.c.id)
+                      ? impactColors[result.impacts.get(v.c.id)!.status]
+                      : !match(v)
+                        ? "#33364c"
+                        : (focus[0]?.color ?? (v.main ? "#a688ed" : "#737e9b"))
                 }
               />
             ))}
@@ -1166,8 +1255,37 @@ export function Flow({
             </div>
           </div>
           <div className="flowConnections">
+            {impact && (
+              <ImpactDetail
+                key={c.id + JSON.stringify(s.simulation?.picks)}
+                impact={impact}
+                options={options}
+                s={s}
+                update={updatePlan}
+                visit={goTo}
+              />
+            )}
+            {result &&
+              !impact &&
+              options
+                .filter((o) => o.t.from === c)
+                .map((o) => (
+                  <button
+                    key={o.key}
+                    onClick={() =>
+                      updatePlan(
+                        selectOption(s.simulation ?? emptyPlan(), options, o),
+                      )
+                    }
+                  >
+                    Choose · {o.label}
+                  </button>
+                ))}
             {branchCount > 0 &&
-              (c.alternative || n.links.some((d) => d.alternative)) && (
+              (c.alternative ||
+                n.links.some((d) => d.alternative) ||
+                (planning &&
+                  options.some((o) => o.t.from === c && o.t.root))) && (
                 <button
                   className="whatIf"
                   onClick={() => open("scenarios", c.id)}
@@ -1182,7 +1300,7 @@ export function Flow({
                 Reflow a choice
               </button>
             ) : null}
-            {!n.main && prefix && (
+            {!planning && !n.main && prefix && (
               <button
                 onClick={() => {
                   if (c.alternative && c.alternative.step >= 0)
@@ -1195,18 +1313,21 @@ export function Flow({
                 Follow this branch
               </button>
             )}
-            {c.source && n.links.length === 1 && c.choices?.[0] && (
-              <>
-                <small>
-                  <GitBranch /> Story decision
-                </small>
-                <button onClick={() => visit(g.byId.get(n.links[0].id)!)}>
-                  {g.person.get(c.choices[0].characterId || "")?.name} ·{" "}
-                  {c.choices[0].label} <ArrowRight />
-                </button>
-              </>
-            )}
-            {n.links.length > 1 && prefix && (
+            {!planning &&
+              c.source &&
+              n.links.length === 1 &&
+              c.choices?.[0] && (
+                <>
+                  <small>
+                    <GitBranch /> Story decision
+                  </small>
+                  <button onClick={() => visit(g.byId.get(n.links[0].id)!)}>
+                    {g.person.get(c.choices[0].characterId || "")?.name} ·{" "}
+                    {c.choices[0].label} <ArrowRight />
+                  </button>
+                </>
+              )}
+            {!planning && n.links.length > 1 && prefix && (
               <>
                 <small>
                   <GitBranch /> Route preview

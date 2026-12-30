@@ -406,6 +406,7 @@ export function materialize(s: Story, t: Turn, rows: Review[]) {
     "\n" +
     t.now;
   delete d.edition;
+  delete d.simulation;
   for (const e of [...d.edges, ...d.threads]) {
     e.from = map(e.from);
     e.to = map(e.to);

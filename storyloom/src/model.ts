@@ -86,6 +86,8 @@ export interface Scene {
   z: number;
 }
 export interface Story {
+  planSource?: string;
+  simulation?: import("./simulation").Simulation;
   threads?: import("./flowEdit").Thread[];
   iconPack?: import("./motifs").Pack;
   staged?: boolean;

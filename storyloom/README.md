@@ -12,6 +12,18 @@ To run locally on this Mac, open [localhost](http://localhost:5184/) or double-c
 - **New story** accepts a premise, theme, goal, object, setting and names. Review automatic name suggestions, which use capitalization and can mistake a place for a person. Add cast members ten at a time. Pick character depth, plot intensity and a writing style. Multiple chapters repeat the selected structure with variations. The offline engine supplies a starting outline or short draft passages. It does not generate a finished full-length manuscript.
 - **My stories** opens the home library. Duplicate, import or reopen work there. Edits in dialogs take effect when saved. The Script tab saves as you type. Keep JSON exports as backups.
 
+## Combine decisions in Flow
+
+Choose **Multi-reflow** in Flow or **Add choice to multi-reflow** in a What if comparison. Search for a character, a choice or a scene number. Add choices in any order. Adjust each percentage or remove a choice to recompute the preview. A second route at the same fork replaces the first. Distinct editorial decisions by different characters can share a scene.
+
+The source map and minimap show the combined result. Use the colored menus to jump to changes. **Later choices** lists affected decision scenes. **Check fit** flags possible contradictions, including overlapping endings. Select a card to compare its source, see what changed and edit the proposal or keep the original. **Off route** marks unreachable scenes. They drop out of the new version. Their decisions stay inactive in the plan until the path returns. Merged paths and other story entries remain available.
+
+The plan saves with its source project and JSON. **Save combined draft** writes a separate editable version. **Resume plan** returns to the latest plan on the source while it remains in your library. This offline preview uses short outlines, graph reachability and editorial clues. Review any unresolved warnings before saving. It cannot infer every contradiction. The optional writer and manual edits in a single What if preview are separate.
+
+## Combine stories
+
+Open **My stories → Combine stories** or pick templates and choose **Open story mixer**. Mix two to four projects, versions or templates. Inspect each contribution, edit its ingredients and adjust its share of scenes. Saved stories contribute selected story elements and plot cues. Templates contribute their library summaries. Choose the plot pattern, ending, tone, structure, cast, writing style, format and pacing. **Preview mix** shows a short offline draft. **Create combined story** opens an independent copy in Flow. The target sets a pacing budget. **Branching quest** adds separate routes that converge again. Other structures include choices with different consequences on the same route.
+
 ## Reflow a story
 
 In **Flow**, click **What if** or select an alternate at a fork in a full edition. In a custom story, select **Reflow a choice** on a scene with decisions. The map highlights proposed changes in teal. Long stories group markers. Use **All downstream** to inspect each reachable scene, compare it to the original, edit it, or override a keep or revise choice. Higher ripple strength broadens the match. The original remains available under **Versions**.

@@ -2192,3 +2192,63 @@ button.whatIf,
     padding: 7px;
   }
 }
+.mixList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 175px;
+  overflow: auto;
+  flex: none;
+}
+.mixList button {
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.mixList small {
+  display: block;
+  color: #aaaac7;
+  font-size: 11px;
+}
+.mixSource {
+  padding: 14px;
+  border-radius: 12px;
+  background: #202134;
+  border-left: 4px solid #a280ff;
+}
+.mixSource:nth-of-type(2) {
+  border-color: #36d6cc;
+}
+.mixSource:nth-of-type(3) {
+  border-color: #ffa760;
+}
+.mixSource:nth-of-type(4) {
+  border-color: #ff769b;
+}
+.mixSource b {
+  overflow-wrap: anywhere;
+}
+.mixSource summary,
+.mixPreview summary {
+  font-size: 13px;
+  color: #cebcff;
+  cursor: pointer;
+  margin: 8px 0;
+}
+.mixTracks {
+  display: flex;
+  gap: 3px;
+}
+.mixTracks i {
+  flex: 1;
+  border-radius: 3px;
+  height: 9px;
+}
+.mixPreview p {
+  white-space: pre-wrap;
+}
+@media (max-width: 550px) {
+  .mixList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

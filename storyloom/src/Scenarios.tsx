@@ -8,6 +8,7 @@ import type { Story } from "./model";
 export function ScenarioBrowser({
   s,
   start,
+  add,
   visit,
   save,
   engine,
@@ -15,6 +16,7 @@ export function ScenarioBrowser({
 }: WriterOptions & {
   s: Story;
   start: string;
+  add: (key: string, strength: number) => void;
   visit: (id: string, read?: boolean) => void;
   save: (draft: Story, root: string, label: string) => void;
 }) {
@@ -212,6 +214,7 @@ export function ScenarioBrowser({
             engine={engine}
             chooseEngine={chooseEngine}
             t={turn(path)}
+            queue={(strength) => add(path.root, strength)}
             action="Save alternate draft"
             save={(draft) => save(draft, path.root, path.label)}
           />
