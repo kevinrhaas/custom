@@ -355,3 +355,12 @@
     padding-inline: 6px !important;
   }
 }
+/* Leave room for the sync indicator alongside long project titles. */
+@media (min-width: 1441px) and (max-width: 1640px) {
+  header .project b {
+    max-width: 10vw;
+  }
+  header .tabs button {
+    padding-inline: 11px;
+  }
+}
