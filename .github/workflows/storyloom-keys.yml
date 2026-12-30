@@ -1,0 +1,49 @@
+name: Connect Storyloom writers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/storyloom-keys.yml']
+permissions:
+  id-token: write
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish configured keys to the private writer
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const env = process.env
+          const provider = "iam.googleapis.com/projects/118884815809/locations/global/workloadIdentityPools/storyloom-actions/providers/custom"
+          const jwt = await fetch(env.ACTIONS_ID_TOKEN_REQUEST_URL + "&audience=https://" + provider, {
+            headers: {Authorization: "Bearer " + env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}
+          })
+          if (!jwt.ok) throw Error("GitHub identity unavailable")
+          const token = await fetch("https://sts.googleapis.com/v1/token", {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({
+              grantType:"urn:ietf:params:oauth:grant-type:token-exchange",
+              audience:"//"+provider, scope:"https://www.googleapis.com/auth/cloud-platform",
+              requestedTokenType:"urn:ietf:params:oauth:token-type:access_token",
+              subjectTokenType:"urn:ietf:params:oauth:token-type:jwt",
+              subjectToken:(await jwt.json()).value
+            })
+          })
+          if(!token.ok) throw Error("Cloud identity rejected " + token.status)
+          const access = (await token.json()).access_token
+          for(const name of ["openai","anthropic"]){
+            const key = env[name.toUpperCase()+"_API_KEY"]?.trim()
+            if(!key){ console.log("::warning::Missing "+name+" key. Add the secret and rerun this workflow."); continue }
+            const saved = await fetch("https://secretmanager.googleapis.com/v1/projects/favorable-beach-192305/secrets/storyloom-"+name+":addVersion",{
+              redirect:"error",method:"POST", headers:{Authorization:"Bearer "+access,"Content-Type":"application/json"},
+              body:JSON.stringify({payload:{data:Buffer.from(key).toString("base64")}})
+            })
+            if (!saved.ok) throw Error(name+" not connected "+saved.status)
+            console.log(name+" connected")
+          }
+          JS
