@@ -212,28 +212,21 @@
         0,
         2
       ],
-      "locations": [
-        "Baker Street"
-      ],
       "type": "Reflection"
     },
     {
       "unit": 0,
       "start": 4,
-      "title": "Watson returns to Baker Street",
+      "title": "Watson sees a familiar silhouette",
       "kind": "Scene",
+      "locations": [
+        "Baker Street · pavement"
+      ],
       "cast": [
         0,
         1
       ],
-      "mentions": [
-        6,
-        7,
-        8
-      ],
-      "locations": [
-        "Baker Street"
-      ],
+      "mentions": [],
       "type": "Journey",
       "paths": [
         {
@@ -243,7 +236,7 @@
             1,
             0
           ],
-          "target": 11,
+          "target": 20,
           "beats": [
             "Holmes lacks a trusted assistant.",
             "A hired hand must throw the rocket.",
@@ -254,9 +247,31 @@
     },
     {
       "unit": 0,
+      "start": 5,
+      "title": "A visit to Holmes",
+      "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        6,
+        7,
+        8
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 0,
       "start": 21,
       "title": "The unsigned note",
       "kind": "Letter",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1
@@ -270,8 +285,26 @@
     {
       "unit": 0,
       "start": 35,
+      "title": "A carriage outside",
+      "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 0,
+      "start": 41,
       "title": "A masked visitor",
       "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1,
@@ -281,7 +314,7 @@
       "attributions": {
         "Holmes": 0
       },
-      "type": "Reveal",
+      "type": "Meeting",
       "paths": [
         {
           "original": "Let Watson stay",
@@ -290,7 +323,7 @@
             3,
             1
           ],
-          "target": 6,
+          "target": 8,
           "beats": [
             "Watson leaves the room.",
             "The King cannot use him as a witness later.",
@@ -304,6 +337,9 @@
       "start": 56,
       "title": "The King and Irene Adler",
       "kind": "Anecdote",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1,
@@ -327,7 +363,7 @@
             3,
             2
           ],
-          "target": 18,
+          "target": 31,
           "beats": [
             "Adler names her conditions.",
             "The King receives a written pledge at Briony Lodge.",
@@ -341,6 +377,9 @@
       "start": 91,
       "title": "A royal wedding at risk",
       "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1,
@@ -365,7 +404,7 @@
             3,
             5
           ],
-          "target": 20,
+          "target": 34,
           "beats": [
             "The princess reads the correspondence.",
             "Adler loses the threat of a surprise disclosure.",
@@ -379,6 +418,9 @@
       "start": 105,
       "title": "Holmes takes the case",
       "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1,
@@ -388,9 +430,6 @@
       "attributions": {
         "Holmes": 0
       },
-      "locations": [
-        "Briony Lodge"
-      ],
       "objects": [
         "photograph"
       ],
@@ -403,7 +442,7 @@
             0,
             3
           ],
-          "target": 19,
+          "target": 33,
           "beats": [
             "The King sends another burglar.",
             "Adler catches him with a royal warrant.",
@@ -417,6 +456,9 @@
       "start": 0,
       "title": "Holmes returns in disguise",
       "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1
@@ -425,32 +467,40 @@
         2,
         10
       ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 1,
+      "start": 7,
+      "title": "A groom out of work",
+      "kind": "Scene",
+      "inline": 72,
       "locations": [
-        "Baker Street",
-        "Briony Lodge"
+        "Briony Lodge · street"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        10
       ],
       "type": "Investigation"
     },
     {
       "unit": 1,
       "start": 8,
-      "title": "Gossip from the stables",
+      "title": "Holmes gathers stable gossip",
       "kind": "Anecdote",
+      "locations": [
+        "Briony Lodge · mews"
+      ],
       "cast": [
         0,
-        4,
-        8,
+        10,
         12
       ],
       "mentions": [
-        2,
-        11
-      ],
-      "locations": [
-        "Briony Lodge"
-      ],
-      "objects": [
-        "photograph"
+        2
       ],
       "type": "Anecdote",
       "paths": [
@@ -461,7 +511,7 @@
             0,
             10
           ],
-          "target": 10,
+          "target": 17,
           "beats": [
             "Norton recognizes a professional inquiry.",
             "The wedding takes place without Holmes as witness.",
@@ -472,21 +522,106 @@
     },
     {
       "unit": 1,
-      "start": 14,
-      "title": "The chase to the church",
+      "start": 9,
+      "title": "Watson asks about Irene",
       "kind": "Anecdote",
+      "locations": [
+        "221B Baker Street"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2,
+        4,
+        11
+      ],
+      "objects": [
+        "photograph"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 13,
+      "title": "Norton arrives",
+      "kind": "Anecdote",
+      "locations": [
+        "Briony Lodge · entrance"
+      ],
+      "cast": [
+        0,
+        4,
+        8
+      ],
+      "mentions": [
+        11
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 14,
+      "title": "A hurried departure",
+      "kind": "Anecdote",
+      "locations": [
+        "Briony Lodge · street"
+      ],
+      "cast": [
+        0,
+        4,
+        11
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 15,
+      "title": "Irene follows Norton",
+      "kind": "Anecdote",
+      "locations": [
+        "Briony Lodge · street"
+      ],
       "cast": [
         0,
         2,
-        4,
+        11
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 17,
+      "title": "Holmes gives chase",
+      "kind": "Anecdote",
+      "locations": [
+        "Road to St Monica’s"
+      ],
+      "cast": [
+        0,
         11
       ],
       "mentions": [
         1
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 18,
+      "title": "A race to the church",
+      "kind": "Anecdote",
       "locations": [
-        "Edgeware Road"
+        "St Monica’s Church · entrance"
       ],
+      "cast": [
+        0,
+        11
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -494,12 +629,15 @@
       "start": 18,
       "title": "An unexpected witness",
       "kind": "Anecdote",
+      "inline": 230,
+      "locations": [
+        "St Monica’s Church"
+      ],
       "cast": [
         0,
         2,
         4,
-        9,
-        11
+        9
       ],
       "mentions": [],
       "type": "Anecdote",
@@ -512,7 +650,7 @@
             2,
             4
           ],
-          "target": 16,
+          "target": 27,
           "beats": [
             "Norton recognizes the detective.",
             "Adler anticipates a second disguise.",
@@ -523,9 +661,27 @@
     },
     {
       "unit": 1,
+      "start": 23,
+      "title": "Watson asks what follows",
+      "kind": "Anecdote",
+      "locations": [
+        "221B Baker Street"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
       "start": 26,
       "title": "Watson’s instructions",
       "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
       "cast": [
         0,
         1
@@ -533,9 +689,6 @@
       "mentions": [
         2,
         9
-      ],
-      "locations": [
-        "Briony Lodge"
       ],
       "objects": [
         "rocket"
@@ -549,7 +702,7 @@
             1,
             0
           ],
-          "target": 14,
+          "target": 24,
           "beats": [
             "Holmes loses his false fire.",
             "The hiding place remains unknown.",
@@ -563,6 +716,9 @@
       "start": 52,
       "title": "Outside Briony Lodge",
       "kind": "Scene",
+      "locations": [
+        "Outside Briony Lodge"
+      ],
       "cast": [
         0,
         1,
@@ -576,10 +732,6 @@
       "attributions": {
         "Holmes": 0
       },
-      "locations": [
-        "Baker Street",
-        "Briony Lodge"
-      ],
       "objects": [
         "photograph",
         "letter"
@@ -591,6 +743,9 @@
       "start": 66,
       "title": "A staged brawl",
       "kind": "Scene",
+      "locations": [
+        "Outside Briony Lodge"
+      ],
       "cast": [
         0,
         1,
@@ -600,13 +755,28 @@
       "mentions": [
         13
       ],
+      "type": "Fight"
+    },
+    {
+      "unit": 1,
+      "start": 73,
+      "title": "The clergyman is carried inside",
+      "kind": "Scene",
       "locations": [
-        "Briony Lodge"
+        "Briony Lodge · window"
       ],
+      "cast": [
+        0,
+        1,
+        2,
+        8,
+        14
+      ],
+      "mentions": [],
       "objects": [
         "rocket"
       ],
-      "type": "Fight",
+      "type": "Narration",
       "paths": [
         {
           "original": "Admit the injured clergyman",
@@ -615,7 +785,7 @@
             2,
             0
           ],
-          "target": 14,
+          "target": 24,
           "beats": [
             "Holmes stays on the pavement.",
             "The rocket cannot expose the hiding place.",
@@ -627,8 +797,11 @@
     {
       "unit": 1,
       "start": 74,
-      "title": "A false alarm",
+      "title": "Watson gives the signal",
       "kind": "Scene",
+      "locations": [
+        "Briony Lodge · open window"
+      ],
       "cast": [
         0,
         1,
@@ -638,11 +811,7 @@
         14
       ],
       "mentions": [],
-      "locations": [
-        "Edgeware Road"
-      ],
       "objects": [
-        "photograph",
         "rocket"
       ],
       "type": "Action",
@@ -654,7 +823,7 @@
             1,
             2
           ],
-          "target": 15,
+          "target": 26,
           "beats": [
             "The crowd disperses.",
             "Adler sees the thrower instead of fearing a fire.",
@@ -668,7 +837,7 @@
             2,
             0
           ],
-          "target": 18,
+          "target": 31,
           "beats": [
             "Holmes memorizes the wrong location.",
             "The King retrieves an empty case.",
@@ -679,9 +848,33 @@
     },
     {
       "unit": 1,
+      "start": 74,
+      "title": "Watson rejoins Holmes",
+      "kind": "Scene",
+      "inline": 634,
+      "locations": [
+        "Serpentine Avenue"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        14
+      ],
+      "objects": [
+        "photograph"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 1,
       "start": 78,
       "title": "The hidden photograph",
       "kind": "Scene",
+      "locations": [
+        "Road to Baker Street"
+      ],
       "cast": [
         0,
         1
@@ -702,7 +895,7 @@
             0,
             2
           ],
-          "target": 18,
+          "target": 31,
           "beats": [
             "Adler sees the theft.",
             "Norton secures an order to recover the picture.",
@@ -714,23 +907,38 @@
     {
       "unit": 1,
       "start": 90,
+      "title": "Plans for the morning",
+      "kind": "Scene",
+      "locations": [
+        "Road to Baker Street"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 1,
+      "start": 92,
       "title": "A stranger says good night",
       "kind": "Scene",
+      "locations": [
+        "Baker Street"
+      ],
       "cast": [
         0,
         1,
         2
       ],
-      "mentions": [
-        3
-      ],
+      "mentions": [],
       "attributions": {
         "Holmes": 0
       },
-      "locations": [
-        "Baker Street"
-      ],
-      "type": "Romance",
+      "type": "Conversation",
       "paths": [
         {
           "original": "Follow Holmes in disguise",
@@ -739,7 +947,7 @@
             2,
             0
           ],
-          "target": 18,
+          "target": 31,
           "beats": [
             "Holmes recognizes his opponent.",
             "He hears her terms before the King arrives.",
@@ -753,6 +961,25 @@
       "start": 0,
       "title": "The King returns",
       "kind": "Scene",
+      "locations": [
+        "221B Baker Street"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 2,
+      "start": 9,
+      "title": "News of the marriage",
+      "kind": "Scene",
+      "locations": [
+        "King’s brougham"
+      ],
       "cast": [
         0,
         1,
@@ -765,44 +992,59 @@
       "attributions": {
         "Holmes": 0
       },
-      "locations": [
-        "Baker Street",
-        "Briony Lodge"
-      ],
       "type": "Romance"
     },
     {
       "unit": 2,
       "start": 20,
-      "title": "An empty house",
+      "title": "A housekeeper’s warning",
       "kind": "Scene",
+      "locations": [
+        "Briony Lodge · entrance"
+      ],
       "cast": [
         0,
         1,
         3,
         15
       ],
-      "mentions": [
-        2,
-        8
-      ],
+      "mentions": [],
       "attributions": {
         "King": 3
       },
+      "type": "Reveal"
+    },
+    {
+      "unit": 2,
+      "start": 27,
+      "title": "The letter behind the shutter",
+      "kind": "Scene",
       "locations": [
-        "Briony Lodge"
+        "Briony Lodge · drawing room"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        2,
+        8
       ],
       "objects": [
         "photograph",
         "letter"
       ],
-      "type": "Reveal"
+      "type": "Escape"
     },
     {
       "unit": 2,
       "start": 28,
       "title": "Irene’s letter",
       "kind": "Letter",
+      "locations": [
+        "Briony Lodge · drawing room"
+      ],
       "cast": [
         0,
         1,
@@ -825,7 +1067,7 @@
             2,
             3
           ],
-          "target": 21,
+          "target": 35,
           "beats": [
             "The King regains the original.",
             "Norton files a witnessed copy of the agreement.",
@@ -839,6 +1081,9 @@
       "start": 33,
       "title": "A photograph as payment",
       "kind": "Scene",
+      "locations": [
+        "Briony Lodge · drawing room"
+      ],
       "cast": [
         0,
         1,
@@ -864,7 +1109,7 @@
             0,
             3
           ],
-          "target": 21,
+          "target": 35,
           "beats": [
             "The King signs a guarantee.",
             "Watson records the promise.",

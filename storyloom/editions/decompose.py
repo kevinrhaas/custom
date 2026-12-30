@@ -186,18 +186,54 @@ def matcher(cast):
     return alias, token
 
 
-def presence(slug, cast):
-    rows = (root / "editions" / "presence" / (slug + ".txt")).read_text().splitlines()
+def scenes(slug, cast):
+    """One or more reviewed scenes per base passage. Reject stale boundaries."""
+    rows = (root / "editions" / "scenes" / (slug + ".txt")).read_text().splitlines()
     result = []
-    for number, row in enumerate(rows, 1):
-        index, actors = row.split()
+    for row in rows:
+        fields = row.split("|")
+        if not 3 <= len(fields) <= 5:
+            raise ValueError(f"{slug}: invalid scene row {row}")
+        index, actors, place, title, decisions = fields + [""] * (5 - len(fields))
         ids = [] if actors == "-" else list(map(int, actors.split(",")))
-        if int(index) != number or ids != sorted(set(ids)) or any(
-            n < 0 or n >= len(cast) for n in ids
-        ):
-            raise ValueError(f"{slug} passage {number}: invalid cast row {row}")
-        result.append(set(ids))
+        if ids != sorted(set(ids)) or any(n < 0 or n >= len(cast) for n in ids):
+            raise ValueError(f"{slug}: invalid cast in {row}")
+        if ":" in index:
+            number, checksum = index.split(":")
+            result.append((checksum, []))
+            offset = 0
+        else:
+            number, start = index.split("+")
+            offset = int(start)
+            if not result:
+                raise ValueError(f"{slug}: missing base passage in {row}")
+        parts = result[-1][1]
+        if (int(number) != len(result) or not place or
+                parts and (offset <= parts[-1][0] or not title)):
+            raise ValueError(f"{slug}: invalid scene boundary in {row}")
+        parts.append((offset, set(ids), place, title, decisions))
     return result
+
+
+def split_passage(text, start, delimiter, row):
+    checksum, parts = row
+    if hashlib.sha256(text.encode()).hexdigest()[:8] != checksum:
+        raise ValueError("Source text or paragraph breaks changed: " + text[:60])
+    for i, (offset, actors, place, title, decisions) in enumerate(parts):
+        end = parts[i + 1][0] if i + 1 < len(parts) else len(text)
+        if end > len(text) or (delimiter == "\n\n" and text[end - 1:end + 1] == delimiter
+                               and not text[:end].endswith(delimiter)):
+            raise ValueError(f"Invalid paragraph offset {end} near {text[:50]}")
+        if end < len(text) and text[:end].endswith(delimiter):
+            end -= len(delimiter)
+        piece = text[offset:end]
+        if not piece.strip():
+            raise ValueError(f"Empty scene at {offset}: {title}")
+        prefix = text[:offset]
+        # JS String.slice uses UTF-16 code units, including inside verse lines.
+        inline = len(prefix.split(delimiter)[-1].encode("utf-16-le")) // 2
+        yield (piece, start + prefix.count(delimiter), inline, actors, place,
+               title, decisions)
 
 
 def link(slug, j, text, kind, people, u, active):
@@ -315,7 +351,8 @@ def run(meta):
         for unit in units:
             unit["cast"] = [keep[i] for i in unit["cast"] if i in keep]
     people = matcher(cast)
-    roster = presence(slug, cast)
+    roster = scenes(slug, cast)
+    groups = []
     cards = []
     for j, u in enumerate(units):
         ch = (
@@ -333,8 +370,8 @@ def run(meta):
             cuts = boundaries(paras, fixed)
         for part, start in enumerate(cuts):
             end = cuts[part + 1] if part + 1 < len(cuts) else len(paras)
-            passage = sep.join(paras[start:end])
-            assert passage.strip(), (slug, j, start)
+            base_text = sep.join(paras[start:end])
+            assert base_text.strip(), (slug, j, start)
             title = fixed[start]
             if title:
                 topic = title.lstrip("*+~")
@@ -346,65 +383,74 @@ def run(meta):
                 if slug == GIRL and j in (12, 93):
                     kind = "Insert"
 
-            active = roster[len(cards)]
-            mentions, cues = link(slug, j, passage, kind, people, u, active)
-            card = dict(unit=j, start=start, title=topic, kind=kind)
-            if not title:
-                # An extract anchors an inferred beat to a distinctive source line.
-                # The parent chapter and narrative kind remain separate fields.
-                extract = " ".join(passage.replace("\u2060", "").split()).strip(
-                    "“ ”‘’—…"
-                )
-                excerpt = re.split(
-                    r"[!?;:”]|(?<!\bM)(?<!\bMr)(?<!\bMrs)\.(?=\s|$)", extract
-                )[0]
-                if len(excerpt) < 15:
-                    excerpt = extract.replace("”", "").replace("“", "")
-                if len(excerpt) > 48:
-                    excerpt = excerpt[:47].rsplit(" ", 1)[0].rstrip(" ,.…") + "…"
-                card["title"] = excerpt or topic + " · " + str(part + 1)
+            group = []
+            row = roster[len(groups)]
+            groups.append(group)
+            for passage, para, inline, active, place, label, decisions in split_passage(
+                base_text, start, sep, row
+            ):
+                mentions, cues = link(slug, j, passage, kind, people, u, active)
+                card = dict(unit=j, start=para, title=label or topic, kind=kind)
+                if inline:
+                    card["inline"] = inline
+                if place != "-":
+                    card["locations"] = [place]
+                group.append((len(cards), decisions))
+                if not title and not label:
+                    # An extract anchors an inferred beat to a distinctive source line.
+                    # The parent chapter and narrative kind remain separate fields.
+                    extract = " ".join(passage.replace("\u2060", "").split()).strip(
+                        "“ ”‘’—…"
+                    )
+                    excerpt = re.split(
+                        r"[!?;:”]|(?<!\bM)(?<!\bMr)(?<!\bMrs)\.(?=\s|$)", extract
+                    )[0]
+                    if len(excerpt) < 15:
+                        excerpt = extract.replace("”", "").replace("“", "")
+                    if len(excerpt) > 48:
+                        excerpt = excerpt[:47].rsplit(" ", 1)[0].rstrip(" ,.…") + "…"
+                    card["title"] = excerpt or topic + " · " + str(part + 1)
 
-            card["cast"] = sorted(active)
-            card["mentions"] = sorted(mentions)
-            if cues:
-                card["speakers"] = cues
-            if slug not in media:
-                # Record explicit attribution only. Do not infer alternating speakers.
-                tagged = {}
-                for match in people[1].finditer(passage):
-                    actor = people[0][match[0]]
-                    if actor in active and speaking.search(
-                        passage[max(0, match.start() - 32) : match.start()]
-                    ):
-                        tagged[match[0]] = actor
-                if tagged:
-                    card["attributions"] = tagged
-            for category, terms in zip(("locations", "objects"), settings[slug]):
-                matches = [
-                    a
-                    for a in terms.split("|")
-                    if re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", passage, re.I)
+                card["cast"] = sorted(active)
+                card["mentions"] = sorted(mentions)
+                if cues:
+                    card["speakers"] = cues
+                if slug not in media:
+                    # Record explicit attribution only. Do not infer alternating speakers.
+                    tagged = {}
+                    for match in people[1].finditer(passage):
+                        actor = people[0][match[0]]
+                        if actor in active and speaking.search(
+                            passage[max(0, match.start() - 32) : match.start()]
+                        ):
+                            tagged[match[0]] = actor
+                    if tagged:
+                        card["attributions"] = tagged
+                objects = [
+                    term for term in settings[slug][1].split("|")
+                    if term and re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", passage, re.I)
                 ]
-                if matches and not is_front:
-                    card[category] = matches
-            if slug in stage_types and j and kind == "Scene":
-                card["type"] = stage_types[slug].split("|")[j - 1]
-            elif slug == INK and len(u.get("next", [])) > 1:
-                card["type"] = "Decision"
-            else:
-                card["type"] = classify(passage, topic, kind, slug)
-            cards.append(card)
-    if len(cards) != len(roster):
+                if objects and not is_front:
+                    card["objects"] = objects
+                if slug in stage_types and j and kind == "Scene":
+                    card["type"] = stage_types[slug].split("|")[j - 1]
+                elif slug == INK and len(u.get("next", [])) > 1:
+                    card["type"] = "Decision"
+                else:
+                    card["type"] = classify(passage, card["title"], kind, slug)
+                cards.append(card)
+    if len(groups) != len(roster):
         raise ValueError(f"{slug}: cast rows do not match scene count")
     assert set(range(len(cast))) == {
         i for c in cards for i in c["cast"] + c["mentions"]
     }, slug
     meta.update(
         characters=len(cast),
+        baseCards=len(groups),
         cards=len(cards),
         anecdotes=sum(c["kind"] == "Anecdote" for c in cards),
     )
-    compile_paths(meta, cards, units, cast)
+    compile_paths(meta, cards, units, cast, groups)
     data["cards"] = cards
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     print(

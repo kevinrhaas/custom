@@ -757,21 +757,87 @@
         33
       ],
       "mentions": [],
-      "locations": [
-        "Verona"
-      ],
       "type": "Prologue"
     },
     {
       "unit": 2,
       "start": 0,
-      "title": "A brawl in Verona",
+      "title": "The Capulet servants",
       "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        12,
+        13
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "speakers": {
+        "Sampson": 12,
+        "Gregory": 13
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 2,
+      "start": 54,
+      "title": "A thumb is bitten",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        11,
+        12,
+        13,
+        15
+      ],
+      "mentions": [],
+      "speakers": {
+        "Abraham": 15,
+        "Sampson": 12,
+        "Gregory": 13
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 2,
+      "start": 85,
+      "title": "Tybalt challenges Benvolio",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        7,
+        8,
+        11,
+        12,
+        13,
+        15
+      ],
+      "mentions": [],
+      "speakers": {
+        "Benvolio": 7,
+        "Tybalt": 8
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 2,
+      "start": 95,
+      "title": "The prince ends the brawl",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
       "cast": [
         0,
         2,
         3,
-        5,
         7,
         8,
         11,
@@ -787,22 +853,13 @@
       ],
       "mentions": [],
       "speakers": {
-        "Sampson": 12,
-        "Gregory": 13,
-        "Abraham": 15,
-        "Benvolio": 7,
-        "Tybalt": 8,
         "First Citizen": 34,
         "Capulet": 3,
         "Lady Capulet": 22,
         "Montague": 2,
         "Lady Montague": 21,
-        "Prince": 0,
-        "Romeo": 5
+        "Prince": 0
       },
-      "locations": [
-        "Verona"
-      ],
       "type": "Fight",
       "paths": [
         {
@@ -813,7 +870,7 @@
             3,
             2
           ],
-          "target": 16,
+          "target": 37,
           "beats": [
             "Both houses surrender heirs.",
             "Tybalt risks his kin by drawing steel.",
@@ -823,32 +880,114 @@
       ]
     },
     {
+      "unit": 2,
+      "start": 113,
+      "title": "Montague worries about Romeo",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        2,
+        7,
+        21
+      ],
+      "mentions": [
+        5,
+        8
+      ],
+      "speakers": {
+        "Montague": 2,
+        "Benvolio": 7,
+        "Lady Montague": 21
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 2,
+      "start": 131,
+      "title": "Romeo approaches",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        2,
+        5,
+        7,
+        21
+      ],
+      "mentions": [],
+      "speakers": {
+        "Benvolio": 7,
+        "Montague": 2
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 2,
+      "start": 136,
+      "title": "Romeo confides in Benvolio",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        5,
+        7
+      ],
+      "mentions": [],
+      "speakers": {
+        "Benvolio": 7,
+        "Romeo": 5
+      },
+      "type": "Fight"
+    },
+    {
       "unit": 3,
       "start": 0,
-      "title": "An invitation to the feast",
+      "title": "Paris asks for Juliet’s hand",
       "kind": "Scene",
+      "locations": [
+        "Verona · street"
+      ],
       "cast": [
         1,
         3,
+        42
+      ],
+      "mentions": [
+        2
+      ],
+      "speakers": {
+        "Capulet": 3,
+        "Paris": 1
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 3,
+      "start": 13,
+      "title": "Romeo reads the guest list",
+      "kind": "Scene",
+      "locations": [
+        "Verona · street"
+      ],
+      "cast": [
         5,
         7,
         42
       ],
       "mentions": [
-        2,
+        3,
         6,
         8
       ],
       "speakers": {
-        "Capulet": 3,
-        "Paris": 1,
         "Servant": 42,
         "Benvolio": 7,
         "Romeo": 5
       },
-      "locations": [
-        "Verona"
-      ],
       "objects": [
         "poison"
       ],
@@ -861,7 +1000,7 @@
             7,
             5
           ],
-          "target": 8,
+          "target": 16,
           "beats": [
             "Romeo avoids the masks.",
             "Juliet dances with Paris.",
@@ -873,13 +1012,15 @@
     {
       "unit": 4,
       "start": 0,
-      "title": "Lady Capulet proposes Paris",
+      "title": "Juliet considers Paris",
       "kind": "Scene",
+      "locations": [
+        "Capulet house"
+      ],
       "cast": [
         22,
         23,
-        24,
-        42
+        24
       ],
       "mentions": [
         1,
@@ -888,13 +1029,8 @@
       "speakers": {
         "Lady Capulet": 22,
         "Nurse": 24,
-        "Juliet": 23,
-        "Servant": 42
+        "Juliet": 23
       },
-      "locations": [
-        "Verona",
-        "Mantua"
-      ],
       "type": "Indoor discussion",
       "paths": [
         {
@@ -904,7 +1040,7 @@
             23,
             22
           ],
-          "target": 19,
+          "target": 48,
           "beats": [
             "Lady Capulet reports a refusal.",
             "Paris asks for Juliet’s consent himself.",
@@ -914,10 +1050,35 @@
       ]
     },
     {
+      "unit": 4,
+      "start": 56,
+      "title": "A servant calls them to supper",
+      "kind": "Scene",
+      "locations": [
+        "Capulet house"
+      ],
+      "cast": [
+        22,
+        23,
+        24,
+        42
+      ],
+      "mentions": [],
+      "speakers": {
+        "Servant": 42,
+        "Lady Capulet": 22,
+        "Nurse": 24
+      },
+      "type": "Indoor discussion"
+    },
+    {
       "unit": 5,
       "start": 0,
       "title": "On the way to the masque",
       "kind": "Scene",
+      "locations": [
+        "Street outside the feast"
+      ],
       "cast": [
         5,
         6,
@@ -937,6 +1098,9 @@
       "start": 47,
       "title": "Mercutio’s Queen Mab",
       "kind": "Anecdote",
+      "locations": [
+        "Street outside the feast"
+      ],
       "cast": [
         5,
         6,
@@ -954,6 +1118,9 @@
       "start": 49,
       "title": "Romeo fears the night ahead",
       "kind": "Scene",
+      "locations": [
+        "Street outside the feast"
+      ],
       "cast": [
         5,
         6,
@@ -975,7 +1142,7 @@
             5,
             7
           ],
-          "target": 8,
+          "target": 16,
           "beats": [
             "Benvolio enters alone.",
             "Tybalt sees no Romeo.",
@@ -987,8 +1154,32 @@
     {
       "unit": 6,
       "start": 0,
-      "title": "The lovers meet",
+      "title": "The servants prepare the feast",
       "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
+      "cast": [
+        36,
+        40
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "First Servingman": 36,
+        "Second Servingman": 40
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 6,
+      "start": 15,
+      "title": "Guests arrive",
+      "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
       "cast": [
         3,
         4,
@@ -998,28 +1189,43 @@
         23,
         24,
         29,
-        36,
-        40,
+        43
+      ],
+      "mentions": [],
+      "speakers": {
+        "Capulet": 3,
+        "Second Capulet": 4
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 6,
+      "start": 26,
+      "title": "Tybalt recognises Romeo",
+      "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
+      "cast": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        23,
+        24,
+        29,
         43
       ],
       "mentions": [
         2
       ],
       "speakers": {
-        "First Servingman": 36,
-        "Second Servingman": 40,
-        "Capulet": 3,
-        "Second Capulet": 4,
         "Romeo": 5,
         "Servingman": 43,
         "Tybalt": 8,
-        "Juliet": 23,
-        "Nurse": 24,
-        "Benvolio": 7
+        "Capulet": 3
       },
-      "locations": [
-        "Verona"
-      ],
       "type": "Romance",
       "paths": [
         {
@@ -1029,7 +1235,7 @@
             3,
             8
           ],
-          "target": 16,
+          "target": 37,
           "beats": [
             "The masks come off.",
             "The Prince hears a trespass complaint.",
@@ -1037,6 +1243,54 @@
           ]
         }
       ]
+    },
+    {
+      "unit": 6,
+      "start": 54,
+      "title": "Romeo and Juliet kiss",
+      "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
+      "cast": [
+        3,
+        5,
+        7,
+        23,
+        24,
+        29
+      ],
+      "mentions": [],
+      "speakers": {
+        "Romeo": 5,
+        "Juliet": 23,
+        "Nurse": 24,
+        "Benvolio": 7,
+        "Capulet": 3
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 6,
+      "start": 88,
+      "title": "Juliet learns his name",
+      "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
+      "cast": [
+        23,
+        24
+      ],
+      "mentions": [
+        2,
+        5
+      ],
+      "speakers": {
+        "Juliet": 23,
+        "Nurse": 24
+      },
+      "type": "Romance"
     },
     {
       "unit": 7,
@@ -1058,20 +1312,19 @@
     {
       "unit": 8,
       "start": 0,
-      "title": "Romeo slips away",
+      "title": "Romeo scales the wall",
       "kind": "Scene",
+      "locations": [
+        "Capulet orchard"
+      ],
       "cast": [
-        5,
-        6,
-        7
+        5
       ],
       "mentions": [
         3
       ],
       "speakers": {
-        "Romeo": 5,
-        "Benvolio": 7,
-        "Mercutio": 6
+        "Romeo": 5
       },
       "type": "Escape",
       "paths": [
@@ -1082,7 +1335,7 @@
             5,
             23
           ],
-          "target": 11,
+          "target": 24,
           "beats": [
             "Juliet chooses a meeting place.",
             "The lovers speak before a witness.",
@@ -1092,23 +1345,67 @@
       ]
     },
     {
+      "unit": 8,
+      "start": 5,
+      "title": "Mercutio calls for Romeo",
+      "kind": "Scene",
+      "locations": [
+        "Capulet orchard"
+      ],
+      "cast": [
+        6,
+        7
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Benvolio": 7,
+        "Mercutio": 6
+      },
+      "type": "Escape"
+    },
+    {
       "unit": 9,
       "start": 0,
-      "title": "The balcony",
+      "title": "Juliet at the window",
       "kind": "Scene",
+      "locations": [
+        "Juliet’s balcony"
+      ],
+      "cast": [
+        5,
+        23
+      ],
+      "mentions": [
+        2,
+        3,
+        24
+      ],
+      "speakers": {
+        "Romeo": 5,
+        "Juliet": 23
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 9,
+      "start": 69,
+      "title": "Plans for a messenger",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s balcony"
+      ],
       "cast": [
         5,
         23,
         24
       ],
-      "mentions": [
-        2,
-        3
-      ],
+      "mentions": [],
       "speakers": {
-        "Romeo": 5,
         "Juliet": 23,
-        "Nurse": 24
+        "Nurse": 24,
+        "Romeo": 5
       },
       "type": "Romance",
       "paths": [
@@ -1119,7 +1416,7 @@
             23,
             5
           ],
-          "target": 15,
+          "target": 35,
           "beats": [
             "Romeo approaches Capulet.",
             "The friar mediates between fathers.",
@@ -1131,8 +1428,31 @@
     {
       "unit": 10,
       "start": 0,
-      "title": "The friar agrees to help",
+      "title": "The friar gathers herbs",
       "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
+      "cast": [
+        9
+      ],
+      "mentions": [],
+      "speakers": {
+        "Friar Laurence": 9
+      },
+      "objects": [
+        "poison"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 10,
+      "start": 5,
+      "title": "Romeo asks to marry",
+      "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
       "cast": [
         5,
         9
@@ -1142,12 +1462,9 @@
         27
       ],
       "speakers": {
-        "Friar Laurence": 9,
-        "Romeo": 5
+        "Romeo": 5,
+        "Friar Laurence": 9
       },
-      "objects": [
-        "poison"
-      ],
       "type": "Decision",
       "paths": [
         {
@@ -1157,7 +1474,7 @@
             9,
             5
           ],
-          "target": 16,
+          "target": 37,
           "beats": [
             "Escalus learns of the match.",
             "He understands Romeo’s refusal to fight.",
@@ -1169,8 +1486,58 @@
     {
       "unit": 11,
       "start": 0,
-      "title": "A message for the nurse",
+      "title": "Tybalt’s challenge",
       "kind": "Scene",
+      "locations": [
+        "Verona · street"
+      ],
+      "cast": [
+        6,
+        7
+      ],
+      "mentions": [
+        3,
+        5,
+        8
+      ],
+      "speakers": {
+        "Mercutio": 6,
+        "Benvolio": 7
+      },
+      "objects": [
+        "letter"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 11,
+      "start": 29,
+      "title": "Romeo trades jests",
+      "kind": "Scene",
+      "locations": [
+        "Verona · street"
+      ],
+      "cast": [
+        5,
+        6,
+        7
+      ],
+      "mentions": [],
+      "speakers": {
+        "Benvolio": 7,
+        "Mercutio": 6,
+        "Romeo": 5
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 11,
+      "start": 92,
+      "title": "The Nurse arrives",
+      "kind": "Scene",
+      "locations": [
+        "Verona · street"
+      ],
       "cast": [
         5,
         6,
@@ -1178,17 +1545,36 @@
         14,
         24
       ],
-      "mentions": [
-        1,
-        3,
-        8,
-        9
-      ],
+      "mentions": [],
       "speakers": {
         "Mercutio": 6,
         "Benvolio": 7,
-        "Romeo": 5,
         "Nurse": 24,
+        "Peter": 14,
+        "Romeo": 5
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 11,
+      "start": 141,
+      "title": "Wedding instructions",
+      "kind": "Scene",
+      "locations": [
+        "Verona · street"
+      ],
+      "cast": [
+        5,
+        14,
+        24
+      ],
+      "mentions": [
+        1,
+        9
+      ],
+      "speakers": {
+        "Nurse": 24,
+        "Romeo": 5,
         "Peter": 14
       },
       "objects": [
@@ -1203,7 +1589,7 @@
             24,
             23
           ],
-          "target": 15,
+          "target": 35,
           "beats": [
             "Juliet loses her messenger.",
             "Relatives fill the chapel.",
@@ -1215,15 +1601,54 @@
     {
       "unit": 12,
       "start": 0,
-      "title": "Juliet waits for news",
+      "title": "Juliet waits",
       "kind": "Scene",
+      "locations": [
+        "Capulet garden"
+      ],
+      "cast": [
+        23
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Juliet": 23
+      },
+      "type": "Suspense"
+    },
+    {
+      "unit": 12,
+      "start": 5,
+      "title": "The Nurse returns",
+      "kind": "Scene",
+      "locations": [
+        "Capulet garden"
+      ],
       "cast": [
         14,
         23,
         24
       ],
+      "mentions": [],
+      "speakers": {
+        "Nurse": 24
+      },
+      "type": "Suspense"
+    },
+    {
+      "unit": 12,
+      "start": 9,
+      "title": "The message",
+      "kind": "Scene",
+      "locations": [
+        "Capulet garden"
+      ],
+      "cast": [
+        23,
+        24
+      ],
       "mentions": [
-        3,
         5,
         9
       ],
@@ -1236,8 +1661,30 @@
     {
       "unit": 13,
       "start": 0,
-      "title": "The secret wedding",
+      "title": "The friar counsels moderation",
       "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
+      "cast": [
+        5,
+        9
+      ],
+      "mentions": [],
+      "speakers": {
+        "Friar Laurence": 9,
+        "Romeo": 5
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 13,
+      "start": 9,
+      "title": "The wedding",
+      "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
       "cast": [
         5,
         9,
@@ -1245,9 +1692,9 @@
       ],
       "mentions": [],
       "speakers": {
+        "Juliet": 23,
         "Friar Laurence": 9,
-        "Romeo": 5,
-        "Juliet": 23
+        "Romeo": 5
       },
       "type": "Romance",
       "paths": [
@@ -1258,7 +1705,7 @@
             9,
             23
           ],
-          "target": 19,
+          "target": 48,
           "beats": [
             "Both houses receive copies.",
             "Capulet cannot promise Juliet to Paris.",
@@ -1270,39 +1717,71 @@
     {
       "unit": 14,
       "start": 0,
-      "title": "Tybalt and Mercutio",
+      "title": "A hot afternoon",
       "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
       "cast": [
-        0,
-        2,
-        3,
+        6,
+        7,
+        38
+      ],
+      "mentions": [],
+      "speakers": {
+        "Benvolio": 7,
+        "Mercutio": 6
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 14,
+      "start": 24,
+      "title": "Tybalt seeks Romeo",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        6,
+        7,
+        8,
+        38
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Tybalt": 8,
+        "Mercutio": 6,
+        "Benvolio": 7
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 14,
+      "start": 41,
+      "title": "Mercutio takes up the challenge",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
         5,
         6,
         7,
         8,
-        21,
-        22,
-        25,
-        32,
-        34,
         38
       ],
       "mentions": [
-        23
+        3
       ],
       "speakers": {
-        "Benvolio": 7,
-        "Mercutio": 6,
         "Tybalt": 8,
+        "Mercutio": 6,
         "Romeo": 5,
-        "First Citizen": 34,
-        "Prince": 0,
-        "Lady Capulet": 22,
-        "Montague": 2
+        "Benvolio": 7
       },
-      "locations": [
-        "Verona"
-      ],
       "type": "Fight",
       "paths": [
         {
@@ -1312,7 +1791,7 @@
             8,
             5
           ],
-          "target": 18,
+          "target": 46,
           "beats": [
             "Romeo offers peace without explanation.",
             "Mercutio sheathes his sword.",
@@ -1326,7 +1805,7 @@
             6,
             8
           ],
-          "target": 18,
+          "target": 46,
           "beats": [
             "Benvolio leads Mercutio away.",
             "Romeo has no death to avenge.",
@@ -1340,13 +1819,61 @@
             5,
             6
           ],
-          "target": 17,
+          "target": 44,
           "beats": [
             "Mercutio sees the thrust coming.",
             "The Nurse brings news of arrests.",
             "The friends stand trial together."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 82,
+      "title": "News of Mercutio’s death",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        5,
+        7
+      ],
+      "mentions": [
+        6,
+        8,
+        23
+      ],
+      "speakers": {
+        "Romeo": 5,
+        "Benvolio": 7
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 14,
+      "start": 93,
+      "title": "Romeo kills Tybalt",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        5,
+        7,
+        8
+      ],
+      "mentions": [
+        6
+      ],
+      "speakers": {
+        "Tybalt": 8,
+        "Romeo": 5,
+        "Benvolio": 7
+      },
+      "type": "Fight",
+      "paths": [
         {
           "original": "Kill Tybalt",
           "alternate": "Hand Tybalt to the watch",
@@ -1354,13 +1881,70 @@
             5,
             8
           ],
-          "target": 18,
+          "target": 46,
           "beats": [
             "Benvolio testifies.",
             "Romeo remains in Verona.",
             "Juliet must decide whether to testify against her cousin."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 105,
+      "title": "Citizens arrive",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        7,
+        8,
+        25,
+        34
+      ],
+      "mentions": [
+        6
+      ],
+      "speakers": {
+        "First Citizen": 34,
+        "Benvolio": 7
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 14,
+      "start": 112,
+      "title": "The sentence of banishment",
+      "kind": "Scene",
+      "locations": [
+        "Verona · public square"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        7,
+        8,
+        21,
+        22,
+        25,
+        32,
+        34
+      ],
+      "mentions": [
+        5,
+        6
+      ],
+      "speakers": {
+        "Prince": 0,
+        "Benvolio": 7,
+        "Lady Capulet": 22,
+        "Montague": 2
+      },
+      "type": "Fight",
+      "paths": [
         {
           "original": "Banish Romeo",
           "alternate": "Hold him for a hearing",
@@ -1368,7 +1952,7 @@
             0,
             5
           ],
-          "target": 20,
+          "target": 49,
           "beats": [
             "Romeo remains within reach.",
             "Juliet visits him under guard.",
@@ -1380,20 +1964,42 @@
     {
       "unit": 15,
       "start": 0,
-      "title": "The nurse brings bad news",
+      "title": "Juliet waits for night",
       "kind": "Scene",
+      "locations": [
+        "Capulet garden"
+      ],
+      "cast": [
+        23
+      ],
+      "mentions": [
+        3,
+        5
+      ],
+      "speakers": {
+        "Juliet": 23
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 5,
+      "title": "The Nurse reports Tybalt’s death",
+      "kind": "Scene",
+      "locations": [
+        "Capulet garden"
+      ],
       "cast": [
         23,
         24
       ],
       "mentions": [
-        3,
         5,
         8
       ],
       "speakers": {
-        "Juliet": 23,
-        "Nurse": 24
+        "Nurse": 24,
+        "Juliet": 23
       },
       "objects": [
         "poison"
@@ -1403,8 +2009,11 @@
     {
       "unit": 16,
       "start": 0,
-      "title": "A sentence of exile",
+      "title": "The Nurse calls from outside",
       "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
       "cast": [
         5,
         9,
@@ -1419,13 +2028,33 @@
         "Romeo": 5,
         "Nurse": 24
       },
-      "locations": [
-        "Verona",
-        "Mantua"
-      ],
       "objects": [
         "poison"
       ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 16,
+      "start": 50,
+      "title": "The Nurse brings a ring",
+      "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
+      "cast": [
+        5,
+        9,
+        24
+      ],
+      "mentions": [
+        8,
+        23
+      ],
+      "speakers": {
+        "Nurse": 24,
+        "Friar Laurence": 9,
+        "Romeo": 5
+      },
       "type": "Aftermath"
     },
     {
@@ -1433,6 +2062,9 @@
       "start": 0,
       "title": "Paris gets a wedding date",
       "kind": "Scene",
+      "locations": [
+        "Capulet house"
+      ],
       "cast": [
         1,
         3,
@@ -1456,7 +2088,7 @@
             3,
             23
           ],
-          "target": 21,
+          "target": 54,
           "beats": [
             "Juliet invokes mourning.",
             "The friar gains time to recall Romeo.",
@@ -1468,11 +2100,82 @@
     {
       "unit": 18,
       "start": 0,
-      "title": "The lark and the nightingale",
+      "title": "The lovers part at dawn",
       "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
+      "cast": [
+        5,
+        23
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Juliet": 23,
+        "Romeo": 5
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 18,
+      "start": 15,
+      "title": "The Nurse warns the lovers",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
+      "cast": [
+        5,
+        23,
+        24
+      ],
+      "mentions": [],
+      "speakers": {
+        "Nurse": 24,
+        "Juliet": 23,
+        "Romeo": 5
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 18,
+      "start": 38,
+      "title": "Lady Capulet announces the wedding",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
+      "cast": [
+        22,
+        23
+      ],
+      "mentions": [
+        1,
+        5,
+        8,
+        14
+      ],
+      "speakers": {
+        "Juliet": 23,
+        "Lady Capulet": 22
+      },
+      "objects": [
+        "poison"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 18,
+      "start": 87,
+      "title": "Capulet threatens his daughter",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
       "cast": [
         3,
-        5,
         22,
         23,
         24
@@ -1483,18 +2186,33 @@
         14
       ],
       "speakers": {
-        "Juliet": 23,
-        "Romeo": 5,
-        "Nurse": 24,
+        "Capulet": 3,
         "Lady Capulet": 22,
-        "Capulet": 3
+        "Juliet": 23,
+        "Nurse": 24
       },
+      "type": "Romance"
+    },
+    {
+      "unit": 18,
+      "start": 124,
+      "title": "The Nurse advises marriage to Paris",
+      "kind": "Scene",
       "locations": [
-        "Mantua"
+        "Juliet’s chamber"
       ],
-      "objects": [
-        "poison"
+      "cast": [
+        23,
+        24
       ],
+      "mentions": [
+        1,
+        5
+      ],
+      "speakers": {
+        "Juliet": 23,
+        "Nurse": 24
+      },
       "type": "Romance",
       "paths": [
         {
@@ -1504,7 +2222,7 @@
             24,
             23
           ],
-          "target": 23,
+          "target": 59,
           "beats": [
             "Juliet shares the potion plan.",
             "A witness guards the sleeping girl.",
@@ -1516,26 +2234,66 @@
     {
       "unit": 19,
       "start": 0,
-      "title": "The friar offers a potion",
+      "title": "Paris arranges the wedding",
       "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
+      "cast": [
+        1,
+        9
+      ],
+      "mentions": [
+        3,
+        8
+      ],
+      "speakers": {
+        "Friar Laurence": 9,
+        "Paris": 1
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 19,
+      "start": 14,
+      "title": "Juliet faces Paris",
+      "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
       "cast": [
         1,
         9,
         23
       ],
+      "mentions": [],
+      "speakers": {
+        "Paris": 1,
+        "Juliet": 23,
+        "Friar Laurence": 9
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 19,
+      "start": 53,
+      "title": "The friar offers the potion",
+      "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
+      "cast": [
+        9,
+        23
+      ],
       "mentions": [
-        3,
-        5,
-        8
+        1,
+        5
       ],
       "speakers": {
-        "Friar Laurence": 9,
-        "Paris": 1,
-        "Juliet": 23
+        "Juliet": 23,
+        "Friar Laurence": 9
       },
-      "locations": [
-        "Mantua"
-      ],
       "objects": [
         "vial"
       ],
@@ -1548,7 +2306,7 @@
             9,
             23
           ],
-          "target": 25,
+          "target": 63,
           "beats": [
             "The friar smuggles Juliet out.",
             "Her empty bed reveals flight.",
@@ -1560,24 +2318,47 @@
     {
       "unit": 20,
       "start": 0,
-      "title": "A wedding moved forward",
+      "title": "Capulet orders preparations",
       "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
       "cast": [
         3,
         22,
-        23,
         24,
         36,
         40
       ],
       "mentions": [
-        1,
         9
       ],
       "speakers": {
         "Capulet": 3,
         "Second Servingman": 40,
-        "Nurse": 24,
+        "Nurse": 24
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 20,
+      "start": 19,
+      "title": "Juliet feigns obedience",
+      "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
+      "cast": [
+        3,
+        22,
+        23,
+        24
+      ],
+      "mentions": [
+        1
+      ],
+      "speakers": {
+        "Capulet": 3,
         "Juliet": 23,
         "Lady Capulet": 22
       },
@@ -1590,7 +2371,7 @@
             3,
             23
           ],
-          "target": 27,
+          "target": 68,
           "beats": [
             "Juliet gains a day.",
             "The messenger can report his delay.",
@@ -1602,20 +2383,41 @@
     {
       "unit": 21,
       "start": 0,
-      "title": "Juliet drinks",
+      "title": "Juliet dismisses the household",
       "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
       "cast": [
         22,
         23,
         24
       ],
-      "mentions": [
-        5,
-        8
-      ],
+      "mentions": [],
       "speakers": {
         "Juliet": 23,
         "Lady Capulet": 22
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 21,
+      "start": 12,
+      "title": "Juliet drinks alone",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
+      "cast": [
+        23
+      ],
+      "mentions": [
+        5,
+        8,
+        24
+      ],
+      "speakers": {
+        "Juliet": 23
       },
       "objects": [
         "poison",
@@ -1631,7 +2433,7 @@
             23,
             9
           ],
-          "target": 25,
+          "target": 63,
           "beats": [
             "The vial stays sealed.",
             "Paris meets a conscious bride refusing him.",
@@ -1643,11 +2445,34 @@
     {
       "unit": 22,
       "start": 0,
-      "title": "Preparations at dawn",
+      "title": "A sleepless household",
       "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
       "cast": [
         3,
         22,
+        24
+      ],
+      "mentions": [],
+      "speakers": {
+        "Lady Capulet": 22,
+        "Nurse": 24,
+        "Capulet": 3
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 22,
+      "start": 18,
+      "title": "The cooks arrive",
+      "kind": "Scene",
+      "locations": [
+        "Capulet hall"
+      ],
+      "cast": [
+        3,
         24,
         36,
         40
@@ -1658,10 +2483,8 @@
         23
       ],
       "speakers": {
-        "Lady Capulet": 22,
-        "Nurse": 24,
-        "Capulet": 3,
         "First Servingman": 36,
+        "Capulet": 3,
         "Second Servingman": 40
       },
       "type": "Action"
@@ -1669,13 +2492,39 @@
     {
       "unit": 23,
       "start": 0,
-      "title": "The bride will not wake",
+      "title": "The Nurse finds Juliet",
       "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
+      "cast": [
+        3,
+        22,
+        23,
+        24
+      ],
+      "mentions": [
+        1
+      ],
+      "speakers": {
+        "Nurse": 24,
+        "Lady Capulet": 22,
+        "Capulet": 3
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 23,
+      "start": 31,
+      "title": "The wedding becomes a funeral",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
       "cast": [
         1,
         3,
         9,
-        14,
         22,
         23,
         24,
@@ -1685,12 +2534,33 @@
       ],
       "mentions": [],
       "speakers": {
-        "Nurse": 24,
-        "Lady Capulet": 22,
-        "Capulet": 3,
         "Friar Laurence": 9,
+        "Capulet": 3,
         "Paris": 1,
+        "Lady Capulet": 22,
+        "Nurse": 24
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 23,
+      "start": 52,
+      "title": "Peter and the musicians",
+      "kind": "Scene",
+      "locations": [
+        "Juliet’s chamber"
+      ],
+      "cast": [
+        14,
+        24,
+        35,
+        39,
+        44
+      ],
+      "mentions": [],
+      "speakers": {
         "First Musician": 35,
+        "Nurse": 24,
         "Peter": 14,
         "Second Musician": 39,
         "Third Musician": 44
@@ -1703,25 +2573,22 @@
     {
       "unit": 24,
       "start": 0,
-      "title": "Romeo buys poison",
+      "title": "Balthasar brings news of Juliet",
       "kind": "Scene",
+      "locations": [
+        "Mantua · street"
+      ],
       "cast": [
         5,
-        11,
-        16
+        11
       ],
       "mentions": [
         23
       ],
       "speakers": {
         "Romeo": 5,
-        "Balthasar": 11,
-        "Apothecary": 16
+        "Balthasar": 11
       },
-      "locations": [
-        "Verona",
-        "Mantua"
-      ],
       "objects": [
         "poison"
       ],
@@ -1734,13 +2601,39 @@
             11,
             5
           ],
-          "target": 28,
+          "target": 69,
           "beats": [
             "Balthasar learns the plan.",
             "Romeo brings blankets to the tomb.",
             "Juliet wakes to a rescue."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 24,
+      "start": 20,
+      "title": "Romeo buys poison",
+      "kind": "Scene",
+      "locations": [
+        "Mantua · apothecary"
+      ],
+      "cast": [
+        5,
+        16
+      ],
+      "mentions": [
+        23
+      ],
+      "speakers": {
+        "Apothecary": 16,
+        "Romeo": 5
+      },
+      "objects": [
+        "poison"
+      ],
+      "type": "Negotiation",
+      "paths": [
         {
           "original": "Sell poison",
           "alternate": "Refuse the gold",
@@ -1748,7 +2641,7 @@
             16,
             5
           ],
-          "target": 28,
+          "target": 69,
           "beats": [
             "Romeo leaves empty-handed.",
             "Finding another poison takes precious minutes.",
@@ -1762,6 +2655,9 @@
       "start": 0,
       "title": "The letter comes back",
       "kind": "Scene",
+      "locations": [
+        "Friar Lawrence’s cell"
+      ],
       "cast": [
         9,
         10
@@ -1774,9 +2670,6 @@
         "Friar John": 10,
         "Friar Laurence": 9
       },
-      "locations": [
-        "Mantua"
-      ],
       "objects": [
         "letter"
       ],
@@ -1789,7 +2682,7 @@
             9,
             10
           ],
-          "target": 28,
+          "target": 69,
           "beats": [
             "Guards seal the churchyard.",
             "Paris meets Romeo before witnesses.",
@@ -1801,8 +2694,227 @@
     {
       "unit": 26,
       "start": 0,
-      "title": "The Capulet tomb",
+      "title": "Paris brings flowers",
       "kind": "Scene",
+      "locations": [
+        "Verona · churchyard"
+      ],
+      "cast": [
+        1,
+        38
+      ],
+      "mentions": [],
+      "speakers": {
+        "Paris": 1,
+        "Page": 38
+      },
+      "type": "Resolution"
+    },
+    {
+      "unit": 26,
+      "start": 9,
+      "title": "Paris confronts Romeo",
+      "kind": "Scene",
+      "locations": [
+        "Verona · churchyard"
+      ],
+      "cast": [
+        1,
+        5,
+        11,
+        38
+      ],
+      "mentions": [
+        2,
+        23
+      ],
+      "speakers": {
+        "Romeo": 5,
+        "Balthasar": 11,
+        "Paris": 1,
+        "Page": 38
+      },
+      "objects": [
+        "letter"
+      ],
+      "type": "Resolution",
+      "paths": [
+        {
+          "original": "Arrest Romeo",
+          "alternate": "Help open the vault",
+          "cast": [
+            1,
+            5
+          ],
+          "target": 70,
+          "beats": [
+            "Romeo lowers his weapon.",
+            "Paris notices colour in Juliet’s face.",
+            "Both suitors hear her choose."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 26,
+      "start": 32,
+      "title": "Romeo drinks the poison",
+      "kind": "Scene",
+      "locations": [
+        "Capulet tomb"
+      ],
+      "cast": [
+        1,
+        5,
+        23
+      ],
+      "mentions": [
+        6,
+        8
+      ],
+      "speakers": {
+        "Romeo": 5
+      },
+      "type": "Resolution",
+      "paths": [
+        {
+          "original": "Drink beside Juliet",
+          "alternate": "Wait for the friar",
+          "cast": [
+            5,
+            23
+          ],
+          "target": 71,
+          "beats": [
+            "Romeo hears footsteps.",
+            "Laurence explains the potion.",
+            "The lovers leave Verona alive but disinherited."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 26,
+      "start": 34,
+      "title": "The friar meets Balthasar",
+      "kind": "Scene",
+      "locations": [
+        "Verona · churchyard"
+      ],
+      "cast": [
+        9,
+        11
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Friar Laurence": 9,
+        "Balthasar": 11
+      },
+      "type": "Resolution"
+    },
+    {
+      "unit": 26,
+      "start": 56,
+      "title": "Juliet awakens",
+      "kind": "Scene",
+      "locations": [
+        "Capulet tomb"
+      ],
+      "cast": [
+        1,
+        5,
+        9,
+        11,
+        23
+      ],
+      "mentions": [],
+      "speakers": {
+        "Balthasar": 11,
+        "Friar Laurence": 9,
+        "Juliet": 23
+      },
+      "type": "Resolution",
+      "paths": [
+        {
+          "original": "Flee the watch",
+          "alternate": "Stay with Juliet",
+          "cast": [
+            9,
+            23
+          ],
+          "target": 73,
+          "beats": [
+            "Laurence takes her dagger.",
+            "Juliet testifies before the Prince.",
+            "A surviving daughter sets the terms of peace."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 26,
+      "start": 66,
+      "title": "Juliet takes the dagger",
+      "kind": "Scene",
+      "inline": 62,
+      "locations": [
+        "Capulet tomb"
+      ],
+      "cast": [
+        1,
+        5,
+        23,
+        37
+      ],
+      "mentions": [],
+      "speakers": {
+        "First Watchman": 37,
+        "Juliet": 23
+      },
+      "objects": [
+        "poison",
+        "dagger"
+      ],
+      "type": "Resolution"
+    },
+    {
+      "unit": 26,
+      "start": 71,
+      "title": "The watch secures the tomb",
+      "kind": "Scene",
+      "locations": [
+        "Capulet tomb"
+      ],
+      "cast": [
+        1,
+        5,
+        9,
+        11,
+        23,
+        37,
+        38,
+        41,
+        45
+      ],
+      "mentions": [],
+      "speakers": {
+        "Page": 38,
+        "First Watchman": 37,
+        "Second Watchman": 41,
+        "Third Watchman": 45
+      },
+      "type": "Resolution"
+    },
+    {
+      "unit": 26,
+      "start": 86,
+      "title": "The families learn the truth",
+      "kind": "Scene",
+      "locations": [
+        "Capulet tomb"
+      ],
       "cast": [
         0,
         1,
@@ -1820,79 +2932,25 @@
         45
       ],
       "mentions": [
-        6,
         8,
         10
       ],
       "speakers": {
-        "Paris": 1,
-        "Page": 38,
-        "Romeo": 5,
-        "Balthasar": 11,
-        "Friar Laurence": 9,
-        "Juliet": 23,
-        "First Watchman": 37,
-        "Second Watchman": 41,
-        "Third Watchman": 45,
         "Prince": 0,
         "Capulet": 3,
         "Lady Capulet": 22,
-        "Montague": 2
+        "First Watchman": 37,
+        "Montague": 2,
+        "Friar Laurence": 9,
+        "Balthasar": 11,
+        "Page": 38
       },
-      "locations": [
-        "Verona",
-        "Mantua"
-      ],
       "objects": [
         "poison",
         "letter",
         "dagger"
       ],
-      "type": "Resolution",
-      "paths": [
-        {
-          "original": "Arrest Romeo",
-          "alternate": "Help open the vault",
-          "cast": [
-            1,
-            5
-          ],
-          "target": 28,
-          "beats": [
-            "Romeo lowers his weapon.",
-            "Paris notices colour in Juliet’s face.",
-            "Both suitors hear her choose."
-          ]
-        },
-        {
-          "original": "Drink beside Juliet",
-          "alternate": "Wait for the friar",
-          "cast": [
-            5,
-            23
-          ],
-          "target": 28,
-          "beats": [
-            "Romeo hears footsteps.",
-            "Laurence explains the potion.",
-            "The lovers leave Verona alive but disinherited."
-          ]
-        },
-        {
-          "original": "Flee the watch",
-          "alternate": "Stay with Juliet",
-          "cast": [
-            9,
-            23
-          ],
-          "target": 28,
-          "beats": [
-            "Laurence takes her dagger.",
-            "Juliet testifies before the Prince.",
-            "A surviving daughter sets the terms of peace."
-          ]
-        }
-      ]
+      "type": "Resolution"
     }
   ]
 }

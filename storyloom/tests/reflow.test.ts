@@ -60,7 +60,8 @@ test("continuity review cannot rewrite locked scenes or reach outside its group"
     alternatives(s).find((p) => p.label.startsWith("Buy Banquo"))!,
   );
   const rows = review(s, t, 65);
-  const group = rows.slice(14, 18),
+  const pivot = rows.findIndex((r) => r.source.id === t.from.id);
+  const group = rows.slice(pivot, pivot + 4),
     edits: Edits = new Map([[group[1].source.id, { text: "Guard this." }]]);
   const request = continuityRequest(s, t, rows, group, edits, 65);
   assert.match(request, /Guard this/);
@@ -74,9 +75,13 @@ test("continuity review cannot rewrite locked scenes or reach outside its group"
     group,
     edits,
   );
-  assert.equal(result.size, 2);
+  assert.ok(group.some((r) => r.anchor));
+  assert.equal(
+    result.size,
+    group.filter((r) => !r.anchor || edits.has(r.source.id)).length,
+  );
   assert.equal(result.get(group[1].source.id), edits.get(group[1].source.id));
-  assert.equal(review(s, t, 65, result)[16].proposal, "Fleance waits.");
+  assert.equal(review(s, t, 65, result)[pivot + 2].proposal, "Fleance waits.");
 });
 test("setting upgrades preserve manual settings and text", () => {
   const s = buildEdition(

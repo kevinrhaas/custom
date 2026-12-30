@@ -661,6 +661,9 @@
       "start": 0,
       "title": "All in the Golden Afternoon",
       "kind": "Front matter",
+      "locations": [
+        "River excursion"
+      ],
       "cast": [],
       "mentions": [
         0,
@@ -673,32 +676,30 @@
       "start": 0,
       "title": "A rabbit with a watch",
       "kind": "Scene",
+      "locations": [
+        "Riverbank"
+      ],
       "cast": [
         0,
         1,
         2
       ],
       "mentions": [],
-      "locations": [
-        "rabbit-hole"
-      ],
       "type": "Action"
     },
     {
       "unit": 1,
       "start": 4,
-      "title": "Down the rabbit-hole",
+      "title": "Through the hedge",
       "kind": "Scene",
+      "locations": [
+        "Rabbit-hole"
+      ],
       "cast": [
         0,
         2
       ],
-      "mentions": [
-        3
-      ],
-      "locations": [
-        "rabbit-hole"
-      ],
+      "mentions": [],
       "type": "Action",
       "paths": [
         {
@@ -708,7 +709,7 @@
             0,
             2
           ],
-          "target": 14,
+          "target": 19,
           "beats": [
             "The Rabbit drops his summons on the bank.",
             "Alice learns why he needs his gloves before he can mistake her for Mary Ann.",
@@ -719,16 +720,47 @@
     },
     {
       "unit": 1,
+      "start": 6,
+      "title": "Down the well",
+      "kind": "Scene",
+      "locations": [
+        "Rabbit-hole"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 1,
+      "start": 12,
+      "title": "The Rabbit disappears",
+      "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 1,
       "start": 13,
       "title": "The little golden key",
       "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "locations": [
-        "garden"
-      ],
       "objects": [
         "golden key"
       ],
@@ -739,6 +771,9 @@
       "start": 16,
       "title": "Drink me",
       "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
       "cast": [
         0
       ],
@@ -746,9 +781,6 @@
       "attributions": {
         "Alice": 0
       },
-      "locations": [
-        "garden"
-      ],
       "objects": [
         "golden key"
       ],
@@ -760,7 +792,7 @@
           "cast": [
             0
           ],
-          "target": 8,
+          "target": 11,
           "beats": [
             "Alice shrinks with the key in her hand.",
             "She enters the garden dry, leaving the Mouse and his companions in the pool.",
@@ -774,6 +806,9 @@
       "start": 23,
       "title": "Eat me",
       "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
       "cast": [
         0
       ],
@@ -781,9 +816,6 @@
       "attributions": {
         "Alice": 0
       },
-      "locations": [
-        "garden"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -792,7 +824,7 @@
           "cast": [
             0
           ],
-          "target": 15,
+          "target": 22,
           "beats": [
             "Alice tests the cake a grain at a time.",
             "At the Rabbit’s house she can reverse her growth before Bill climbs the chimney.",
@@ -806,6 +838,9 @@
       "start": 0,
       "title": "Nine feet tall",
       "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
       "cast": [
         0
       ],
@@ -813,9 +848,6 @@
       "attributions": {
         "Alice": 0
       },
-      "locations": [
-        "garden"
-      ],
       "objects": [
         "golden key"
       ],
@@ -826,21 +858,44 @@
       "start": 8,
       "title": "The Rabbit drops his gloves",
       "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
       "cast": [
         0,
         2
       ],
       "mentions": [
-        21,
+        21
+      ],
+      "attributions": {
+        "Alice": 0
+      },
+      "objects": [
+        "fan",
+        "gloves"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 2,
+      "start": 10,
+      "title": "A question of identity",
+      "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2,
         42,
         43
       ],
       "attributions": {
         "Alice": 0
       },
-      "locations": [
-        "garden"
-      ],
       "objects": [
         "golden key",
         "fan",
@@ -853,6 +908,9 @@
       "start": 17,
       "title": "Swimming through tears",
       "kind": "Scene",
+      "locations": [
+        "Pool of tears"
+      ],
       "cast": [
         0
       ],
@@ -865,19 +923,14 @@
     {
       "unit": 2,
       "start": 19,
-      "title": "A mouse in the pool",
+      "title": "The Mouse and Dinah",
       "kind": "Scene",
+      "locations": [
+        "Pool of tears"
+      ],
       "cast": [
         0,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
+        4
       ],
       "mentions": [
         3
@@ -895,7 +948,7 @@
             0,
             4
           ],
-          "target": 13,
+          "target": 17,
           "beats": [
             "The Mouse stays beside Alice on the bank.",
             "He finishes his complaint against Fury without a quarrel.",
@@ -905,10 +958,36 @@
       ]
     },
     {
+      "unit": 2,
+      "start": 27,
+      "title": "The other swimmers arrive",
+      "kind": "Scene",
+      "locations": [
+        "Pool of tears"
+      ],
+      "cast": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
       "unit": 3,
       "start": 0,
       "title": "A very dry history",
       "kind": "Scene",
+      "locations": [
+        "Shore of the pool"
+      ],
       "cast": [
         0,
         4,
@@ -939,6 +1018,9 @@
       "start": 17,
       "title": "The Caucus-Race",
       "kind": "Scene",
+      "locations": [
+        "Shore of the pool"
+      ],
       "cast": [
         0,
         4,
@@ -966,7 +1048,7 @@
             5,
             0
           ],
-          "target": 44,
+          "target": 70,
           "beats": [
             "The animals demand a rule for deciding the race.",
             "The Dodo has to explain his rule when the royal court calls him as a witness.",
@@ -980,6 +1062,9 @@
       "start": 33,
       "title": "The Mouse’s long tale",
       "kind": "Anecdote",
+      "locations": [
+        "Shore of the pool"
+      ],
       "cast": [
         0,
         4,
@@ -1006,6 +1091,9 @@
       "start": 39,
       "title": "An argument about knots",
       "kind": "Scene",
+      "locations": [
+        "Shore of the pool"
+      ],
       "cast": [
         0,
         4,
@@ -1029,16 +1117,43 @@
       "type": "Journey"
     },
     {
+      "unit": 3,
+      "start": 48,
+      "title": "The company scatters",
+      "kind": "Scene",
+      "locations": [
+        "Shore of the pool"
+      ],
+      "cast": [
+        0,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "mentions": [
+        3,
+        4
+      ],
+      "type": "Conversation"
+    },
+    {
       "unit": 4,
       "start": 0,
       "title": "Mistaken for Mary Ann",
       "kind": "Scene",
+      "locations": [
+        "Shore of the pool"
+      ],
       "cast": [
         0,
         2
       ],
       "mentions": [
-        3,
         13,
         15,
         21
@@ -1056,7 +1171,7 @@
             0,
             2
           ],
-          "target": 16,
+          "target": 24,
           "beats": [
             "The Rabbit goes inside himself.",
             "Bill stays on the ground and Alice follows the procession without growing.",
@@ -1067,39 +1182,96 @@
     },
     {
       "unit": 4,
-      "start": 8,
-      "title": "Trapped inside the house",
+      "start": 4,
+      "title": "On an errand",
       "kind": "Scene",
+      "locations": [
+        "Path to the Rabbit’s house"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2,
+        3,
+        15
+      ],
+      "objects": [
+        "fan",
+        "gloves"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 4,
+      "start": 6,
+      "title": "Another bottle",
+      "kind": "Scene",
+      "locations": [
+        "White Rabbit’s bedroom"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "fan",
+        "gloves"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 4,
+      "start": 8,
+      "title": "Growing into the walls",
+      "kind": "Scene",
+      "locations": [
+        "White Rabbit’s house"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2,
+        15
+      ],
+      "objects": [
+        "gloves"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 4,
+      "start": 15,
+      "title": "The Rabbit tries the window",
+      "kind": "Scene",
+      "locations": [
+        "White Rabbit’s house"
+      ],
       "cast": [
         0,
         2,
         14
       ],
-      "mentions": [
-        15
-      ],
+      "mentions": [],
       "attributions": {
         "Rabbit": 2
       },
-      "locations": [
-        "rabbit-hole"
-      ],
-      "objects": [
-        "gloves"
-      ],
       "type": "Confrontation"
     },
     {
       "unit": 4,
       "start": 25,
-      "title": "Bill goes down the chimney",
+      "title": "Bill in the chimney",
       "kind": "Scene",
+      "locations": [
+        "White Rabbit’s house"
+      ],
       "cast": [
         0,
         2,
         13,
-        14,
-        45
+        14
       ],
       "mentions": [
         3
@@ -1108,9 +1280,6 @@
         "Alice": 0,
         "Rabbit": 2
       },
-      "locations": [
-        "garden"
-      ],
       "type": "Negotiation",
       "paths": [
         {
@@ -1120,7 +1289,7 @@
             0,
             13
           ],
-          "target": 48,
+          "target": 74,
           "beats": [
             "Bill takes a message to the crowd.",
             "He recognizes Alice when she upsets the jury box.",
@@ -1131,9 +1300,48 @@
     },
     {
       "unit": 4,
-      "start": 38,
-      "title": "The enormous puppy",
+      "start": 35,
+      "title": "Escape through the door",
       "kind": "Scene",
+      "inline": 96,
+      "locations": [
+        "White Rabbit’s garden"
+      ],
+      "cast": [
+        0,
+        2,
+        13,
+        14,
+        45
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 4,
+      "start": 36,
+      "title": "A plan to grow",
+      "kind": "Scene",
+      "locations": [
+        "Woodland path"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "attributions": {
+        "Alice": 0
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 4,
+      "start": 38,
+      "title": "Playing with the puppy",
+      "kind": "Scene",
+      "locations": [
+        "Forest clearing"
+      ],
       "cast": [
         0,
         16
@@ -1142,16 +1350,51 @@
       "attributions": {
         "Alice": 0
       },
+      "type": "Action"
+    },
+    {
+      "unit": 4,
+      "start": 42,
+      "title": "Looking for food",
+      "kind": "Scene",
+      "locations": [
+        "Forest floor"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
       "objects": [
         "mushroom"
       ],
-      "type": "Action"
+      "type": "Narration"
+    },
+    {
+      "unit": 4,
+      "start": 43,
+      "title": "The blue Caterpillar",
+      "kind": "Scene",
+      "locations": [
+        "Caterpillar’s mushroom"
+      ],
+      "cast": [
+        0,
+        17
+      ],
+      "mentions": [],
+      "objects": [
+        "mushroom"
+      ],
+      "type": "Meeting"
     },
     {
       "unit": 5,
       "start": 0,
       "title": "Who are you?",
       "kind": "Scene",
+      "locations": [
+        "Caterpillar’s mushroom"
+      ],
       "cast": [
         0,
         17
@@ -1170,7 +1413,7 @@
             17,
             0
           ],
-          "target": 21,
+          "target": 34,
           "beats": [
             "Alice learns the two doses by watching.",
             "She passes below the nest without frightening the Pigeon.",
@@ -1184,6 +1427,9 @@
       "start": 26,
       "title": "Father William",
       "kind": "Anecdote",
+      "locations": [
+        "Caterpillar’s mushroom"
+      ],
       "cast": [
         0,
         17
@@ -1199,8 +1445,11 @@
     {
       "unit": 5,
       "start": 37,
-      "title": "Two sides of a mushroom",
+      "title": "Advice about size",
       "kind": "Scene",
+      "locations": [
+        "Caterpillar’s mushroom"
+      ],
       "cast": [
         0,
         17
@@ -1213,7 +1462,27 @@
       "objects": [
         "mushroom"
       ],
-      "type": "Suspense",
+      "type": "Suspense"
+    },
+    {
+      "unit": 5,
+      "start": 52,
+      "title": "Two pieces of mushroom",
+      "kind": "Scene",
+      "locations": [
+        "Caterpillar’s mushroom"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "attributions": {
+        "Alice": 0
+      },
+      "objects": [
+        "mushroom"
+      ],
+      "type": "Fight",
       "paths": [
         {
           "original": "Keep pieces from both sides",
@@ -1222,7 +1491,7 @@
             0,
             17
           ],
-          "target": 48,
+          "target": 74,
           "beats": [
             "Alice can grow but cannot shrink at will.",
             "The court objects to her size before she reaches the witness box.",
@@ -1236,6 +1505,9 @@
       "start": 57,
       "title": "A pigeon sees a serpent",
       "kind": "Scene",
+      "locations": [
+        "Treetops"
+      ],
       "cast": [
         0,
         18
@@ -1245,19 +1517,33 @@
         "Alice": 0,
         "Pigeon": 18
       },
-      "locations": [
-        "garden"
-      ],
       "objects": [
         "mushroom"
       ],
       "type": "Negotiation"
     },
     {
+      "unit": 5,
+      "start": 76,
+      "title": "A little house",
+      "kind": "Scene",
+      "locations": [
+        "Wood outside the Duchess’s house"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Indoor discussion"
+    },
+    {
       "unit": 6,
       "start": 0,
       "title": "The two footmen",
       "kind": "Scene",
+      "locations": [
+        "Duchess’s doorstep"
+      ],
       "cast": [
         0,
         19,
@@ -1267,16 +1553,34 @@
         21,
         28
       ],
+      "type": "Action"
+    },
+    {
+      "unit": 6,
+      "start": 6,
+      "title": "The Frog-Footman stays outside",
+      "kind": "Scene",
+      "locations": [
+        "Duchess’s doorstep"
+      ],
+      "cast": [
+        0,
+        20
+      ],
+      "mentions": [],
       "attributions": {
         "Alice": 0
       },
-      "type": "Action"
+      "type": "Indoor discussion"
     },
     {
       "unit": 6,
       "start": 20,
       "title": "Pepper in the kitchen",
       "kind": "Scene",
+      "locations": [
+        "Duchess’s kitchen"
+      ],
       "cast": [
         0,
         21,
@@ -1289,9 +1593,6 @@
         "Alice": 0,
         "Duchess": 21
       },
-      "locations": [
-        "kitchen"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -1302,7 +1603,7 @@
             0,
             24
           ],
-          "target": 24,
+          "target": 39,
           "beats": [
             "The Duchess quiets the kitchen herself.",
             "Alice sees the change into a pig happen in its mother’s arms.",
@@ -1314,8 +1615,11 @@
     {
       "unit": 6,
       "start": 42,
-      "title": "The baby becomes a pig",
+      "title": "The Duchess leaves for croquet",
       "kind": "Scene",
+      "locations": [
+        "Wood outside the Duchess’s house"
+      ],
       "cast": [
         0,
         21,
@@ -1326,10 +1630,25 @@
       "mentions": [
         28
       ],
+      "type": "Action"
+    },
+    {
+      "unit": 6,
+      "start": 46,
+      "title": "The baby turns into a pig",
+      "kind": "Scene",
+      "locations": [
+        "Wood outside the Duchess’s house"
+      ],
+      "cast": [
+        0,
+        24
+      ],
+      "mentions": [],
       "attributions": {
         "Alice": 0
       },
-      "type": "Action",
+      "type": "Conversation",
       "paths": [
         {
           "original": "Release the pig",
@@ -1338,7 +1657,7 @@
             0,
             24
           ],
-          "target": 32,
+          "target": 53,
           "beats": [
             "The pig follows Alice through the garden gate.",
             "It roots up the hoops and sends the hedgehogs running.",
@@ -1349,9 +1668,28 @@
     },
     {
       "unit": 6,
+      "start": 50,
+      "title": "A grin in a tree",
+      "kind": "Scene",
+      "inline": 238,
+      "locations": [
+        "Wood outside the Duchess’s house"
+      ],
+      "cast": [
+        0,
+        23
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 6,
       "start": 51,
       "title": "Directions from the Cheshire Cat",
       "kind": "Scene",
+      "locations": [
+        "Wood outside the Duchess’s house"
+      ],
       "cast": [
         0,
         23
@@ -1366,9 +1704,6 @@
         "Cat": 23,
         "Alice": 0
       },
-      "objects": [
-        "mushroom"
-      ],
       "type": "Negotiation",
       "paths": [
         {
@@ -1378,7 +1713,7 @@
             0,
             23
           ],
-          "target": 37,
+          "target": 61,
           "beats": [
             "The Cat points Alice to a shortcut.",
             "She meets the Gryphon without hearing the Hatter’s quarrel with Time.",
@@ -1388,10 +1723,33 @@
       ]
     },
     {
+      "unit": 6,
+      "start": 81,
+      "title": "A roof thatched with fur",
+      "kind": "Scene",
+      "locations": [
+        "Outside the March Hare’s house"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        25,
+        26
+      ],
+      "objects": [
+        "mushroom"
+      ],
+      "type": "Journey"
+    },
+    {
       "unit": 7,
       "start": 0,
       "title": "No room at the table",
       "kind": "Scene",
+      "locations": [
+        "March Hare’s tea table"
+      ],
       "cast": [
         0,
         25,
@@ -1412,6 +1770,9 @@
       "start": 39,
       "title": "The Hatter’s quarrel with Time",
       "kind": "Anecdote",
+      "locations": [
+        "March Hare’s tea table"
+      ],
       "cast": [
         0,
         25,
@@ -1436,7 +1797,7 @@
             26,
             44
           ],
-          "target": 45,
+          "target": 71,
           "beats": [
             "The clock moves past six.",
             "The Hatter can give the court an exact time for the theft.",
@@ -1450,6 +1811,9 @@
       "start": 71,
       "title": "The Dormouse and the treacle well",
       "kind": "Anecdote",
+      "locations": [
+        "March Hare’s tea table"
+      ],
       "cast": [
         0,
         25,
@@ -1472,8 +1836,11 @@
     {
       "unit": 7,
       "start": 103,
-      "title": "A door in a tree",
+      "title": "Leaving the tea table",
       "kind": "Scene",
+      "locations": [
+        "Tree door to the hall"
+      ],
       "cast": [
         0,
         25,
@@ -1484,13 +1851,6 @@
       "attributions": {
         "Alice": 0
       },
-      "locations": [
-        "garden"
-      ],
-      "objects": [
-        "golden key",
-        "mushroom"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -1500,7 +1860,7 @@
             0,
             27
           ],
-          "target": 44,
+          "target": 70,
           "beats": [
             "The Dormouse reveals a tunnel beneath the well.",
             "Alice reaches the courtroom through the pantry.",
@@ -1510,10 +1870,45 @@
       ]
     },
     {
+      "unit": 7,
+      "start": 105,
+      "title": "A way back",
+      "kind": "Scene",
+      "locations": [
+        "Tree door"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 7,
+      "start": 106,
+      "title": "The key at last",
+      "kind": "Scene",
+      "locations": [
+        "Hall of doors"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "golden key",
+        "mushroom"
+      ],
+      "type": "Journey"
+    },
+    {
       "unit": 8,
       "start": 0,
       "title": "Painting the roses red",
       "kind": "Scene",
+      "locations": [
+        "Queen’s rose garden"
+      ],
       "cast": [
         0,
         31,
@@ -1530,9 +1925,6 @@
         "Seven": 33,
         "Alice": 0
       },
-      "locations": [
-        "garden"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -1542,7 +1934,7 @@
             34,
             28
           ],
-          "target": 31,
+          "target": 51,
           "beats": [
             "The gardeners lay down their brushes.",
             "The Queen must confront the person who ordered white roses.",
@@ -1556,6 +1948,9 @@
       "start": 12,
       "title": "The royal procession",
       "kind": "Scene",
+      "locations": [
+        "Queen’s rose garden"
+      ],
       "cast": [
         0,
         2,
@@ -1583,7 +1978,7 @@
             0,
             34
           ],
-          "target": 44,
+          "target": 70,
           "beats": [
             "Alice interrupts the procession in public.",
             "The Queen calls the gardeners as defendants beside the Knave.",
@@ -1594,9 +1989,34 @@
     },
     {
       "unit": 8,
+      "start": 32,
+      "title": "The soldiers report",
+      "kind": "Scene",
+      "locations": [
+        "Queen’s rose garden"
+      ],
+      "cast": [
+        0,
+        2,
+        28,
+        29,
+        30,
+        47
+      ],
+      "mentions": [],
+      "attributions": {
+        "Alice": 0
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 8,
       "start": 34,
       "title": "A game of croquet",
       "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
       "cast": [
         0,
         2,
@@ -1619,6 +2039,9 @@
       "start": 46,
       "title": "She was looking about for some way of escape…",
       "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
       "cast": [
         0,
         23,
@@ -1637,8 +2060,51 @@
     {
       "unit": 8,
       "start": 61,
-      "title": "A head without a body",
+      "title": "The executioner’s dilemma",
       "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
+      "cast": [
+        0,
+        23,
+        28,
+        29,
+        35,
+        47
+      ],
+      "mentions": [
+        21
+      ],
+      "attributions": {
+        "King": 29
+      },
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Question how to behead a head",
+          "alternate": "Declare the sentence complete",
+          "cast": [
+            35,
+            23
+          ],
+          "target": 57,
+          "beats": [
+            "The executioner presents the vanishing grin as proof.",
+            "The Duchess stays in prison because nobody needs to consult her.",
+            "The Cat returns as a living objection to the court’s authority."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "start": 72,
+      "title": "The Duchess returns",
+      "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
       "cast": [
         0,
         21,
@@ -1649,35 +2115,16 @@
         47
       ],
       "mentions": [],
-      "attributions": {
-        "King": 29
-      },
-      "locations": [
-        "garden"
-      ],
-      "type": "Fight",
-      "paths": [
-        {
-          "original": "Question how to behead a head",
-          "alternate": "Declare the sentence complete",
-          "cast": [
-            35,
-            23
-          ],
-          "target": 35,
-          "beats": [
-            "The executioner presents the vanishing grin as proof.",
-            "The Duchess stays in prison because nobody needs to consult her.",
-            "The Cat returns as a living objection to the court’s authority."
-          ]
-        }
-      ]
+      "type": "Action"
     },
     {
       "unit": 9,
       "start": 0,
       "title": "The Duchess finds a moral",
       "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
       "cast": [
         0,
         21
@@ -1689,49 +2136,84 @@
         "Duchess": 21,
         "Alice": 0
       },
-      "locations": [
-        "kitchen"
-      ],
       "type": "Journey"
     },
     {
       "unit": 9,
       "start": 31,
-      "title": "But here, to Alice’s great surprise, the…",
+      "title": "The Duchess retreats",
       "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
       "cast": [
         0,
         21,
-        28,
-        29,
-        47
+        28
       ],
-      "mentions": [
-        37
-      ],
+      "mentions": [],
       "attributions": {
-        "Queen": 28,
-        "Alice": 0
+        "Queen": 28
       },
       "type": "Reveal"
     },
     {
       "unit": 9,
-      "start": 44,
-      "title": "The Gryphon leads the way",
+      "start": 36,
+      "title": "Croquet resumes",
       "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
       "cast": [
         0,
         28,
-        36,
-        37
+        29,
+        47
       ],
       "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 9,
+      "start": 38,
+      "title": "The Queen ends the game",
+      "kind": "Scene",
+      "locations": [
+        "Royal croquet ground"
+      ],
+      "cast": [
+        0,
+        28,
+        29
+      ],
+      "mentions": [
+        37
+      ],
       "attributions": {
-        "Queen": 28,
-        "Gryphon": 36,
         "Alice": 0,
-        "Mock Turtle": 37
+        "Queen": 28
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 9,
+      "start": 44,
+      "title": "A guide for Alice",
+      "kind": "Scene",
+      "locations": [
+        "Path to the shore"
+      ],
+      "cast": [
+        0,
+        28,
+        36
+      ],
+      "mentions": [
+        37
+      ],
+      "attributions": {
+        "Queen": 28
       },
       "type": "Journey",
       "paths": [
@@ -1742,7 +2224,7 @@
             0,
             36
           ],
-          "target": 44,
+          "target": 70,
           "beats": [
             "Alice watches the King quietly pardon condemned players.",
             "She knows the executions are a bluff before the trial starts.",
@@ -1753,9 +2235,53 @@
     },
     {
       "unit": 9,
+      "start": 45,
+      "title": "The Gryphon leads the way",
+      "kind": "Scene",
+      "locations": [
+        "Path to the shore"
+      ],
+      "cast": [
+        0,
+        36
+      ],
+      "mentions": [
+        28
+      ],
+      "attributions": {
+        "Gryphon": 36,
+        "Alice": 0
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 9,
+      "start": 49,
+      "title": "A lonely figure",
+      "kind": "Scene",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
+      "cast": [
+        0,
+        36,
+        37
+      ],
+      "mentions": [],
+      "attributions": {
+        "Gryphon": 36,
+        "Mock Turtle": 37
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 9,
       "start": 54,
       "title": "The Mock Turtle’s schooldays",
       "kind": "Anecdote",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
       "cast": [
         0,
         36,
@@ -1776,6 +2302,9 @@
       "start": 0,
       "title": "The Lobster Quadrille",
       "kind": "Scene",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
       "cast": [
         0,
         36,
@@ -1796,6 +2325,9 @@
       "start": 25,
       "title": "The whiting and the snail",
       "kind": "Anecdote",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
       "cast": [
         0,
         36,
@@ -1812,6 +2344,9 @@
       "start": 32,
       "title": "The Gryphon explains the song",
       "kind": "Scene",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
       "cast": [
         0,
         36,
@@ -1833,6 +2368,9 @@
       "start": 51,
       "title": "Alice recites her lessons",
       "kind": "Scene",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
       "cast": [
         0,
         36,
@@ -1857,6 +2395,9 @@
       "start": 64,
       "title": "The panther and the owl",
       "kind": "Anecdote",
+      "locations": [
+        "Mock Turtle’s ledge"
+      ],
       "cast": [
         0,
         36,
@@ -1872,9 +2413,6 @@
         "Gryphon": 36,
         "Mock Turtle": 37
       },
-      "locations": [
-        "garden"
-      ],
       "type": "Anecdote"
     },
     {
@@ -1882,6 +2420,9 @@
       "start": 0,
       "title": "The stolen tarts",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
         2,
@@ -1898,9 +2439,6 @@
       "attributions": {
         "King": 29
       },
-      "locations": [
-        "court"
-      ],
       "objects": [
         "tarts"
       ],
@@ -1911,6 +2449,9 @@
       "start": 16,
       "title": "The Hatter takes the stand",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
         2,
@@ -1934,9 +2475,6 @@
         "Hatter": 26,
         "Alice": 0
       },
-      "locations": [
-        "court"
-      ],
       "type": "Investigation",
       "paths": [
         {
@@ -1946,7 +2484,7 @@
             26,
             28
           ],
-          "target": 49,
+          "target": 75,
           "beats": [
             "The Hatter refuses to finish his tea until the letter is read.",
             "He spots that the verses bear no signature.",
@@ -1960,6 +2498,9 @@
       "start": 52,
       "title": "The miserable Hatter dropped his teacup and…",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
         2,
@@ -1982,9 +2523,6 @@
         "King": 29,
         "Hatter": 26
       },
-      "locations": [
-        "court"
-      ],
       "type": "Suspense"
     },
     {
@@ -1992,6 +2530,9 @@
       "start": 64,
       "title": "The cook’s testimony",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
         2,
@@ -2012,9 +2553,6 @@
         "King": 29,
         "cook": 22
       },
-      "locations": [
-        "court"
-      ],
       "objects": [
         "tarts"
       ],
@@ -2025,6 +2563,9 @@
       "start": 0,
       "title": "Alice in the witness box",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
         2,
@@ -2042,9 +2583,6 @@
         "King": 29,
         "Queen": 28
       },
-      "locations": [
-        "court"
-      ],
       "type": "Investigation"
     },
     {
@@ -2052,6 +2590,9 @@
       "start": 22,
       "title": "A mysterious piece of evidence",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
         2,
@@ -2071,9 +2612,6 @@
         "Knave": 30,
         "Alice": 0
       },
-      "locations": [
-        "court"
-      ],
       "objects": [
         "tarts"
       ],
@@ -2082,11 +2620,13 @@
     {
       "unit": 12,
       "start": 57,
-      "title": "The pack of cards",
+      "title": "A pack of cards",
       "kind": "Scene",
+      "locations": [
+        "Royal courtroom"
+      ],
       "cast": [
         0,
-        1,
         2,
         13,
         28,
@@ -2101,7 +2641,7 @@
         "Queen": 28,
         "Alice": 0
       },
-      "type": "Aftermath",
+      "type": "Confrontation",
       "paths": [
         {
           "original": "Dismiss the court as cards",
@@ -2110,7 +2650,7 @@
             0,
             28
           ],
-          "target": 51,
+          "target": 78,
           "beats": [
             "Alice kneels and the cards settle around her.",
             "Her sister hears her arguing in her sleep and intervenes.",
@@ -2121,14 +2661,51 @@
     },
     {
       "unit": 12,
-      "start": 65,
-      "title": "Her sister’s dream",
-      "kind": "Reflection",
+      "start": 64,
+      "title": "The cards become leaves",
+      "kind": "Scene",
+      "inline": 164,
+      "locations": [
+        "Riverbank"
+      ],
       "cast": [
         0,
         1
       ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 12,
+      "start": 65,
+      "title": "Her sister’s dream",
+      "kind": "Reflection",
+      "locations": [
+        "Riverbank"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "attributions": {
+        "Alice": 0
+      },
+      "type": "Reflection"
+    },
+    {
+      "unit": 12,
+      "start": 67,
+      "title": "Her sister dreams",
+      "kind": "Reflection",
+      "locations": [
+        "Riverbank"
+      ],
+      "cast": [
+        1
+      ],
       "mentions": [
+        0,
         2,
         4,
         13,
@@ -2140,9 +2717,6 @@
         37,
         45
       ],
-      "attributions": {
-        "Alice": 0
-      },
       "type": "Reflection"
     }
   ]

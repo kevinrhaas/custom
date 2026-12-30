@@ -47,10 +47,7 @@ test("Full editions survive loading, export and reopening", () => {
         key + " " + c.title,
       );
 
-    const roster = readFileSync(
-      "editions/presence/" + meta.slug + ".txt",
-      "utf8",
-    )
+    const roster = readFileSync("editions/scenes/" + meta.slug + ".txt", "utf8")
       .trim()
       .split("\n");
     assert.equal(roster.length, original.length);
@@ -58,8 +55,13 @@ test("Full editions survive loading, export and reopening", () => {
     for (const [i, c] of original.entries()) {
       assert.ok(c.title && c.sceneType && c.source?.heading, key);
       const present = c.refs.filter((id) => people.has(id));
-      const [index, actors] = roster[i].split(" ");
-      assert.equal(Number(index), i + 1);
+      const [, actors, place] = roster[i].split("|");
+      assert.equal(
+        s.items.find((p) => locations.has(p.id) && c.refs.includes(p.id))
+          ?.name ?? "-",
+        place,
+        key + " · " + c.title,
+      );
       const expected =
         actors === "-" ? [] : actors.split(",").map((k) => ids[Number(k)]);
       assert.deepEqual(present, expected, key + " · " + c.title);
@@ -277,7 +279,10 @@ test("References in songs, letters, guest lists and reported speech stay offstag
     const data = JSON.parse(
       readFileSync("public/editions/" + slug + ".json", "utf8"),
     );
-    const card = data.cards[number - 1];
+    const rows = readFileSync("editions/scenes/" + slug + ".txt", "utf8").split(
+      "\n",
+    );
+    const card = data.cards[rows.findIndex((r) => r.startsWith(number + ":"))];
     const name = (k: number) => data.cast[k].name;
     assert.deepEqual(card.cast.map(name), expected);
     for (const ref of offstage)
@@ -290,6 +295,19 @@ test("Old editions upgrade once without overriding a writer’s edits or manual 
     readFileSync("public/editions/the-count-of-monte-cristo.json", "utf8"),
   );
   const s = buildEdition("The Count of Monte Cristo", data);
+  // Reconstruct the pre-split layout for the migration test.
+  const rows = readFileSync(
+    "editions/scenes/the-count-of-monte-cristo.txt",
+    "utf8",
+  )
+    .trim()
+    .split("\n");
+  s.scenes = s.scenes.filter(
+    (v, i) => !v.alternative && rows[i].split("|")[0].includes(":"),
+  );
+  // Simulate a linear draft without the later editorial alternate paths.
+  for (const c of s.scenes) delete c.choices;
+  s.edges = s.scenes.slice(1).map((v, i) => edge(s.scenes[i].id, v.id, v.arc));
   const c = s.scenes[96];
   const [edmond, , , danglars, , , faria] = s.items;
   // The old name-frequency index included Danglars and Leclère.
@@ -313,4 +331,48 @@ test("Old editions upgrade once without overriding a writer’s edits or manual 
   delete s.threads;
   c.refs.push(s.items[9].id);
   assert.deepEqual(reopen().refs, c.refs);
+});
+
+test("A visit, an invitation and an assembly have distinct rooms and participants", () => {
+  const data = JSON.parse(
+    readFileSync("public/editions/pride-and-prejudice.json", "utf8"),
+  );
+  const s = buildEdition("Pride and Prejudice", data);
+  const i = s.scenes.findIndex((v) => v.title === "Bingley returns the call");
+  assert.ok(i > 0);
+  const [call, invitation, ball] = s.scenes.slice(i, i + 3);
+  const refs = (c: typeof call, kind: string) =>
+    s.items
+      .filter((p) => p.kind === kind && c.refs.includes(p.id))
+      .map((p) => p.name);
+  assert.deepEqual(refs(call, "Characters"), ["Charles Bingley", "Mr. Bennet"]);
+  assert.deepEqual(refs(call, "Locations"), ["Longbourn · library"]);
+  assert.deepEqual(refs(invitation, "Locations"), ["Longbourn"]);
+  assert.deepEqual(refs(ball, "Locations"), ["Meryton assembly rooms"]);
+  assert.equal(ball.source?.inline, true);
+  assert.match(
+    invitation.text + ball.text,
+    /when the party entered the assembly room/,
+  );
+  assert.ok(!refs(call, "Characters").includes("Fitzwilliam Darcy"));
+  assert.ok(refs(ball, "Characters").includes("Fitzwilliam Darcy"));
+});
+
+test("Ink choices inside a room skip mutually exclusive events and reconnect", () => {
+  const { cards } = JSON.parse(
+    readFileSync("public/editions/the-intercept.json", "utf8"),
+  );
+  const ix = (name: string) =>
+    cards.findIndex((c: { title: string }) => c.title === name);
+  const window = ix("Manning tests the window"),
+    guard = ix("A guard looks in"),
+    officers = ix("The officers return"),
+    tools = ix("Searching for a tool");
+  assert.ok([window, guard, officers, tools].every((i) => i >= 0));
+  assert.ok(
+    cards[window].next.includes(guard) && cards[window].next.includes(tools),
+  );
+  assert.deepEqual(cards[guard].next, [officers]);
+  assert.ok(!cards[officers].next.includes(tools));
+  assert.ok(cards[tools].next.includes(ix("Smash the glass")));
 });

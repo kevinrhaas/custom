@@ -1,0 +1,414 @@
+1:affa5ce4|-|-
+2:0b1639c4|-|-
+3:cf0a46fb|-|-
+4:67c76e25|-|Manhattan · waterfront
+5:f3d90c1c|-|Manhattan · waterfront
+6:b4393512|-|Manhattan · waterfront
+7:e5e5a60a|-|Manhattan · waterfront
+8:225864a2|0|New Bedford · waterfront
+9:4e1e2da3|0|New Bedford · streets|Searching for lodgings
+9+1241|0|Spouter-Inn · entrance|A swinging sign
+10:2d27d518|0|Spouter-Inn · entry
+11:0b1c7c61|0|Spouter-Inn · passage|The passage
+11+1572|0,12|Spouter-Inn · bar|Negotiating a bed
+12:4a485b2a|0,12|Spouter-Inn · supper table|An empty place
+12+1402|0,12,17|Spouter-Inn · bar|Bulkington comes ashore
+13:1df2f23b|0,12|Spouter-Inn
+14:f25c1c4a|0,12|Spouter-Inn
+15:c4fbf181|0,12|Spouter-Inn · bar|Ishmael agrees|1
+15+1266|0,12|Spouter-Inn · stairs|The landlord leads the way
+15+1749|0|Spouter-Inn · bedroom|A stranger’s belongings
+16:ed0002ca|0,3|Spouter-Inn · bedroom
+17:c12df585|0,3|Spouter-Inn · bedroom
+18:1e1a887d|0,3,12|Spouter-Inn · bedroom
+19:1ffbe657|0,3|Spouter-Inn · bedroom
+20:0107f994|0,3|Spouter-Inn · bedroom
+21:bef7a798|0,3|Spouter-Inn · bedroom
+22:b60b42d3|0,12|Spouter-Inn · bar|Ishmael sees the joke
+22+2453|0,3|Spouter-Inn · breakfast room|A harpoon at table
+23:7e379f23|0|New Bedford streets
+24:b21b77fd|0,3|Whaleman’s Chapel
+25:2eb90308|0,3|Whaleman’s Chapel
+26:f9fd2503|0,3,11|Whaleman’s Chapel
+27:b4fbf218|0,3,11|Whaleman’s Chapel
+28:088acd85|0,3,11|Whaleman’s Chapel
+29:74c87d2c|0,3,11|Whaleman’s Chapel
+30:340226e1|0,3,11|Whaleman’s Chapel
+31:e67922ac|0,3,11|Whaleman’s Chapel
+32:b9a1ede4|0,3,11|Whaleman’s Chapel
+33:48cc63ef|0,3,11|Whaleman’s Chapel
+34:613bc119|0,3|Spouter-Inn
+35:f501c734|0,3|Spouter-Inn · parlour|Sharing a pipe
+35+2465|0,3,20|Spouter-Inn · bedroom|Queequeg’s evening ritual
+36:413d02b4|0,3|Spouter-Inn
+37:6a1887cc|0,3|Spouter-Inn
+38:c5e60154|0,3,12|Spouter-Inn|Settling the bill
+38+470|0,3|New Bedford · streets|A wheelbarrow to the wharf
+39:854c3592|0,3|Nantucket ferry
+40:7b10aafb|0,3|Ferry to Nantucket
+41:0366631e|-|Nantucket
+42:fe2997ea|0,3|Nantucket · streets|Looking for the Try Pots
+42+2131|0,3,18|Try Pots inn|A choice of chowder
+43:6fcad443|0,3,18|Try Pots inn|Supper
+43+2080|0,3,18|Try Pots · stairs|Surrendering the harpoon
+44:89c85a6b|0,3,20|Try Pots · bedroom|Yojo’s instructions
+44+2134|0|Nantucket · wharf|Ishmael chooses the Pequod
+45:5d2a42d2|0,13|Nantucket · the Pequod
+46:4bfb78fa|0,13|Nantucket · the Pequod
+47:48430f6d|0,13,14|Nantucket · the Pequod
+48:60fdd4e4|0,13,14|Nantucket · the Pequod
+49:4a825bd9|0,13,14|Nantucket · the Pequod
+50:2db14a22|0,13,14|Nantucket · the Pequod
+51:9d62fc45|0,13,14|Nantucket · the Pequod
+52:1d70565c|0,13,14|Nantucket · the Pequod|The captain’s reputation
+52+3586|0|Nantucket · wharf|Second thoughts
+53:39c6b008|0,3,20|Try Pots · bedroom|The observance
+53+1267|0|Try Pots · upstairs hallway|A locked door
+53+2971|0,18|Try Pots · hallway|Mrs Hussey fetches help
+54:179c03b9|0,18|Try Pots · hallway|Opening the door
+54+1541|0,3,18,20|Try Pots · bedroom|Queequeg sits unmoving
+54+2546|0,3,20|Try Pots · bedroom|Ishmael tries persuasion
+55:8c1cf46e|0|Try Pots · supper room|Supper alone
+55+906|0,3,20|Try Pots · bedroom|Waiting for sunrise
+56:9c041962|0,3|Try Pots · bedroom
+57:1bd26537|0,3,13,14|Nantucket · the Pequod
+58:b43fc6e6|0,3,13,14|Nantucket · the Pequod
+59:dfdea84e|0,3,16|Nantucket wharf
+60:fa361759|0,3,16|Nantucket wharf
+61:8817ac75|0,3|Nantucket · wharf|Word of the sailing
+61+548|0,3,13,14,15|The Pequod · deck|Outfitting the ship
+62:8e7b2d58|0,3,13,14|The Pequod · deck|Waiting for the captain
+62+1557|0,3|Nantucket|An early start
+63:3d1b8b0e|0,3,65|Nantucket · wharf|Figures in the dark
+63+528|0,3,16|Nantucket · wharf|Elijah’s farewell
+64:be9a626f|0,3,52|The Pequod · forecastle|A sleeping sailor
+64+3618|0,3,4,52|The Pequod · deck|The watch stirs
+65:21d27f51|0,3,4,13,14,15,52|The Pequod · deck
+66:fac15cc7|0,3,4,5,6,13,14,52|Nantucket harbour|Weighing anchor
+66+1194|0,3,4,5,6,13,14,52|Nantucket Sound|The pilots prepare to leave
+66+4375|0,3,4,5,6,52|Atlantic · the Pequod|On their own
+67:3883c04d|0,17|The Pequod · deck
+68:919dd529|-|-
+69:d10c7fa5|-|-
+70:33ecad9a|-|-
+71:dac1d912|-|-
+72:a4cc9cce|4,5|The Pequod · deck
+73:0e24c2e0|4|The Pequod · deck
+74:d69d69ed|5,6|The Pequod · deck
+75:1210a085|3,4,5,7|The Pequod · deck
+76:dee7f083|6,8,10|The Pequod · deck
+77:77335cbe|0,1,52|The Pequod · deck
+78:b8b52d91|0,1,25,52|The Pequod · deck
+79:d146e6f6|1,52|The Pequod · deck
+80:bad5ec0b|1,5|The Pequod · deck
+81:ebbe39b1|1,5|The Pequod · deck
+82:8f72aa8e|1|The Pequod · deck
+83:8d03257a|1,5,6|The Pequod · deck
+84:659f10d1|-|-
+85:fa267884|-|-
+86:6e6f0de4|-|-
+87:8eb8d5b1|-|-
+88:b60ea497|-|-
+89:a40c358d|-|-
+90:6d17a0b3|-|-
+91:e6212651|-|-
+92:072e63b6|-|The Pequod
+93:d7d556ec|-|The Pequod
+94:8075d2e9|1,4,5,6,22|The Pequod · cabin table
+95:595a88dd|1,4,5,6,22|The Pequod · cabin table
+96:b202e30d|1,3,4,5,6,7,8,22|The Pequod · cabin table
+97:b1949b7a|3,7,8,22|The Pequod · cabin table
+98:c2d83fd8|0|The Pequod · masthead
+99:24631174|-|The Pequod · masthead
+100:92b7ea86|-|The Pequod · masthead
+101:eeda6d6a|-|The Pequod · masthead
+102:b8cefe5e|0,1,4,5,6,52|The Pequod · quarterdeck
+103:ebd6bdd6|0,1,3,4,5,6,7,8,52,53|The Pequod · quarterdeck
+104:5a1f4bd2|0,1,3,4,5,6,7,8,52|The Pequod · quarterdeck
+105:0235526e|0,1,3,4,5,6,7,8,52|The Pequod · quarterdeck
+106:744c452d|1|Ahab’s cabin
+107:22c48ce4|4|The Pequod · deck
+108:d8e50599|5|The Pequod · deck
+109:7874c292|7,10,25,52,53,55,57,58,60|The Pequod · forecastle
+110:4b1b44c4|7,8,25,52,53,55,56,59|The Pequod · forecastle
+111:3b996950|7,8,10,52,53,59|The Pequod · forecastle
+112:3718b5ba|0,1,52|-
+113:5321f1b2|-|-
+114:706a2701|-|-
+115:46428faa|1,2|-
+116:b574fa83|1,52|-
+117:6348d941|-|-
+118:68ede8a2|-|-
+119:f0d506ac|-|-
+120:a0323387|-|-
+121:db6b2f5b|-|-
+122:eefec0e9|-|-
+123:da709d94|26,27|The Pequod · deck
+124:60cecba5|1|Ahab’s cabin
+125:74af581b|1|Ahab’s cabin
+126:c18e6f11|1|Ahab’s cabin
+127:59d97f56|-|-
+128:071f69dc|-|-
+129:81076727|-|-
+130:b32fe95c|-|-
+131:6195cede|-|-
+132:16654a8e|-|The Pequod
+133:1a312906|-|The Pequod
+134:2552f89a|0,3|The Pequod
+135:6d4afb10|0,1,3,7,52|The Pequod
+136:cb27ed1f|0,1,3,4,5,6,7,8,9,26,27,52,65|The Pequod · deck|Ahab’s hidden crew|1
+136+1781|0,1,3,4,5,6,7,8,9,26,27,52,65|Whaleboats at sea|The boats lower
+137:51abdf5b|0,1,3,4,5,6,7,8,9,52,65|Whaleboats at sea
+138:5c81215d|0,1,3,4,5,6,7,8,9,52,65|Whaleboats at sea
+139:e2fb5a0d|0,1,3,4,5,6,7,8,9,52,65|Whaleboats at sea
+140:e1972bf7|0,3,4,52|Whaleboats at sea
+141:ea8f1d0b|0,3,4,52|Whaleboats at sea|A night in an open boat
+141+2061|0,3,4,52|Alongside the Pequod|The ship reappears
+142:a633bf87|0,3,4,5,6|The Pequod
+143:3bef731a|0,5,6|The Pequod
+144:5993ff70|-|The Pequod
+145:64912da1|1,9,65|The Pequod
+146:4dc15027|1,9,52|South Atlantic · the Pequod
+147:e602d1b0|0,1,4,52|South Atlantic · the Pequod
+148:f5967586|0,1,39,52|South Atlantic · the Pequod
+149:6be5d534|-|-
+150:7ce9a84a|-|-
+151:01c135d3|-|-
+152:04e70681|0,7,46|Alongside the Town-Ho|A ship brings a story
+152+1841|0,47,48|Lima · Golden Inn|Ishmael addresses his listeners
+152+2244|46|The Town-Ho at sea|The pumps reveal a leak
+153:3def5ef7|44,45,46|The Town-Ho at sea|Two men at odds
+153+704|0,48|Lima · Golden Inn|What is a Lakeman?
+154:65df68ee|44,45,46|The Town-Ho at sea
+155:ef265435|44,45|The Town-Ho at sea
+156:0428d3ac|44,45,54|The Town-Ho at sea|Steelkilt strikes Radney
+156+2647|0,47,48|Lima · Golden Inn|The listeners interrupt
+157:910d5c04|0,47,48|The Town-Ho at sea
+158:e6d6cf8e|0,47,48|Lima · Golden Inn|Returning to the tale
+158+255|44,46,54|The Town-Ho at sea|The captain confronts Steelkilt
+159:8d1fa887|44,46,54|The Town-Ho at sea
+160:fe7ad60f|44,46,54|The Town-Ho at sea
+161:1bb6e1ac|44,45,46,54|The Town-Ho at sea
+162:2b78ad1e|44,45|The Town-Ho at sea|Plans for revenge
+162+2151|2,44,45|The Town-Ho at sea|A cry from the mast
+162+2429|0,47,48|Lima · Golden Inn|The name stops the story
+163:37460e9b|2,44,45,46|Town-Ho · whaleboats
+164:1959fc86|44,46|Island harbour|The crew disperses
+164+927|44,46|At sea · whaleboat|Steelkilt meets the captain
+164+2569|46|Island harbour|A replacement crew
+164+3111|0,47,48|Lima · Golden Inn|The listeners ask for proof
+165:75ba0956|0,47,48|The Town-Ho at sea
+166:f2465858|-|-
+167:660daa3b|-|-
+168:e9947e62|-|-
+169:478a2f78|-|-
+170:496acaea|-|-
+171:11e82a21|-|-
+172:06a59e5c|-|-
+173:5d2d5943|0,52|Indian Ocean · the Pequod
+174:9af1aa3d|-|Indian Ocean · the Pequod
+175:41627ede|0,1,4,5,6,8,52|Indian Ocean · the Pequod
+176:b59c1164|-|Indian Ocean · the Pequod
+177:907bf45d|-|-
+178:28127512|-|-
+179:4f7ce02e|0,1,3,4,5,52|The Pequod · deck|Waiting for whales
+179+756|0,1,52|The Pequod · masthead|Ishmael’s turn aloft
+179+2677|0,1,3,4,5,52|Stubb’s whaleboat|The boats give chase
+180:39bfd49d|0,5,7,52|Stubb’s whaleboat
+181:70710b05|5,7,8,52|Stubb’s whaleboat
+182:e118553f|-|-
+183:444ba41f|-|-
+184:78e6d9bd|0,1,4,5,52|The Pequod · deck
+185:ecde434f|5,21|The Pequod · galley
+186:593c00e1|5,21|The Pequod · deck
+187:a185ea32|5,21|The Pequod · deck
+188:d9a3ed4f|5,21|The Pequod · deck
+189:3b6a3bbd|-|-
+190:f7aaba83|-|-
+191:dcdbdf6a|3,52|Alongside the Pequod
+192:aec42a20|0,4,5,52,53|Alongside the Pequod
+193:324003b0|-|Alongside the Pequod
+194:b8c1887d|-|Alongside the Pequod
+195:7e256589|52|Alongside the Pequod
+196:36607cb5|1,5,52|Alongside the Pequod
+197:747fc8a8|1,4,5,35,36,52|The Pequod and the Jeroboam
+198:db2f4309|1,35,36,52|The Pequod and the Jeroboam
+199:12ce553a|1,35,36|The Pequod and the Jeroboam|Gabriel interrupts
+199+878|2,35,36,37|Jeroboam · remembered hunt|Mayhew recounts Macey’s fate
+200:6c277a70|1,4,35,36,52|The Pequod and the Jeroboam
+201:9daa9767|0,3,52|Alongside the Pequod
+202:9b129789|0,3,7,8|Alongside the Pequod
+203:291105f3|0,3,4,5,22|Alongside the Pequod
+204:0c592b4c|5,6,52|Alongside the Pequod
+205:7a53f85a|5,6,52|Alongside the Pequod
+206:26c8cec0|1,5,6,9,52|Alongside the Pequod
+207:1570bd29|-|-
+208:f4570f4d|-|-
+209:65621c78|3,7,8|-
+210:03ff08a0|-|-
+211:36643299|-|-
+212:3a08990e|-|-
+213:98713970|-|-
+214:743cff04|0,7,8,52|The Pequod · whale hoist
+215:b478d940|0,3,5,7,8,52|The Pequod · whale hoist
+216:7acf7088|0,3,7,52|The Pequod · whale hoist
+217:145a6c2f|-|-
+218:0892cb8a|-|-
+219:0e6f8520|-|-
+220:35ede1af|-|-
+221:b2f31ce3|1,4,5,6,38,52|The Pequod · deck|A visitor needs oil
+221+2065|0,1,4,5,6,38,52|Whaleboats near the Virgin|A race for the whales
+222:6ad52de1|0,3,4,5,6,7,8,38,52|Whaleboats near the Virgin
+223:3fcae70f|0,3,4,5,6,7,8,38,52|Whaleboats near the Virgin
+224:dd3848f9|0,3,4,5,6,7,8,52|Whaleboats near the Virgin
+225:dcae1b24|0,3,4,5,6,7,8,52|Whaleboats near the Virgin
+226:2c33ce93|0,3,4,5,6,7,8,38,52|Alongside the Pequod
+227:12e7b371|-|-
+228:38926193|-|-
+229:2347c173|-|-
+230:f8056cbf|5,7|-
+231:5ed80834|-|-
+232:c0118e8a|-|-
+233:e2512bb9|-|-
+234:c542ce1e|-|-
+235:0cdad619|-|-
+236:287cfad1|-|-
+237:e9947a81|0,1,52|Sunda Strait · whaleboats
+238:ca76a82f|1,52|Sunda Strait · whaleboats
+239:20518a8a|0,1,3,4,5,6,7,8,52|Sunda Strait · whaleboats
+240:0b7fa1f9|0,3,4|Sunda Strait · whaleboats
+241:4f58dc44|0,3,4|Sunda Strait · whaleboats
+242:ffeaed14|0,3,4|Sunda Strait · whaleboats
+243:bc9dc735|0,3,4|Sunda Strait · whaleboats
+244:7268e10a|0,3,4,6,52|Sunda Strait · whaleboats
+245:d80a6b9e|-|-
+246:26e85384|-|-
+247:0dcb94e0|-|-
+248:9257a660|-|-
+249:2294e788|-|-
+250:f93146d4|-|-
+251:f4a494b8|5,52|The Pequod · deck|A smell on the wind
+251+642|5,42,43|Alongside the Rose-Bud|The Rose-Bud comes alongside
+252:533c7596|5,43|Alongside the Rose-Bud|Stubb approaches
+252+1243|5,42,43|Alongside the Rose-Bud|A word with the Guernsey sailor
+252+1765|1,5|Alongside the Pequod|Stubb reports to Ahab|1
+252+2013|5,42,43|Alongside the Rose-Bud|A plan for the catch
+253:c207e34d|5,42,43|Rose-Bud · deck
+254:243cf04b|1,5,43,52|Alongside the Rose-Bud
+255:325cee04|-|-
+256:8453ea4d|-|-
+257:938179b7|10,22,52|The Pequod · deck
+258:a562732e|5,7,10,52|Open ocean · Pip’s boat|Pip joins the boat
+258+519|5,7,10,52|Open ocean · Pip’s boat|A jump entangles the line
+259:feda9fb8|5,7,10,52|Open ocean · Pip’s boat|Pip jumps again
+259+583|10|Open ocean|Pip left behind|1
+260:1fa87487|0,52|The Pequod · deck
+261:a42dbc8d|-|The Pequod · deck
+262:8ae6f25e|-|The Pequod · deck
+263:43aeb88f|0|The Pequod · try-works
+264:8a7187e8|0,52,53|The Pequod · try-works
+265:fdc8bf53|0|The Pequod · try-works
+266:31e01e0e|-|The Pequod · hold
+267:10c01642|0,52|The Pequod · hold
+268:c18708bb|0,52|The Pequod · hold
+269:657e4c80|1|The Pequod · mainmast
+270:0d564c3f|1,4,5|The Pequod · mainmast
+271:74643c2f|1,4,5,6|The Pequod · mainmast
+272:c05d579e|3,5,6,9,10,25|The Pequod · mainmast
+273:a734b4d1|1,32,52|The Samuel Enderby
+274:1be7c765|1,32,33|The Samuel Enderby
+275:bea84a02|1,32,33|The Samuel Enderby
+276:02e54a5a|1,32,33|The Samuel Enderby|Boomer declines another chase
+276+2584|1,9,65|Ahab’s whaleboat|Fedallah brings the boat
+277:ca44fb7b|-|-
+278:781670a2|-|The Samuel Enderby
+279:35865736|-|The Samuel Enderby
+280:246b155c|0,50|Tranque · island grove
+281:4287cf29|0|Tranque · island grove
+282:06c99a32|0|Tranque · island grove
+283:2cac538a|-|-
+284:b099918a|-|-
+285:c6e880d7|-|-
+286:92928019|-|-
+287:906b52e4|-|-
+288:6459973f|-|-
+289:61c01933|-|-
+290:2a9687cd|1|The Pequod · carpenter’s bench
+291:66b94fba|1,23,24|The Pequod · carpenter’s bench
+292:7e4413c3|24|The Pequod · carpenter’s bench
+293:d82a0197|24|The Pequod · carpenter’s bench
+294:03384351|1,23,24|The Pequod · carpenter’s bench
+295:3c55f0ed|1,24|The Pequod · carpenter’s bench
+296:802b517c|1,4|Ahab’s cabin
+297:df4cf093|0,3,52|The Pequod · forecastle
+298:83e23dfd|3,24,52|The Pequod · forecastle
+299:a02139d9|0,3,4,52|The Pequod · forecastle|Trying the coffin
+299+1690|0,3,4,10,52|The Pequod · forecastle|Pip speaks
+300:4e35e154|0,3,24|The Pequod · deck
+301:98f1e0bf|0,1,52|Pacific Ocean · the Pequod
+302:196ba2ce|23|The Pequod · forge
+303:dca6b56c|23|The Pequod · forge
+304:9269d1c7|1,5,9,23|The Pequod · forge
+305:2da28f57|1,3,7,8,10,23|The Pequod · forge
+306:93dd6bd7|1,4,5|Pacific Ocean · the Pequod
+307:ee8cf57e|40|The Bachelor
+308:27312b09|1,40,52|Alongside the Bachelor
+309:078d36e3|1,9,52,65|Ahab’s whaleboat
+310:e2948e7a|1,9,52|Ahab’s whaleboat
+311:299a807d|1,4,5,9,52|The Pequod · deck
+312:1c75ea14|1,4,5,6,52|The Pequod · deck
+313:5957d108|1,3,4,5,6,7,8,52|The Pequod · deck
+314:6aab7a8a|1,4,5,9,52|The Pequod · deck
+315:be031941|1,4,5,9,52|The Pequod · deck
+316:d4a4adbf|1,4|The Pequod · deck
+317:eec3b3a4|5,6|The Pequod · forecastle
+318:f9536266|7|The Pequod · rigging
+319:edb65dcb|4,5,52|The Pequod · deck|Repairing storm damage
+319+1924|4|The Pequod · companionway|Starbuck goes below
+320:241b66f1|1,4|Ahab’s cabin|The loaded musket|1
+320+4439|4,5|The Pequod · deck|Starbuck sends Stubb
+321:ba305d7e|1,4,52|The Pequod · deck
+322:10f7048e|1,4,5,6,52,53|The Pequod · deck
+323:813fb436|1,25|The Pequod · deck
+324:fa19475a|1,10,25|The Pequod · deck
+325:37b51935|6,25,52|The Pequod · deck|Sounds in the night
+325+1300|1|The Pequod · below decks|Ahab hears the cries
+325+2201|6,25,52|The Pequod · deck|A man overboard
+326:2c65f0dd|3,4,5,6,24|The Pequod · deck
+327:fedbf3cb|1,10,24|The Pequod · deck
+328:cb321bcf|1,25,34,52|Alongside the Rachel
+329:2806ce24|1,4,5,6,34,52|The Pequod · deck
+330:914e761f|1,10|Ahab’s cabin
+331:748fa353|1,9,52|The Pequod · masthead
+332:6ed448c6|0,1,3,4,5,6,7,8,9,52|The Pequod · masthead
+333:fb6e298c|1,4,52|The Pequod · masthead
+334:e2cb55e7|1,41,52|Alongside the Delight
+335:0e070902|1,4|Pacific Ocean · the Pequod
+336:b8147943|1,4|Pacific Ocean · the Pequod
+337:9ce0ebeb|1,4,9|Pacific Ocean · the Pequod
+338:ae71b998|0,1,4,5,7,8,52|The Pequod · deck|Scent on the wind
+338+1110|0,1,2,4,5,7,8,52|The Pequod · masthead|Ahab sights the white whale
+338+1971|0,1,2,4,5,7,8,52|Pacific Ocean · whaleboats|The first day’s launch
+339:5f337de8|0,1,2,4,9,52|Pacific Ocean · whaleboats
+340:3b9ca9ea|0,1,2,7,9,52|Pacific Ocean · whaleboats
+341:acb77245|0,1,2,5,9,52|Pacific Ocean · whaleboats
+342:cb0b80a4|0,1,2,5,52|Pacific Ocean · whaleboats
+343:acb302ae|0,1,2,4,5,52|Pacific Ocean · whaleboats|Rescue after the attack
+343+1108|0,1,4,5,52|The Pequod · deck|The first watch at dusk
+344:31428206|0,1,4,5,6,9,52|The Pequod · deck
+345:84ed1508|0,1,2,5,6,9,52|Pacific Ocean · whaleboats
+346:6ca32647|0,1,2,4,5,6,9,52|Pacific Ocean · whaleboats
+347:3f06cae3|0,1,4,5,6,24,52|The Pequod · deck
+348:8fc38051|0,1,4,5,24,52|The Pequod · deck
+349:7735a854|0,1,52|The Pequod · deck
+350:84bef95a|0,1,4,52|The Pequod · deck
+351:fd24444e|0,1,4,52|The Pequod · rail|A farewell to Starbuck
+351+461|0,1,4,52|Pacific Ocean · whaleboats|Starbuck watches Ahab leave
+351+2871|0,1,2,52|Pacific Ocean · whaleboats|The boats give chase
+352:c77f36d4|0,1,2,3,4,8,9,52|Pacific Ocean · whaleboats
+353:57fa00d3|0,1,2,3,4,5,6,7,8,52|Pacific Ocean · whaleboats
+354:9275ae0b|0,1,2,52|Pacific Ocean · whaleboats
+355:c9db2f49|0,1,2,4,5,6,7,8,52|Pacific Ocean · whaleboats
+356:9443bb7d|0,1,2,7,52|Pacific Ocean · whaleboats
+357:45597684|0|Open Pacific · wreckage|The lone survivor
+357+1318|0,34|The Rachel · rescue|The Rachel finds an orphan

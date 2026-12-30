@@ -492,25 +492,33 @@
       "mentions": [
         2
       ],
-      "type": "Front matter"
+      "type": "Front matter",
+      "next": [
+        1
+      ]
     },
     {
       "unit": 1,
       "start": 0,
       "title": "Start",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "Hut 14"
-      ],
       "objects": [
         "component"
       ],
       "type": "Decision",
+      "next": [
+        2,
+        3,
+        4
+      ],
       "paths": [
         {
           "original": "Face Harris alone",
@@ -533,6 +541,9 @@
       "start": 0,
       "title": "Missing reel",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -544,13 +555,17 @@
         "component",
         "reel"
       ],
-      "type": "Narration"
+      "type": "Action",
+      "next": []
     },
     {
       "unit": 3,
       "start": 0,
       "title": "Here at bletchley diversion",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -558,28 +573,34 @@
       "mentions": [
         2
       ],
-      "locations": [
-        "Bletchley"
-      ],
-      "type": "Journey"
+      "type": "Action",
+      "next": [
+        4
+      ]
     },
     {
       "unit": 4,
       "start": 0,
       "title": "Harris demands component",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "Bletchley"
-      ],
       "objects": [
         "component"
       ],
       "type": "Decision",
+      "next": [
+        2,
+        5,
+        6,
+        7
+      ],
       "paths": [
         {
           "original": "Demand the component",
@@ -602,18 +623,27 @@
       "start": 0,
       "title": "Harris presses for details",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "type": "Investigation"
+      "type": "Action",
+      "next": [
+        8
+      ]
     },
     {
       "unit": 6,
       "start": 0,
       "title": "Admitted to something",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -623,6 +653,11 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        5,
+        7,
+        11
+      ],
       "paths": [
         {
           "original": "Answer the admission probe",
@@ -645,6 +680,9 @@
       "start": 0,
       "title": "Harris asks for theory",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -656,6 +694,11 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        8,
+        9,
+        11
+      ],
       "paths": [
         {
           "original": "Demand a theory",
@@ -678,6 +721,9 @@
       "start": 0,
       "title": "Harris has seen it before",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -688,13 +734,19 @@
       "objects": [
         "component"
       ],
-      "type": "Conversation"
+      "type": "Action",
+      "next": [
+        9
+      ]
     },
     {
       "unit": 9,
       "start": 0,
       "title": "Harris demands you speak",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -703,6 +755,10 @@
         2
       ],
       "type": "Decision",
+      "next": [
+        10,
+        11
+      ],
       "paths": [
         {
           "original": "Respond under pressure",
@@ -711,7 +767,7 @@
             0,
             1
           ],
-          "target": 25,
+          "target": 49,
           "beats": [
             "Harris has to leave the room.",
             "The threat of unofficial punishment reaches a superior.",
@@ -725,6 +781,9 @@
       "start": 0,
       "title": "I met a young man",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -737,6 +796,11 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        11,
+        50,
+        53
+      ],
       "paths": [
         {
           "original": "Describe the young man",
@@ -759,6 +823,9 @@
       "start": 0,
       "title": "Claim hooper took component",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -768,13 +835,16 @@
         3,
         5
       ],
-      "locations": [
-        "Bletchley"
-      ],
       "objects": [
         "component"
       ],
       "type": "Decision",
+      "next": [
+        10,
+        12,
+        16,
+        49
+      ],
       "paths": [
         {
           "original": "Accuse Hooper",
@@ -783,7 +853,7 @@
             0,
             2
           ],
-          "target": 13,
+          "target": 16,
           "beats": [
             "Harris calls the two men in.",
             "Their accounts collide before either can search the hut.",
@@ -795,8 +865,11 @@
     {
       "unit": 12,
       "start": 0,
-      "title": "Harris takes you to hooper",
+      "title": "Harris has Manning cuffed",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1,
@@ -809,7 +882,10 @@
       "objects": [
         "component"
       ],
-      "type": "Investigation",
+      "type": "Action",
+      "next": [
+        13
+      ],
       "paths": [
         {
           "original": "Escort Manning to the hut",
@@ -818,7 +894,7 @@
             1,
             2
           ],
-          "target": 14,
+          "target": 20,
           "beats": [
             "The room remains sealed.",
             "Manning loses the opportunity to escape through the window.",
@@ -828,10 +904,80 @@
       ]
     },
     {
+      "unit": 12,
+      "start": 0,
+      "title": "A glimpse of Hooper",
+      "kind": "Scene",
+      "inline": 1075,
+      "locations": [
+        "Hut 3 · window"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Action",
+      "next": [
+        14
+      ]
+    },
+    {
+      "unit": 12,
+      "start": 3,
+      "title": "The Captain steps out",
+      "kind": "Scene",
+      "locations": [
+        "Hut 3 · steps"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "mentions": [
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Action",
+      "next": [
+        15
+      ]
+    },
+    {
+      "unit": 12,
+      "start": 3,
+      "title": "Back under guard",
+      "kind": "Scene",
+      "inline": 1844,
+      "locations": [
+        "Barracks · entrance"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        20
+      ]
+    },
+    {
       "unit": 13,
       "start": 0,
-      "title": "Inside hoopers hut",
+      "title": "Harris clears the room",
       "kind": "Scene",
+      "locations": [
+        "Hut 3 · interview room"
+      ],
       "cast": [
         0,
         1,
@@ -839,28 +985,94 @@
         3
       ],
       "mentions": [],
+      "type": "Action",
+      "next": [
+        17
+      ]
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "Manning appeals to Hooper",
+      "kind": "Scene",
+      "inline": 362,
+      "locations": [
+        "Hut 3 · interview room"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        3
+      ],
       "objects": [
         "component"
       ],
-      "type": "Negotiation"
+      "type": "Action",
+      "next": [
+        18
+      ]
     },
     {
-      "unit": 14,
-      "start": 0,
-      "title": "Slam door shut and gone",
+      "unit": 13,
+      "start": 6,
+      "title": "The interview ends",
       "kind": "Scene",
+      "inline": 77,
+      "locations": [
+        "Hut 3 · doorway"
+      ],
       "cast": [
         0,
         1,
         2,
-        3,
-        6
+        3
       ],
       "mentions": [],
-      "objects": [
-        "component"
+      "type": "Action",
+      "next": [
+        19
+      ]
+    },
+    {
+      "unit": 13,
+      "start": 7,
+      "title": "Harris escorts Manning back",
+      "kind": "Scene",
+      "inline": 14,
+      "locations": [
+        "Barracks · entrance"
       ],
-      "type": "Decision",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        20
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "Alone behind a locked door",
+      "kind": "Scene",
+      "locations": [
+        "Barracks · locked room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2,
+        6
+      ],
+      "type": "Action",
+      "next": [
+        21
+      ],
       "paths": [
         {
           "original": "Look for a way out",
@@ -869,7 +1081,7 @@
             0,
             6
           ],
-          "target": 15,
+          "target": 25,
           "beats": [
             "The guard sees the room before anything moves.",
             "The window remains intact.",
@@ -879,10 +1091,13 @@
       ]
     },
     {
-      "unit": 15,
-      "start": 0,
-      "title": "Smash the window",
+      "unit": 14,
+      "start": 6,
+      "title": "Manning tests the window",
       "kind": "Scene",
+      "locations": [
+        "Barracks · window"
+      ],
       "cast": [
         0
       ],
@@ -890,10 +1105,95 @@
         1,
         2
       ],
+      "type": "Decision",
+      "next": [
+        22,
+        24,
+        25,
+        36
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 10,
+      "title": "A guard looks in",
+      "kind": "Scene",
+      "locations": [
+        "Barracks · doorway"
+      ],
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        23
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 10,
+      "title": "The officers return",
+      "kind": "Scene",
+      "inline": 517,
+      "locations": [
+        "Barracks · interrogation room"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        2
+      ],
       "objects": [
         "component"
       ],
       "type": "Decision",
+      "next": [
+        50,
+        51
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 14,
+      "title": "Searching for a tool",
+      "kind": "Scene",
+      "locations": [
+        "Barracks · locked room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Decision",
+      "next": [
+        25,
+        36
+      ]
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "Smash the glass",
+      "kind": "Scene",
+      "locations": [
+        "Barracks · window"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Decision",
+      "next": [
+        26,
+        33
+      ],
       "paths": [
         {
           "original": "Climb through the broken window",
@@ -902,7 +1202,7 @@
             0,
             6
           ],
-          "target": 19,
+          "target": 33,
           "beats": [
             "The guards return immediately.",
             "The night is spent under observation.",
@@ -912,14 +1212,80 @@
       ]
     },
     {
+      "unit": 15,
+      "start": 0,
+      "title": "Slip outside",
+      "kind": "Scene",
+      "inline": 836,
+      "locations": [
+        "Bletchley Park · paths between huts"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        27
+      ]
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "Search the hiding place",
+      "kind": "Scene",
+      "inline": 1653,
+      "locations": [
+        "Behind Hut 2"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision",
+      "next": [
+        28,
+        30,
+        32
+      ]
+    },
+    {
       "unit": 16,
       "start": 0,
-      "title": "Go to hoopers dorm",
+      "title": "Avoid the patrols",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · dormitory paths"
+      ],
       "cast": [
         0,
-        2,
         6
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Action",
+      "next": [
+        29
+      ]
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "The sleeping suspect",
+      "kind": "Scene",
+      "inline": 649,
+      "locations": [
+        "Hooper’s tent"
+      ],
+      "cast": [
+        0,
+        2
       ],
       "mentions": [
         1
@@ -928,6 +1294,10 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        30,
+        32
+      ],
       "paths": [
         {
           "original": "Approach Hooper’s sleeping quarters",
@@ -936,7 +1306,7 @@
             0,
             2
           ],
-          "target": 18,
+          "target": 32,
           "beats": [
             "Hooper sees Manning before anything is planted.",
             "They return to the guards together.",
@@ -948,8 +1318,11 @@
     {
       "unit": 17,
       "start": 0,
-      "title": "Live on the run",
+      "title": "Past the guards",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · front gate"
+      ],
       "cast": [
         0,
         6
@@ -958,13 +1331,35 @@
       "objects": [
         "component"
       ],
-      "type": "Escape"
+      "type": "Action",
+      "next": [
+        31
+      ]
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "Life on the run",
+      "kind": "Scene",
+      "inline": 290,
+      "locations": [
+        "Road outside Bletchley Park"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": []
     },
     {
       "unit": 18,
       "start": 0,
       "title": "Return to room after excursion",
       "kind": "Scene",
+      "locations": [
+        "Barracks · window"
+      ],
       "cast": [
         0
       ],
@@ -972,13 +1367,37 @@
       "objects": [
         "component"
       ],
-      "type": "Narration"
+      "type": "Action",
+      "next": [
+        33
+      ]
     },
     {
       "unit": 19,
       "start": 0,
-      "title": "Night passes",
+      "title": "The broken window at dawn",
       "kind": "Scene",
+      "locations": [
+        "Barracks · locked room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        34
+      ]
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "Harris finds the broken window",
+      "kind": "Scene",
+      "inline": 156,
+      "locations": [
+        "Barracks · locked room"
+      ],
       "cast": [
         0,
         1
@@ -991,6 +1410,13 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        35,
+        36,
+        40,
+        52,
+        53
+      ],
       "paths": [
         {
           "original": "Answer Harris after the night",
@@ -999,7 +1425,7 @@
             0,
             1
           ],
-          "target": 21,
+          "target": 40,
           "beats": [
             "The interview pauses.",
             "A doctor records Manning’s condition.",
@@ -1009,10 +1435,71 @@
       ]
     },
     {
+      "unit": 19,
+      "start": 19,
+      "title": "A breath of air",
+      "kind": "Scene",
+      "inline": 139,
+      "locations": [
+        "Barracks · yard"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        41
+      ]
+    },
+    {
       "unit": 20,
       "start": 0,
-      "title": "Night falls",
+      "title": "Wait through the night",
       "kind": "Scene",
+      "locations": [
+        "Barracks · locked room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision",
+      "next": [
+        37,
+        39
+      ],
+      "paths": [
+        {
+          "original": "Wait through the night",
+          "alternate": "Send a note to the Captain",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 41,
+          "beats": [
+            "The guard carries an appeal.",
+            "A superior arrives before release.",
+            "Harris loses sole control of the case."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 20,
+      "start": 1,
+      "title": "Harris arrives with news",
+      "kind": "Scene",
+      "inline": 122,
+      "locations": [
+        "Barracks · locked room"
+      ],
       "cast": [
         0,
         1
@@ -1025,21 +1512,52 @@
         "component"
       ],
       "type": "Decision",
-      "paths": [
-        {
-          "original": "Wait through the night",
-          "alternate": "Send a note to the Captain",
-          "cast": [
-            0,
-            6
-          ],
-          "target": 22,
-          "beats": [
-            "The guard carries an appeal.",
-            "A superior arrives before release.",
-            "Harris loses sole control of the case."
-          ]
-        }
+      "next": [
+        38,
+        50
+      ]
+    },
+    {
+      "unit": 20,
+      "start": 1,
+      "title": "Outside again",
+      "kind": "Scene",
+      "inline": 4643,
+      "locations": [
+        "Barracks · yard"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision",
+      "next": [
+        41,
+        45
+      ]
+    },
+    {
+      "unit": 20,
+      "start": 2,
+      "title": "Morning without a reprieve",
+      "kind": "Scene",
+      "locations": [
+        "Barracks · locked room"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": [
+        40
       ]
     },
     {
@@ -1047,6 +1565,9 @@
       "start": 0,
       "title": "Harris certain is you",
       "kind": "Scene",
+      "locations": [
+        "Barracks · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -1057,16 +1578,67 @@
       "objects": [
         "component"
       ],
-      "type": "Suspense"
+      "type": "Action",
+      "next": [
+        49
+      ]
     },
     {
       "unit": 22,
       "start": 0,
-      "title": "Head for my dorm free",
+      "title": "Heading back",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · dormitory path"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Action",
+      "next": [
+        42
+      ]
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "Russell shares the news",
+      "kind": "Scene",
+      "inline": 654,
+      "locations": [
+        "Dormitory hut"
+      ],
       "cast": [
         0,
         4
+      ],
+      "mentions": [
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Action",
+      "next": [
+        43
+      ]
+    },
+    {
+      "unit": 22,
+      "start": 2,
+      "title": "A last chance to check",
+      "kind": "Scene",
+      "locations": [
+        "Dormitory hut"
+      ],
+      "cast": [
+        0
       ],
       "mentions": [
         1,
@@ -1077,6 +1649,10 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        44,
+        45
+      ],
       "paths": [
         {
           "original": "Consider retrieving the component",
@@ -1085,7 +1661,7 @@
             0,
             4
           ],
-          "target": 24,
+          "target": 45,
           "beats": [
             "Manning no longer walks alone.",
             "Russell sees the hiding place first.",
@@ -1099,19 +1675,68 @@
       "start": 0,
       "title": "Ending return to normal",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · work station"
+      ],
       "cast": [
         0
       ],
       "mentions": [
         2
       ],
-      "type": "Action"
+      "type": "Action",
+      "next": []
     },
     {
       "unit": 24,
       "start": 0,
-      "title": "Go to where component is hidden",
+      "title": "On the way to Hut 2",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · paddocks"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Action",
+      "next": [
+        46
+      ]
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "Return to the hiding place",
+      "kind": "Scene",
+      "inline": 740,
+      "locations": [
+        "Hut 2 · gravel path"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "type": "Action",
+      "next": [
+        47
+      ]
+    },
+    {
+      "unit": 24,
+      "start": 1,
+      "title": "Harris is waiting",
+      "kind": "Scene",
+      "inline": 364,
+      "locations": [
+        "Behind Hut 2"
+      ],
       "cast": [
         0,
         1
@@ -1123,13 +1748,36 @@
       "objects": [
         "component"
       ],
-      "type": "Action"
+      "type": "Action",
+      "next": [
+        48
+      ]
+    },
+    {
+      "unit": 24,
+      "start": 5,
+      "title": "Caught",
+      "kind": "Scene",
+      "inline": 37,
+      "locations": [
+        "Barracks · yard"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action",
+      "next": []
     },
     {
       "unit": 25,
       "start": 0,
       "title": "Harris threatens lynching",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -1141,6 +1789,12 @@
         "component"
       ],
       "type": "Decision",
+      "next": [
+        50,
+        51,
+        52,
+        53
+      ],
       "paths": [
         {
           "original": "Threaten mob justice",
@@ -1149,7 +1803,7 @@
             1,
             0
           ],
-          "target": 29,
+          "target": 53,
           "beats": [
             "Manning asks for written terms.",
             "A signed confession reaches a superior.",
@@ -1163,6 +1817,9 @@
       "start": 0,
       "title": "Reveal location of component",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -1173,7 +1830,10 @@
       "objects": [
         "component"
       ],
-      "type": "Conversation",
+      "type": "Action",
+      "next": [
+        53
+      ],
       "paths": [
         {
           "original": "Reveal the hiding place",
@@ -1182,7 +1842,7 @@
             0,
             1
           ],
-          "target": 29,
+          "target": 53,
           "beats": [
             "Harris summons an escort.",
             "The party verifies the account together.",
@@ -1196,12 +1856,18 @@
       "start": 0,
       "title": "My lips are sealed",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "type": "Conversation",
+      "type": "Action",
+      "next": [
+        53
+      ],
       "paths": [
         {
           "original": "Keep silent",
@@ -1210,7 +1876,7 @@
             0,
             1
           ],
-          "target": 30,
+          "target": 54,
           "beats": [
             "Harris allows a page under supervision.",
             "The letter gives a motive without naming an accomplice.",
@@ -1224,6 +1890,9 @@
       "start": 0,
       "title": "All too farfetched",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -1232,26 +1901,58 @@
       "objects": [
         "component"
       ],
-      "type": "Journey"
+      "type": "Action",
+      "next": [
+        54
+      ]
     },
     {
       "unit": 29,
       "start": 0,
       "title": "Left alone",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1,
         3
       ],
       "mentions": [],
-      "type": "Narration"
+      "type": "Action",
+      "next": [
+        54
+      ]
     },
     {
       "unit": 30,
       "start": 0,
-      "title": "Make your peace",
+      "title": "Manning waits",
       "kind": "Scene",
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Action",
+      "next": [
+        55
+      ]
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "Harris returns",
+      "kind": "Scene",
+      "inline": 1595,
+      "locations": [
+        "Bletchley Park · interrogation room"
+      ],
       "cast": [
         0,
         1
@@ -1260,7 +1961,8 @@
         2,
         5
       ],
-      "type": "Negotiation"
+      "type": "Action",
+      "next": []
     }
   ]
 }

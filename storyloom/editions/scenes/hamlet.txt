@@ -1,0 +1,92 @@
+1:36d83a05|-|-
+2:412b6b88|13,14|Elsinore · battlements|Changing the guard
+2+690|3,12,13,14|Elsinore · battlements|Horatio joins the watch
+2+1931|3,12,13,30|Elsinore · battlements|The armoured ghost
+2+2616|3,12,13|Elsinore · battlements|Horatio explains the threat of war
+2+5882|3,12,13,30|Elsinore · battlements|The ghost returns
+2+6691|3,12,13|Elsinore · battlements|The watch resolves to tell Hamlet
+3:f2293a54|0,1,2,4,5,6,21,23,29|Elsinore · court|Ambassadors for Norway
+3+2364|0,1,2,4,21,23,29|Elsinore · court|Hamlet must stay|1,2
+3+5865|1|Elsinore · court|Hamlet grieves alone
+3+7239|1,3,12,13|Elsinore · court|Horatio reports the apparition
+4:d2a53a10|4,22|Polonius’s house|Laertes warns Ophelia
+4+2353|2,4,22|Polonius’s house|A father’s advice
+4+3929|2,22|Polonius’s house|Polonius forbids the courtship
+5:1ca83aa3|1,3,12|Elsinore · battlements|Waiting on the battlements
+5+1804|1,3,12,30|Elsinore · battlements|The ghost beckons
+6:4b68f893|1,30|Remote part of the platform
+7:21100a13|1,30|Remote part of the platform
+8:65b6c2c0|1,3,12,30|Remote part of the platform|Hamlet hears his friends call
+8+1095|1,3,12,30|Remote part of the platform|The oath of secrecy
+9:444fe15a|2,15|Polonius’s house|Reynaldo’s instructions
+9+3356|2,22|Polonius’s house|Ophelia describes Hamlet’s visit
+10:9cb28548|0,7,8,21,29|Elsinore · castle hall|The king recruits Hamlet’s friends|1
+10+1884|0,2,21,29|Elsinore · castle hall|Polonius promises an explanation
+10+2751|0,2,5,6,21,29|Elsinore · castle hall|Ambassadors return
+10+4027|0,2,21,29|Elsinore · castle hall|Polonius reads Hamlet’s letter
+10+7846|1,2|Elsinore · castle hall|Hamlet greets the fishmonger
+10+10069|1,2,7,8|Elsinore · castle hall|Old friends arrive
+10+10223|1,7,8|Elsinore · castle hall|Hamlet questions their motives
+10+17531|1,2,7,8|Elsinore · castle hall|Polonius announces the company
+10+19186|0,1,2,5,6,7,8,16,21,29,34|Elsinore · castle hall|The players arrive
+11:6ec65778|1,2,7,8,16,34|Elsinore · castle hall
+12:790fe058|1,2,7,8,16,34|Elsinore · castle hall|Hamlet asks for a performance
+12+784|1,7,8,34|Elsinore · castle hall|Extra lines for the player
+12+1255|1|Elsinore · castle hall|The plan to catch the king
+13:58e51abd|0,2,7,8,21,22|Elsinore · castle hall|The courtiers report
+13+1395|0,2,21,22|Elsinore · castle hall|Claudius sets a trap
+13+2656|1,22|Elsinore · castle hall|Hamlet confronts Ophelia|1
+13+6945|22|Elsinore · castle hall|Ophelia mourns a noble mind
+13+7500|0,2,22|Elsinore · castle hall|Orders for England
+14:fa7b78f1|1,16,34|Elsinore · performance hall|Hamlet directs the players
+14+2361|1,2,7,8|Elsinore · performance hall|A summons to the play
+14+2687|1,3|Elsinore · performance hall|Horatio agrees to watch Claudius
+14+4473|0,1,2,3,7,8,21,22|Elsinore · performance hall|The court takes its seats
+14+6384|0,1,2,3,7,8,16,21,22,39,40,41|Elsinore · performance hall|The dumb show and prologue
+14+7803|0,1,2,3,7,8,16,21,22,39,40|Elsinore · performance hall|The player queen swears fidelity
+14+11813|0,1,2,3,7,8,16,21,22,37,39|Elsinore · performance hall|The poisoning stops the play|1
+14+13046|1,3|Elsinore · performance hall|Horatio’s verdict
+14+13920|1,3,7,8|Elsinore · performance hall|The queen sends for Hamlet
+14+16039|1,3,7,8,16|Elsinore · performance hall|The recorder lesson
+14+17287|1,2,3,7,8,16|Elsinore · performance hall|Polonius repeats the summons
+15:2694e89c|0,7,8|Elsinore · king’s chamber|Orders to sail for England
+15+1297|0,2|Elsinore · king’s chamber|Polonius plans to eavesdrop
+15+1756|0|Elsinore · chapel|Claudius tries to pray|1
+15+3358|0,1|Elsinore · chapel|Hamlet lowers his sword|2
+16:e561281d|1,2,21|Gertrude’s chamber|Polonius hides as Hamlet calls
+16+440|1,2,21|Gertrude’s chamber|A thrust through the arras|1
+16+1376|1,21|Gertrude’s chamber|Hamlet confronts Gertrude
+16+4890|1,21,30|Gertrude’s chamber|The ghost intervenes
+16+6444|1,21|Gertrude’s chamber|Hamlet asks his mother to repent
+17:5a6be708|0,7,8,21|Elsinore · royal apartments|Gertrude asks for privacy
+17+352|0,21|Elsinore · royal apartments|Gertrude describes the killing|1
+17+1507|0,7,8,21|Elsinore · royal apartments|The king orders a search
+18:4dfaa930|1,7,8|Elsinore · royal apartments
+19:2b0b72b9|0,7,29|Elsinore · royal apartments|The king asks for the body
+19+830|0,1,7,8,29|Elsinore · royal apartments|Hamlet is brought in
+19+2754|0|Elsinore · royal apartments|Instructions for England
+20:e0965a1f|18,19,26|Danish plain|Fortinbras sends his captain
+20+474|1,7,8,19|Danish plain|Hamlet questions the captain
+21:aee0aa63|3,10,21|Elsinore · court|The queen hesitates
+21+1037|3,21,22|Elsinore · court|Ophelia sings
+21+1570|0,3,21,22|Elsinore · court|The king hears Ophelia
+21+2955|0,10,21|Elsinore · court|News of the revolt
+21+4718|0,4,21,31|Elsinore · court|Laertes breaks in
+21+6737|0,4,21,22|Elsinore · court|Laertes sees his sister
+22:c10b8920|3,43|Horatio’s quarters|A servant announces sailors
+22+309|3,27,35|Horatio’s quarters|Hamlet’s letter
+23:b65fe1d4|0,4|Elsinore · court|Claudius explains his restraint
+23+1660|0,4,38|Elsinore · court|Hamlet’s return
+23+2016|0,4|Elsinore · court|The poisoned blade and cup|1,2
+23+7381|0,4,21|Elsinore · court|Gertrude reports the drowning
+24:54d7f600|33,42|Churchyard|Two gravediggers debate the burial
+24+2557|1,3,33,42|Churchyard|Hamlet questions the gravedigger
+24+9748|0,1,3,4,11,21,22|Churchyard|Ophelia’s funeral
+25:1be25a4a|1,3|Elsinore · great hall|Hamlet describes the intercepted orders
+25+3632|1,3,9|Elsinore · great hall|Osric brings a wager|1
+25+8173|1,3,36|Elsinore · great hall|A last chance to decline
+25+9980|0,1,3,4,9,21,23,29|Elsinore · great hall|The fencing match begins
+25+12878|0,1,3,4,9,21,23,29|Elsinore · great hall|Gertrude drinks the poison|2
+25+13746|0,1,3,4,9,21,23,29|Elsinore · great hall|The blades change hands
+25+15209|1,3,9,23,29|Elsinore · great hall|Hamlet asks Horatio to survive|3
+25+16612|3,9,18,20,23,29,32|Elsinore · great hall|Fortinbras claims the throne

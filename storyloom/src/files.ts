@@ -82,6 +82,7 @@ const schema = z.object({
           attributions: z.record(str, id).optional(),
           speakers: z.record(str, id).optional(),
           singleBreak: z.boolean().optional(),
+          inline: z.boolean().optional(),
         })
         .optional(),
       symbol: str.refine((name) => subjects.includes(name)).optional(),
@@ -157,7 +158,7 @@ export function output(s: Story, format: string) {
       .filter((c) => !c.alternative)
       .map(
         (c, i) =>
-          (i === 0 || s.edition === "The Intercept"
+          (i === 0 || (c.source?.inline ?? s.edition === "The Intercept")
             ? ""
             : c.source?.singleBreak
               ? "\n"

@@ -1,0 +1,171 @@
+1:ebb94c05|-|-
+2:742b1409|-|-
+3:e12316ec|-|-
+4:f046583b|-|-|The Carraways and the Midwest
+4+1358|0,23|West Egg · Nick’s cottage|A summer rental|1
+5:51bb51b7|-|-|Two very different Eggs
+5+3222|0,3|East Egg · Buchanan porch|Tom on the porch
+6:a41f9b19|0,3|East Egg · Buchanan porch|Tom surveys his property
+6+1616|0,2,3,4|Buchanan house · drawing room|Daisy and Jordan
+7:481247f7|0,2,3,4|Buchanan house · drawing room
+8:f692b4e4|0,2,3,4,24|Buchanan house · veranda
+9:d3972820|0,2,3,4,24|Buchanan house · veranda
+9+1828|0,4|Buchanan house · veranda|Jordan explains the call|1
+9+2679|0,2,3,4|Buchanan house · veranda|The hosts return
+10:72679ca2|0,2,3,4|Buchanan house · veranda|Dinner interrupted again|1
+10+1114|0,2|Buchanan garden|Daisy confides in Nick
+11:9ac924d7|0,2,3,4|East Egg · Buchanan house
+12:fc8f01cc|0,2,3,4|East Egg · Buchanan house|Saying good night
+12+550|0,1|West Egg · waterfront|The green light
+13:8c2f6e8a|-|Valley of ashes|The eyes above the ash heaps
+13+1755|0,3|Train to New York|Tom insists on a stop|1
+13+2499|0,3|Wilson’s garage|Across the tracks
+14:c2943d69|0,3,5,6|Valley of ashes · Wilson’s garage
+14+2272|0,3,5|Railway platform|A discreet rendezvous
+15:071b9aec|0,3,5|Train to Manhattan|The train into town|1
+15+228|0,3,5|Manhattan · station|Myrtle buys magazines
+15+979|0,3,5,109,110|Manhattan · curbside|A puppy for Myrtle
+15+2324|0,3,5,109|Fifth Avenue · taxi|Heading uptown
+16:3f19310f|0,3,5,109|Manhattan · Tom’s apartment|Drinks at the apartment
+16+1820|0,3,5,13,14,15,109|Manhattan · Tom’s apartment|The guests arrive
+17:3bc0b9ba|0,3,5,13,14,15,109|Manhattan · Tom’s apartment
+18:73eca50d|0,3,5,13,14,15,109|Manhattan · Tom’s apartment
+19:d5bb5b26|0,3,5,13,14,15,109|Manhattan · Tom’s apartment|Tom strikes Myrtle|1
+19+1569|0,14|Apartment building · elevator|An invitation to lunch
+19+1858|0,14|McKee’s bedroom|A photographer’s portfolio
+19+2077|0|Pennsylvania Station|Waiting for the train
+20:1be1c54b|0,25,26|Gatsby’s gardens
+21:e28334c8|0,4,32|West Egg · Gatsby’s mansion
+22:8e097ff1|0,4,32|Gatsby’s garden|The rumours
+22+1086|0,4|West Egg · Gatsby’s mansion|Looking for the host
+22+1600|0,4,8|Gatsby’s library|Owl Eyes inspects the books
+23:1aee177c|0,1,4|Gatsby’s garden
+24:c9d9b80e|0,4|Gatsby’s garden|The orchestra plays
+25:ca4b4838|0,1,4|Gatsby’s reception room
+26:6fd333ae|0,1|West Egg · Gatsby’s mansion|Nick says good night
+26+369|0,8|Gatsby’s driveway|A car in the ditch
+26+3489|0,1|Gatsby’s front steps|One last wave
+27:134a9547|0,4|Manhattan
+28:61142c4a|0,4|Manhattan
+29:73d58e80|-|-
+30:ed2d27ee|0,1|West Egg · Nick’s cottage
+31:67e51cc1|0,1|Gatsby’s car · road to Manhattan
+32:18b30dc2|0,1|Gatsby’s car · road to Manhattan|Gatsby produces a photograph
+32+1773|0,1,38|Astoria · highway|A policeman recognises Gatsby
+32+2385|0,1|Queensboro Bridge|The city comes into view
+33:caa7bfff|0,1,7|Manhattan · cellar restaurant
+34:789ca961|0,1,7|Manhattan · cellar restaurant|Wolfshiem excuses himself
+34+1172|0,1|Manhattan · cellar restaurant|Questions about Wolfshiem
+34+1716|0,1,3|Manhattan · cellar restaurant|An unexpected meeting with Tom
+35:b8136f36|0,4|New York · tea garden|Jordan begins her story
+35+160|1,2,4|Louisville · Daisy’s driveway|An officer in a white roadster
+35+1918|2,4|Louisville|A debut and an engagement
+35+3060|2,4|Seelbach Hotel · bridal suite|The letter before the wedding
+36:689d64b4|2,4|Seelbach Hotel · bridal suite|Daisy’s pearls
+36+662|2,3,4|Louisville · wedding|Daisy marries Tom
+36+1044|2,3,4|Santa Barbara|The honeymoon
+36+1839|2,3,4|Chicago|Married life
+36+2542|2,4|East Egg · Buchanan house|A familiar name
+37:cb8bafaf|0,4|New York · tea garden
+37+2191|0,4|Central Park · carriage|The drive through the park
+38:79d77a88|0,1|West Egg · Nick’s lawn|The offer of work|1
+38+3196|0,2|Nick’s cottage · phone call|An invitation for Daisy
+39:ddea3220|0,1,23|Nick’s cottage
+40:0e7befc2|0,2,68|Nick’s driveway|Daisy arrives
+40+938|0,1,2|West Egg · Nick’s cottage|Gatsby at the door
+40+3065|0,1,2,23|West Egg · Nick’s cottage|Tea is served
+41:484bca71|0,1,2,23|West Egg · Nick’s cottage|A strained silence
+41+483|0,1|Nick’s kitchen|Gatsby panics|1
+41+1181|0|Nick’s garden|Waiting in the rain
+41+2758|0,1,2|West Egg · Nick’s cottage|A changed atmosphere
+42:a6f19677|0,1,2|West Egg · Nick’s cottage
+42+980|0,1,2|Gatsby’s lawn|Crossing the lawn
+43:e6f694d8|0,1,2|West Egg · Gatsby’s mansion|A tour of the house
+43+860|0,1,2,9|Gatsby’s upstairs rooms|A sleeping guest
+43+1775|0,1,2|Gatsby’s bedroom|The shirts
+44:1379e212|0,1,2|Gatsby’s bedroom|Daisy looks across the bay
+44+2406|0,1,2,9|Gatsby’s music room|Klipspringer comes downstairs
+45:a853f3a4|0,1,2,9|Gatsby’s music room
+46:af4f4098|1|West Egg · Gatsby’s door|A reporter calls
+46+1113|1,11|Lake Superior · shoreline|The birth of Jay Gatsby|1
+47:be68121a|1,11,12|Lake Superior · Cody’s yacht
+48:7e737246|0,1|West Egg · Gatsby’s mansion|Nick returns
+48+895|0,1,3,28|West Egg · Gatsby’s mansion|Three riders stop
+49:b66d63a6|0,1,3,28|West Egg · Gatsby’s mansion|The riders leave without Gatsby
+49+900|0,1,2,3|West Egg · Gatsby’s mansion|The Buchanans attend a party
+50:3aa92ba8|0,1,2,3,31|West Egg · Gatsby’s mansion
+51:b781134c|0,1,2,3|West Egg · Gatsby’s mansion|Daisy takes her leave
+51+1951|0,1|Gatsby’s steps|After the party
+52:63a3111d|0,1|West Egg · Gatsby’s mansion|Repeating the past|1
+52+553|1,2|Louisville · sidewalk|The first kiss
+53:29fd12dd|0|Gatsby’s front door|A new servant|1
+53+771|0,23|Nick’s cottage|News from the village
+53+1170|0,1,2|Nick’s cottage · phone calls|Lunch at Daisy’s
+54:24042320|0|Train to East Egg|A sweltering commute
+54+1112|0,1,24|Buchanan house · hallway|A call for Tom
+54+1718|0,1,2,3,4|Buchanan house · drawing room|Lunch guests
+54+3092|0,1,2,4|Buchanan house · drawing room|A stolen kiss
+54+3295|0,1,2,4,17,18|East Egg · Buchanan house|Daisy greets her child
+55:c9ea7b49|0,1,2,4,17,18|East Egg · Buchanan house|Pammy meets the guests
+55+1286|0,1,2,3,4|East Egg · Buchanan house|Tom rejoins the party
+55+2332|0,1,2,3,4|Buchanan house · dining room|Lunch in the heat
+56:7bef1591|0,1,2,3,4|East Egg · Buchanan house
+56+1088|0,1,3|Buchanan house · porch|Three men wait outside
+56+1587|0,1,2,3|Buchanan house · porch|Daisy calls from upstairs
+56+1713|0,1|Buchanan house · porch|A voice full of money
+56+2151|0,1,2,3,4|Buchanan driveway|Choosing the cars|1
+57:82c159fc|0,3,4|Road to Manhattan|Tom questions Nick
+57+1515|0,3,4,5,6|Valley of ashes · Wilson’s garage|A stop for gasoline|1
+58:8bd0e7b2|0,1,2,3,4|Plaza Hotel · suite
+59:e5433653|0,1,2,3,4|Plaza Hotel · suite
+60:41acd419|0,1,2,3,4|Plaza Hotel · suite
+61:83a22e29|0,1,2,3,4|Plaza Hotel · suite|Tom sends Daisy away|1,2
+61+2880|0,3,4|Plaza Hotel · suite|Nick remembers his birthday
+61+3322|0,3,4|Road to Long Island|The drive home
+62:9a3697a4|5,6,16|Valley of ashes · Wilson’s garage|Michaelis visits Wilson
+62+1784|1,2,5,16|Road beside Wilson’s garage|The hit and run|1
+62+2428|5,6,16|Valley of ashes · Wilson’s garage|Myrtle is carried inside
+63:49fb46d6|0,3,4,5,6,16,37,38|Valley of ashes · Wilson’s garage
+64:768a4864|0,3,4,5,6,16,37,38|Valley of ashes · Wilson’s garage
+64+2424|0,3,4|Road to East Egg|Tom breaks down
+65:52ce523f|0,3,4|East Egg · outside Daisy’s house|Tom offers to call a taxi
+65+1493|0,1|East Egg · outside Daisy’s house|Gatsby waits in the bushes
+66:2706e9d6|0,1|East Egg · outside Daisy’s house|Nick goes to investigate
+66+742|0,2,3|Buchanan kitchen window|Daisy and Tom at the table
+66+1312|0,1|Buchanan garden|Nick leaves Gatsby on watch|1
+67:48078938|0|Nick’s cottage|A sleepless night
+67+371|0,1|West Egg · Gatsby’s mansion|A dark house
+67+1940|1,2|Louisville · Daisy’s house|The girl from Louisville
+68:05b240b9|0,1|Gatsby’s house|Gatsby tries to explain
+68+475|1,2|Louisville · Gatsby’s memory|The final afternoon
+69:e95da2e9|1|Wartime Europe|Gatsby’s service
+69+602|2|Louisville|Daisy grows restless
+69+1691|2,3|Louisville|Tom enters Daisy’s life
+69+1924|1|Oxford|News from home
+70:2d0eae2e|0,1,26|Gatsby’s house
+71:c7be902f|0,4|Manhattan · Nick’s office
+72:48dffec7|0|Train past the ash heaps|The crowd outside
+72+529|6,13,16|Valley of ashes · Wilson’s garage|Wilson’s vigil
+72+1606|6,16|Valley of ashes · Wilson’s garage|Michaelis stays with Wilson
+73:3e8fa703|6,16|Valley of ashes · Wilson’s garage
+74:385b1f6f|6,16|Road to West Egg|Michaelis goes home
+74+385|6|Road to West Egg|Following Wilson’s trail|1
+75:2e4e1c26|1,25,26|Gatsby’s grounds|Gatsby carries the mattress
+75+665|1,6|Gatsby’s swimming pool|Shots by the pool
+75+1452|0,1,6,25,26|Gatsby’s swimming pool|Nick discovers the bodies
+76:062dc39d|0,1,6,13,16,38|West Egg · Gatsby’s mansion|The investigation
+76+2054|0|West Egg · Gatsby’s mansion|Calls to the absent friends
+77:292b53f9|0,35|West Egg · Gatsby’s mansion
+78:a908feac|0,10|West Egg · Gatsby’s mansion|Henry Gatz arrives
+78+1163|0,1,10|West Egg · Gatsby’s mansion|A father sees his son
+79:8ddd3bb6|0,9|West Egg · Gatsby’s mansion
+80:db9d5420|0,7|Manhattan · Wolfshiem’s office|Wolfshiem declines|1
+80+2909|0,10|Gatsby’s mansion|Mr Gatz meets Nick
+81:3d317581|0,10|West Egg · Gatsby’s mansion
+82:59c53a59|0,1,10|Road to the cemetery|A small procession
+82+628|0,1,8,10|Cemetery|Owl Eyes at the burial
+83:9ab722aa|0|-|Winters in the Midwest
+83+3041|0,4|Manhattan · Jordan’s house|Nick and Jordan part
+84:069a30b7|0,3|Manhattan · Fifth Avenue
+85:f5ef2f80|0|West Egg · Gatsby’s house|An empty mansion
+85+1300|0|West Egg · shore|Boats against the current

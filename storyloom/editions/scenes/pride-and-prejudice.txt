@@ -1,0 +1,301 @@
+1:0fdb7d95|4,5|Longbourn
+2:e1e519aa|0,2,4,5,6,7,8|Longbourn
+3:78e8b4fc|0,2,4,5,6,7,8|Longbourn|The girls press for news
+3+1000|3,4|Longbourn · library|Bingley returns the call
+3+1400|5,21|Longbourn|The dinner invitation
+3+2450|1,3,12,13,14|Meryton assembly rooms|The Netherfield party arrives
+4:3f897a69|0,1,2,3,5,6,7,8,11,12,13,14,20,21,22,29|Meryton assembly rooms
+5:7e844f19|0,2,5,6,7,8|Meryton assembly rooms|The evening ends
+5+592|0,2,4,5,6,7,8|Longbourn|Mrs Bennet reports to her husband
+6:3c5786d6|0,2|Longbourn
+7:5b951108|1,3,12,13|Longbourn
+8:7fec3d21|-|-|The Lucas family
+8+1159|0,2,5,6,11,22,23|Longbourn|The morning after the ball
+9:9a5c7da9|0,2,5,6,11,22,23|Longbourn
+10:0be83f3d|0,2,3,11,12,13|Longbourn and Netherfield|Visits between neighbours
+11:8dfec7ce|0,11|Longbourn|Charlotte’s theory of marriage
+11+1211|0,1,2,3,6,11,12,20,32|Lucas Lodge|Darcy begins to watch Elizabeth
+12:8d3e563e|0,1,6,12,20|Lucas Lodge
+13:e3692485|0,2,4,5,6,7,8,28|Longbourn
+14:4cacff93|0,2,4,5,6,7,8|Longbourn|The carriage is unavailable|1
+14+1747|2,5|Longbourn · doorway|Jane rides away
+14+1879|0,5,6,7,8|Longbourn|Rain falls
+14+2242|0,4,5,6,7,8|Longbourn|Jane sends word of her illness
+15:40e931b1|0,4,5,6,7,8|Longbourn|Elizabeth insists on walking|1
+15+1084|0,7,8|Meryton|The sisters part
+15+1181|0|Fields beyond Meryton|Over the stiles
+15+1476|0,1,3,12,13,14|Netherfield · breakfast parlour|An unexpected arrival
+15+2271|0,2|Netherfield · Jane’s room|Elizabeth sees Jane
+15+2899|0,2,12,13|Netherfield · Jane’s room|The sisters come upstairs
+16:1b84771a|0,2,12,13|Netherfield · Jane’s room|Preparing to dine
+16+55|0,1,3,12,13,14|Netherfield · dining room|Dinner without Jane
+16+1293|1,3,12,13,14|Netherfield · dining room|Caroline criticizes their guest
+17:ffbb8d08|0,1,3,12,13,14|Netherfield Park
+18:fbbe34f5|0,1,3,12,13,14|Netherfield · drawing room|The accomplishments of women
+18+3470|1,3,12,13,14|Netherfield Park|Caroline’s verdict
+18+3558|0,1,2,3,12,13,14|Netherfield Park|Elizabeth brings news
+19:5b9b1beb|0,2,5,7,8,55|Netherfield · Jane’s room|A visit from Longbourn
+19+1259|0,1,3,5,7,8,12|Netherfield · breakfast parlour|Mrs Bennet thanks her hosts
+20:f160ecb3|0,1,3,5,7,8,12,13|Netherfield Park
+21:4378d0a6|0,1,2,3,5,7,8,12,13|Netherfield Park
+22:f9b00850|0,1,3,12,13,14|Netherfield Park
+23:dd2e51d6|0,1,3,12,13,14|Netherfield Park
+24:8b0a8922|0,1,3,12,13,14|Netherfield Park
+25:12cd8ee6|0,1,3,12,13,14|Netherfield Park|Music and a reel
+25+1489|0,1,3,12,13,14|Netherfield Park|Darcy’s gallantry
+25+2048|1,12|Netherfield · garden|Caroline teases Darcy
+25+3198|0,1,12,13|Netherfield · garden|A narrow path
+25+4011|0,2|Netherfield · Jane’s room|Jane feels better
+26:ad94ef31|0,2,12,13|Netherfield · drawing room|Jane comes downstairs
+26+524|0,1,2,3,12,13,14|Netherfield Park|The gentlemen join them
+27:bd445444|0,1,2,3,12,13,14|Netherfield Park
+28:a8b2894d|0,1,2,3,12,13,14|Netherfield Park|The sisters arrange to leave
+28+2931|0,2,4,5,6,7,8|Longbourn|A cool welcome
+29:6c6d3c02|0,2,4,5,6,7,8|Longbourn
+30:f3dddc04|0,2,4,5,6,7,8|Longbourn
+31:4972f6ae|0,2,4,5,6,7,8,10|Longbourn
+32:aa264428|0,2,4,5,6,7,8,10|Longbourn
+33:38bdb18b|0,2,4,5,6,7,8,10|Longbourn
+34:773783fb|-|-|The heir’s intentions
+34+1533|0,2,5,10|Longbourn|Collins changes his choice
+34+2802|0,2,4,7,8,10|Longbourn · library|Mr Bennet arranges a walk
+35:690250ba|0,2,7,8,9,10,34|Meryton · high street|Denny introduces Wickham|1
+35+386|0,1,2,3,7,8,9,10,34|Meryton · high street|Darcy and Wickham meet
+35+2768|0,2,7,8,9,10,28,34|Mrs Phillips’s doorstep|An invitation from the window
+36:b593b251|0,2,7,8,10,28|Mrs Phillips’s house|An invitation for tomorrow
+36+2140|0,2,7,8,10|Road to Longbourn|Collins praises their aunt
+36+2379|4,5,10|Longbourn|Collins makes his report
+37:c8413a50|0,2,7,8,9,10,27,28|Mrs Phillips’s house
+38:fefec1b0|0,9|Mrs Phillips’s house
+39:b3d03754|0,9|Mrs Phillips’s house
+40:71701995|0,9|Mrs Phillips’s house
+41:a5470d06|0,2,7,8,9,10,27,28|Mrs Phillips’s house
+42:d46aec7c|0,2|Longbourn|Elizabeth recounts Wickham’s tale
+42+2236|0,2,3,5,12,13|Longbourn|An invitation to the ball
+43:6950d8dc|0,2,5,6,7,8,10|Longbourn
+44:92c22bd6|0,1,2,3,7,8,10,11,34|Netherfield ballroom
+45:dad84de3|0,1,11|Netherfield ballroom
+46:fbcbba59|0,1,2,3,20|Netherfield ballroom
+47:ddf2db02|0,1,2,3,12|Netherfield ballroom
+48:91b6c162|0,1,2,3,10|Netherfield ballroom
+49:6f1aca72|0,1,2,3,5,21|Netherfield ballroom
+50:dad0a191|0,1,2,3,4,5,6,10,21|Netherfield ballroom
+51:49073f9a|0,1,2,3,4,5,6,7,8,10,12,13,14|Netherfield ballroom
+52:d72c9d5a|0,5,7,10|Longbourn|Collins asks for privacy
+52+716|0,10|Longbourn|A formal proposal
+53:2d6af1f0|0,10|Longbourn
+54:05a50aa8|0,10|Longbourn
+55:0a5266bb|0,5,10|Longbourn|Mrs Bennet hears of the refusal
+55+1989|4,5|Longbourn · library|An appeal to Mr Bennet
+55+2959|0,4,5|Longbourn · library|A choice between parents
+56:f4d82df9|0,5,10|Longbourn|The proposal’s aftermath
+56+1361|0,2,5,7,8,10,11|Longbourn|Charlotte arrives
+57:17a1f44a|0,2,5,7,8,10,11|Longbourn
+58:499ef6d3|0,2,7,8,10,11|Longbourn|Collins avoids Elizabeth
+58+994|0,2,7,8,9|Meryton|Wickham joins the sisters
+58+2130|0,2|Longbourn|A letter from Caroline
+59:0d80a719|0,2|Longbourn
+60:1f164ae1|0,2|Longbourn
+61:d6197386|0,10,11|Lucas Lodge|Charlotte listens to Collins
+61+1741|10,11|Lucas Lodge|Charlotte accepts
+62:1538b481|10,11,20,21|Lucas Lodge|The Lucases give consent
+62+2511|4,5,10|Longbourn|Collins promises another visit
+63:5ccd7956|0,2,4,5,6,7,8,10|Lucas Lodge|A promise to return
+63+1833|0,11|Lucas Lodge|Charlotte confides in Elizabeth
+63+3715|0|Lucas Lodge|Elizabeth reflects on her friend’s choice
+64:6fb0ba59|0,2,4,5,7,8,11,20|Longbourn
+65:a38663b1|0,2,5,10|Longbourn
+66:fd99e6b5|0,4,5,10,11,21|Longbourn
+67:ef06327c|0,2|Longbourn
+68:1ec73d8c|0,2|Longbourn
+69:4d31670d|0,2,5|Longbourn
+70:1038354e|0,2,4,9|Longbourn
+71:5691ca46|0,2,4,5,10|Longbourn|Collins leaves Hertfordshire
+71+593|0,2,4,5,24,25|Longbourn|The Gardiners visit
+71+2854|0,25|Longbourn|A private conversation
+72:846bbe4a|0,2,9,24,25|Longbourn
+73:cfb0aa8f|0,25|Longbourn
+74:bcce2a62|0,2,10,11,24,25|Longbourn|The friends say farewell
+74+1254|0,10,11|Lucas Lodge|Charlotte marries
+74+2560|0|Longbourn|Jane writes from London
+75:ab0dad42|0|Longbourn
+76:e44f1f6e|0,9|Longbourn
+77:7c57703d|0,9|Longbourn|The farewell to Wickham
+77+2086|0,20,22|Road to London|Elizabeth joins the Lucases
+78:47c63643|0,2,20,22,24,25|London · Gracechurch Street|The London stop
+78+748|0,25|London · Gracechurch Street|News of Wickham
+78+3459|0,2,20,22,24,25|London · on the way to the theatre|A holiday proposed
+79:84a6bbbc|0,20,22|Road to Hunsford|Through Kent
+79+575|0,10,11,20,22|Hunsford parsonage|Charlotte welcomes Elizabeth
+80:14bd384f|0,10,11,20,22|Hunsford · garden|Collins displays his improvements
+80+1810|0,10,11,20,22|Hunsford parsonage|An evening at the parsonage
+80+2410|0,10,11,17,20,22,31|Hunsford · parsonage gate|A phaeton at the gate
+81:8df4e592|0,10,11,16,17,20,22,31|Rosings Park
+82:488dd64d|0,10,11,16,17,20,22,31|Rosings Park
+83:d48a21cf|0,11,16,17,22,31|Rosings Park
+84:3a8d629d|0,10,11,16,17,20,22,31|Rosings Park
+85:fb3c24cc|0,10,11,20,22|Hunsford parsonage|Sir William’s stay
+85+1630|0,10,11,22|Hunsford parsonage|The routine of the parsonage
+85+2863|0,10,11,16,17,22|Rosings Park|Regular dinners with Lady Catherine
+86:28c35170|0,10,11,22|Hunsford parsonage|Easter approaches
+86+1764|0,1,10,11,19,22|Hunsford parsonage|The cousins call
+87:0e78daf5|0,1,10,11,16,17,19,22,31|Rosings · drawing room
+88:8aced841|0,1,10,11,16,17,19,22,31|Rosings · drawing room
+89:88c58e0a|0,1,10,11,16,17,19,22,31|Rosings · drawing room
+90:93316d35|0,1|Hunsford parsonage
+91:5c46a988|0,1,11,19,22|Hunsford parsonage
+92:1e1baede|0,1|Rosings · grove|Unexpected meetings
+92+1420|0,19|Rosings · grove|Elizabeth walks with the colonel
+93:3429bace|0,19|Rosings · grove
+94:052fc7e8|0,10,11,19|Rosings · grove
+95:0edd5add|0,1|Hunsford parsonage
+96:1a2a1f0a|0,1|Hunsford parsonage
+97:68bda1ae|0,1|Hunsford parsonage
+98:25eadb14|0,1|Hunsford parsonage|A final refusal|1
+98+986|0|Hunsford parsonage|Elizabeth alone
+99:f615f2de|0|Hunsford parsonage|Elizabeth wakes
+99+672|0,1|Rosings · park walk|Darcy delivers a letter
+99+1809|0|Rosings · park walk|Elizabeth opens the letter
+100:0bfb4930|0|Rosings · park walk
+101:7d61e02e|0|Rosings · park walk
+102:542919f9|0|Rosings · park walk
+103:e36db819|0|Rosings · park walk|Elizabeth reconsiders|1
+103+4064|0,10,11|Hunsford parsonage|News of the callers
+104:18ba3b5a|0,10,11,22|Hunsford parsonage|The cousins depart
+104+618|0,10,11,16,17,22,31|Rosings Park|Lady Catherine’s travel advice
+105:5872f123|0,10,11,16,17,22,31|Rosings Park
+106:f4fe3837|0,10,11|Hunsford parsonage
+107:d03b410c|0,10,11,22|Hunsford parsonage|The chaise arrives
+107+1350|0,2,22,24,25|London · Gracechurch Street|The sisters reunited
+108:bb4cca9e|0,2,7,8,22|Inn on the road home
+109:b661837a|0,2,7,8,22|Carriage to Longbourn|Lydia’s news
+109+2560|0,2,4,5,6,7,8,22|Longbourn|The family together
+110:e1342c7f|0,2,5,6,7,8|Longbourn
+111:9d041569|0,2|Longbourn
+112:b4302dcf|0,2|Longbourn
+113:265df2bc|0,2,5|Longbourn
+114:fc15ad86|0,5,7,8,33|Longbourn
+115:a5dbb9ed|0,4|Longbourn
+116:22714534|0|Longbourn|Elizabeth’s misgivings
+116+2580|0,9|Longbourn|A last conversation with Wickham
+117:cae026bf|0,2,5,7,8,9,33|Longbourn|The regiment’s farewell
+117+1604|8,33|Road to Meryton|Lydia leaves with Mrs Forster
+118:4041a25d|0,4,7|Longbourn
+119:74ccfeb5|0,2,5,7|Longbourn|A delayed journey
+119+3099|0,2,5,7,24,25,26|Longbourn|The Gardiners arrive
+120:33126130|0,24,25|Longbourn|The travellers set off
+120+420|0,24,25|Derbyshire · Lambton|A visit to Derbyshire
+121:d5da49a9|0,24,25|Pemberley · carriage drive|A first glimpse of Pemberley|1
+121+1353|0,24,25,40|Pemberley · entrance hall|The housekeeper receives them
+122:5653d429|0,24,25,40|Pemberley · interior
+123:856da832|0,24,25,40|Pemberley · gallery
+124:4450b022|0,24,25,40|Pemberley · gallery|Darcy’s portrait
+124+883|0,24,25,40|Pemberley · stairs|The tour ends
+124+1088|0,1,24,25|Pemberley · lawn|Darcy appears
+125:a24b6b99|0,1,24,25|Pemberley · lawn
+125+1433|0,24,25|Pemberley · woodland walk|The visitors continue alone
+126:fdda6778|0,1,24,25|Pemberley · riverside
+127:c0bc75a0|0,1,24,25|Pemberley · grounds
+128:483a20ee|0,1,24,25|Pemberley · carriage
+129:94cb8125|0,24,25|Lambton inn|An unexpected carriage
+129+1827|0,1,15,24,25|Lambton inn|Darcy introduces Georgiana
+130:eef6785c|0,1,3,15,24,25|Lambton inn
+131:a89d64a1|0,1,3,15,24,25|Lambton inn
+132:a758eb21|0,24,25|Lambton inn|The Gardiners discuss Darcy
+132+4081|0,25|Road to Pemberley|The ladies return the call
+133:43e7f0cf|0,12,13,15,25,48|Pemberley · saloon
+134:af32cafd|0,1,12,13,15,25,48|Pemberley · saloon
+135:244565b8|0,1,12,13,15,25,48|Pemberley · saloon
+136:36b912a9|0|Lambton inn
+137:2d84b0d4|0,24,25|Lambton inn|Letters at last
+137+1986|0|Lambton inn|Worse news from Jane|1
+137+5856|0,1|Lambton inn|Darcy finds Elizabeth in distress
+138:4b753490|0,1|Lambton inn
+139:bcf3169d|0,1|Lambton inn|Darcy promises discretion
+139+1365|0|Lambton inn|Elizabeth weighs her loss
+140:5f32dfa3|0,24,25|Lambton inn
+141:e4c53306|0,24,25|Road to Longbourn
+142:85d0abae|0,24,25|Road to Longbourn
+143:d76b0ad5|0,24,25|Road to Longbourn|A hurried journey
+143+633|0,2,24,25,26|Longbourn · drive|The children run to meet them
+143+1171|0,2|Longbourn|Jane explains
+144:7965a450|0,2,5,24,25|Longbourn
+145:5fa8f15c|0,2,6,7,24,25|Longbourn
+146:4e906b3f|0,2|Longbourn
+147:a5e12f9f|0,2,6,7|Longbourn
+148:c72bdd60|0,2,5,24,25|Longbourn|Mr Gardiner sets out
+148+489|0,2,5,25|Longbourn|The family waits
+149:e5c7a01b|0,2|Longbourn
+150:dccd1a0d|0,2,5,25|Longbourn
+151:7d979e42|0,2,4,7,25|Longbourn
+152:9ba02255|0,2,41|Longbourn · shrubbery|Hill brings news
+152+746|0,2|Longbourn · house|A search for Mr Bennet
+152+1125|0,2,4|Longbourn · paddock|Across the lawn
+152+1330|0,4|Longbourn · paddock|The terms of the settlement
+153:e1e71845|0,2,4|Longbourn
+154:2135011b|0,2,4,5,6,7,41|Longbourn
+155:abda4658|0,2,5,41|Longbourn
+156:401d6dbb|4,5|Longbourn
+157:5ee8f5e4|0,2,4,5|Longbourn
+158:06b8b1a6|0,4,5|Longbourn
+159:ec77f83c|0,2|Longbourn|Waiting for the newlyweds
+159+433|0,2,4,5,6,7,8,9|Longbourn|The Wickhams return
+160:36a7c00e|0,2,5,8,9|Longbourn
+161:c25cdb10|0,2,8|Longbourn|Lydia lets a name slip|1
+161+3077|0,2|Longbourn|Elizabeth seeks an explanation
+162:ff416bc4|0|Longbourn
+163:02b887dc|0|Longbourn
+164:07e08369|0|Longbourn
+165:7eb76aa5|0,9|Longbourn
+166:377df40b|0,2,4,5,8,9|Longbourn|The Wickhams take leave
+166+1187|0,5|Longbourn|Mrs Bennet misses Lydia
+166+1731|0,2,5,28|Longbourn|News of Bingley
+167:87e5c270|0,1,2,3,5,7|Longbourn
+168:3d397925|0,1,2,3,5,7|Longbourn
+169:e95157db|0,1,2,3,4,5,6,7,29|Longbourn
+170:48ea5771|0,2|Longbourn · dining room
+171:3cb07428|0,1,2,3,5,29|Longbourn
+172:78f87664|0,1,2,3,5,29|Longbourn
+173:9d8b0249|0,2,3,5|Longbourn|Bingley calls alone
+173+681|0,2,3,4,5,6,7,42|Longbourn|Dinner at Longbourn
+173+2359|0,2,3,5|Longbourn|Mrs Bennet calls Elizabeth away
+173+3437|0,2|Longbourn|Jane’s expectations
+174:146b0ab6|3,4|Longbourn · shooting grounds|Bingley spends the morning with Mr Bennet
+174+377|0,2,3,4,5,7|Longbourn · dining room|Bingley stays to dinner
+174+750|0,2,3|Longbourn · drawing room|Elizabeth discovers the engagement|1
+174+1492|0,2|Longbourn · drawing room|Jane tells Elizabeth
+174+2425|2,5,7|Longbourn · upstairs|Jane rushes to her mother
+174+2545|0|Longbourn · drawing room|Elizabeth reflects
+174+2900|0,3|Longbourn|Elizabeth congratulates Bingley
+175:8ec6d36f|0,2,3,4,5,6,7|Longbourn
+176:77f4bcd7|0,2,3,5|Longbourn
+177:35c8da52|0,2,3,5,7|Longbourn · breakfast room|A carriage approaches
+177+1151|0,5,7,16|Longbourn · sitting room|An unannounced visitor
+177+3652|0,16|Longbourn · wilderness walk|Lady Catherine leads Elizabeth away
+178:fe9f7272|0,16|Longbourn · wilderness walk
+179:4e6ce8c8|0,16|Longbourn · wilderness walk
+180:00e91a89|0,16|Longbourn · wilderness walk|Elizabeth refuses a promise|1,2
+180+3624|0,16|Longbourn · carriage drive|Lady Catherine leaves
+180+3891|0,5|Longbourn|Mrs Bennet’s questions
+181:e0ca1104|0,2,3,4|Longbourn
+182:bf8b3696|0,4|Longbourn · library
+183:4217dcb0|0,4|Longbourn · library
+184:d0c9f961|0,1,2,3,5,7|Longbourn|An invitation to walk
+184+907|0,1,2,3,7|Lane toward Meryton|The party separates
+184+1215|0,1|Lane toward Meryton|Elizabeth thanks Darcy
+185:87e854d3|0,1|Lane toward Meryton
+186:45705014|0,1|Lane toward Meryton
+187:937f509b|0,1|Lane toward Meryton
+188:caec4665|0,1,2,3|Longbourn|The evening passes
+188+1016|0,2|Longbourn · bedroom|Elizabeth confides in Jane
+189:be48ffdf|0,1,2,3,4,5,7|Longbourn|A plan for the morning
+189+1646|0,1|Country lane|The couple decide to ask permission
+190:64f13f51|0,1,2,3,4,7|Longbourn|Darcy approaches Mr Bennet
+190+761|0,4|Longbourn · library|Mr Bennet gives his consent|1
+190+4133|0,1,2,3,4,7|Longbourn|Elizabeth rejoins the family
+191:292c0b39|0,5|Longbourn · dressing room|Elizabeth tells her mother
+191+2238|0,1,2,4,5|Longbourn|The family welcomes Darcy
+192:e13ee3c1|0,1|Longbourn
+193:e5294457|0,1,2,3,4,5,10,11,20,28|Longbourn
+194:1fc1a970|-|-
+195:f766c00e|-|-

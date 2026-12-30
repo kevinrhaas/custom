@@ -1,0 +1,41 @@
+1:7857e35a|-|-
+2:634a437e|5,7,8|Outside sheriff’s office|A bounty goes up|1
+2+350|-|-|The reward poster
+2+575|5,7,8|Outside sheriff’s office|The crowd protests
+3:46ace8ef|0,4|Dr Turner’s office
+4:f047fa10|0,4|Road to the ranch
+5:85fe4ba9|0,1,2,4|Freeman ranch · bedroom
+5+766|0,1,2,4|Freeman ranch · bedroom|The race for ice
+6:c05758b3|0,1,4|Outside Freeman ranch
+7:27dec517|3|Foothills
+8:d966af0b|1,3|Outside Freeman ranch
+9:7eb9cf9e|1,3|Ranch kitchen
+10:8d62ed50|1,2,3|Ranch bedroom
+11:addc6a82|1,3|Ranch kitchen
+12:344580df|1,3|Freeman ranch · stable door
+13:e6f37f18|3|Foothill trail
+14:d56f4d07|3|Rocky hillside
+15:fdb8c705|3|Cave
+16:4eeb4718|3|Cave entrance
+17:c8c91b0a|1,3|Freeman ranch
+18:68055af6|1,2,3|Ranch bedroom|An ice pack for Norma|1
+18+2741|1,2,3|Ranch bedroom|Steve decides to risk town
+19:bc364cd5|3|Trail to town
+20:ad1575e1|3,8|Outskirts of town
+21:0fa08eaa|3|Outskirts of town
+22:ed7e3e12|3,4,7,8|Outside doctor’s office
+23:f63a2c1e|0,1,4|Outside Freeman ranch
+24:b510ddc6|0,4,5,6,7,8|Outside sheriff’s office
+25:4827c8f6|0,3,4,5,6|Sheriff’s office|The doctor tends Steve’s arm
+25+1002|0,3,4,5,6|Sheriff’s office|A way out through the back door|1
+26:ff94dfda|3|Rear of sheriff’s office
+27:128169e8|0,4,5,6|Sheriff’s office
+28:4a13cf35|1,3|Ranch entrance
+29:23faa366|1,2,3|Ranch bedroom
+30:08ec607f|1|Ranch bedroom
+31:7b84e1ba|1,2,3|Ranch bedroom
+32:2fc27afa|1,3|Ranch entrance
+32+451|-|-|One year later
+33:60535365|0,1,2|Ranch kitchen|A delivery at breakfast
+33+501|-|-|A letter from Winslow
+33+900|0,1,2|Ranch kitchen|Jess shares the news

@@ -1452,23 +1452,33 @@
     {
       "unit": 3,
       "start": 0,
-      "title": "West Egg and East Egg",
+      "title": "The Carraways and the Midwest",
       "kind": "Scene",
+      "cast": [],
+      "mentions": [
+        22
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 3,
+      "start": 2,
+      "title": "A summer rental",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
+      ],
       "cast": [
         0,
         23
       ],
       "mentions": [
-        22,
         109
       ],
       "attributions": {
         "Finnish": 23
       },
-      "locations": [
-        "West Egg"
-      ],
-      "type": "Negotiation",
+      "type": "Action",
       "paths": [
         {
           "original": "Rent in West Egg",
@@ -1477,7 +1487,7 @@
             0,
             1
           ],
-          "target": 19,
+          "target": 36,
           "beats": [
             "Nick never becomes Gatsby’s neighbour.",
             "Jordan has to make the introduction herself.",
@@ -1489,28 +1499,54 @@
     {
       "unit": 3,
       "start": 8,
-      "title": "It was a matter of chance that I should have…",
+      "title": "Two very different Eggs",
       "kind": "Scene",
+      "cast": [],
+      "mentions": [
+        1,
+        2,
+        3
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 3,
+      "start": 13,
+      "title": "Tom on the porch",
+      "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan porch"
+      ],
       "cast": [
         0,
         3
       ],
-      "mentions": [
-        1,
-        2
-      ],
-      "locations": [
-        "West Egg",
-        "East Egg",
-        "New York"
-      ],
+      "mentions": [],
       "type": "Action"
     },
     {
       "unit": 3,
       "start": 14,
-      "title": "He had changed since his New Haven years",
+      "title": "Tom surveys his property",
       "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan porch"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 3,
+      "start": 21,
+      "title": "Daisy and Jordan",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · drawing room"
+      ],
       "cast": [
         0,
         2,
@@ -1518,13 +1554,16 @@
         4
       ],
       "mentions": [],
-      "type": "Escape"
+      "type": "Romance"
     },
     {
       "unit": 3,
       "start": 26,
       "title": "She laughed again, as if she said something…",
       "kind": "Scene",
+      "locations": [
+        "Buchanan house · drawing room"
+      ],
       "cast": [
         0,
         2,
@@ -1537,10 +1576,6 @@
       "attributions": {
         "Miss Baker": 4
       },
-      "locations": [
-        "West Egg",
-        "New York"
-      ],
       "type": "Romance"
     },
     {
@@ -1548,6 +1583,9 @@
       "start": 57,
       "title": "Before I could reply that he was my neighbour…",
       "kind": "Scene",
+      "locations": [
+        "Buchanan house · veranda"
+      ],
       "cast": [
         0,
         2,
@@ -1566,6 +1604,9 @@
       "start": 79,
       "title": "There was something pathetic in his…",
       "kind": "Scene",
+      "locations": [
+        "Buchanan house · veranda"
+      ],
       "cast": [
         0,
         2,
@@ -1573,17 +1614,29 @@
         4,
         24
       ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 3,
+      "start": 89,
+      "title": "Jordan explains the call",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · veranda"
+      ],
+      "cast": [
+        0,
+        4
+      ],
       "mentions": [
-        1
+        1,
+        3
       ],
       "attributions": {
-        "Miss Baker": 4,
-        "Daisy": 2
+        "Miss Baker": 4
       },
-      "locations": [
-        "New York"
-      ],
-      "type": "Reveal",
+      "type": "Indoor discussion",
       "paths": [
         {
           "original": "Tell Nick about Tom’s affair",
@@ -1592,7 +1645,7 @@
             4,
             0
           ],
-          "target": 14,
+          "target": 24,
           "beats": [
             "Nick trusts the dinner party.",
             "The trip to the apartment shocks him into leaving.",
@@ -1603,20 +1656,40 @@
     },
     {
       "unit": 3,
-      "start": 103,
-      "title": "The telephone rang inside, startlingly, and as…",
+      "start": 99,
+      "title": "The hosts return",
       "kind": "Scene",
+      "locations": [
+        "Buchanan house · veranda"
+      ],
       "cast": [
         0,
         2,
         3,
         4
       ],
-      "mentions": [
-        17,
-        18
+      "mentions": [],
+      "attributions": {
+        "Daisy": 2
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 3,
+      "start": 103,
+      "title": "Dinner interrupted again",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · veranda"
       ],
-      "type": "Reveal",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Narration",
       "paths": [
         {
           "original": "Endure the interrupted dinner",
@@ -1625,7 +1698,7 @@
             2,
             3
           ],
-          "target": 34,
+          "target": 59,
           "beats": [
             "Daisy learns where Tom spends his afternoons.",
             "Jordan has a different marriage to describe.",
@@ -1635,10 +1708,32 @@
       ]
     },
     {
+      "unit": 3,
+      "start": 105,
+      "title": "Daisy confides in Nick",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan garden"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        3,
+        17,
+        18
+      ],
+      "type": "Romance"
+    },
+    {
       "unit": 4,
       "start": 0,
       "title": "Dinner with the Buchanans",
       "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan house"
+      ],
       "cast": [
         0,
         2,
@@ -1649,52 +1744,74 @@
       "attributions": {
         "Tom": 3
       },
-      "locations": [
-        "New York",
-        "Louisville"
-      ],
       "type": "Action"
     },
     {
       "unit": 4,
       "start": 29,
-      "title": "Their interest rather touched me and made them…",
+      "title": "Saying good night",
       "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan house"
+      ],
       "cast": [
         0,
-        1,
         2,
         3,
         4
       ],
       "mentions": [],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 4,
+      "start": 30,
+      "title": "The green light",
+      "kind": "Scene",
       "locations": [
-        "West Egg",
-        "New York"
+        "West Egg · waterfront"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4
       ],
       "objects": [
         "green light"
       ],
-      "type": "Suspense"
+      "type": "Action"
     },
     {
       "unit": 5,
       "start": 0,
-      "title": "The valley of ashes",
+      "title": "The eyes above the ash heaps",
       "kind": "Scene",
+      "locations": [
+        "Valley of ashes"
+      ],
+      "cast": [],
+      "mentions": [
+        3,
+        19
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 4,
+      "title": "Tom insists on a stop",
+      "kind": "Scene",
+      "locations": [
+        "Train to New York"
+      ],
       "cast": [
         0,
         3
       ],
-      "mentions": [
-        6,
-        19
-      ],
-      "locations": [
-        "West Egg",
-        "New York"
-      ],
-      "type": "Journey",
+      "mentions": [],
+      "type": "Negotiation",
       "paths": [
         {
           "original": "Bring Nick to the apartment",
@@ -1703,7 +1820,7 @@
             3,
             0
           ],
-          "target": 18,
+          "target": 32,
           "beats": [
             "Nick never meets Myrtle socially.",
             "Nobody from Daisy’s circle witnesses Tom’s violence.",
@@ -1714,50 +1831,80 @@
     },
     {
       "unit": 5,
+      "start": 7,
+      "title": "Across the tracks",
+      "kind": "Scene",
+      "locations": [
+        "Wilson’s garage"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        6,
+        19
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
       "start": 8,
       "title": "The interior was unprosperous and bare",
       "kind": "Scene",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
       "cast": [
         0,
         3,
         5,
         6
       ],
-      "mentions": [
-        19
-      ],
+      "mentions": [],
       "attributions": {
         "Tom": 3,
         "Wilson": 6
       },
-      "locations": [
-        "New York"
-      ],
       "type": "Action"
     },
     {
       "unit": 5,
-      "start": 28,
-      "title": "Tom takes Myrtle into town",
+      "start": 22,
+      "title": "A discreet rendezvous",
       "kind": "Scene",
+      "locations": [
+        "Railway platform"
+      ],
       "cast": [
         0,
         3,
-        5,
-        109,
-        110
+        5
       ],
       "mentions": [
-        13
+        6,
+        19
       ],
       "attributions": {
-        "Mrs. Wilson": 5,
         "Tom": 3
       },
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 28,
+      "title": "The train into town",
+      "kind": "Scene",
       "locations": [
-        "New York"
+        "Train to Manhattan"
       ],
-      "type": "Conversation",
+      "cast": [
+        0,
+        3,
+        5
+      ],
+      "mentions": [],
+      "type": "Narration",
       "paths": [
         {
           "original": "Accompany Tom to town",
@@ -1766,7 +1913,7 @@
             5,
             3
           ],
-          "target": 18,
+          "target": 32,
           "beats": [
             "Myrtle demands a date for separation.",
             "The apartment party falls apart.",
@@ -1777,9 +1924,88 @@
     },
     {
       "unit": 5,
-      "start": 51,
-      "title": "The apartment was on the top floor—a small…",
+      "start": 29,
+      "title": "Myrtle buys magazines",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · station"
+      ],
+      "cast": [
+        0,
+        3,
+        5
+      ],
+      "mentions": [
+        109
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 5,
+      "start": 31,
+      "title": "A puppy for Myrtle",
+      "kind": "Scene",
+      "locations": [
+        "Manhattan · curbside"
+      ],
+      "cast": [
+        0,
+        3,
+        5,
+        109,
+        110
+      ],
+      "mentions": [],
+      "attributions": {
+        "Mrs. Wilson": 5,
+        "Tom": 3
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 5,
+      "start": 44,
+      "title": "Heading uptown",
+      "kind": "Scene",
+      "locations": [
+        "Fifth Avenue · taxi"
+      ],
+      "cast": [
+        0,
+        3,
+        5,
+        109
+      ],
+      "mentions": [
+        13
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 5,
+      "start": 51,
+      "title": "Drinks at the apartment",
+      "kind": "Scene",
+      "locations": [
+        "Manhattan · Tom’s apartment"
+      ],
+      "cast": [
+        0,
+        3,
+        5,
+        109
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 5,
+      "start": 54,
+      "title": "The guests arrive",
+      "kind": "Scene",
+      "locations": [
+        "Manhattan · Tom’s apartment"
+      ],
       "cast": [
         0,
         3,
@@ -1797,6 +2023,9 @@
       "start": 56,
       "title": "A party in the apartment",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · Tom’s apartment"
+      ],
       "cast": [
         0,
         3,
@@ -1816,9 +2045,6 @@
         "Tom": 3,
         "Catherine": 13
       },
-      "locations": [
-        "West Egg"
-      ],
       "type": "Chase"
     },
     {
@@ -1826,6 +2052,9 @@
       "start": 99,
       "title": "When they do get married,",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · Tom’s apartment"
+      ],
       "cast": [
         0,
         3,
@@ -1844,16 +2073,16 @@
         "Myrtle Wilson": 5,
         "Myrtle": 5
       },
-      "locations": [
-        "New York"
-      ],
       "type": "Romance"
     },
     {
       "unit": 5,
       "start": 124,
-      "title": "It was nine o’clock—almost immediately…",
+      "title": "Tom strikes Myrtle",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · Tom’s apartment"
+      ],
       "cast": [
         0,
         3,
@@ -1867,10 +2096,9 @@
         2
       ],
       "attributions": {
-        "Mrs. Wilson": 5,
-        "Mr. McKee": 14
+        "Mrs. Wilson": 5
       },
-      "type": "Negotiation",
+      "type": "Conversation",
       "paths": [
         {
           "original": "Strike Myrtle",
@@ -1879,7 +2107,7 @@
             3,
             5
           ],
-          "target": 61,
+          "target": 124,
           "beats": [
             "Myrtle keeps the apartment key.",
             "She has somewhere to go when George locks her in.",
@@ -1889,10 +2117,60 @@
       ]
     },
     {
+      "unit": 5,
+      "start": 129,
+      "title": "An invitation to lunch",
+      "kind": "Scene",
+      "locations": [
+        "Apartment building · elevator"
+      ],
+      "cast": [
+        0,
+        14
+      ],
+      "mentions": [],
+      "attributions": {
+        "Mr. McKee": 14
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 5,
+      "start": 135,
+      "title": "A photographer’s portfolio",
+      "kind": "Scene",
+      "locations": [
+        "McKee’s bedroom"
+      ],
+      "cast": [
+        0,
+        14
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 5,
+      "start": 137,
+      "title": "Waiting for the train",
+      "kind": "Scene",
+      "locations": [
+        "Pennsylvania Station"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
       "unit": 6,
       "start": 0,
       "title": "An invitation to Gatsby’s",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s gardens"
+      ],
       "cast": [
         0,
         25,
@@ -1900,9 +2178,6 @@
       ],
       "mentions": [
         1
-      ],
-      "locations": [
-        "New York"
       ],
       "type": "Meeting",
       "paths": [
@@ -1913,7 +2188,7 @@
             0,
             1
           ],
-          "target": 32,
+          "target": 55,
           "beats": [
             "Gatsby loses his route through the neighbour.",
             "Jordan arranges a meeting without Nick.",
@@ -1927,6 +2202,9 @@
       "start": 10,
       "title": "As soon as I arrived I made an attempt to find…",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         4,
@@ -1943,12 +2221,14 @@
     {
       "unit": 6,
       "start": 36,
-      "title": "She narrowed her eyes and shivered",
+      "title": "The rumours",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s garden"
+      ],
       "cast": [
         0,
         4,
-        8,
         32
       ],
       "mentions": [
@@ -1957,10 +2237,39 @@
       "attributions": {
         "Jordan": 4
       },
+      "type": "Conversation"
+    },
+    {
+      "unit": 6,
+      "start": 39,
+      "title": "Looking for the host",
+      "kind": "Scene",
       "locations": [
-        "West Egg",
-        "East Egg"
+        "West Egg · Gatsby’s mansion"
       ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 6,
+      "start": 41,
+      "title": "Owl Eyes inspects the books",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s library"
+      ],
+      "cast": [
+        0,
+        4,
+        8
+      ],
+      "mentions": [],
       "type": "Investigation"
     },
     {
@@ -1968,6 +2277,9 @@
       "start": 59,
       "title": "There was dancing now on the canvas in the…",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s garden"
+      ],
       "cast": [
         0,
         1,
@@ -1982,22 +2294,22 @@
     {
       "unit": 6,
       "start": 79,
-      "title": "When he was gone I turned immediately to…",
+      "title": "The orchestra plays",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s garden"
+      ],
       "cast": [
         0,
-        1,
         4
       ],
       "mentions": [
+        1,
         72
       ],
       "attributions": {
         "Jordan": 4
       },
-      "locations": [
-        "New York"
-      ],
       "type": "Reveal"
     },
     {
@@ -2005,6 +2317,9 @@
       "start": 101,
       "title": "The large room was full of people",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s reception room"
+      ],
       "cast": [
         0,
         1,
@@ -2013,41 +2328,72 @@
       "mentions": [
         30
       ],
-      "locations": [
-        "East Egg"
-      ],
       "type": "Chase"
     },
     {
       "unit": 6,
       "start": 118,
-      "title": "Then the butler, behind his shoulder",
+      "title": "Nick says good night",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
-        1,
-        8
+        1
       ],
       "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 6,
+      "start": 123,
+      "title": "A car in the ditch",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s driveway"
+      ],
+      "cast": [
+        0,
+        8
+      ],
+      "mentions": [
+        1
+      ],
       "attributions": {
         "Owl Eyes": 8
       },
       "type": "Journey"
     },
     {
+      "unit": 6,
+      "start": 153,
+      "title": "One last wave",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s front steps"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
       "unit": 7,
       "start": 0,
       "title": "Nick takes stock",
       "kind": "Reflection",
+      "locations": [
+        "Manhattan"
+      ],
       "cast": [
         0,
         4
       ],
       "mentions": [
         2
-      ],
-      "locations": [
-        "New York"
       ],
       "type": "Reflection"
     },
@@ -2056,6 +2402,9 @@
       "start": 6,
       "title": "Jordan Baker instinctively avoided clever…",
       "kind": "Reflection",
+      "locations": [
+        "Manhattan"
+      ],
       "cast": [
         0,
         4
@@ -2070,7 +2419,7 @@
             0,
             4
           ],
-          "target": 70,
+          "target": 145,
           "beats": [
             "Jordan stops treating Nick as a confidant.",
             "There is no last angry call to distract him.",
@@ -2161,11 +2510,6 @@
         108,
         111
       ],
-      "locations": [
-        "West Egg",
-        "East Egg",
-        "New York"
-      ],
       "type": "Journey"
     },
     {
@@ -2173,15 +2517,15 @@
       "start": 0,
       "title": "A drive with Gatsby",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [
         4
-      ],
-      "locations": [
-        "West Egg"
       ],
       "type": "Negotiation",
       "paths": [
@@ -2192,7 +2536,7 @@
             1,
             0
           ],
-          "target": 36,
+          "target": 68,
           "beats": [
             "Nick sees the reinvention early.",
             "He insists Daisy hear it before tea.",
@@ -2206,6 +2550,9 @@
       "start": 21,
       "title": "With an effort I managed to restrain my…",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s car · road to Manhattan"
+      ],
       "cast": [
         0,
         1
@@ -2216,25 +2563,62 @@
     {
       "unit": 9,
       "start": 30,
-      "title": "It was a photograph of half a dozen young men…",
+      "title": "Gatsby produces a photograph",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s car · road to Manhattan"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4,
+        5
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 9,
+      "start": 39,
+      "title": "A policeman recognises Gatsby",
+      "kind": "Scene",
+      "locations": [
+        "Astoria · highway"
+      ],
       "cast": [
         0,
         1,
         38
       ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 9,
+      "start": 44,
+      "title": "The city comes into view",
+      "kind": "Scene",
+      "locations": [
+        "Queensboro Bridge"
+      ],
+      "cast": [
+        0,
+        1
+      ],
       "mentions": [
-        4,
-        5,
         25
       ],
-      "type": "Negotiation"
+      "type": "Aftermath"
     },
     {
       "unit": 10,
       "start": 0,
       "title": "Lunch with Wolfshiem",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · cellar restaurant"
+      ],
       "cast": [
         0,
         1,
@@ -2256,7 +2640,7 @@
             1,
             7
           ],
-          "target": 57,
+          "target": 118,
           "beats": [
             "Nick misses the connection to gambling.",
             "Tom’s accusation has one less witness.",
@@ -2268,47 +2652,119 @@
     {
       "unit": 10,
       "start": 45,
-      "title": "When the subject of this instinctive trust…",
+      "title": "Wolfshiem excuses himself",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · cellar restaurant"
+      ],
       "cast": [
         0,
         1,
-        3,
         7
+      ],
+      "mentions": [],
+      "attributions": {
+        "Gatsby": 1
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 10,
+      "start": 56,
+      "title": "Questions about Wolfshiem",
+      "kind": "Scene",
+      "locations": [
+        "Manhattan · cellar restaurant"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 10,
+      "start": 61,
+      "title": "An unexpected meeting with Tom",
+      "kind": "Scene",
+      "locations": [
+        "Manhattan · cellar restaurant"
+      ],
+      "cast": [
+        0,
+        1,
+        3
       ],
       "mentions": [
         2
       ],
-      "attributions": {
-        "Gatsby": 1
-      },
-      "locations": [
-        "New York"
-      ],
-      "type": "Journey"
+      "type": "Action"
     },
     {
       "unit": 11,
       "start": 0,
-      "title": "Jordan remembers Louisville",
+      "title": "Jordan begins her story",
       "kind": "Anecdote",
+      "locations": [
+        "New York · tea garden"
+      ],
       "cast": [
         0,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Jordan Baker": 4
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 2,
+      "title": "An officer in a white roadster",
+      "kind": "Anecdote",
+      "locations": [
+        "Louisville · Daisy’s driveway"
+      ],
+      "cast": [
         1,
+        2,
+        4
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 7,
+      "title": "A debut and an engagement",
+      "kind": "Anecdote",
+      "locations": [
+        "Louisville"
+      ],
+      "cast": [
         2,
         4
       ],
       "mentions": [
         3
       ],
-      "attributions": {
-        "Jordan Baker": 4
-      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 9,
+      "title": "The letter before the wedding",
+      "kind": "Anecdote",
       "locations": [
-        "New York",
-        "Louisville",
-        "Plaza"
+        "Seelbach Hotel · bridal suite"
       ],
+      "cast": [
+        2,
+        4
+      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -2318,7 +2774,7 @@
             2,
             3
           ],
-          "target": 39,
+          "target": 73,
           "beats": [
             "Tom loses his bride.",
             "Gatsby returns to a woman who waited.",
@@ -2330,11 +2786,59 @@
     {
       "unit": 11,
       "start": 12,
-      "title": "I was scared, I can tell you",
+      "title": "Daisy’s pearls",
       "kind": "Anecdote",
+      "locations": [
+        "Seelbach Hotel · bridal suite"
+      ],
       "cast": [
-        0,
-        1,
+        2,
+        4
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 15,
+      "title": "Daisy marries Tom",
+      "kind": "Anecdote",
+      "locations": [
+        "Louisville · wedding"
+      ],
+      "cast": [
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 16,
+      "title": "The honeymoon",
+      "kind": "Anecdote",
+      "locations": [
+        "Santa Barbara"
+      ],
+      "cast": [
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 17,
+      "title": "Married life",
+      "kind": "Anecdote",
+      "locations": [
+        "Chicago"
+      ],
+      "cast": [
         2,
         3,
         4
@@ -2342,8 +2846,22 @@
       "mentions": [
         17
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 18,
+      "title": "A familiar name",
+      "kind": "Anecdote",
       "locations": [
-        "West Egg"
+        "East Egg · Buchanan house"
+      ],
+      "cast": [
+        2,
+        4
+      ],
+      "mentions": [
+        1
       ],
       "type": "Anecdote"
     },
@@ -2352,6 +2870,9 @@
       "start": 0,
       "title": "The request for tea",
       "kind": "Scene",
+      "locations": [
+        "New York · tea garden"
+      ],
       "cast": [
         0,
         4
@@ -2364,11 +2885,26 @@
       "attributions": {
         "Jordan": 4
       },
+      "type": "Romance"
+    },
+    {
+      "unit": 12,
+      "start": 18,
+      "title": "The drive through the park",
+      "kind": "Scene",
       "locations": [
-        "New York",
-        "Plaza"
+        "Central Park · carriage"
       ],
-      "type": "Romance",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1,
+        2,
+        3
+      ],
+      "type": "Chase",
       "paths": [
         {
           "original": "Ask Nick to arrange tea",
@@ -2377,7 +2913,7 @@
             4,
             0
           ],
-          "target": 39,
+          "target": 73,
           "beats": [
             "Daisy chooses whether to attend.",
             "Gatsby cannot stage a chance meeting.",
@@ -2391,7 +2927,7 @@
             0,
             1
           ],
-          "target": 43,
+          "target": 85,
           "beats": [
             "Gatsby has to write in his own name.",
             "The mansion tour becomes a formal invitation.",
@@ -2403,22 +2939,21 @@
     {
       "unit": 13,
       "start": 0,
-      "title": "A reunion in the rain",
+      "title": "The offer of work",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s lawn"
+      ],
       "cast": [
         0,
-        1,
-        2
+        1
       ],
       "mentions": [
-        3,
+        2,
         4,
         7
       ],
-      "locations": [
-        "West Egg"
-      ],
-      "type": "Suspense",
+      "type": "Negotiation",
       "paths": [
         {
           "original": "Refuse Gatsby’s business offer",
@@ -2427,7 +2962,7 @@
             0,
             1
           ],
-          "target": 75,
+          "target": 155,
           "beats": [
             "Nick becomes financially involved.",
             "The police ask about his connection to the estate.",
@@ -2438,35 +2973,70 @@
     },
     {
       "unit": 13,
+      "start": 28,
+      "title": "An invitation for Daisy",
+      "kind": "Scene",
+      "locations": [
+        "Nick’s cottage · phone call"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1,
+        3
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 13,
       "start": 33,
       "title": "The day agreed upon was pouring rain",
       "kind": "Scene",
+      "locations": [
+        "Nick’s cottage"
+      ],
       "cast": [
         0,
         1,
         23
       ],
       "mentions": [],
-      "locations": [
-        "West Egg"
-      ],
       "type": "Negotiation"
     },
     {
       "unit": 13,
       "start": 47,
-      "title": "Daisy arrives for tea",
+      "title": "Daisy arrives",
       "kind": "Scene",
+      "locations": [
+        "Nick’s driveway"
+      ],
       "cast": [
         0,
-        1,
         2,
-        23,
         68
       ],
       "mentions": [
         25
       ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 13,
+      "start": 55,
+      "title": "Gatsby at the door",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
       "attributions": {
         "Gatsby": 1,
         "Daisy": 2
@@ -2475,19 +3045,54 @@
     },
     {
       "unit": 13,
-      "start": 72,
-      "title": "Nick leaves them alone",
+      "start": 71,
+      "title": "Tea is served",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
+      ],
       "cast": [
         0,
         1,
         2,
         23
       ],
-      "mentions": [
-        26
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 13,
+      "start": 72,
+      "title": "A strained silence",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
       ],
-      "type": "Meeting",
+      "cast": [
+        0,
+        1,
+        2,
+        23
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 13,
+      "start": 76,
+      "title": "Gatsby panics",
+      "kind": "Scene",
+      "locations": [
+        "Nick’s kitchen"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Indoor discussion",
       "paths": [
         {
           "original": "Leave them alone",
@@ -2496,7 +3101,7 @@
             0,
             2
           ],
-          "target": 43,
+          "target": 85,
           "beats": [
             "The old lovers speak cautiously.",
             "Daisy leaves before the tour.",
@@ -2507,9 +3112,45 @@
     },
     {
       "unit": 13,
+      "start": 85,
+      "title": "Waiting in the rain",
+      "kind": "Scene",
+      "locations": [
+        "Nick’s garden"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        26
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 13,
+      "start": 87,
+      "title": "A changed atmosphere",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 13,
       "start": 95,
       "title": "Daisy went upstairs to wash her face—too late…",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Nick’s cottage"
+      ],
       "cast": [
         0,
         1,
@@ -2520,35 +3161,89 @@
     },
     {
       "unit": 13,
-      "start": 108,
-      "title": "Across the lawn to Gatsby’s",
+      "start": 103,
+      "title": "Crossing the lawn",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s lawn"
+      ],
       "cast": [
         0,
         1,
-        2,
-        9
+        2
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 13,
+      "start": 108,
+      "title": "A tour of the house",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
+      "cast": [
+        0,
+        1,
+        2
       ],
       "mentions": [
         8
       ],
-      "objects": [
-        "shirts"
-      ],
       "type": "Romance"
     },
     {
-      "unit": 14,
-      "start": 0,
-      "title": "A tour of the mansion",
+      "unit": 13,
+      "start": 110,
+      "title": "A sleeping guest",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s upstairs rooms"
+      ],
       "cast": [
         0,
         1,
         2,
         9
       ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 13,
+      "start": 112,
+      "title": "The shirts",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s bedroom"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "objects": [
+        "shirts"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "Daisy looks across the bay",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s bedroom"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
       "mentions": [
+        9,
         11
       ],
       "attributions": {
@@ -2562,9 +3257,12 @@
     },
     {
       "unit": 14,
-      "start": 26,
-      "title": "When Klipspringer had played “The Love Nest",
+      "start": 19,
+      "title": "Klipspringer comes downstairs",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s music room"
+      ],
       "cast": [
         0,
         1,
@@ -2572,27 +3270,56 @@
         9
       ],
       "mentions": [],
+      "attributions": {
+        "Gatsby": 1
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 26,
+      "title": "When Klipspringer had played “The Love Nest",
+      "kind": "Scene",
       "locations": [
-        "West Egg",
-        "New York"
+        "Gatsby’s music room"
       ],
+      "cast": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "mentions": [],
       "type": "Romance"
     },
     {
       "unit": 15,
       "start": 0,
-      "title": "James Gatz and Dan Cody",
+      "title": "A reporter calls",
       "kind": "Anecdote",
+      "locations": [
+        "West Egg · Gatsby’s door"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 15,
+      "start": 6,
+      "title": "The birth of Jay Gatsby",
+      "kind": "Anecdote",
+      "locations": [
+        "Lake Superior · shoreline"
+      ],
       "cast": [
         1,
         11
       ],
       "mentions": [
         21
-      ],
-      "locations": [
-        "West Egg",
-        "New York"
       ],
       "type": "Anecdote",
       "paths": [
@@ -2603,7 +3330,7 @@
             1,
             11
           ],
-          "target": 52,
+          "target": 100,
           "beats": [
             "Cody hires James Gatz.",
             "The Buchanan circle can trace his origins.",
@@ -2617,6 +3344,9 @@
       "start": 11,
       "title": "Cody was fifty years old then, a product of…",
       "kind": "Anecdote",
+      "locations": [
+        "Lake Superior · Cody’s yacht"
+      ],
       "cast": [
         1,
         11,
@@ -2628,8 +3358,51 @@
     {
       "unit": 16,
       "start": 0,
-      "title": "An uninvited visit",
+      "title": "Nick returns",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        3,
+        4
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 16,
+      "start": 2,
+      "title": "Three riders stop",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        28
+      ],
+      "mentions": [],
+      "attributions": {
+        "Gatsby": 1,
+        "Tom": 3,
+        "Mr. Sloane": 28
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 16,
+      "start": 37,
+      "title": "The riders leave without Gatsby",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1,
@@ -2637,46 +3410,43 @@
         28
       ],
       "mentions": [
-        4
+        2
       ],
       "attributions": {
-        "Gatsby": 1,
         "Tom": 3,
         "Mr. Sloane": 28
       },
-      "locations": [
-        "New York"
-      ],
-      "type": "Meeting"
+      "type": "Journey"
     },
     {
       "unit": 16,
-      "start": 37,
-      "title": "The rest of us walked out on the porch, where…",
+      "start": 44,
+      "title": "The Buchanans attend a party",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1,
         2,
-        3,
-        28
+        3
       ],
       "mentions": [],
       "attributions": {
-        "Tom": 3,
-        "Mr. Sloane": 28,
-        "Daisy": 2
+        "Daisy": 2,
+        "Tom": 3
       },
-      "locations": [
-        "West Egg"
-      ],
-      "type": "Meeting"
+      "type": "Action"
     },
     {
       "unit": 16,
       "start": 63,
       "title": "Daisy and Gatsby danced",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1,
@@ -2691,16 +3461,16 @@
         "Daisy": 2,
         "Miss Baedeker": 31
       },
-      "locations": [
-        "West Egg"
-      ],
-      "type": "Meeting"
+      "type": "Action"
     },
     {
       "unit": 16,
       "start": 86,
-      "title": "He was silent for a moment",
+      "title": "Daisy takes her leave",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1,
@@ -2711,23 +3481,42 @@
       "attributions": {
         "Daisy": 2
       },
+      "type": "Conversation"
+    },
+    {
+      "unit": 16,
+      "start": 101,
+      "title": "After the party",
+      "kind": "Scene",
       "locations": [
-        "Louisville"
+        "Gatsby’s steps"
       ],
-      "type": "Meeting"
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "type": "Indoor discussion"
     },
     {
       "unit": 16,
       "start": 114,
-      "title": "He looked around him wildly, as if the past…",
+      "title": "Repeating the past",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
-        1,
+        1
+      ],
+      "mentions": [
         2
       ],
-      "mentions": [],
-      "type": "Meeting",
+      "type": "Indoor discussion",
       "paths": [
         {
           "original": "Insist the past can be repeated",
@@ -2736,7 +3525,7 @@
             1,
             2
           ],
-          "target": 59,
+          "target": 120,
           "beats": [
             "Gatsby stops rehearsing an ultimatum.",
             "Daisy need not deny ever loving Tom.",
@@ -2746,22 +3535,33 @@
       ]
     },
     {
+      "unit": 16,
+      "start": 117,
+      "title": "The first kiss",
+      "kind": "Scene",
+      "locations": [
+        "Louisville · sidewalk"
+      ],
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
       "unit": 17,
       "start": 0,
-      "title": "A hot afternoon",
+      "title": "A new servant",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s front door"
+      ],
       "cast": [
-        0,
-        1,
-        2,
-        23
+        0
       ],
       "mentions": [
-        4,
-        7
-      ],
-      "locations": [
-        "West Egg"
+        1
       ],
       "type": "Indoor discussion",
       "paths": [
@@ -2772,7 +3572,7 @@
             1,
             7
           ],
-          "target": 75,
+          "target": 155,
           "beats": [
             "Rumours reach Tom sooner.",
             "Long-serving staff can testify about who drove home.",
@@ -2783,18 +3583,84 @@
     },
     {
       "unit": 17,
-      "start": 19,
-      "title": "The next day was broiling, almost the last…",
+      "start": 9,
+      "title": "News from the village",
       "kind": "Scene",
+      "locations": [
+        "Nick’s cottage"
+      ],
+      "cast": [
+        0,
+        23
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 17,
+      "start": 10,
+      "title": "Lunch at Daisy’s",
+      "kind": "Scene",
+      "locations": [
+        "Nick’s cottage · phone calls"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        4,
+        7
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 17,
+      "start": 19,
+      "title": "A sweltering commute",
+      "kind": "Scene",
+      "locations": [
+        "Train to East Egg"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 17,
+      "start": 24,
+      "title": "A call for Tom",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · hallway"
+      ],
+      "cast": [
+        0,
+        1,
+        24
+      ],
+      "mentions": [],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 17,
+      "start": 29,
+      "title": "Lunch guests",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · drawing room"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
-        4,
-        17,
-        18,
-        24
+        4
       ],
       "mentions": [],
       "attributions": {
@@ -2805,34 +3671,101 @@
     },
     {
       "unit": 17,
-      "start": 50,
-      "title": "The child, relinquished by the nurse, rushed…",
+      "start": 42,
+      "title": "A stolen kiss",
       "kind": "Scene",
+      "locations": [
+        "Buchanan house · drawing room"
+      ],
       "cast": [
         0,
         1,
         2,
-        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Jordan": 4
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 17,
+      "start": 45,
+      "title": "Daisy greets her child",
+      "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan house"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
         4,
         17,
-        18,
-        24
+        18
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daisy": 2
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 17,
+      "start": 50,
+      "title": "Pammy meets the guests",
+      "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan house"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        17,
+        18
       ],
       "mentions": [
-        109
+        3
       ],
       "attributions": {
-        "the child": 17,
-        "Tom": 3,
-        "Daisy": 2
+        "the child": 17
       },
       "type": "Reveal"
     },
     {
       "unit": 17,
-      "start": 82,
-      "title": "She had told him that she loved him, and Tom…",
+      "start": 63,
+      "title": "Tom rejoins the party",
       "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan house"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        109
+      ],
+      "attributions": {
+        "Tom": 3
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 17,
+      "start": 73,
+      "title": "Lunch in the heat",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · dining room"
+      ],
       "cast": [
         0,
         1,
@@ -2842,7 +3775,99 @@
       ],
       "mentions": [],
       "attributions": {
-        "Gatsby": 1,
+        "Daisy": 2
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 17,
+      "start": 82,
+      "title": "She had told him that she loved him, and Tom…",
+      "kind": "Scene",
+      "locations": [
+        "East Egg · Buchanan house"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 17,
+      "start": 93,
+      "title": "Three men wait outside",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · porch"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Gatsby": 1
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 17,
+      "start": 99,
+      "title": "Daisy calls from upstairs",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · porch"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tom": 3
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 17,
+      "start": 101,
+      "title": "A voice full of money",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan house · porch"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 17,
+      "start": 106,
+      "title": "Choosing the cars",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan driveway"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
         "Tom": 3
       },
       "type": "Journey",
@@ -2854,7 +3879,7 @@
             3,
             1
           ],
-          "target": 61,
+          "target": 124,
           "beats": [
             "Myrtle associates Tom with the other car.",
             "She ignores the yellow car on its return.",
@@ -2866,14 +3891,15 @@
     {
       "unit": 17,
       "start": 121,
-      "title": "He looked at me keenly, realizing that Jordan…",
+      "title": "Tom questions Nick",
       "kind": "Scene",
+      "locations": [
+        "Road to Manhattan"
+      ],
       "cast": [
         0,
         3,
-        4,
-        5,
-        6
+        4
       ],
       "mentions": [
         1,
@@ -2882,10 +3908,33 @@
       ],
       "attributions": {
         "Jordan": 4,
+        "Tom": 3
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 17,
+      "start": 138,
+      "title": "A stop for gasoline",
+      "kind": "Scene",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
+      "cast": [
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mentions": [
+        19
+      ],
+      "attributions": {
         "Tom": 3,
         "Wilson": 6
       },
-      "type": "Investigation",
+      "type": "Action",
       "paths": [
         {
           "original": "Plan to move west",
@@ -2894,7 +3943,7 @@
             6,
             5
           ],
-          "target": 61,
+          "target": 124,
           "beats": [
             "George demands an explanation at the pump.",
             "Myrtle learns that both men know.",
@@ -2908,6 +3957,9 @@
       "start": 0,
       "title": "The confrontation at the Plaza",
       "kind": "Scene",
+      "locations": [
+        "Plaza Hotel · suite"
+      ],
       "cast": [
         0,
         1,
@@ -2923,10 +3975,6 @@
         "Tom": 3,
         "Gatsby": 1
       },
-      "locations": [
-        "New York",
-        "Plaza"
-      ],
       "type": "Romance"
     },
     {
@@ -2934,6 +3982,9 @@
       "start": 18,
       "title": "There was a moment of silence",
       "kind": "Scene",
+      "locations": [
+        "Plaza Hotel · suite"
+      ],
       "cast": [
         0,
         1,
@@ -2950,9 +4001,6 @@
         "Jordan": 4,
         "Gatsby": 1
       },
-      "locations": [
-        "Louisville"
-      ],
       "type": "Investigation"
     },
     {
@@ -2960,6 +4008,9 @@
       "start": 69,
       "title": "A demand about the past",
       "kind": "Scene",
+      "locations": [
+        "Plaza Hotel · suite"
+      ],
       "cast": [
         0,
         1,
@@ -2982,7 +4033,7 @@
             1,
             2
           ],
-          "target": 60,
+          "target": 121,
           "beats": [
             "Daisy can admit mixed feelings.",
             "Tom loses the chance to disprove Gatsby’s demand.",
@@ -2994,8 +4045,11 @@
     {
       "unit": 18,
       "start": 115,
-      "title": "Daisy draws back",
+      "title": "Tom sends Daisy away",
       "kind": "Scene",
+      "locations": [
+        "Plaza Hotel · suite"
+      ],
       "cast": [
         0,
         1,
@@ -3021,7 +4075,7 @@
             2,
             1
           ],
-          "target": 64,
+          "target": 130,
           "beats": [
             "Daisy takes her own taxi.",
             "Gatsby has no driver to protect.",
@@ -3035,7 +4089,7 @@
             3,
             2
           ],
-          "target": 62,
+          "target": 127,
           "beats": [
             "Tom controls the return trip.",
             "Myrtle sees him beside his wife.",
@@ -3045,22 +4099,71 @@
       ]
     },
     {
+      "unit": 18,
+      "start": 135,
+      "title": "Nick remembers his birthday",
+      "kind": "Scene",
+      "locations": [
+        "Plaza Hotel · suite"
+      ],
+      "cast": [
+        0,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 18,
+      "start": 144,
+      "title": "The drive home",
+      "kind": "Scene",
+      "locations": [
+        "Road to Long Island"
+      ],
+      "cast": [
+        0,
+        3,
+        4
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Action"
+    },
+    {
       "unit": 19,
       "start": 0,
-      "title": "Michaelis at the garage",
+      "title": "Michaelis visits Wilson",
       "kind": "Anecdote",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
       "cast": [
-        1,
-        2,
         5,
         6,
         16
       ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 19,
+      "start": 5,
+      "title": "The hit and run",
+      "kind": "Anecdote",
+      "locations": [
+        "Road beside Wilson’s garage"
+      ],
+      "cast": [
+        1,
+        2,
+        5,
+        16
+      ],
       "mentions": [
         38
-      ],
-      "locations": [
-        "New York"
       ],
       "type": "Anecdote",
       "paths": [
@@ -3071,7 +4174,7 @@
             5,
             6
           ],
-          "target": 62,
+          "target": 127,
           "beats": [
             "The car passes the garage.",
             "Michaelis hears Myrtle identify the man she expects.",
@@ -3081,10 +4184,29 @@
       ]
     },
     {
+      "unit": 19,
+      "start": 7,
+      "title": "Myrtle is carried inside",
+      "kind": "Anecdote",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
+      "cast": [
+        5,
+        6,
+        16
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
       "unit": 20,
       "start": 0,
       "title": "The wreck",
       "kind": "Scene",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
       "cast": [
         0,
         3,
@@ -3108,6 +4230,9 @@
       "start": 27,
       "title": "It was a yellow car,",
       "kind": "Scene",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
       "cast": [
         0,
         3,
@@ -3123,33 +4248,61 @@
         "policeman": 38,
         "Tom": 3
       },
-      "locations": [
-        "New York"
-      ],
       "objects": [
         "yellow car"
       ],
       "type": "Journey"
     },
     {
-      "unit": 21,
-      "start": 0,
-      "title": "Gatsby keeps watch",
+      "unit": 20,
+      "start": 49,
+      "title": "Tom breaks down",
       "kind": "Scene",
+      "locations": [
+        "Road to East Egg"
+      ],
       "cast": [
         0,
-        1,
         3,
         4
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "Tom offers to call a taxi",
+      "kind": "Scene",
+      "locations": [
+        "East Egg · outside Daisy’s house"
+      ],
+      "cast": [
+        0,
+        3,
+        4
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 21,
+      "start": 12,
+      "title": "Gatsby waits in the bushes",
+      "kind": "Scene",
+      "locations": [
+        "East Egg · outside Daisy’s house"
+      ],
+      "cast": [
+        0,
+        1
       ],
       "mentions": [
         2,
         6,
         7
-      ],
-      "locations": [
-        "West Egg",
-        "New York"
       ],
       "type": "Journey",
       "paths": [
@@ -3160,7 +4313,7 @@
             1,
             2
           ],
-          "target": 73,
+          "target": 150,
           "beats": [
             "Nick contacts the police.",
             "George hears the car owner was a passenger.",
@@ -3172,15 +4325,52 @@
     {
       "unit": 21,
       "start": 37,
-      "title": "A new point of view occurred to me",
+      "title": "Nick goes to investigate",
       "kind": "Scene",
+      "locations": [
+        "East Egg · outside Daisy’s house"
+      ],
       "cast": [
         0,
-        1,
+        1
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 21,
+      "start": 40,
+      "title": "Daisy and Tom at the table",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan kitchen window"
+      ],
+      "cast": [
+        0,
         2,
         3
       ],
       "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 21,
+      "start": 42,
+      "title": "Nick leaves Gatsby on watch",
+      "kind": "Scene",
+      "locations": [
+        "Buchanan garden"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2
+      ],
       "type": "Journey",
       "paths": [
         {
@@ -3190,7 +4380,7 @@
             0,
             1
           ],
-          "target": 69,
+          "target": 144,
           "beats": [
             "Gatsby learns Daisy and Tom are acting together.",
             "He gives up waiting for a call.",
@@ -3202,8 +4392,27 @@
     {
       "unit": 22,
       "start": 0,
-      "title": "The last night",
+      "title": "A sleepless night",
       "kind": "Scene",
+      "locations": [
+        "Nick’s cottage"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 22,
+      "start": 2,
+      "title": "A dark house",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1
@@ -3213,15 +4422,47 @@
         3,
         11
       ],
-      "type": "Action"
+      "type": "Reveal"
+    },
+    {
+      "unit": 22,
+      "start": 10,
+      "title": "The girl from Louisville",
+      "kind": "Scene",
+      "locations": [
+        "Louisville · Daisy’s house"
+      ],
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 23,
       "start": 0,
-      "title": "Gatsby recalls Daisy",
+      "title": "Gatsby tries to explain",
       "kind": "Anecdote",
+      "locations": [
+        "Gatsby’s house"
+      ],
       "cast": [
         0,
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 1,
+      "title": "The final afternoon",
+      "kind": "Anecdote",
+      "locations": [
+        "Louisville · Gatsby’s memory"
+      ],
+      "cast": [
         1,
         2
       ],
@@ -3231,12 +4472,59 @@
     {
       "unit": 24,
       "start": 0,
-      "title": "The war and the lost train home",
+      "title": "Gatsby’s service",
       "kind": "Anecdote",
+      "locations": [
+        "Wartime Europe"
+      ],
       "cast": [
-        1,
+        1
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 24,
+      "start": 1,
+      "title": "Daisy grows restless",
+      "kind": "Anecdote",
+      "locations": [
+        "Louisville"
+      ],
+      "cast": [
+        2
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 24,
+      "start": 3,
+      "title": "Tom enters Daisy’s life",
+      "kind": "Anecdote",
+      "locations": [
+        "Louisville"
+      ],
+      "cast": [
         2,
         3
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 24,
+      "start": 3,
+      "title": "News from home",
+      "kind": "Anecdote",
+      "inline": 233,
+      "locations": [
+        "Oxford"
+      ],
+      "cast": [
+        1
       ],
       "mentions": [],
       "type": "Anecdote"
@@ -3246,6 +4534,9 @@
       "start": 0,
       "title": "Breakfast and a goodbye",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s house"
+      ],
       "cast": [
         0,
         1,
@@ -3254,9 +4545,6 @@
       "mentions": [
         2,
         3
-      ],
-      "locations": [
-        "Louisville"
       ],
       "type": "Action",
       "paths": [
@@ -3267,7 +4555,7 @@
             1,
             0
           ],
-          "target": 74,
+          "target": 152,
           "beats": [
             "Gatsby boards a train.",
             "Wilson finds only the gardener.",
@@ -3281,6 +4569,9 @@
       "start": 0,
       "title": "A call from Jordan",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · Nick’s office"
+      ],
       "cast": [
         0,
         4
@@ -3294,12 +4585,45 @@
     {
       "unit": 27,
       "start": 0,
-      "title": "Wilson keeps vigil",
+      "title": "The crowd outside",
       "kind": "Anecdote",
+      "locations": [
+        "Train past the ash heaps"
+      ],
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 27,
+      "start": 1,
+      "title": "Wilson’s vigil",
+      "kind": "Anecdote",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
+      "cast": [
         6,
         13,
+        16
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 27,
+      "start": 3,
+      "title": "Michaelis stays with Wilson",
+      "kind": "Anecdote",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
+      "cast": [
+        6,
         16
       ],
       "mentions": [
@@ -3321,7 +4645,7 @@
             16,
             6
           ],
-          "target": 73,
+          "target": 150,
           "beats": [
             "Michaelis sees the gun.",
             "He summons help before George leaves.",
@@ -3335,6 +4659,9 @@
       "start": 29,
       "title": "It was an accident, George.",
       "kind": "Anecdote",
+      "locations": [
+        "Valley of ashes · Wilson’s garage"
+      ],
       "cast": [
         6,
         16
@@ -3351,17 +4678,32 @@
     {
       "unit": 28,
       "start": 0,
-      "title": "The search for the yellow car",
+      "title": "Michaelis goes home",
       "kind": "Anecdote",
+      "locations": [
+        "Road to West Egg"
+      ],
       "cast": [
         6,
         16
       ],
-      "mentions": [
-        1
-      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 28,
+      "start": 1,
+      "title": "Following Wilson’s trail",
+      "kind": "Anecdote",
       "locations": [
-        "West Egg"
+        "Road to West Egg"
+      ],
+      "cast": [
+        6
+      ],
+      "mentions": [
+        1,
+        16
       ],
       "objects": [
         "yellow car"
@@ -3375,7 +4717,7 @@
             6,
             1
           ],
-          "target": 74,
+          "target": 152,
           "beats": [
             "Police reach the mansion first.",
             "Gatsby is questioned beside the pool.",
@@ -3387,8 +4729,42 @@
     {
       "unit": 29,
       "start": 0,
-      "title": "The swimming pool",
+      "title": "Gatsby carries the mattress",
       "kind": "Scene",
+      "locations": [
+        "Gatsby’s grounds"
+      ],
+      "cast": [
+        1,
+        25,
+        26
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 29,
+      "start": 2,
+      "title": "Shots by the pool",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s swimming pool"
+      ],
+      "cast": [
+        1,
+        6
+      ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 29,
+      "start": 3,
+      "title": "Nick discovers the bodies",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s swimming pool"
+      ],
       "cast": [
         0,
         1,
@@ -3399,13 +4775,16 @@
       "mentions": [
         7
       ],
-      "type": "Journey"
+      "type": "Narration"
     },
     {
       "unit": 30,
       "start": 0,
-      "title": "The empty house",
+      "title": "The investigation",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1,
@@ -3414,23 +4793,38 @@
         16,
         38
       ],
+      "mentions": [],
+      "type": "Investigation"
+    },
+    {
+      "unit": 30,
+      "start": 4,
+      "title": "Calls to the absent friends",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
+      "cast": [
+        0
+      ],
       "mentions": [
+        1,
         2,
         3,
         7,
         11,
         21
       ],
-      "locations": [
-        "West Egg"
-      ],
-      "type": "Investigation"
+      "type": "Aftermath"
     },
     {
       "unit": 30,
       "start": 20,
       "title": "Next morning I sent the butler to New York…",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         35
@@ -3441,29 +4835,49 @@
         7,
         36
       ],
-      "locations": [
-        "New York"
-      ],
       "type": "Journey"
     },
     {
       "unit": 31,
       "start": 0,
-      "title": "Gatsby’s father arrives",
+      "title": "Henry Gatz arrives",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
+      "cast": [
+        0,
+        10
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 31,
+      "start": 10,
+      "title": "A father sees his son",
+      "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         1,
         10
       ],
       "mentions": [],
-      "type": "Aftermath"
+      "type": "Reveal"
     },
     {
       "unit": 31,
       "start": 23,
       "title": "That night an obviously frightened person…",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         9
@@ -3472,26 +4886,22 @@
         1,
         7
       ],
-      "locations": [
-        "New York"
-      ],
       "type": "Aftermath"
     },
     {
       "unit": 31,
       "start": 43,
-      "title": "At this moment a voice, unmistakably…",
+      "title": "Wolfshiem declines",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · Wolfshiem’s office"
+      ],
       "cast": [
         0,
-        7,
-        10
+        7
       ],
       "mentions": [
         1
-      ],
-      "locations": [
-        "West Egg"
       ],
       "type": "Aftermath",
       "paths": [
@@ -3502,7 +4912,7 @@
             7,
             0
           ],
-          "target": 81,
+          "target": 164,
           "beats": [
             "Wolfshiem identifies old associates.",
             "Business partners attend under scrutiny.",
@@ -3513,9 +4923,29 @@
     },
     {
       "unit": 31,
+      "start": 68,
+      "title": "Mr Gatz meets Nick",
+      "kind": "Scene",
+      "locations": [
+        "Gatsby’s mansion"
+      ],
+      "cast": [
+        0,
+        10
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 31,
       "start": 70,
       "title": "It was a photograph of the house, cracked in…",
       "kind": "Scene",
+      "locations": [
+        "West Egg · Gatsby’s mansion"
+      ],
       "cast": [
         0,
         10
@@ -3529,8 +4959,29 @@
     {
       "unit": 32,
       "start": 0,
-      "title": "The funeral",
+      "title": "A small procession",
       "kind": "Scene",
+      "locations": [
+        "Road to the cemetery"
+      ],
+      "cast": [
+        0,
+        1,
+        10
+      ],
+      "mentions": [
+        8
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 32,
+      "start": 1,
+      "title": "Owl Eyes at the burial",
+      "kind": "Scene",
+      "locations": [
+        "Cemetery"
+      ],
       "cast": [
         0,
         1,
@@ -3540,9 +4991,6 @@
       "mentions": [
         2
       ],
-      "locations": [
-        "West Egg"
-      ],
       "type": "Aftermath"
     },
     {
@@ -3551,20 +4999,32 @@
       "title": "Winters in the Midwest",
       "kind": "Reflection",
       "cast": [
-        0,
-        4
+        0
       ],
       "mentions": [
         1,
         2,
-        3
+        3,
+        4
       ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 33,
+      "start": 5,
+      "title": "Nick and Jordan part",
+      "kind": "Reflection",
+      "locations": [
+        "Manhattan · Jordan’s house"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [],
       "attributions": {
         "Jordan": 4
       },
-      "locations": [
-        "West Egg"
-      ],
       "type": "Reflection"
     },
     {
@@ -3572,6 +5032,9 @@
       "start": 0,
       "title": "Tom on Fifth Avenue",
       "kind": "Scene",
+      "locations": [
+        "Manhattan · Fifth Avenue"
+      ],
       "cast": [
         0,
         3
@@ -3591,7 +5054,7 @@
             3,
             6
           ],
-          "target": 84,
+          "target": 169,
           "beats": [
             "Nick has grounds to reopen the case.",
             "He delays leaving the East.",
@@ -3603,8 +5066,11 @@
     {
       "unit": 35,
       "start": 0,
-      "title": "The green light",
+      "title": "An empty mansion",
       "kind": "Reflection",
+      "locations": [
+        "West Egg · Gatsby’s house"
+      ],
       "cast": [
         0
       ],
@@ -3612,9 +5078,22 @@
         1,
         2
       ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 35,
+      "start": 3,
+      "title": "Boats against the current",
+      "kind": "Reflection",
       "locations": [
-        "East Egg",
-        "New York"
+        "West Egg · shore"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2
       ],
       "objects": [
         "green light"

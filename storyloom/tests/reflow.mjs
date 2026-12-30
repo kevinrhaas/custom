@@ -1,5 +1,13 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const { cards } = JSON.parse(
+  readFileSync("public/editions/macbeth.json", "utf8"),
+);
+const pivot = cards.findIndex((c) =>
+  c.paths?.some((p) => p.alternate.startsWith("Buy Banquo")),
+);
+assert.ok(pivot > 0);
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const p = await browser.newPage({ viewport: { width: 1360, height: 940 } });
@@ -14,13 +22,15 @@ try {
     const body = route.request().postDataJSON();
     requests.push(body);
     const text = body.prompt.startsWith("Edit a story")
-      ? JSON.stringify([
-          [
-            16,
-            "Terms of peace",
-            "Banquo sends Fleance to collect the signed agreement.",
-          ],
-        ])
+      ? requests.length > 1
+        ? "[]"
+        : JSON.stringify([
+            [
+              pivot + 2,
+              "Terms of peace",
+              "Banquo sends Fleance to collect the signed agreement.",
+            ],
+          ])
       : "The torches sputter. Banquo pulls a chair up to the council table.";
     await route.fulfill({
       json: {
@@ -73,29 +83,44 @@ try {
   await click("Full texts · 16");
   await click("Macbeth");
   await click("Open in Flow");
-  await p.getByLabel("Jump to scene").selectOption({ index: 14 });
+  await p.getByLabel("Jump to scene").selectOption({ index: pivot });
   await p
     .locator(".flowConnections button")
     .filter({ hasText: "Buy Banquo" })
     .click();
-  await p.locator(".reflowTotal").filter({ hasText: "31 total" }).waitFor();
+  await p
+    .locator(".reflowTotal")
+    .filter({ hasText: cards.length + " total" })
+    .waitFor();
   if (url.includes("localhost")) {
     await p.getByLabel("Write revised scenes").selectOption("OpenAI");
     assert.equal(requests.length, 0);
-    await click("Check continuity · 1 request");
-    await p.getByText(/400 tokens used/).waitFor();
+    const check = p.getByRole("button", { name: /Check continuity ·/ });
+    const batches = Number((await check.innerText()).match(/\d+/)[0]);
+    assert.ok(batches > 0);
+    await check.click();
+    await p
+      .getByText((400 * batches).toLocaleString("en-US") + " tokens used", {
+        exact: false,
+      })
+      .waitFor();
     await click("Write this scene");
-    await p.getByText(/800 tokens used/).waitFor();
+    await p
+      .getByText(
+        (400 * (batches + 1)).toLocaleString("en-US") + " tokens used",
+        { exact: false },
+      )
+      .waitFor();
     await p.getByText(/3,100 left/).waitFor();
-    assert.equal(requests.length, 2);
-    assert.ok(requests[1].prompt.includes("signed agreement"));
+    assert.equal(requests.length, batches + 1);
+    assert.ok(requests.at(-1).prompt.includes("signed agreement"));
     await p.screenshot({ path: "/tmp/sl-meter12.png" });
   }
   await click("Save alternate draft");
   await p.getByText(/Version saved · Buy Banquo/).waitFor();
   assert.equal(
     await p.getByLabel("Jump to scene").locator("option").count(),
-    31,
+    cards.length,
   );
   if (requests.length)
     await p

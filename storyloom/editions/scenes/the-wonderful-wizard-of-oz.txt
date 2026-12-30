@@ -1,0 +1,148 @@
+1:db7da882|-|-
+2:15d6d123|0,1,6,7|Kansas prairie
+3:22093cec|0,1,6,7|Kansas farmhouse|The cyclone approaches|1
+3+2471|0,1|Farmhouse in the cyclone|The house rises
+4:8aab3a95|0,1|Dorothy’s farmhouse|The house lands
+4+1200|0,1,9,13|Munchkin Country|The Munchkins approach
+5:94d3b057|0,1,8,9,13|Munchkin Country
+6:729ede34|0,1,9,13|Munchkin Country
+7:c50faed3|0,1|Dorothy’s farmhouse|Preparing for the road
+7+1976|0,1,13|Yellow brick road|A welcome in the fields
+7+3315|0,1,12,13|Boq’s house|A feast for Dorothy
+8:8626990d|0,1,12,13|Boq’s house
+9:12a3a4d7|0,1,13|Boq’s house|Goodbye to the Munchkins
+9+362|0,1,2|Yellow brick road · cornfield|The talking Scarecrow|1
+9+3557|0,1,2|Yellow brick road|Toto meets a new friend
+10:5c91282d|0,1,2|Forest road
+11:b587028c|0,1,2|Forest road
+12:4f3a2fbb|0,1,2|Forest road
+12+1351|0,1,2|Forest cottage|Shelter for the night
+13:7137430e|0,1,2|Forest cottage|The search for water
+13+687|0,1,2|Forest spring|A groan among the trees
+13+1269|0,1,2,3|Tin Woodman’s clearing|The rusted Woodman
+14:20fd2ad0|0,1,2,3|Forest road
+15:838d3eb6|0,1,2,3|Forest road
+16:ec8a45ee|0,1,2,3|Forest road
+17:ba36e182|0,1,2,3|Forest road
+18:acf59978|0,1,2,3,4|Forest road
+19:2da09345|0,1,2,3,4|Forest road
+20:5ef2e2b7|0,1,2,3,4|Forest camp
+21:c89f3a27|0,1,2,3,4|First ravine
+22:fd109fa8|0,1,2,3,4|Second ravine|A makeshift bridge
+22+1676|0,1,2,3,4,26|Second ravine|The Kalidahs charge|1
+22+3611|0,1,2,3,4|Riverbank|Building a raft
+23:a8ca8262|0,1,2,3,4|River raft|The current takes hold
+23+2516|0,1,2,3,4|River crossing|The Scarecrow is stranded
+23+3088|0,1,3,4|Far bank|A difficult landing
+24:8604385c|0,1,3,4|Riverbank|Back upstream
+24+659|0,1,3,4,20|Riverbank|The Stork offers help|1
+24+1746|0,1,2,3,4,20|River crossing|The Scarecrow is rescued
+25:6841e7c5|0,1,2,3,4|Flower meadow|A bright road ahead
+25+748|0,1,2,3,4|Poppy field|The poppies take effect
+25+3422|0,1,2,3|Meadow beside the poppies|Safe in the grass
+26:d6c4bea1|0,1,2,3,18,37|Meadow beside the poppies
+27:1f0b0bd5|0,1,2,3,18,19|Meadow beside the poppies
+28:421271fd|0,1,2,3,18,19|Meadow beside the poppies|Harnessing the mice|1
+28+648|2,3,4,18,19|Poppy field|The Lion on the truck
+28+1770|0,1,2,3,4,18,19|Meadow beside the poppies|Dorothy thanks the mice
+29:fd8da636|0,1,2,3,4|Meadow beside the poppies|The Lion wakes
+29+880|0,1,2,3,4|Yellow brick road|Green farm country
+29+2470|0,1,2,3,4|Farmhouse · doorway|A request for supper
+30:f0286d6e|0,1,2,3,4,39|Farmhouse near the Emerald City
+31:e1db7c57|0,1,2,3,4|Yellow brick road|A green glow
+31+455|0,1,2,3,4,15|Emerald City · gate|The Guardian’s spectacles
+32:a8e55387|0,1,2,3,4,15|Emerald City · streets|The green city
+32+1440|0,1,2,3,4,15,16|Palace gate|Asking to see Oz
+32+2861|0,1,2,3,4,16,17|Palace · guest rooms|Rooms for the night
+33:5b6fc8fa|0,1,16,17|Palace · antechamber
+33+1329|0|Emerald City · throne room|Dorothy enters alone
+34:eb2837c7|0,5|Emerald City · throne room||1
+34+3471|0,2,3,4|Palace · antechamber|Dorothy reports the price
+35:3a7864ca|2,16|Palace · corridor|A summons for the Scarecrow
+35+128|2,5|Emerald City · throne room|The Scarecrow and the Lady
+35+1739|0,2,3,4|Palace · antechamber|Two different visions
+36:2426249e|3,16|Palace · corridor|The soldier summons the Woodman
+36+126|3,5|Emerald City · throne room|The Woodman and the Beast
+36+2033|0,2,3,4|Palace · antechamber|The Lion rehearses his roar
+37:eda0195c|4,16|Palace · corridor|The Lion is led to Oz
+37+131|4,5|Emerald City · throne room|The Lion and the Ball of Fire
+37+1454|0,2,3,4|Palace · antechamber|One demand for all four
+38:e40d9e49|0,1,2,3,4,17|Emerald City · palace
+39:06ac3646|0,1,2,3,4,15,16|Emerald City · western gate|Directions to the west
+39+1075|0,1,2,3,4|Road through Winkie Country|Across the fields
+39+1920|10|Witch’s castle|The Witch spies the party
+40:8baea8c0|10,30|Witch’s castle|The wolves receive orders
+40+522|0,1,2,3,4,30|Road through Winkie Country|The Woodman stands guard
+40+1518|10|Witch’s castle|A second whistle
+41:44053eb0|10,29|Witch’s castle|Orders for the crows
+41+213|0,1,2,3,4,29|Road through Winkie Country|The Scarecrow fights the crows
+41+1116|10|Witch’s castle|The Witch calls for bees
+42:52df0089|10,31|Witch’s castle|A swarm gathers
+42+618|0,1,2,3,4,31|Road through Winkie Country|The Woodman shields the others
+42+1141|10,27|Witch’s castle|The Winkies are sent out
+42+1445|0,1,2,3,4,27|Road through Winkie Country|The Lion roars
+42+1714|10,27|Witch’s castle|The Winkies return
+43:e0faf309|10,21,22|Witch’s castle|The last command|1
+43+2232|0,1,2,3,4,21,22|Road through Winkie Country|The monkeys seize the Woodman
+44:37998940|0,1,2,4,21,22|Winkie Country · open field|The mark of protection|1
+44+1212|0,1,4,10,21,22|Witch’s castle|Prisoners delivered
+44+2732|0,1,10|Castle kitchen|Dorothy put to work
+44+3086|4,10|Castle courtyard|The Lion refuses
+45:74322664|0,1,4,10,27|Witch’s castle
+46:2c1cf8c2|0,10|Castle kitchen
+47:4eccb4d2|0,10|Castle kitchen|The Witch melts|1
+47+1335|0,4|Castle courtyard|Dorothy frees the Lion
+48:395e360e|0,1,4,27|Witch’s castle|The Winkies celebrate
+48+832|0,1,3,4,27|Winkie Country · rocks|Recovering the Woodman
+48+1360|0,1,3,4,27|Castle workshop|The tinsmiths begin
+48+3380|0,1,2,3,4,27|Winkie Country · tree|A search for the Scarecrow
+49:ead3c79a|0,1,2,3,4,27|Castle courtyard|Stuffing the Scarecrow
+49+1486|0,1,2,3,4,27|Witch’s castle|Gifts before departure
+50:d278d0ff|0,1,2,3,4|Road to the Emerald City|Lost on the way back
+50+2171|0,1,2,3,4,18,19|Road to the Emerald City|Dorothy calls the mice
+51:afffc4d9|0,1,2,3,4,18,19|Road to the Emerald City|The Queen’s suggestion
+51+763|0,1,2,3,4,21,22|Road to the Emerald City|The Cap summons the monkeys|1
+52:777b6a90|0,1,2,3,4,21,22|Above Winkie Country
+53:5b4d2399|0,1,2,3,4,21,22|Emerald City · outskirts
+54:c324e3fc|0,1,2,3,4,15|Emerald City · gate|The travellers return
+54+1147|0,1,2,3,4,16,17|Palace · waiting room|Delays at the palace
+54+2650|0,1,2,3,4,5,16|Emerald City · throne room|The unseen voice
+55:46c591fc|0,1,2,3,4,5|Emerald City · throne room
+56:410fc822|0,1,2,3,4,5|Emerald City · throne room
+57:3672f883|0,1,2,3,4,5|Emerald City · throne room
+58:119caadb|0,1,2,3,4|Palace · waiting room|The Scarecrow anticipates his gift
+58+533|2,5|Emerald City · throne room|Brains for the Scarecrow
+58+1697|0,1,2,3,4|Palace · waiting room|The Scarecrow shows his brains
+58+2174|3,5|Emerald City · throne room|A heart for the Woodman
+58+3297|0,1,2,3,4|Palace · waiting room|The Woodman returns
+58+3402|4,5|Emerald City · throne room|The Lion drinks courage
+58+4394|5|Emerald City · throne room|Oz considers Dorothy’s wish
+59:65c02b61|0,1,2,3,4|Palace · guest rooms|Three days of waiting
+59+784|0,5,16|Palace · workshop|A plan for Kansas
+59+2811|0,5|Palace · workshop|Sewing the balloon
+60:9e49bea6|0,1,2,3,4,5|Emerald City · palace square||1
+60+1828|0,1,2,3,4|Emerald City · palace square|The balloon vanishes
+61:42430e4a|0,1,2,3,4|Emerald City · palace
+62:96228f65|0,1,2,3,4,21,22|Emerald City · palace|The monkeys cannot cross
+62+787|0,1,2,3,4,16|Emerald City · palace|Advice from the soldier
+63:61f2c111|0,1,2,3,4,16,17|Emerald City · palace|The friends depart
+63+682|0,1,2,3,4,15|Emerald City · gate|Goodbye to the Guardian
+63+1121|0,1,2,3,4|Southern road|Turning south
+64:790edc20|0,1,2,3,4|Forest of fighting trees
+64+2158|0,1,2,3,4|China Country · outer wall|A wall of porcelain
+65:e1cefeb9|0,1,2,3,4|China Country · outer wall
+66:3a6d4f20|0,1,2,3,4,32,33,34|China Country
+67:5b5a9ede|0,1,2,3,4,32,35|China Country||1
+67+2281|0,1,2,3,4|China Country|Leaving the china town
+68:906e5462|0,1,2,3,4|Forest of beasts|The animals ask for help
+68+3596|4,38|Spider’s lair|The Lion hunts alone|1
+68+4447|0,1,2,3,4|Forest of beasts|A new king
+69:68ec5241|0,1,2,3,4,25|Hammer-Heads’ hill|The path is blocked
+69+2024|0,1,2,3,4,21,22|Hammer-Heads’ hill|The final flight
+69+3357|0,1,2,3,4,28|Quadling Country|The red farm country
+69+4389|0,1,2,3,4,28|Glinda’s palace · gate|A guard admits the travellers
+70:bc726238|0,1,2,3,4,11|Glinda’s palace
+71:f2cccf94|0,1,2,3,4,11|Glinda’s palace||1
+71+2249|0,1|Above the desert|The silver shoes carry Dorothy
+71+2528|0,1|Kansas prairie|Back on the prairie
+72:932b5909|0,1,6|Kansas farmhouse

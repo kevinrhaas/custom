@@ -1,0 +1,283 @@
+1:2ce361b7|-|-
+2:8d88491f|3,4|Olympus
+3:f1489f31|3,4|Olympus|Athena proposes a journey|1
+3+1638|2,3,74|Ithaca · palace gate|A stranger at the palace
+4:cf0ad91c|2,3,39,74,124|Ithaca · palace
+5:5b210e5e|2,3,74|Ithaca · palace
+6:d2da75e8|2,3,74|Ithaca · palace
+7:6a0e98b9|1,2,3,15,39,74,124|Ithaca · palace
+8:a70450e5|2,15,16,74|Ithaca · palace|Questions about the guest
+8+2021|2,14|Ithaca · upper chamber|Eurycleia lights the way
+9:41d24163|2,15,16,24,74,78,79|Ithaca · assembly
+10:c344e072|2,15,16,24,74,78|Ithaca · assembly
+11:971ad98f|2,15,16,24,74,78|Ithaca · assembly
+12:3a4d384a|2,15,16,24,74,78|Ithaca · assembly
+13:ec3e7ff1|2,3|Ithaca · shore|Athena counsels Telemachus
+13+1483|2,15,74|Ithaca · palace|The suitors mock the traveller
+14:1a5977f0|2,14|Ithaca · storeroom|Secret provisions|1
+14+2320|3|Ithaca · harbour|Athena recruits a crew
+14+2966|2,3,74|Ithaca · palace|Sleep falls upon the suitors
+15:b6745f60|2,3|Ithaca · harbour
+16:31b77200|2,3,17,48,137|Pylos
+17:6397bac7|2,3,17,48,137|Pylos
+18:f7626852|2,3,17,48,137|Pylos
+19:cfc0a7b2|2,3,17,48,137|Pylos
+20:6d5b19b8|2,3,17,48,137|Pylos
+21:b6b0c278|2,3,17,48,137|Pylos
+22:bd73c1b3|2,3,17,48,137|Pylos
+23:53798194|2,3,17,48,105,137|Pylos · sacrificial altar|An offering to Athena
+23+2001|2,17,48,105|Pylos · Nestor’s house|Preparing for the journey
+23+2829|2,48,100|Road to Sparta · Pherae|A night with Diocles
+23+3431|2,48|Road to Sparta|Back on the road
+24:7759ceff|2,18,48,116|Sparta · Menelaus’s palace
+25:af45a185|2,18,48|Sparta · Menelaus’s palace
+26:075e1065|2,18,19,48|Sparta · Menelaus’s palace
+27:8f472b31|2,18,19,48,95|Sparta · Menelaus’s palace
+28:b4e0926e|2,18,19,48|Sparta · Menelaus’s palace
+29:7e5b8549|18,68,69|Pharos · seashore
+30:248cd699|18,68|Pharos · seal grounds
+31:b39fc04a|18,68|Pharos · seal grounds
+32:34c8c34e|18,68|Pharos · seal grounds|Proteus foretells the end
+32+1731|18|Egypt · the fleet|Menelaus returns to his men
+32+2852|2,18,19,48|Sparta · Menelaus’s palace|Telemachus answers his host
+33:7907d17b|2,18,48|Sparta · Menelaus’s palace|Gifts for the journey
+33+828|15,16,74|Ithaca · palace|An ambush planned
+34:9c9c96a7|15,16,46,74|Ithaca · palace|Medon overhears
+34+465|1,46,124|Ithaca · queen’s chamber|The herald warns Penelope
+35:e33c9e80|1,14,124|Ithaca · queen’s chamber|The nurse confesses
+35+1514|15,74|Ithaca · palace|The suitors boast
+35+1952|15,74|Ithaca · harbour|The ambush party sails
+35+2353|1,3|Ithaca · queen’s chamber|A dream of comfort
+36:be7cf81c|1,3|Ithaca · queen’s chamber|Penelope questions the phantom
+36+1789|15,74|Asteris · strait|The suitors lie in wait
+37:4caebe0e|3,4,6|Olympus
+38:525a945d|6,7|Ogygia · Calypso’s cave
+39:ee8f25e0|6,7|Ogygia · Calypso’s cave|Calypso yields to Hermes
+39+1594|0,7|Ogygia · rocky shore|Calypso finds Ulysses
+40:f9b0214c|0,7|Ogygia
+41:65714f95|0,7|Ogygia · forest|Building the raft
+41+948|0,7|Ogygia · beach|Provisioned for departure
+41+1910|0,5|Sea off Scheria|Neptune spots the raft
+42:1e9a0341|0,5,70|Sea off Scheria
+43:ecd71e44|0,3|Sea off Scheria
+44:26b07a8f|0,3|Scheria · river mouth
+45:1b816a7d|0,3,11|Scheria · Nausicaä’s chamber|Athena sends a dream
+45+3004|9,10,11|Scheria · palace|Nausicaä asks for a wagon
+46:7e237ab7|9,10,11|Scheria · palace courtyard|The wagon is loaded
+46+1062|11|Scheria · riverbank|Washing at the river
+46+2354|0,3,11|Scheria · riverbank|A ball wakes the stranger
+47:b26ff891|0,3,11|Scheria · riverbank
+48:c35917ca|0,3,11|Scheria · riverbank
+49:40566b0b|0,3,11|Scheria · riverbank
+50:8700cf99|9,10,11|Scheria · palace of Alcinous|Nausicaä returns home
+50+918|0,3|Scheria · city gate|A young guide
+51:1b691a53|0,3|Scheria · streets
+52:5a0b4112|0,9,10,73,101,128|Scheria · palace of Alcinous
+53:18eaa574|0,9,10|Scheria · palace of Alcinous
+54:be5defe2|0,9,10|Scheria · palace of Alcinous
+55:79c5333d|0,3,9,73|Scheria · assembly|Athena gathers the people
+55+2829|73|Scheria · harbour|A ship made ready
+55+3186|0,9,38,73|Scheria · banquet hall|The bard takes his seat
+56:fee8d86c|0,9,38,73|Scheria · banquet hall|The bard’s first song
+56+1421|0,9,38,73|Scheria · festival grounds|A call for games
+57:bbb21caa|0,9,44,45,73,90|Scheria · festival grounds
+58:13a3f770|0,3,9,44,45,73|Scheria · festival grounds
+59:40282a1b|0,9,38,73|Scheria · festival grounds
+60:dec41d2b|0,9,38,73|Scheria · festival grounds
+61:9f71c2a4|0,9,10,44,45,73|Scheria · festival grounds
+62:de7d86cc|0,9,10,11,38,73|Scheria · banquet hall
+63:6b202261|0,9,38,73|Scheria · banquet hall
+64:1575b659|0,9,38,73|Scheria · banquet hall
+65:0a11f046|0,9|Scheria · banquet hall|Ulysses names his homeland
+65+2497|0,76|Ismarus|The raid on the Ciconians|1
+65+3741|0,76|Open sea|A storm scatters the fleet
+66:434c1218|0,72,76|Land of the Lotus-Eaters|The men forget their homes|1
+66+1198|0,76|Goat island|Across from the Cyclopes
+67:ccef0a31|0,76|Goat island|Choosing a crew
+67+1407|0,76|Cyclopes’ coast|The ship crosses over
+67+2553|0,76|Cyclops’s cave|Waiting for the host
+68:c4aae2d0|0,27,76|Cyclops’s cave
+69:4fedb707|0,27,76|Cyclops’s cave
+70:f5325c23|0,27,76|Cyclops’s cave
+71:41a813bf|0,27,76|Cyclops’s cave
+72:a2648f66|0,27,76|Cyclops’s cave|Under the sheep
+72+2012|0,76|Cyclopes’ coast|The captives reach their ship
+72+3071|0,27,76|Sea below the cave|The first rock
+73:4e493e9d|0,27,76|Sea below the cave
+74:bcf52f03|0,5,27,76|Sea below the cave|Polyphemus calls on Neptune
+74+795|0,76|Goat island|The ships reunite
+75:af6cd959|0,26,76|Aeolus’s island
+76:33a0102b|0,76|Sea off Ithaca|The bag is opened|1
+76+1568|0,26,76|Aeolus’s palace|A second appeal
+77:56dbfa9b|0,26,76|Aeolus’s palace|Aeolus sends them away
+77+209|0,76|Laestrygonian harbour|A dangerous anchorage|1
+77+999|0,76,87|Laestrygonian harbour|The Laestrygonians attack
+77+2888|0,76|Aeaea · sheltered bay|One ship escapes
+78:0d01a66c|0,36,76|Aeaea · shore|Two parties chosen
+78+3476|36,76|Aeaea · Circe’s house|A house among the trees
+79:19f6cc1d|8,36,76|Aeaea · Circe’s house|The men enter without Eurylochus|1
+79+1062|0,36,76|Aeaea · beach|A survivor brings news
+80:7d9c08b8|0,6|Aeaea · woodland path|Hermes offers a remedy
+80+1702|0,8|Aeaea · Circe’s house|Ulysses confronts Circe
+81:0059f8a8|0,8,76|Aeaea · Circe’s house
+82:cd363357|0,36,76|Aeaea · shore|Eurylochus objects
+82+1377|0,8,36,76|Aeaea · Circe’s house|A year in Circe’s house
+83:22dd95fd|0,8|Aeaea · Circe’s house
+84:24e0758a|0,8,37,76|Aeaea · Circe’s house|Elpenor’s fall
+84+1078|0,76|Aeaea · path to the ship|The crew learns its destination
+84+1494|0,8,76|Aeaea · beach|Offerings at the ship
+85:ae56f073|0,37,76|Oceanus · shore of the dead
+86:75657ccb|0,30,34|Land of the dead
+87:37ff25a7|0,30,34|Land of the dead|The seer departs
+87+249|0,34|Land of the dead|Mother and son
+88:c4c63eef|0,34,138|Land of the dead
+89:60e512b6|0|Land of the dead|The shades of queens
+89+1562|0,114|Land of the dead|Leda’s sons
+89+2806|0,84,130|Land of the dead|Procris and Ariadne
+89+3285|0,9,10,73|Scheria · banquet hall|The storyteller pauses
+90:8014e23d|0,9,10,73,101|Scheria · banquet hall
+91:eb74a1d8|0,20|Land of the dead|Agamemnon’s warning
+91+3986|0,31,32,33,80|Land of the dead|The warriors approach
+92:9332731c|0,31,32,33,80|Land of the dead
+93:e6690e32|0,31,32,33,80,118|Land of the dead
+94:283f6b63|0,122|Land of the dead|Orion hunts
+94+174|0|Land of the dead|The torment of Tityus
+94+513|0,134|Land of the dead|Tantalus reaches for water
+94+1124|0,133|Land of the dead|Sisyphus and the stone
+94+1564|0,108|Land of the dead|The image of Hercules
+94+3431|0,76|Oceanus · shore|The crew pulls away
+95:08bd2377|0,8,76|Aeaea
+96:d758dccc|0,8,76|Aeaea · shore
+97:791f90b1|0,58,76|Sirens’ coast
+98:52b58e9d|0,28,29,76|Strait of Scylla and Charybdis
+99:937c79fb|0,36,76|Thrinacia
+100:fc763ff6|36,76|Thrinacia|The hungry crew sacrifices cattle|1
+100+825|0,76|Thrinacia|Ulysses wakes
+100+1207|4,57|Olympus|The Sun demands redress
+101:f967a09c|0,76|Thrinacia|Warnings before departure
+101+705|0,76|Open sea|The ship breaks apart
+101+1887|0,29|Charybdis|Swept back to the whirlpool
+101+3244|0,7|Ogygia|Calypso takes him in
+102:9489232f|0,9,10,38,73,128|Scheria
+103:6bef6bfa|0,9,10,73,128|Scheria · palace|Farewell to the queen
+103+663|0,73|Scheria · port|The sleeping passenger
+103+1934|0,73|Ithaca · harbour of Phorcys|The harbour at daybreak
+104:39320283|0,73|Ithaca · harbour of Phorcys|The sleeping king is laid ashore
+104+616|4,5|Olympus|Neptune asks for vengeance
+104+2480|5,73|Scheria · harbour|The ship becomes stone
+104+3048|9,73|Scheria · assembly|Alcinoüs recalls a prophecy
+105:6baaf8d6|9,73|Scheria|The people pray
+105+183|0|Ithaca · harbour of Phorcys|A strange homeland
+105+1739|0,3|Ithaca · harbour of Phorcys|A shepherd appears
+106:efd10d38|0,3|Ithaca · harbour of Phorcys
+107:ffa1f4a6|0,3|Ithaca · harbour of Phorcys
+108:3944a3d6|0,3|Ithaca · harbour of Phorcys
+109:d12cd93c|0,13|Ithaca · Eumaeus’s hut
+110:5f521228|0,13|Ithaca · Eumaeus’s hut
+111:6200ce9c|0,13|Ithaca · Eumaeus’s hut
+112:0bcb77db|0,13|Ithaca · Eumaeus’s hut
+113:c645025d|0,13|Ithaca · Eumaeus’s hut
+114:a5bc1e6b|0,13|Ithaca · Eumaeus’s hut
+115:7c6317e7|0,13|Ithaca · Eumaeus’s hut
+116:a56a9472|0,13|Ithaca · Eumaeus’s hut
+117:e061a8d4|2,3,48|Sparta
+118:79c99d95|2,18,19,48,116|Sparta
+119:d463d377|2,18,19,48|Sparta · palace gates
+120:3fab205a|2,48,100|Pherae|A stop with Diocles
+120+483|2,48|Road to Pylos|A request to Pisistratus
+120+1751|2|Pylos · harbour|Telemachus prepares to sail
+121:f6456abd|2,47|Pylos · ship|The fugitive seeks passage
+121+2518|0,13|Ithaca · Eumaeus’s hut|Ulysses tests his host
+122:c1314ba8|0,13|Ithaca · Eumaeus’s hut
+123:1daccf3a|0,13|Ithaca · Eumaeus’s hut
+124:f0d4b71e|0,13|Ithaca · Eumaeus’s hut|The swineherd finishes his tale
+124+380|2,47,54|Ithaca · landing place|Telemachus gives orders
+125:a1488a4d|0,2,13|Ithaca · Eumaeus’s hut
+126:a55c5434|0,2,13|Ithaca · Eumaeus’s hut
+127:3cf7d191|0,2,13|Ithaca · Eumaeus’s hut|Eumaeus is sent away
+127+1473|0,3|Ithaca · outside the hut|Athena changes the stranger
+127+2044|0,2|Ithaca · Eumaeus’s hut|A father revealed
+128:e9b592ca|0,2|Ithaca · Eumaeus’s hut
+129:c9b5d98e|0,2|Ithaca · Eumaeus’s hut|Father and son plan
+129+2747|13|Ithaca · harbour|Two messengers arrive
+129+3335|1,13|Ithaca · palace|Penelope receives the news
+129+3724|15,16,74|Ithaca · palace courtyard|The suitors learn of the return
+130:ef300f47|15,16,50,74|Ithaca · assembly
+131:b9b3c60d|1,15,16,46,74|Ithaca · palace|Penelope confronts the suitors
+131+2316|0,2,3,13|Ithaca · Eumaeus’s hut|Eumaeus returns
+132:9e92de2d|0,2,13|Ithaca · Eumaeus’s hut|Telemachus sets off
+132+1503|1,2,14,124|Ithaca · palace|A mother welcomes her son
+133:bda6d108|1,2,47,54,74|Ithaca · palace
+134:1177ab92|1,2,47|Ithaca · palace
+135:8915193e|0,13,41|Ithaca · roadside spring
+136:36cd5d52|0,2,13,41,55,74|Ithaca · palace gate
+137:e37c0f1f|0,2,3,13,15,41,74|Ithaca · palace
+138:0364bb33|0,2,13,15,74|Ithaca · palace
+139:1bead121|0,2,13,15,74|Ithaca · great hall|Antinoüs strikes the beggar|1
+139+2423|1,40,124|Ithaca · queen’s chamber|Penelope hears the news
+139+3369|1,13,124|Ithaca · queen’s chamber|Eumaeus is summoned
+140:a7e38d9e|0,1,2,13,74|Ithaca · palace
+141:60eae32a|0,1,2,13,74|Ithaca · palace
+142:a45d9d17|0,2,15,43,74|Ithaca · palace
+143:8fc48b07|0,2,3,15,16,43,50,74|Ithaca · palace
+144:9065948d|0,50,74|Ithaca · great hall|A warning to Amphinomus
+144+1879|1,3,40|Ithaca · queen’s chamber|Athena inspires Penelope
+145:641ebae7|0,1,2,3,16,74,124|Ithaca · palace
+146:61379b3a|0,1,2,15,16,74,124|Ithaca · palace
+147:29ad15b1|0,1,2,16,42,74,124|Ithaca · palace
+148:5f0a5e44|0,2,16,50,74|Ithaca · palace
+149:9134356f|0,2,3,14|Ithaca · palace hearth
+150:14fadebb|0,1,2,40,42,124|Ithaca · palace hearth
+151:41723021|0,1|Ithaca · palace hearth
+152:47cd3bc4|0,1|Ithaca · palace hearth
+153:82c6dd07|0,1|Ithaca · palace hearth
+154:5d5fef82|0,1,14|Ithaca · palace hearth
+155:89f0de8e|0,1,14|Ithaca · palace hearth|The old nurse prepares the water
+155+923|0,14,35|Ithaca · memory of a naming|Autolycus names the child
+155+1434|0,35|Parnassus|The boar hunt
+156:ebce16e4|0,1,3,14|Ithaca · palace hearth
+157:482eb3e8|0,1,124|Ithaca · palace hearth
+158:363de51c|0,3,40,124|Ithaca · great hall
+159:2bf68429|0,1,3,4|Ithaca · great hall
+160:849c9cdb|0,2,13,14,41,124|Ithaca · great hall
+161:f0716ded|0,2,13,41,50,74,125|Ithaca · great hall
+162:877930ee|0,2,3,13,15,41,50,74,125|Ithaca · great hall
+163:7c6bcad4|0,1,2,16,47,52,74|Ithaca · great hall
+164:51154e35|1,3|Ithaca · storeroom
+165:cff0a5dc|0,1,2,13,15,74,125|Ithaca · great hall
+166:340c6fb3|0,2,13,15,16,41,74,125|Ithaca · great hall
+167:b79ab76b|0,2,13,15,16,41,74,125|Ithaca · great hall|The suitors try the bow
+167+383|0,13,125|Ithaca · outside the gate|Ulysses reveals his scar
+167+2980|0,2,13,15,16,41,74,125|Ithaca · great hall|Returning to the contest
+168:a72f3bfb|0,2,13,15,16,41,74,125|Ithaca · great hall
+169:168bcd5a|0,1,2,13,15,16,74,125|Ithaca · great hall
+170:b4a98bdb|0,2,13,14,74,125|Ithaca · great hall
+171:4ddab661|0,2,13,15,16,74,125|Ithaca · great hall
+172:d9a3cae3|0,2,13,16,50,74,125|Ithaca · great hall
+173:18748ad1|0,2,13,41,52,74,125|Ithaca · armoury
+174:d87f5a8a|0,2,3,13,41,51,52,74,99,125|Ithaca · great hall
+175:c3482918|0,2,3,13,51,52,74,99,104,125|Ithaca · great hall
+176:193bc9d0|0,2,13,39,46,52,74,125|Ithaca · great hall
+177:a42d30e9|0,2,13,14,125|Ithaca · great hall
+178:aa781b02|2,13,41,124,125|Ithaca · courtyard|Punishment outside
+178+745|0,2,13,14,125|Ithaca · great hall|Ulysses orders the hall cleansed
+178+1399|0,14,124|Ithaca · great hall|The household gathers
+179:c699bb9d|1,14|Ithaca · royal chambers
+180:8ce33d48|0,1,2,14|Ithaca · great hall
+181:45fb8065|0,1,2,3,14,40|Ithaca · great hall
+182:e79fe8b0|0,1,3|Ithaca · royal chambers
+183:e9f182b8|0,1,40|Ithaca · royal chambers
+184:5f92d822|0,1,2,3,13,125|Ithaca · royal chambers
+185:66ba85af|6,20,31,32,33,74,80|Underworld
+186:5c46be1d|20,31,32,33,51,74,80|Underworld
+187:167ecf22|20,31,51,74|Underworld
+188:5abc92f2|20,51|Underworld|Agamemnon praises Penelope
+188+784|0,2,13,125|Ithaca · Laertes’s farm|The men reach the farm
+188+1423|0,12|Laertes’s orchard|A son tests his father
+189:8de4c8e0|0,12|Laertes’s orchard
+190:23fb330a|0,2,3,12,13,53,125|Ithaca · Laertes’s farm
+191:f0d9fc13|46,49,78|Ithaca · assembly|Relatives demand revenge
+191+3187|3,4|Olympus|Athena consults Jove
+192:18f6e44c|3,4|Olympus|Jove decrees peace
+192+555|0,2,3,12,13,49,53,125|Laertes’s farm|The armed men approach
+192+2988|0,2,3,4,12,13,49,53,125|Laertes’s farm|Athena stops the fighting

@@ -62,6 +62,7 @@ export interface Scene {
     attributions?: Record<string, string>;
     speakers?: Record<string, string>;
     singleBreak?: boolean;
+    inline?: boolean;
   };
   sceneType?: string;
   symbol?: string;

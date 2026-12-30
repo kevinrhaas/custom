@@ -418,18 +418,17 @@
     {
       "unit": 1,
       "start": 0,
-      "title": "1 · Outside sheriff's office, main street of town",
+      "title": "A bounty goes up",
       "kind": "Scene",
+      "locations": [
+        "Outside sheriff’s office"
+      ],
       "cast": [
-        3,
         5,
         7,
         8
       ],
       "mentions": [],
-      "locations": [
-        "office"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -439,7 +438,7 @@
             5,
             3
           ],
-          "target": 21,
+          "target": 25,
           "beats": [
             "The cowboys lose their financial incentive.",
             "Steve reaches the doctor without a bounty chase.",
@@ -449,19 +448,44 @@
       ]
     },
     {
+      "unit": 1,
+      "start": 2,
+      "title": "The reward poster",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 1,
+      "start": 5,
+      "title": "The crowd protests",
+      "kind": "Scene",
+      "locations": [
+        "Outside sheriff’s office"
+      ],
+      "cast": [
+        5,
+        7,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
       "unit": 2,
       "start": 0,
       "title": "2 · Dr. Turner's office",
       "kind": "Scene",
+      "locations": [
+        "Dr Turner’s office"
+      ],
       "cast": [
         0,
         4
       ],
       "mentions": [
         2
-      ],
-      "locations": [
-        "office"
       ],
       "objects": [
         "medicine"
@@ -473,14 +497,14 @@
       "start": 0,
       "title": "3 · Short exterior scene showing Freeman and Dr. Turner riding to",
       "kind": "Scene",
+      "locations": [
+        "Road to the ranch"
+      ],
       "cast": [
         0,
         4
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "type": "Action"
     },
     {
@@ -488,6 +512,9 @@
       "start": 0,
       "title": "4 · Bedroom in Freeman's ranch house. Shelf on wall on which are",
       "kind": "Scene",
+      "locations": [
+        "Freeman ranch · bedroom"
+      ],
       "cast": [
         0,
         1,
@@ -495,14 +522,32 @@
         4
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "objects": [
         "ice",
         "medicine"
       ],
-      "type": "Aftermath",
+      "type": "Aftermath"
+    },
+    {
+      "unit": 4,
+      "start": 5,
+      "title": "The race for ice",
+      "kind": "Scene",
+      "locations": [
+        "Freeman ranch · bedroom"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "mentions": [],
+      "objects": [
+        "ice",
+        "medicine"
+      ],
+      "type": "Action",
       "paths": [
         {
           "original": "Send Freeman for ice",
@@ -511,7 +556,7 @@
             4,
             0
           ],
-          "target": 10,
+          "target": 13,
           "beats": [
             "A rider searches the hills.",
             "Steve finds a search party at the ranch.",
@@ -525,15 +570,15 @@
       "start": 0,
       "title": "5 · Corner of ranch house, looking toward stables",
       "kind": "Scene",
+      "locations": [
+        "Outside Freeman ranch"
+      ],
       "cast": [
         0,
         1,
         4
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -543,7 +588,7 @@
             0,
             1
           ],
-          "target": 8,
+          "target": 11,
           "beats": [
             "Freeman answers the stranger himself.",
             "Steve has to earn a father’s trust.",
@@ -557,13 +602,13 @@
       "start": 0,
       "title": "6 · Exterior, supposedly at distance from but within sight of ranch",
       "kind": "Scene",
+      "locations": [
+        "Foothills"
+      ],
       "cast": [
         3
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "type": "Action"
     },
     {
@@ -571,14 +616,14 @@
       "start": 0,
       "title": "7 · Corner of ranch house, same as 5",
       "kind": "Scene",
+      "locations": [
+        "Outside Freeman ranch"
+      ],
       "cast": [
         1,
         3
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -588,7 +633,7 @@
             1,
             3
           ],
-          "target": 10,
+          "target": 13,
           "beats": [
             "Steve rides past the kitchen.",
             "Nobody remembers the ice cave.",
@@ -602,14 +647,14 @@
       "start": 0,
       "title": "8 · Kitchen of ranch house",
       "kind": "Scene",
+      "locations": [
+        "Ranch kitchen"
+      ],
       "cast": [
         1,
         3
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "objects": [
         "ice"
       ],
@@ -622,7 +667,7 @@
             1,
             3
           ],
-          "target": 9,
+          "target": 12,
           "beats": [
             "Steve recognizes the danger.",
             "Jess has to choose whether to admit an outlaw.",
@@ -636,7 +681,7 @@
             1,
             2
           ],
-          "target": 10,
+          "target": 13,
           "beats": [
             "Steve finishes his meal unaware.",
             "The second horse stays in the stable.",
@@ -650,6 +695,9 @@
       "start": 0,
       "title": "9 · Bedroom, same as 4",
       "kind": "Scene",
+      "locations": [
+        "Ranch bedroom"
+      ],
       "cast": [
         1,
         2,
@@ -663,6 +711,9 @@
       "start": 0,
       "title": "10 · Kitchen, same as 8",
       "kind": "Scene",
+      "locations": [
+        "Ranch kitchen"
+      ],
       "cast": [
         1,
         3
@@ -680,7 +731,7 @@
             3,
             1
           ],
-          "target": 16,
+          "target": 19,
           "beats": [
             "Jess sends for a neighbour.",
             "Steve disappears before the ice arrives.",
@@ -694,6 +745,9 @@
       "start": 0,
       "title": "11 · Exterior, at door of stable",
       "kind": "Scene",
+      "locations": [
+        "Freeman ranch · stable door"
+      ],
       "cast": [
         1,
         3
@@ -706,6 +760,9 @@
       "start": 0,
       "title": "12 · Foothill trail",
       "kind": "Scene",
+      "locations": [
+        "Foothill trail"
+      ],
       "cast": [
         3
       ],
@@ -717,13 +774,13 @@
       "start": 0,
       "title": "13 · Rocky portion of hillside showing entrance to sort of cave in side",
       "kind": "Scene",
+      "locations": [
+        "Rocky hillside"
+      ],
       "cast": [
         3
       ],
       "mentions": [],
-      "locations": [
-        "cave"
-      ],
       "type": "Action"
     },
     {
@@ -731,13 +788,13 @@
       "start": 0,
       "title": "14 · Interior of cave",
       "kind": "Scene",
+      "locations": [
+        "Cave"
+      ],
       "cast": [
         3
       ],
       "mentions": [],
-      "locations": [
-        "cave"
-      ],
       "objects": [
         "ice"
       ],
@@ -750,7 +807,7 @@
             3,
             2
           ],
-          "target": 17,
+          "target": 20,
           "beats": [
             "Steve avoids the road patrol.",
             "Norma’s condition worsens during the delay.",
@@ -764,13 +821,13 @@
       "start": 0,
       "title": "15 · Entrance to cave, same as 13",
       "kind": "Scene",
+      "locations": [
+        "Cave entrance"
+      ],
       "cast": [
         3
       ],
       "mentions": [],
-      "locations": [
-        "cave"
-      ],
       "objects": [
         "ice"
       ],
@@ -781,21 +838,24 @@
       "start": 0,
       "title": "16 · Ranch house, same as 5",
       "kind": "Scene",
+      "locations": [
+        "Freeman ranch"
+      ],
       "cast": [
         1,
         3
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "type": "Action"
     },
     {
       "unit": 17,
       "start": 0,
-      "title": "17 · Bedroom, same as 4",
+      "title": "An ice pack for Norma",
       "kind": "Scene",
+      "locations": [
+        "Ranch bedroom"
+      ],
       "cast": [
         1,
         2,
@@ -815,7 +875,7 @@
             3,
             1
           ],
-          "target": 21,
+          "target": 25,
           "beats": [
             "Steve stays beside Norma.",
             "Jess sees the reward notice in town.",
@@ -825,10 +885,29 @@
       ]
     },
     {
+      "unit": 17,
+      "start": 6,
+      "title": "Steve decides to risk town",
+      "kind": "Scene",
+      "locations": [
+        "Ranch bedroom"
+      ],
+      "cast": [
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
       "unit": 18,
       "start": 0,
       "title": "18 · Exterior",
       "kind": "Scene",
+      "locations": [
+        "Trail to town"
+      ],
       "cast": [
         3
       ],
@@ -840,6 +919,9 @@
       "start": 0,
       "title": "19 · On the outskirts of the town",
       "kind": "Scene",
+      "locations": [
+        "Outskirts of town"
+      ],
       "cast": [
         3,
         8
@@ -856,7 +938,7 @@
             7,
             3
           ],
-          "target": 21,
+          "target": 25,
           "beats": [
             "Steve reaches the doctor unwounded by the chase.",
             "The cowboys hear why he came.",
@@ -870,6 +952,9 @@
       "start": 0,
       "title": "20 · Looking back over same road, but at point farther on toward town",
       "kind": "Scene",
+      "locations": [
+        "Outskirts of town"
+      ],
       "cast": [
         3
       ],
@@ -881,6 +966,9 @@
       "start": 0,
       "title": "21 · Exterior of doctor's house, with sign, \"Dr. Turner\"",
       "kind": "Scene",
+      "locations": [
+        "Outside doctor’s office"
+      ],
       "cast": [
         3,
         4,
@@ -888,9 +976,6 @@
         8
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "objects": [
         "medicine"
       ],
@@ -903,7 +988,7 @@
             3,
             4
           ],
-          "target": 24,
+          "target": 28,
           "beats": [
             "The doctor prepares another bottle.",
             "The sheriff has no prisoner to release.",
@@ -917,6 +1002,9 @@
       "start": 0,
       "title": "22 · Corner of ranch house, same as 5",
       "kind": "Scene",
+      "locations": [
+        "Outside Freeman ranch"
+      ],
       "cast": [
         0,
         1,
@@ -925,9 +1013,6 @@
       "mentions": [
         2,
         3
-      ],
-      "locations": [
-        "ranch"
       ],
       "objects": [
         "medicine"
@@ -941,7 +1026,7 @@
             0,
             4
           ],
-          "target": 24,
+          "target": 28,
           "beats": [
             "The doctor faces the sheriff alone.",
             "The sheriff lacks the father’s word.",
@@ -955,6 +1040,9 @@
       "start": 0,
       "title": "23 · Outside sheriff's office, same as 1",
       "kind": "Scene",
+      "locations": [
+        "Outside sheriff’s office"
+      ],
       "cast": [
         0,
         4,
@@ -966,16 +1054,16 @@
       "mentions": [
         3
       ],
-      "locations": [
-        "office"
-      ],
       "type": "Action"
     },
     {
       "unit": 24,
       "start": 0,
-      "title": "24 · Interior of sheriff's office. Door at left, closest to",
+      "title": "The doctor tends Steve’s arm",
       "kind": "Scene",
+      "locations": [
+        "Sheriff’s office"
+      ],
       "cast": [
         0,
         3,
@@ -984,12 +1072,28 @@
         6
       ],
       "mentions": [],
-      "locations": [
-        "office"
-      ],
       "objects": [
         "handcuffs"
       ],
+      "type": "Action"
+    },
+    {
+      "unit": 24,
+      "start": 1,
+      "title": "A way out through the back door",
+      "kind": "Scene",
+      "inline": 851,
+      "locations": [
+        "Sheriff’s office"
+      ],
+      "cast": [
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mentions": [],
       "type": "Action",
       "paths": [
         {
@@ -999,7 +1103,7 @@
             5,
             3
           ],
-          "target": 26,
+          "target": 31,
           "beats": [
             "Steve stays in custody.",
             "Freeman and Turner face the crowd publicly.",
@@ -1013,7 +1117,7 @@
             3,
             5
           ],
-          "target": 27,
+          "target": 32,
           "beats": [
             "Steve asks for the front door.",
             "The crowd hears his request for a trial.",
@@ -1027,13 +1131,13 @@
       "start": 0,
       "title": "25 · Rear of sheriff's office, showing corner of building and side",
       "kind": "Scene",
+      "locations": [
+        "Rear of sheriff’s office"
+      ],
       "cast": [
         3
       ],
       "mentions": [],
-      "locations": [
-        "office"
-      ],
       "type": "Action"
     },
     {
@@ -1041,6 +1145,9 @@
       "start": 0,
       "title": "26 · Interior of sheriff's office, same as 24",
       "kind": "Scene",
+      "locations": [
+        "Sheriff’s office"
+      ],
       "cast": [
         0,
         4,
@@ -1048,9 +1155,6 @@
         6
       ],
       "mentions": [],
-      "locations": [
-        "office"
-      ],
       "type": "Action"
     },
     {
@@ -1058,14 +1162,14 @@
       "start": 0,
       "title": "27 · Front of ranch house, same as 5",
       "kind": "Scene",
+      "locations": [
+        "Ranch entrance"
+      ],
       "cast": [
         1,
         3
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
       "type": "Suspense",
       "paths": [
         {
@@ -1075,7 +1179,7 @@
             3,
             1
           ],
-          "target": 30,
+          "target": 35,
           "beats": [
             "Jess finds an empty yard.",
             "Steve never receives the photograph.",
@@ -1089,6 +1193,9 @@
       "start": 0,
       "title": "28 · Bedroom, same as 4",
       "kind": "Scene",
+      "locations": [
+        "Ranch bedroom"
+      ],
       "cast": [
         1,
         2,
@@ -1102,6 +1209,9 @@
       "start": 0,
       "title": "29 · Bust of Jess's right hand holding photograph, showing back, on",
       "kind": "Scene",
+      "locations": [
+        "Ranch bedroom"
+      ],
       "cast": [
         1
       ],
@@ -1113,6 +1223,9 @@
       "start": 0,
       "title": "30 · Back to 28",
       "kind": "Scene",
+      "locations": [
+        "Ranch bedroom"
+      ],
       "cast": [
         1,
         2,
@@ -1128,7 +1241,7 @@
             1,
             3
           ],
-          "target": 32,
+          "target": 38,
           "beats": [
             "Steve turns back toward town.",
             "The family waits for a court decision.",
@@ -1142,30 +1255,68 @@
       "start": 0,
       "title": "31 · Front of ranch, same as 5",
       "kind": "Scene",
+      "locations": [
+        "Ranch entrance"
+      ],
       "cast": [
         1,
         3
       ],
       "mentions": [],
-      "locations": [
-        "ranch"
-      ],
+      "type": "Action"
+    },
+    {
+      "unit": 31,
+      "start": 2,
+      "title": "One year later",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
       "type": "Action"
     },
     {
       "unit": 32,
       "start": 0,
-      "title": "32 · Kitchen, same as 8",
+      "title": "A delivery at breakfast",
       "kind": "Scene",
+      "locations": [
+        "Ranch kitchen"
+      ],
       "cast": [
         0,
         1,
         2
       ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 32,
+      "start": 2,
+      "title": "A letter from Winslow",
+      "kind": "Scene",
+      "cast": [],
       "mentions": [
+        0,
         3
       ],
       "type": "Meeting"
+    },
+    {
+      "unit": 32,
+      "start": 7,
+      "title": "Jess shares the news",
+      "kind": "Scene",
+      "locations": [
+        "Ranch kitchen"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
     }
   ]
 }

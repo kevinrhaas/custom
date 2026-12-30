@@ -1,0 +1,80 @@
+1:e379e43f|-|River excursion
+2:a6f20ec2|0,1,2|Riverbank
+3:168233e9|0,2|Rabbit-hole|Through the hedge|1
+3+846|0|Rabbit-hole|Down the well
+3+4403|0,2|Hall of doors|The Rabbit disappears
+4:e57f05b6|0|Hall of doors
+5:7121e462|0|Hall of doors
+6:b4f5459c|0|Hall of doors
+7:dd549ca6|0|Hall of doors
+8:47ec0c50|0,2|Hall of doors|The Rabbit drops his gloves
+8+1020|0|Hall of doors|A question of identity
+9:fbf76ba2|0|Pool of tears
+10:68ba1179|0,4|Pool of tears|The Mouse and Dinah|1
+10+3716|0,4,5,6,7,8,9,10,11,12|Pool of tears|The other swimmers arrive
+11:eb8b5eb5|0,4,5,6,7,8,9,10,11,12|Shore of the pool
+12:28c130fd|0,4,5,6,7,8,9,10,11,12|Shore of the pool
+13:e81cd4fc|0,4,5,6,7,8,9,10,11,12|Shore of the pool
+14:82d35cb9|0,4,5,6,7,8,9,10,11,12|Shore of the pool
+14+1358|0,5,6,7,8,9,10,11,12|Shore of the pool|The company scatters
+15:58005603|0,2|Shore of the pool|Mistaken for Mary Ann|1
+15+1064|0|Path to the Rabbit’s house|On an errand
+15+2039|0|White Rabbit’s bedroom|Another bottle
+16:d4bbce0d|0|White Rabbit’s house|Growing into the walls
+16+2252|0,2,14|White Rabbit’s house|The Rabbit tries the window
+17:a4a9c1b6|0,2,13,14|White Rabbit’s house|Bill in the chimney|1
+17+3090|0,2,13,14,45|White Rabbit’s garden|Escape through the door
+17+3510|0|Woodland path|A plan to grow
+18:0ef49686|0,16|Forest clearing|Playing with the puppy
+18+1933|0|Forest floor|Looking for food
+18+2379|0,17|Caterpillar’s mushroom|The blue Caterpillar
+19:1e932e46|0,17|Caterpillar’s mushroom
+20:0069b4bf|0,17|Caterpillar’s mushroom
+21:26ec817e|0,17|Caterpillar’s mushroom|Advice about size
+21+1693|0|Caterpillar’s mushroom|Two pieces of mushroom|1
+22:7d778295|0,18|Treetops
+22+3470|0|Wood outside the Duchess’s house|A little house
+23:b5f856b6|0,19,20|Duchess’s doorstep
+23+1337|0,20|Duchess’s doorstep|The Frog-Footman stays outside
+24:fb533dd4|0,21,22,23,24|Duchess’s kitchen
+25:16ac49d3|0,21,22,23,24|Wood outside the Duchess’s house|The Duchess leaves for croquet
+25+716|0,24|Wood outside the Duchess’s house|The baby turns into a pig|1
+25+2592|0,23|Wood outside the Duchess’s house|A grin in a tree
+26:22d0597d|0,23|Wood outside the Duchess’s house||1
+26+3330|0|Outside the March Hare’s house|A roof thatched with fur
+27:37f60e74|0,25,26,27|March Hare’s tea table
+28:c1aab59f|0,25,26,27|March Hare’s tea table
+29:968d08b6|0,25,26,27|March Hare’s tea table
+30:8c9c10f9|0,25,26,27|Tree door to the hall|Leaving the tea table|1
+30+517|0|Tree door|A way back
+30+733|0|Hall of doors|The key at last
+31:75c8feec|0,31,32,33,34|Queen’s rose garden
+32:b4575d4a|0,2,28,29,30,31,32,33,34,47|Queen’s rose garden||1
+32+3603|0,2,28,29,30,47|Queen’s rose garden|The soldiers report
+33:235dfc48|0,2,28,29,47|Royal croquet ground
+34:468d3da0|0,23,28,29,47|Royal croquet ground
+35:bb888f67|0,23,28,29,35,47|Royal croquet ground|The executioner’s dilemma|1
+35+2457|0,21,23,28,29,35,47|Royal croquet ground|The Duchess returns
+36:a104dda5|0,21|Royal croquet ground
+37:8c250aed|0,21,28|Royal croquet ground|The Duchess retreats
+37+747|0,28,29,47|Royal croquet ground|Croquet resumes
+37+1433|0,28,29|Royal croquet ground|The Queen ends the game
+38:cc89e4e0|0,28,36|Path to the shore|A guide for Alice|1
+38+527|0,36|Path to the shore|The Gryphon leads the way
+38+971|0,36,37|Mock Turtle’s ledge|A lonely figure
+39:5a59507f|0,36,37|Mock Turtle’s ledge
+40:a6c84623|0,36,37|Mock Turtle’s ledge
+41:db4790e8|0,36,37|Mock Turtle’s ledge
+42:494032e1|0,36,37|Mock Turtle’s ledge
+43:c3ea6d02|0,36,37|Mock Turtle’s ledge
+44:3941b016|0,36,37|Mock Turtle’s ledge
+45:24d5a96f|0,2,13,28,29,30,36,45,46,47|Royal courtroom
+46:56ab7e20|0,2,13,25,26,27,28,29,30,36,45,46,47|Royal courtroom
+47:99bb5918|0,2,13,25,26,27,28,29,30,36,45,46,47|Royal courtroom
+48:6a723c4b|0,2,13,22,27,28,29,30,36,46,47|Royal courtroom
+49:3ac84ed5|0,2,13,28,29,30,36,46,47|Royal courtroom
+50:14ac6351|0,2,13,28,29,30,36,46,47|Royal courtroom
+51:8000dbcd|0,2,13,28,29,30,36,46,47|Royal courtroom|A pack of cards|1
+51+754|0,1|Riverbank|The cards become leaves
+52:d93609b7|0,1|Riverbank
+52+523|1|Riverbank|Her sister dreams

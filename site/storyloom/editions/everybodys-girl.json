@@ -1493,6 +1493,9 @@
       "start": 0,
       "title": "1 · Interior small hat-trimming shop.",
       "kind": "Scene",
+      "locations": [
+        "Hat shop"
+      ],
       "cast": [
         0
       ],
@@ -1504,6 +1507,9 @@
       "start": 0,
       "title": "2 · Boarding house steps.",
       "kind": "Scene",
+      "locations": [
+        "Boarding house steps"
+      ],
       "cast": [
         0,
         2
@@ -1516,6 +1522,9 @@
       "start": 0,
       "title": "3 · Street near boarding house.",
       "kind": "Scene",
+      "locations": [
+        "Street near boarding house"
+      ],
       "cast": [
         2
       ],
@@ -1543,6 +1552,9 @@
       "start": 0,
       "title": "4 · Boarding house steps, as in 2. Close-up of two girls.",
       "kind": "Scene",
+      "locations": [
+        "Boarding house steps"
+      ],
       "cast": [
         0,
         2
@@ -1555,15 +1567,15 @@
       "start": 0,
       "title": "5 · Wider view of steps.",
       "kind": "Scene",
+      "locations": [
+        "Boarding house steps"
+      ],
       "cast": [
         0,
         2,
         6
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -1571,6 +1583,9 @@
       "start": 0,
       "title": "6 · A street corner.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         0,
         2
@@ -1583,6 +1598,9 @@
       "start": 0,
       "title": "7 · Street corner--close-up of hands.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         0
       ],
@@ -1594,14 +1612,14 @@
       "start": 0,
       "title": "8 · Wider view of street corner.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         0,
         2
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -1609,6 +1627,9 @@
       "start": 0,
       "title": "9 · Long view of street with typical tenements.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         0,
         2
@@ -1621,6 +1642,9 @@
       "start": 0,
       "title": "10 · Closer view doorway.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         0,
         2
@@ -1633,6 +1657,9 @@
       "start": 0,
       "title": "11 · Lower hall of tenement.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · hall"
+      ],
       "cast": [
         0,
         2
@@ -1652,7 +1679,7 @@
             0,
             2
           ],
-          "target": 30,
+          "target": 31,
           "beats": [
             "Ella loses a roommate.",
             "Florence can receive callers indoors.",
@@ -1666,6 +1693,9 @@
       "start": 0,
       "title": "12 · Bust view. Wall.",
       "kind": "Insert",
+      "locations": [
+        "Brickdust Row · hall"
+      ],
       "cast": [],
       "mentions": [],
       "objects": [
@@ -1678,6 +1708,9 @@
       "start": 0,
       "title": "13 · Wider view of hall.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · hall"
+      ],
       "cast": [
         0,
         2
@@ -1690,6 +1723,9 @@
       "start": 0,
       "title": "14 · Ella's tiny but neat room--window on fire-escape.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -1698,10 +1734,22 @@
       "type": "Escape"
     },
     {
+      "unit": 14,
+      "start": 3,
+      "title": "Introducing Blinker",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
       "unit": 15,
       "start": 0,
       "title": "15 · Oldport's legal office. Close-up at door.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         1,
         5
@@ -1714,6 +1762,9 @@
       "start": 0,
       "title": "16 · Oldport's office--wider view.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         1,
         5
@@ -1726,6 +1777,9 @@
       "start": 0,
       "title": "17 · Close-up of Oldport.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         5
       ],
@@ -1739,6 +1793,9 @@
       "start": 0,
       "title": "18 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         1
       ],
@@ -1750,6 +1807,9 @@
       "start": 0,
       "title": "19 · Ella's room. A few touches indicating the refining influence of",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -1764,6 +1824,9 @@
       "start": 0,
       "title": "20 · Oldport's office.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         1,
         5
@@ -1776,6 +1839,9 @@
       "start": 0,
       "title": "21 · Close-up door of Oldport office.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         1,
         5
@@ -1790,7 +1856,7 @@
             1,
             5
           ],
-          "target": 49,
+          "target": 53,
           "beats": [
             "Blinker reserves a room for tenants.",
             "Florence has somewhere to invite a caller.",
@@ -1804,6 +1870,9 @@
       "start": 0,
       "title": "22 · Front of hat-shop where Florence is employed.",
       "kind": "Scene",
+      "locations": [
+        "Hat shop entrance"
+      ],
       "cast": [
         0,
         4
@@ -1818,6 +1887,9 @@
       "start": 0,
       "title": "23 · Exterior of golf club.",
       "kind": "Scene",
+      "locations": [
+        "Golf club"
+      ],
       "cast": [
         1
       ],
@@ -1829,6 +1901,9 @@
       "start": 0,
       "title": "24 · Street in tenement district.",
       "kind": "Scene",
+      "locations": [
+        "Tenement street"
+      ],
       "cast": [
         0,
         4
@@ -1843,13 +1918,13 @@
       "start": 0,
       "title": "25 · Door in Brickdust Row.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -1857,6 +1932,9 @@
       "start": 0,
       "title": "26 · Golf course.",
       "kind": "Scene",
+      "locations": [
+        "Golf course"
+      ],
       "cast": [
         1
       ],
@@ -1868,6 +1946,9 @@
       "start": 0,
       "title": "27 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -1880,6 +1961,9 @@
       "start": 0,
       "title": "28 · A street corner.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         2
       ],
@@ -1891,6 +1975,9 @@
       "start": 0,
       "title": "29 · Golf course.",
       "kind": "Scene",
+      "locations": [
+        "Golf course"
+      ],
       "cast": [
         1
       ],
@@ -1902,6 +1989,9 @@
       "start": 0,
       "title": "30 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -1916,7 +2006,7 @@
             0,
             2
           ],
-          "target": 49,
+          "target": 53,
           "beats": [
             "The women meet after work.",
             "Florence visits the island with friends.",
@@ -1926,10 +2016,22 @@
       ]
     },
     {
+      "unit": 30,
+      "start": 8,
+      "title": "Florence changes her routine",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
       "unit": 31,
       "start": 0,
       "title": "31 · A park entrance.",
       "kind": "Scene",
+      "locations": [
+        "Park entrance"
+      ],
       "cast": [
         0
       ],
@@ -1941,6 +2043,9 @@
       "start": 0,
       "title": "32 · Outside moving picture house. Night.",
       "kind": "Scene",
+      "locations": [
+        "Movie theatre entrance"
+      ],
       "cast": [
         0
       ],
@@ -1952,6 +2057,9 @@
       "start": 0,
       "title": "33 · Park seat near lake. Moon on water for pretty view.",
       "kind": "Scene",
+      "locations": [
+        "Lakeside bench"
+      ],
       "cast": [
         0
       ],
@@ -1963,13 +2071,13 @@
       "start": 0,
       "title": "34 · Front door, Brickdust Row. Evening.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -1977,9 +2085,21 @@
       "start": 0,
       "title": "35 · Street corner.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         0
       ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 35,
+      "start": 3,
+      "title": "The troubles of Blinker",
+      "kind": "Scene",
+      "cast": [],
       "mentions": [],
       "type": "Action"
     },
@@ -1988,6 +2108,9 @@
       "start": 0,
       "title": "36 · Oldport's office.",
       "kind": "Scene",
+      "locations": [
+        "Oldport’s law office"
+      ],
       "cast": [
         1,
         5
@@ -2002,7 +2125,7 @@
             1,
             5
           ],
-          "target": 46,
+          "target": 50,
           "beats": [
             "Blinker arrives at his own property.",
             "Florence meets him as a landlord.",
@@ -2016,6 +2139,9 @@
       "start": 0,
       "title": "37 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -2028,6 +2154,9 @@
       "start": 0,
       "title": "38 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1
       ],
@@ -2039,6 +2168,9 @@
       "start": 0,
       "title": "39 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -2051,13 +2183,22 @@
       "start": 0,
       "title": "40 · Apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1
       ],
       "mentions": [],
-      "locations": [
-        "Coney Island"
-      ],
+      "type": "Action"
+    },
+    {
+      "unit": 40,
+      "start": 5,
+      "title": "A day among the crowds",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
       "type": "Action"
     },
     {
@@ -2065,13 +2206,13 @@
       "start": 0,
       "title": "41 · Dock, gangplank.",
       "kind": "Scene",
+      "locations": [
+        "Steamer dock"
+      ],
       "cast": [
         1
       ],
       "mentions": [],
-      "locations": [
-        "Coney Island"
-      ],
       "type": "Action"
     },
     {
@@ -2079,14 +2220,13 @@
       "start": 0,
       "title": "42 · Deck chair or camp stool, on Coney Island boat.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "locations": [
-        "deck",
-        "Coney Island"
-      ],
       "type": "Action"
     },
     {
@@ -2094,13 +2234,13 @@
       "start": 0,
       "title": "43 · Deck location.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         1
       ],
       "mentions": [],
-      "locations": [
-        "deck"
-      ],
       "type": "Action"
     },
     {
@@ -2108,14 +2248,14 @@
       "start": 0,
       "title": "44 · Deck, wider view.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "deck"
-      ],
       "type": "Action"
     },
     {
@@ -2123,6 +2263,9 @@
       "start": 0,
       "title": "45 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0
       ],
@@ -2134,6 +2277,9 @@
       "start": 0,
       "title": "46 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         1
       ],
@@ -2145,6 +2291,9 @@
       "start": 0,
       "title": "47 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0
       ],
@@ -2158,7 +2307,7 @@
             0,
             1
           ],
-          "target": 49,
+          "target": 53,
           "beats": [
             "Blinker loses sight of Florence.",
             "He must choose whether to approach her ashore.",
@@ -2172,6 +2321,9 @@
       "start": 0,
       "title": "48 · Wider-angle view.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0,
         1
@@ -2184,6 +2336,9 @@
       "start": 0,
       "title": "49 · Closer view, toward water.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0,
         1
@@ -2198,7 +2353,7 @@
             1,
             0
           ],
-          "target": 105,
+          "target": 114,
           "beats": [
             "Florence hears the owner’s surname.",
             "She asks about Brickdust Row before he declares himself.",
@@ -2212,21 +2367,33 @@
       "start": 0,
       "title": "50 · Same scene, different angle.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "Coney Island"
-      ],
       "type": "Action"
+    },
+    {
+      "unit": 50,
+      "start": 11,
+      "title": "Arrival at Coney Island",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 51,
       "start": 0,
       "title": "51 · Steeplechase Amusement Park.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · Steeplechase Park"
+      ],
       "cast": [
         0,
         1,
@@ -2240,6 +2407,9 @@
       "start": 0,
       "title": "52 · Closer view.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · Steeplechase Park"
+      ],
       "cast": [
         0,
         1
@@ -2252,6 +2422,9 @@
       "start": 0,
       "title": "53 · Some open-air amusement, as \"The Whip.\"",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · Steeplechase Park"
+      ],
       "cast": [
         0,
         1
@@ -2264,6 +2437,9 @@
       "start": 0,
       "title": "54 · Front of a show.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · Steeplechase Park"
+      ],
       "cast": [
         0,
         1
@@ -2276,6 +2452,9 @@
       "start": 0,
       "title": "55 · Inside the show.",
       "kind": "Scene",
+      "locations": [
+        "Inside the show"
+      ],
       "cast": [
         0,
         1
@@ -2288,6 +2467,9 @@
       "start": 0,
       "title": "56 · Closer view of the two.",
       "kind": "Scene",
+      "locations": [
+        "Inside the show"
+      ],
       "cast": [
         0,
         1
@@ -2300,14 +2482,14 @@
       "start": 0,
       "title": "57 · The flying horses.",
       "kind": "Scene",
+      "locations": [
+        "Steeplechase ride"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "Coney Island"
-      ],
       "type": "Action"
     },
     {
@@ -2315,6 +2497,9 @@
       "start": 0,
       "title": "58 · Flash on horse.",
       "kind": "Scene",
+      "locations": [
+        "Steeplechase ride"
+      ],
       "cast": [
         0
       ],
@@ -2326,6 +2511,9 @@
       "start": 0,
       "title": "59 · Another horse--parallel.",
       "kind": "Scene",
+      "locations": [
+        "Steeplechase ride"
+      ],
       "cast": [
         1
       ],
@@ -2339,6 +2527,9 @@
       "start": 0,
       "title": "60 · Horses on track in Steeplechase, running parallel.",
       "kind": "Scene",
+      "locations": [
+        "Steeplechase ride"
+      ],
       "cast": [
         0,
         1
@@ -2351,6 +2542,9 @@
       "start": 0,
       "title": "61 · A rolling open field.",
       "kind": "Scene",
+      "locations": [
+        "Imagined racecourse"
+      ],
       "cast": [
         0,
         1
@@ -2363,6 +2557,9 @@
       "start": 0,
       "title": "62 · Steeplechase horses.",
       "kind": "Scene",
+      "locations": [
+        "Steeplechase ride"
+      ],
       "cast": [
         0,
         1
@@ -2375,6 +2572,9 @@
       "start": 0,
       "title": "63 · Front of tawdry amusement place.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · midway"
+      ],
       "cast": [
         0,
         1
@@ -2387,6 +2587,9 @@
       "start": 0,
       "title": "64 · Front of fairy castle.",
       "kind": "Scene",
+      "locations": [
+        "Imagined fairy castle"
+      ],
       "cast": [
         0,
         1
@@ -2399,6 +2602,9 @@
       "start": 0,
       "title": "65 · Front of amusement place.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · midway"
+      ],
       "cast": [
         0,
         1,
@@ -2412,6 +2618,9 @@
       "start": 0,
       "title": "66 · A show (Slide).",
       "kind": "Scene",
+      "locations": [
+        "Park slide"
+      ],
       "cast": [
         0,
         1
@@ -2424,10 +2633,22 @@
       "start": 0,
       "title": "67 · Bottom of slide.",
       "kind": "Scene",
+      "locations": [
+        "Park slide"
+      ],
       "cast": [
         0,
         1
       ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 67,
+      "start": 2,
+      "title": "The parting",
+      "kind": "Scene",
+      "cast": [],
       "mentions": [],
       "type": "Action"
     },
@@ -2436,14 +2657,14 @@
       "start": 0,
       "title": "68 · Park entrance. Night.",
       "kind": "Scene",
+      "locations": [
+        "Park entrance"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -2451,6 +2672,9 @@
       "start": 0,
       "title": "69 · Room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0
       ],
@@ -2464,7 +2688,7 @@
             0,
             1
           ],
-          "target": 100,
+          "target": 108,
           "beats": [
             "He recognizes the address.",
             "Bill sees the landlord arrive in person.",
@@ -2478,6 +2702,9 @@
       "start": 0,
       "title": "70 · Blinker's apartment. Lit up.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1
       ],
@@ -2489,9 +2716,21 @@
       "start": 0,
       "title": "71 · Florence's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Florence’s room"
+      ],
       "cast": [
         0
       ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 71,
+      "start": 2,
+      "title": "Two gangs",
+      "kind": "Scene",
+      "cast": [],
       "mentions": [],
       "type": "Action"
     },
@@ -2500,14 +2739,14 @@
       "start": 0,
       "title": "72 · Front of \"Brickdust Row.\" Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         3,
         9
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action",
       "paths": [
         {
@@ -2517,7 +2756,7 @@
             3,
             9
           ],
-          "target": 86,
+          "target": 93,
           "beats": [
             "The rival leaves unhurt.",
             "No fugitive bursts into Florence’s room.",
@@ -2531,6 +2770,9 @@
       "start": 0,
       "title": "73 · Corner. Night.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         7
       ],
@@ -2542,6 +2784,9 @@
       "start": 0,
       "title": "74 · Front of \"Row.\" Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         3
       ],
@@ -2553,6 +2798,9 @@
       "start": 0,
       "title": "75 · Corner. Night.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         7
       ],
@@ -2564,6 +2812,9 @@
       "start": 0,
       "title": "76 · Front of \"Row.\" Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         9
       ],
@@ -2575,6 +2826,9 @@
       "start": 0,
       "title": "77 · Corner. Night.",
       "kind": "Scene",
+      "locations": [
+        "Street corner"
+      ],
       "cast": [
         7
       ],
@@ -2586,6 +2840,9 @@
       "start": 0,
       "title": "78 · Hall. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · hall"
+      ],
       "cast": [
         3
       ],
@@ -2599,7 +2856,7 @@
             3,
             0
           ],
-          "target": 88,
+          "target": 95,
           "beats": [
             "The police take Bill outside.",
             "Florence never plays his sister.",
@@ -2613,6 +2870,9 @@
       "start": 0,
       "title": "79 · Front row. Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         7,
         8,
@@ -2626,6 +2886,9 @@
       "start": 0,
       "title": "80 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2640,14 +2903,14 @@
       "start": 0,
       "title": "81 · \"Cops\" before \"Brickdust Row.\" Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         7,
         9
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -2655,6 +2918,9 @@
       "start": 0,
       "title": "82 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2669,6 +2935,9 @@
       "start": 0,
       "title": "83 · Hall. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · hall"
+      ],
       "cast": [
         7
       ],
@@ -2680,6 +2949,9 @@
       "start": 0,
       "title": "84 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2694,6 +2966,9 @@
       "start": 0,
       "title": "85 · Outside the door of Ella's room. Gas light in room; dimmer light",
       "kind": "Scene",
+      "locations": [
+        "Hall outside Ella’s room"
+      ],
       "cast": [
         7
       ],
@@ -2707,6 +2982,9 @@
       "start": 0,
       "title": "86 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3,
@@ -2724,7 +3002,7 @@
             0,
             3
           ],
-          "target": 94,
+          "target": 101,
           "beats": [
             "Bill is searched.",
             "The spent cartridge becomes police evidence.",
@@ -2738,6 +3016,9 @@
       "start": 0,
       "title": "87 · Front of \"Row.\" Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         7,
         8,
@@ -2751,6 +3032,9 @@
       "start": 0,
       "title": "88 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3,
@@ -2768,7 +3052,7 @@
             3,
             0
           ],
-          "target": 92,
+          "target": 99,
           "beats": [
             "Florence learns the truth directly.",
             "She checks the injured man before promising help.",
@@ -2782,13 +3066,13 @@
       "start": 0,
       "title": "89 · Roof of house. Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · roof"
+      ],
       "cast": [
         7
       ],
       "mentions": [],
-      "locations": [
-        "roof"
-      ],
       "type": "Action"
     },
     {
@@ -2796,6 +3080,9 @@
       "start": 0,
       "title": "90 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2810,6 +3097,9 @@
       "start": 0,
       "title": "91 · Front of \"Row.\" Night. From the tenement doorway.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · entrance"
+      ],
       "cast": [
         0,
         7,
@@ -2826,6 +3116,9 @@
       "start": 0,
       "title": "92 · Ella's room. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2844,6 +3137,9 @@
       "start": 0,
       "title": "93 · Bust of hand holding discharged cartridge.",
       "kind": "Insert",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [],
       "mentions": [],
       "objects": [
@@ -2856,6 +3152,9 @@
       "start": 0,
       "title": "94 · Back to 92.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2870,7 +3169,7 @@
             0,
             3
           ],
-          "target": 97,
+          "target": 104,
           "beats": [
             "The officer returns for Bill.",
             "Her embrace cannot serve as an alibi.",
@@ -2884,14 +3183,14 @@
       "start": 0,
       "title": "95 · Roof of house. Night.",
       "kind": "Scene",
+      "locations": [
+        "Brickdust Row · roof"
+      ],
       "cast": [
         7
       ],
       "mentions": [
         6
-      ],
-      "locations": [
-        "roof"
       ],
       "type": "Action"
     },
@@ -2900,6 +3199,9 @@
       "start": 0,
       "title": "96 · Ella's room--looking toward door. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3,
@@ -2915,6 +3217,9 @@
       "start": 0,
       "title": "97 · Ella's room--from hall, through opening door. Gas-lit.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3,
@@ -2932,7 +3237,7 @@
             7,
             3
           ],
-          "target": 100,
+          "target": 108,
           "beats": [
             "The false family story unravels.",
             "Bill is detained instead of following the couple.",
@@ -2946,6 +3251,9 @@
       "start": 0,
       "title": "98 · Close-up in room, from another angle, to get Florence in profile.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         3
@@ -2954,10 +3262,22 @@
       "type": "Escape"
     },
     {
+      "unit": 98,
+      "start": 5,
+      "title": "A new protector",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
       "unit": 99,
       "start": 0,
       "title": "99 · Park entrance.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · park entrance"
+      ],
       "cast": [
         0,
         1,
@@ -2971,6 +3291,9 @@
       "start": 0,
       "title": "100 · Close-up of Bill.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · park entrance"
+      ],
       "cast": [
         3
       ],
@@ -2984,7 +3307,7 @@
             3,
             0
           ],
-          "target": 131,
+          "target": 140,
           "beats": [
             "Bill stays ashore.",
             "Blinker lacks a partner in the fight.",
@@ -2998,6 +3321,9 @@
       "start": 0,
       "title": "101 · Wider view.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · park entrance"
+      ],
       "cast": [
         0,
         1,
@@ -3011,6 +3337,9 @@
       "start": 0,
       "title": "102 · Steeplechase Pier.",
       "kind": "Scene",
+      "locations": [
+        "Steeplechase Pier"
+      ],
       "cast": [
         0,
         1,
@@ -3025,15 +3354,24 @@
       "start": 0,
       "title": "103 · Any different amusement device.",
       "kind": "Scene",
+      "locations": [
+        "Coney Island · midway"
+      ],
       "cast": [
         0,
         1,
         3
       ],
       "mentions": [],
-      "locations": [
-        "Coney Island"
-      ],
+      "type": "Action"
+    },
+    {
+      "unit": 103,
+      "start": 2,
+      "title": "On the homeward steamer",
+      "kind": "Scene",
+      "cast": [],
+      "mentions": [],
       "type": "Action"
     },
     {
@@ -3041,6 +3379,9 @@
       "start": 0,
       "title": "104 · By walking beam.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0,
         1,
@@ -3055,6 +3396,9 @@
       "start": 0,
       "title": "105 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0,
         1
@@ -3069,7 +3413,7 @@
             1,
             0
           ],
-          "target": 118,
+          "target": 127,
           "beats": [
             "Florence describes the rented parlours.",
             "Blinker recognizes the harm before judging her.",
@@ -3083,6 +3427,9 @@
       "start": 0,
       "title": "106 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0
       ],
@@ -3094,6 +3441,9 @@
       "start": 0,
       "title": "107 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         1
       ],
@@ -3105,6 +3455,9 @@
       "start": 0,
       "title": "108 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0
       ],
@@ -3116,6 +3469,9 @@
       "start": 0,
       "title": "109 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         1
       ],
@@ -3127,6 +3483,9 @@
       "start": 0,
       "title": "110 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0
       ],
@@ -3140,7 +3499,7 @@
             0,
             1
           ],
-          "target": 118,
+          "target": 127,
           "beats": [
             "He promises a future on a false assumption.",
             "The fire interrupts an apparently happy courtship.",
@@ -3154,6 +3513,9 @@
       "start": 0,
       "title": "111 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         1
       ],
@@ -3165,6 +3527,9 @@
       "start": 0,
       "title": "112 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0
       ],
@@ -3176,6 +3541,9 @@
       "start": 0,
       "title": "113 · Both--in wider view.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0,
         1
@@ -3188,6 +3556,9 @@
       "start": 0,
       "title": "114 · Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         1
       ],
@@ -3199,6 +3570,9 @@
       "start": 0,
       "title": "115 · Close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0
       ],
@@ -3210,6 +3584,9 @@
       "start": 0,
       "title": "116 · New angle. Close-up of Blinker.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         1
       ],
@@ -3221,13 +3598,13 @@
       "start": 0,
       "title": "117 · Profile close-up of Florence.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Action"
     },
     {
@@ -3235,6 +3612,9 @@
       "start": 0,
       "title": "118 · Wider-angle view, with Blinker nearest camera.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         1
       ],
@@ -3248,7 +3628,7 @@
             1,
             0
           ],
-          "target": 140,
+          "target": 149,
           "beats": [
             "Florence learns who made the rule.",
             "The rescue cannot erase her anger.",
@@ -3262,13 +3642,13 @@
       "start": 0,
       "title": "119 · Deck, _ad lib._",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         8
       ],
       "mentions": [],
-      "locations": [
-        "deck"
-      ],
       "type": "Action"
     },
     {
@@ -3276,13 +3656,13 @@
       "start": 0,
       "title": "120 · Deck, another part.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         8
       ],
       "mentions": [],
-      "locations": [
-        "deck"
-      ],
       "type": "Action"
     },
     {
@@ -3290,6 +3670,9 @@
       "start": 0,
       "title": "121 · Walking beam.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0,
         1,
@@ -3306,7 +3689,7 @@
             1,
             0
           ],
-          "target": 133,
+          "target": 142,
           "beats": [
             "Florence keeps her place in line.",
             "She boards before the davits are overrun.",
@@ -3320,13 +3703,13 @@
       "start": 0,
       "title": "122 · Deck.",
       "kind": "Scene",
+      "locations": [
+        "Steamer deck"
+      ],
       "cast": [
         8
       ],
       "mentions": [],
-      "locations": [
-        "deck"
-      ],
       "type": "Action"
     },
     {
@@ -3334,6 +3717,9 @@
       "start": 0,
       "title": "123 · Walking beam.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · walking beam"
+      ],
       "cast": [
         0,
         1,
@@ -3348,6 +3734,9 @@
       "start": 0,
       "title": "124 · Boat davits.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · davits"
+      ],
       "cast": [
         0,
         1,
@@ -3362,6 +3751,9 @@
       "start": 0,
       "title": "125 · Another boat.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · second lifeboat"
+      ],
       "cast": [
         0,
         1,
@@ -3375,6 +3767,9 @@
       "start": 0,
       "title": "126 · Boat davits.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · davits"
+      ],
       "cast": [
         10,
         11
@@ -3387,6 +3782,9 @@
       "start": 0,
       "title": "127 · Fire blazing. Sailors lose heads--dash back from fire and",
       "kind": "Scene",
+      "locations": [
+        "Steamer · burning deck"
+      ],
       "cast": [
         10
       ],
@@ -3398,6 +3796,9 @@
       "start": 0,
       "title": "128 · Other boat.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · second lifeboat"
+      ],
       "cast": [
         0,
         1,
@@ -3412,6 +3813,9 @@
       "start": 0,
       "title": "129 · Different angle.",
       "kind": "Scene",
+      "locations": [
+        "Lifeboat"
+      ],
       "cast": [
         0,
         1,
@@ -3425,6 +3829,9 @@
       "start": 0,
       "title": "130 · Different view.",
       "kind": "Scene",
+      "locations": [
+        "Lifeboat"
+      ],
       "cast": [
         0,
         1,
@@ -3439,6 +3846,9 @@
       "start": 0,
       "title": "131 · Other boat.",
       "kind": "Scene",
+      "locations": [
+        "Lifeboat"
+      ],
       "cast": [
         0,
         1,
@@ -3455,7 +3865,7 @@
             3,
             1
           ],
-          "target": 140,
+          "target": 149,
           "beats": [
             "The two men separate.",
             "Bill reaches the survivors without knowing Blinker’s intentions.",
@@ -3469,13 +3879,13 @@
       "start": 0,
       "title": "132 · Deck rail.",
       "kind": "Scene",
+      "locations": [
+        "Steamer rail"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "locations": [
-        "deck"
-      ],
       "type": "Action"
     },
     {
@@ -3483,6 +3893,9 @@
       "start": 0,
       "title": "133 · Boat davits.",
       "kind": "Scene",
+      "locations": [
+        "Steamer · boat davits"
+      ],
       "cast": [
         0
       ],
@@ -3494,6 +3907,9 @@
       "start": 0,
       "title": "134 · Other boat.",
       "kind": "Scene",
+      "locations": [
+        "Lifeboat"
+      ],
       "cast": [
         1,
         3,
@@ -3507,6 +3923,9 @@
       "start": 0,
       "title": "135 · Rail.",
       "kind": "Scene",
+      "locations": [
+        "Steamer rail"
+      ],
       "cast": [
         0
       ],
@@ -3518,6 +3937,9 @@
       "start": 0,
       "title": "136 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1,
         5
@@ -3530,6 +3952,9 @@
       "start": 0,
       "title": "137 · Hospital entry.",
       "kind": "Scene",
+      "locations": [
+        "Hospital entrance"
+      ],
       "cast": [
         3
       ],
@@ -3541,6 +3966,9 @@
       "start": 0,
       "title": "138 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2,
@@ -3554,14 +3982,14 @@
       "start": 0,
       "title": "139 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1,
         5
       ],
       "mentions": [],
-      "locations": [
-        "Brickdust Row"
-      ],
       "type": "Reveal"
     },
     {
@@ -3569,6 +3997,9 @@
       "start": 0,
       "title": "140 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2,
@@ -3582,6 +4013,9 @@
       "start": 0,
       "title": "141 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1,
         5
@@ -3594,6 +4028,9 @@
       "start": 0,
       "title": "142 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2,
@@ -3607,6 +4044,9 @@
       "start": 0,
       "title": "143 · Close-up of Bill.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         3
       ],
@@ -3620,6 +4060,9 @@
       "start": 0,
       "title": "144 · Wider-angle view.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2,
@@ -3633,6 +4076,9 @@
       "start": 0,
       "title": "145 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1,
         3
@@ -3645,6 +4091,9 @@
       "start": 0,
       "title": "146 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -3657,6 +4106,9 @@
       "start": 0,
       "title": "147 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1,
         3
@@ -3669,6 +4121,9 @@
       "start": 0,
       "title": "148 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -3684,6 +4139,9 @@
       "start": 0,
       "title": "149 · Blinker's apartment.",
       "kind": "Scene",
+      "locations": [
+        "Blinker’s apartment"
+      ],
       "cast": [
         1,
         3
@@ -3698,7 +4156,7 @@
             1,
             5
           ],
-          "target": 156,
+          "target": 165,
           "beats": [
             "Oldport gets written instructions.",
             "Florence receives a key to a common room.",
@@ -3712,6 +4170,9 @@
       "start": 0,
       "title": "150 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         2
@@ -3724,6 +4185,9 @@
       "start": 0,
       "title": "151 · Hall outside door.",
       "kind": "Scene",
+      "locations": [
+        "Hall outside Ella’s room"
+      ],
       "cast": [
         1,
         3
@@ -3736,6 +4200,9 @@
       "start": 0,
       "title": "152 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         1,
@@ -3749,6 +4216,9 @@
       "start": 0,
       "title": "153 · Crack of open door.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         2,
         3
@@ -3761,6 +4231,9 @@
       "start": 0,
       "title": "154 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         1,
@@ -3776,6 +4249,9 @@
       "start": 0,
       "title": "155 · Hall outside Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Hall outside Ella’s room"
+      ],
       "cast": [
         2,
         3
@@ -3790,7 +4266,7 @@
             2,
             0
           ],
-          "target": 156,
+          "target": 165,
           "beats": [
             "Blinker has to state his intentions.",
             "Ella asks what becomes of the other tenants.",
@@ -3804,6 +4280,9 @@
       "start": 0,
       "title": "156 · Ella's room.",
       "kind": "Scene",
+      "locations": [
+        "Ella’s room"
+      ],
       "cast": [
         0,
         1

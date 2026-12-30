@@ -1,0 +1,220 @@
+1:2a1370e2|-|-
+2:53a91d34|-|-
+3:8be7bf4f|-|-
+4:1b81f917|-|-
+5:0c87dfcb|2|St Petersburg
+6:d4c927d4|2,22,23,32|Archangel
+7:d306e194|2,23|Walton’s ship · Arctic Ocean
+8:1959a19a|2,23|Walton’s ship · Arctic Ocean|The ship is trapped
+8+585|1,2,23|Arctic ice field|A giant on a sledge
+8+1941|0,2,23,32|Walton’s ship · deck|A second traveller|1
+8+3941|0,2,22,23|Walton’s ship · cabin|The stranger recovers
+8+6689|2|Walton’s ship · Arctic Ocean|Walton records his impressions
+9:ae3e1eb6|0,2|Walton’s ship · Arctic Ocean
+10:be462de5|0,2|Walton’s ship · Arctic Ocean
+11:5e93b916|-|-|Victor’s family
+11+1583|7,8|Lucerne|Beaufort in hiding
+11+2806|6,7,8|Lucerne · Beaufort’s lodgings|Caroline loses her father
+12:b97a71eb|6,7|Italy|A marriage
+12+1499|0,6,7|Naples|Victor’s birth
+12+2617|0,4,7,33|Lake Como · cottage|A child among the peasants
+13:241e756c|0,4,7,33|Lake Como · cottage|Elizabeth’s foster mother explains
+13+939|0,4,6,7|Lake Como · family lodgings|Elizabeth joins the family
+14:5040626e|0,4,5|Belrive
+15:fa368d6f|0,4,5|Belrive|Childhood ambitions
+15+1760|0,6|Thonon · inn|Victor discovers Agrippa
+16:3de6a768|0|Belrive
+17:e47c3fad|0|Belrive
+18:0335c45f|0,4,6,7,9,10|Geneva|Caroline nurses Elizabeth
+18+3146|0,4,5,6|Geneva|Departure postponed
+19:abd609e6|0,4,5,6|Geneva|The last evening
+19+1508|0|Road to Ingolstadt|Leaving home
+19+2523|0|Ingolstadt|A stranger at university
+20:42a751d8|0,13|Ingolstadt · Krempe’s rooms
+21:711983e0|0,14|University of Ingolstadt
+22:2af599b0|0|Ingolstadt · lodgings|A sleepless night
+22+1917|0,14|Ingolstadt · Waldman’s rooms|A teacher offers guidance
+23:1012b07d|0,13,14|Ingolstadt · laboratory
+24:10915ff6|0|Ingolstadt · laboratory
+25:093f2d6f|0|Ingolstadt · laboratory
+26:ff1d9026|0|Ingolstadt · laboratory
+27:1ebb7add|0,1|Ingolstadt · laboratory|The creature wakes|1
+27+1642|0,1|Ingolstadt · bedchamber|A nightmare and a visitor
+27+3013|0|Ingolstadt · courtyard|Victor hides
+28:37ac3ebe|0|Ingolstadt · courtyard|Through the night
+28+421|0|Ingolstadt · streets|Aimless flight
+28+1540|0,5|Ingolstadt · coaching inn|Clerval steps down
+29:02738990|0|Ingolstadt · lodgings|Victor searches the rooms
+29+1107|0,5|Ingolstadt · lodgings|Clerval comes upstairs
+29+2345|0,5|Ingolstadt · lodgings|Nursed through fever
+30:5cd2c413|0,5|Ingolstadt · lodgings
+31:fe561225|0,5|Ingolstadt · lodgings
+32:32b879b1|0|Ingolstadt · lodgings
+33:f617c9cf|0,5|Ingolstadt · lodgings|A reply to Elizabeth
+33+304|0,5,14|Ingolstadt · university|Waldman’s praise
+33+2348|0,5,13|Ingolstadt · university|Krempe joins in
+34:ba3a2311|0,5|Ingolstadt · lodgings
+35:ea101db6|0,5|Ingolstadt
+36:0039769e|0,5|Ingolstadt
+37:3ca0936c|0,5|Ingolstadt · lodgings|Henry reads the letter
+37+779|0,5|Ingolstadt · streets|Ordering horses
+37+1739|0|Road to Geneva|The journey home
+37+2508|0|Lausanne|A pause by the lake
+37+2806|0|Road to Geneva|The familiar mountains
+38:17e1ff93|0|Sécheron|The city gates are closed
+38+798|0,1|Plainpalais|Lightning reveals the creature
+38+4157|0|Geneva · city gates|A secret at daybreak
+39:449fd94c|0,6,10|Geneva · family home
+40:119e6997|0,4,6,10|Geneva · family home
+41:261059d6|0,4,6,11|Geneva · courtroom
+42:1ac9ad08|0,4,6,11|Geneva · courtroom
+43:d1bc9213|0,4,6,11|Geneva · courtroom|Elizabeth defends Justine
+43+2813|0|Geneva · courthouse|The verdict
+44:572e42ac|0,4|Geneva · family home|News of a confession
+44+1192|0,4,11|Geneva · prison|Justine tells the truth
+45:00256df7|0,4,11|Geneva · prison
+46:4f4d8e45|0,6|Lake Geneva
+47:fe3b0708|0,4,6|Lake Geneva
+48:53026f76|0,4|Belrive|Elizabeth despairs of justice
+48+2642|0|Road to Chamonix|Seeking relief in the mountains
+49:8678bd38|0|Arve valley|Along the Arve
+49+2660|0|Chamonix · inn|Arrival in the valley
+50:f66e606b|0|Chamonix valley|A day in the valley
+50+1487|0|Montanvert glacier|The climb to Montanvert
+51:558f8288|0,1|Montanvert glacier
+52:5aed5682|0,1|Montanvert glacier
+53:f1d2c24d|0,1|Montanvert · hut
+54:786cde86|1|Ingolstadt · outskirts|First sensations
+54+1399|1|Forest near Ingolstadt|The first night
+55:83da7c9e|1|Forest near Ingolstadt|The discovery of fire
+55+2391|1|Country road|Hunger drives the traveller on
+56:004559d4|1|Shepherd’s hut|The shepherd flees
+56+1160|1|Village|The villagers attack
+56+2602|1|De Lacey cottage · hovel|A refuge
+57:fe23a648|1,16,17,18|De Lacey cottage · hovel
+58:7599048e|1,16,17,18|De Lacey cottage · hovel
+59:5545fb93|1,16,17,18|De Lacey cottage · hovel
+60:37fe9b45|1,16,17,18|De Lacey cottage · hovel
+61:84ae197a|1,16,17,18|De Lacey cottage · hovel
+62:12918475|1,16,17,18,19|De Lacey cottage · hovel
+63:40c1662c|1,16,17,18,19|De Lacey cottage · hovel
+64:af40c57b|1,16,17,18,19|De Lacey cottage · hovel
+65:c5a50303|16,17,18|Paris|The De Laceys before exile
+65+812|17,20|Paris · court|Felix hears the sentence
+65+2386|17,19,20|Paris · prison|A bargain with a prisoner
+66:954e367c|17,19|Paris|Safie’s story
+66+998|17,19,20|Paris · prison|The escape|1
+66+1442|17,19,20|Leghorn|Waiting for a ship
+66+2849|16,17,18|Paris · prison|The family pays for the escape
+66+3893|16,17,18|Germany · cottage|Exile
+67:0615cf3c|19,20|Leghorn|Safie learns her father’s plans
+67+890|19|Leghorn|Safie chooses Felix|1
+67+1531|19|Road to the cottage|A travelling companion falls ill
+68:ff7c9a15|1|De Lacey cottage · hovel
+69:d051c80e|1|De Lacey cottage · hovel
+70:a00515fc|1,16,17,18,19|De Lacey cottage · hovel
+71:cd6a94ce|1,16,17,18,19|De Lacey cottage · hovel|An opportunity in winter
+71+1342|1|De Lacey cottage · door|The creature steps forward|1
+71+1908|1,16|De Lacey cottage|The blind man welcomes a stranger
+72:a6fd698e|1,16|De Lacey cottage|A plea for protection
+72+2620|1,16,17,18,19|De Lacey cottage|Felix returns
+73:42fad446|1|De Lacey cottage · hovel|Despair
+73+382|1|Nearby woods|Rage in the night
+73+3060|1|De Lacey cottage · hovel|A silent house
+74:117bfad9|1,17|De Lacey cottage|Felix gives up the cottage
+74+1311|1|De Lacey cottage|The cottage burns|1
+74+3052|1|Woods|Flight
+75:4d990398|1|Road to Geneva
+76:026739f7|1,28,29|Forest · riverbank|A rescue rewarded with a shot
+76+1310|1|Forest|Recovering from the wound
+76+2598|1|Outskirts of Geneva|The city in sight
+76+3030|1,9|Plainpalais|A child approaches
+77:0cfd44f3|1,9|Plainpalais|William gives his name|1
+77+2048|1,11|Barn near Geneva|A portrait planted|2
+77+3359|0,1|Montanvert · hut|The creature’s demand
+78:e2fe2447|0,1|Montanvert · hut
+79:a93294be|0,1|Montanvert · hut
+80:e7d3d96f|0,1|Montanvert · hut|Victor gives his word|1
+80+1560|0|Montanvert · descent|A solitary descent
+80+2832|0|Chamonix to Geneva|The return home
+81:a381816b|0,6|Geneva
+82:97f2cffa|0,6|Geneva
+83:54cd2312|0,4,6|Geneva
+84:58d7b0f4|0|Geneva|The journey begins
+84+1083|0,5|Strasbourg|Henry joins Victor
+84+2062|0,5|Rhine|Downriver
+85:2822ac26|0,5|Rhine|The river journey
+85+3778|0,5|Rotterdam · North Sea crossing|Passage to England
+85+4316|0,5|London|Steeples in view
+86:484e73c5|0,5|London
+87:d046e8e3|0,5|London|Plans to travel
+87+563|0,5|Windsor|The journey west
+87+813|0,5|Oxford|A city of memories
+88:a53b9e7a|0,5|Derbyshire|North from Oxford
+88+674|0,5|Lake District|Among the lakes
+88+1826|0,5|Scotland|Crossing the border
+88+3086|0,5|Edinburgh|An uneasy visit
+89:e1baa96f|0,5|Scotland · Perth|Victor parts from Henry|1
+89+1011|0|Scottish Highlands|Seeking solitude
+89+1275|0|Orkney island|An isolated lodging
+89+2603|0,30|Orkney island · workshop|Work on a companion
+90:0c7653ca|0,1,30|Orkney island · workshop
+91:2a67e382|0,1,30|Orkney island · workshop|Victor destroys the companion|1
+91+404|0|Orkney island · lodgings|A locked door
+91+1221|0,1|Orkney island · lodgings|A threat on the wedding night
+92:65d20408|0|Orkney island · lodgings|Victor faces the threat
+92+1736|0|Orkney island · beach|A fishing boat brings letters
+93:0424ad27|0,30|Orkney island · workshop|Packing up the remains
+93+1827|0,30|Sea off the Orkneys|A burial at sea
+94:270ed746|0|Open sea|Adrift
+94+2915|0|Irish harbour|A hostile reception
+95:f99a59a3|0|Irish harbour
+96:c0f985a7|0,15,25|Irish port · magistrate’s office
+97:cbecd386|0,15|Irish port · magistrate’s office|A test of recognition
+97+709|0,5,15|Irish port · room with the body|Henry’s body
+97+1484|0,26|Irish port · prison|Fever and a nurse
+98:22ba7493|0,15,26|Irish port · prison
+99:084cf75f|0,15|Irish port · prison|Kirwin announces a visitor
+99+1968|0,6,15|Irish port · prison|Father and son reunited
+100:047ede5d|0,6|Irish port · prison
+101:97e9469d|0,6|Irish port|Homeward plans
+101+2010|0,6|Crossing to England|A night at sea
+102:c3990bfe|0,6|England|The voyage ends
+102+905|0,6|Paris|Alphonse tries to console his son
+103:90305bc1|0|Paris
+104:796af6d0|0|Paris|Victor reads Elizabeth’s letter
+104+2851|0,4,6|Geneva|Elizabeth welcomes him home
+105:262e6360|0,4,6|Geneva
+106:4a4d2cd4|0,4,6,10|Geneva|The wedding
+106+1091|0,4|Lake Geneva|The newlyweds sail
+107:136996a7|0,4|Évian · lakeshore|The light fades
+107+286|0,4|Évian · lakeside inn|A storm rises
+107+1731|0|Évian · inn corridors|Victor patrols alone|1
+107+2426|0,4|Évian · bridal room|Too late
+108:9ece2082|0,4|Évian · bridal room|Beside Elizabeth
+108+850|0,1,4|Évian · window|The creature points
+108+1537|0|Évian · lakeshore|An unsuccessful pursuit
+108+2400|0,4|Évian · bridal room|One last visit
+109:0b79d3c2|0|Lake Geneva|A difficult return
+109+1648|0,6,10|Geneva · family home|Alphonse’s grief
+109+2370|0|Geneva · confinement|A gap in memory
+109+3397|0,24|Geneva · magistrate’s office|Victor seeks justice
+110:a43e7517|0,24|Geneva · magistrate’s office
+111:b64bc382|0,1|Geneva · cemetery
+112:83d1b576|0,1|Geneva · cemetery|A taunting laugh
+112+226|0|Rhône to the Mediterranean|The pursuit begins
+112+573|0|Tartary and Russia|Across the wilds
+113:536ca797|0|Pursuit to the Arctic
+114:56b823a9|0,1|Pursuit to the Arctic
+115:48cc81e5|0|Arctic ice floe|The ice breaks
+115+702|0,2,23|Arctic Ocean · Walton’s ship|A ship in sight
+116:70894847|0,2|Walton’s ship · cabin|Walton resumes his journal
+116+6757|0,2,23|Walton’s ship · ice pack|September 2 · surrounded
+116+8554|0,2,23|Walton’s ship · cabin|September 5 · the delegation
+116+12935|2|Walton’s ship|September 7 · Walton yields|1
+116+13198|0,2,23|Walton’s ship|The ice opens
+116+14794|0,2|Walton’s ship · cabin|Victor’s last words
+116+18436|2|Walton’s ship|A sound interrupts
+117:9c81e589|0,1,2|Walton’s ship · Arctic Ocean
+118:d89c86e3|0,1,2|Walton’s ship · Arctic Ocean
+119:a3c40736|0,1,2|Walton’s ship · Arctic Ocean

@@ -1938,6 +1938,9 @@
       "start": 0,
       "title": "Visit of Pallas to Telemachus",
       "kind": "Scene",
+      "locations": [
+        "Olympus"
+      ],
       "cast": [
         3,
         4
@@ -1957,40 +1960,29 @@
         81,
         132
       ],
-      "locations": [
-        "Ithaca",
-        "Troy",
-        "Pylos",
-        "Sparta"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 1,
       "start": 8,
-      "title": "Then answered cloud-compelling Jove",
+      "title": "Athena proposes a journey",
       "kind": "Scene",
+      "locations": [
+        "Olympus"
+      ],
       "cast": [
-        2,
         3,
-        4,
-        74
+        4
       ],
       "mentions": [
         0,
         5,
         6,
-        25,
         27,
         75,
         132
       ],
-      "locations": [
-        "Ithaca",
-        "Pylos",
-        "Sparta"
-      ],
-      "type": "Meeting",
+      "type": "Journey",
       "paths": [
         {
           "original": "Plead for Ulysses",
@@ -1999,7 +1991,7 @@
             3,
             4
           ],
-          "target": 8,
+          "target": 10,
           "beats": [
             "Pallas brings a guarantee to Ithaca.",
             "The assembly has divine authority to clear the hall.",
@@ -2010,9 +2002,31 @@
     },
     {
       "unit": 1,
+      "start": 10,
+      "title": "A stranger at the palace",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · palace gate"
+      ],
+      "cast": [
+        2,
+        3,
+        74
+      ],
+      "mentions": [
+        0,
+        25
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 1,
       "start": 13,
       "title": "He spake and led the way, and in his steps…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         2,
         3,
@@ -2023,16 +2037,16 @@
       "mentions": [
         0
       ],
-      "locations": [
-        "Ithaca"
-      ],
-      "type": "Meeting"
+      "type": "Fight"
     },
     {
       "unit": 1,
       "start": 15,
       "title": "Pallas, the blue-eyed goddess, answered thus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         2,
         3,
@@ -2046,10 +2060,6 @@
         75,
         76
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Meeting"
     },
     {
@@ -2057,6 +2067,9 @@
       "start": 18,
       "title": "Again in grief and anger Pallas spake",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         2,
         3,
@@ -2072,20 +2085,19 @@
         75,
         111
       ],
-      "locations": [
-        "Pylos",
-        "Sparta"
-      ],
       "objects": [
         "arrows"
       ],
-      "type": "Meeting"
+      "type": "Aftermath"
     },
     {
       "unit": 1,
       "start": 21,
       "title": "So spake the blue-eyed Pallas, and withdrew…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         1,
         2,
@@ -2102,14 +2114,10 @@
         109,
         132
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "objects": [
         "loom"
       ],
-      "type": "Meeting",
+      "type": "Aftermath",
       "paths": [
         {
           "original": "Take the stranger’s counsel",
@@ -2118,7 +2126,7 @@
             2,
             3
           ],
-          "target": 15,
+          "target": 20,
           "beats": [
             "Telemachus stays beside his mother.",
             "Nestor never tells him about his father’s peers.",
@@ -2130,34 +2138,52 @@
     {
       "unit": 1,
       "start": 27,
-      "title": "Telemachus, the prudent, thus rejoined",
+      "title": "Questions about the guest",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         2,
-        14,
         15,
         16,
-        74,
-        124
+        74
       ],
       "mentions": [
         0,
-        3,
         4,
-        12,
         25,
         126
       ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 1,
+      "start": 30,
+      "title": "Eurycleia lights the way",
+      "kind": "Scene",
+      "inline": 352,
       "locations": [
-        "Ithaca"
+        "Ithaca · upper chamber"
       ],
-      "type": "Meeting"
+      "cast": [
+        2,
+        14
+      ],
+      "mentions": [
+        3,
+        12
+      ],
+      "type": "Journey"
     },
     {
       "unit": 2,
       "start": 0,
       "title": "Departure of Telemachus from Ithaca",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · assembly"
+      ],
       "cast": [
         2,
         15,
@@ -2177,12 +2203,6 @@
         88,
         109
       ],
-      "locations": [
-        "Ithaca",
-        "Troy",
-        "Pylos",
-        "Sparta"
-      ],
       "type": "Fight"
     },
     {
@@ -2190,6 +2210,9 @@
       "start": 7,
       "title": "Thus angrily he spake, and clashed to earth…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · assembly"
+      ],
       "cast": [
         2,
         15,
@@ -2220,7 +2243,7 @@
             1,
             15
           ],
-          "target": 163,
+          "target": 245,
           "beats": [
             "The loom becomes evidence of coercion.",
             "The bow contest takes place before Ulysses returns.",
@@ -2234,6 +2257,9 @@
       "start": 10,
       "title": "So spake Telemachus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · assembly"
+      ],
       "cast": [
         2,
         15,
@@ -2252,10 +2278,6 @@
       "attributions": {
         "Telemachus": 2
       },
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
@@ -2263,6 +2285,9 @@
       "start": 13,
       "title": "To this discreet Telemachus replied",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · assembly"
+      ],
       "cast": [
         2,
         15,
@@ -2278,34 +2303,62 @@
         75,
         76
       ],
-      "locations": [
-        "Ithaca",
-        "Pylos",
-        "Sparta"
-      ],
       "type": "Reveal"
     },
     {
       "unit": 2,
       "start": 20,
-      "title": "Such was his prayer, and straightway Pallas…",
+      "title": "Athena counsels Telemachus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · shore"
+      ],
       "cast": [
         2,
-        3,
+        3
+      ],
+      "mentions": [
+        1,
+        24,
+        74
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 2,
+      "start": 22,
+      "title": "The suitors mock the traveller",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
+      "cast": [
+        2,
         15,
         74
       ],
       "mentions": [
         0,
-        1,
+        3,
         4,
-        24,
         75
       ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 2,
+      "start": 28,
+      "title": "Secret provisions",
+      "kind": "Scene",
       "locations": [
-        "Ithaca",
-        "Pylos"
+        "Ithaca · storeroom"
+      ],
+      "cast": [
+        2,
+        14
+      ],
+      "mentions": [
+        0
       ],
       "type": "Reveal",
       "paths": [
@@ -2316,7 +2369,7 @@
             2,
             14
           ],
-          "target": 34,
+          "target": 46,
           "beats": [
             "She arranges a discreet escort.",
             "The ambush is discovered before the return.",
@@ -2327,31 +2380,48 @@
     },
     {
       "unit": 2,
-      "start": 28,
-      "title": "So spake they, but Telemachus went down To…",
+      "start": 34,
+      "title": "Athena recruits a crew",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour"
+      ],
+      "cast": [
+        3
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 2,
+      "start": 36,
+      "title": "Sleep falls upon the suitors",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         2,
         3,
-        14
+        74
       ],
       "mentions": [
         0,
         24,
-        74,
         76
       ],
-      "locations": [
-        "Pylos",
-        "Sparta"
-      ],
-      "type": "Escape"
+      "type": "Conversation"
     },
     {
       "unit": 2,
       "start": 38,
       "title": "Thus having spoken, Pallas led the way With…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour"
+      ],
       "cast": [
         2,
         3
@@ -2368,6 +2438,9 @@
       "start": 0,
       "title": "Interview of Telemachus with Nestor",
       "kind": "Scene",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2386,11 +2459,6 @@
       "attributions": {
         "Pallas": 3
       },
-      "locations": [
-        "Troy",
-        "Pylos",
-        "Sparta"
-      ],
       "type": "Journey"
     },
     {
@@ -2398,6 +2466,9 @@
       "start": 14,
       "title": "Nestor recalls the homecoming",
       "kind": "Anecdote",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2411,10 +2482,6 @@
         120,
         132
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2422,6 +2489,9 @@
       "start": 15,
       "title": "And Nestor the Gerenian knight replied",
       "kind": "Anecdote",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2444,9 +2514,6 @@
         129,
         132
       ],
-      "locations": [
-        "Pylos"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2454,6 +2521,9 @@
       "start": 16,
       "title": "So, my dear child, I reached my home, nor knew…",
       "kind": "Anecdote",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2475,10 +2545,6 @@
       "attributions": {
         "Nestor": 17
       },
-      "locations": [
-        "Troy",
-        "Crete"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2486,6 +2552,9 @@
       "start": 20,
       "title": "The fate of Agamemnon",
       "kind": "Anecdote",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2505,10 +2574,6 @@
         81,
         120
       ],
-      "locations": [
-        "Troy",
-        "Crete"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2516,6 +2581,9 @@
       "start": 24,
       "title": "Thus adding to his wealth and gathering gold…",
       "kind": "Anecdote",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2538,6 +2606,9 @@
       "start": 28,
       "title": "Pallas takes leave",
       "kind": "Scene",
+      "locations": [
+        "Pylos"
+      ],
       "cast": [
         2,
         3,
@@ -2557,8 +2628,11 @@
     {
       "unit": 3,
       "start": 35,
-      "title": "He spake, and all were busy",
+      "title": "An offering to Athena",
       "kind": "Scene",
+      "locations": [
+        "Pylos · sacrificial altar"
+      ],
       "cast": [
         2,
         3,
@@ -2568,20 +2642,72 @@
         137
       ],
       "mentions": [
-        56,
-        76,
-        100
-      ],
-      "locations": [
-        "Pylos"
+        76
       ],
       "type": "Fight"
+    },
+    {
+      "unit": 3,
+      "start": 36,
+      "title": "Preparing for the journey",
+      "kind": "Scene",
+      "inline": 1022,
+      "locations": [
+        "Pylos · Nestor’s house"
+      ],
+      "cast": [
+        2,
+        17,
+        48,
+        105
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 3,
+      "start": 38,
+      "title": "A night with Diocles",
+      "kind": "Scene",
+      "inline": 180,
+      "locations": [
+        "Road to Sparta · Pherae"
+      ],
+      "cast": [
+        2,
+        48,
+        100
+      ],
+      "mentions": [
+        17
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 3,
+      "start": 39,
+      "title": "Back on the road",
+      "kind": "Scene",
+      "locations": [
+        "Road to Sparta"
+      ],
+      "cast": [
+        2,
+        48
+      ],
+      "mentions": [
+        56
+      ],
+      "type": "Journey"
     },
     {
       "unit": 4,
       "start": 0,
       "title": "Conference of Telemachus and Menelaus",
       "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
       "cast": [
         2,
         18,
@@ -2596,10 +2722,6 @@
         64,
         81
       ],
-      "locations": [
-        "Troy",
-        "Sparta"
-      ],
       "type": "Romance"
     },
     {
@@ -2607,6 +2729,9 @@
       "start": 10,
       "title": "Thus having said, and taking in his hands A…",
       "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
       "cast": [
         2,
         18,
@@ -2619,9 +2744,6 @@
         12,
         17
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Reveal"
     },
     {
@@ -2629,6 +2751,9 @@
       "start": 15,
       "title": "As thus he pondered, Helen, like in form To…",
       "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
       "cast": [
         2,
         18,
@@ -2644,10 +2769,6 @@
         81,
         126
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Negotiation"
     },
     {
@@ -2655,6 +2776,9 @@
       "start": 20,
       "title": "He spake; his words awoke in every heart Grief…",
       "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
       "cast": [
         2,
         18,
@@ -2674,9 +2798,6 @@
         85,
         127
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Aftermath"
     },
     {
@@ -2684,6 +2805,9 @@
       "start": 25,
       "title": "Then fair-haired Menelaus said to her",
       "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
       "cast": [
         2,
         18,
@@ -2701,9 +2825,6 @@
         81,
         98
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Investigation"
     },
     {
@@ -2711,6 +2832,9 @@
       "start": 30,
       "title": "Then Menelaus of the amber locks Drew a deep…",
       "kind": "Scene",
+      "locations": [
+        "Pharos · seashore"
+      ],
       "cast": [
         18,
         68,
@@ -2733,6 +2857,9 @@
       "start": 36,
       "title": "I ended, and the glorious goddess thus Made…",
       "kind": "Scene",
+      "locations": [
+        "Pharos · seal grounds"
+      ],
       "cast": [
         18,
         68
@@ -2749,6 +2876,9 @@
       "start": 38,
       "title": "He spake; I answered: ‘Aged prophet, well Thou…",
       "kind": "Scene",
+      "locations": [
+        "Pharos · seal grounds"
+      ],
       "cast": [
         18,
         68
@@ -2765,66 +2895,108 @@
         75,
         76
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
       "unit": 4,
       "start": 44,
-      "title": "He spake; my heart was breaking, and I wept…",
+      "title": "Proteus foretells the end",
       "kind": "Scene",
+      "locations": [
+        "Pharos · seal grounds"
+      ],
       "cast": [
-        2,
         18,
-        19,
-        48,
         68
       ],
       "mentions": [
         4,
         7,
         12,
-        20,
+        19,
         21,
-        22,
-        56,
-        76
-      ],
-      "locations": [
-        "Ithaca",
-        "Pylos"
+        22
       ],
       "type": "Aftermath"
     },
     {
       "unit": 4,
-      "start": 50,
-      "title": "He spake; the valiant Menelaus smiled, And…",
+      "start": 48,
+      "title": "Menelaus returns to his men",
       "kind": "Scene",
+      "locations": [
+        "Egypt · the fleet"
+      ],
+      "cast": [
+        18
+      ],
+      "mentions": [
+        4,
+        20,
+        56
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 4,
+      "start": 49,
+      "title": "Telemachus answers his host",
+      "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
       "cast": [
         2,
+        18,
+        19,
+        48
+      ],
+      "mentions": [
+        76
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 4,
+      "start": 50,
+      "title": "Gifts for the journey",
+      "kind": "Scene",
+      "locations": [
+        "Sparta · Menelaus’s palace"
+      ],
+      "cast": [
+        2,
+        18,
+        48
+      ],
+      "mentions": [
+        62
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 4,
+      "start": 53,
+      "title": "An ambush planned",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
+      "cast": [
         15,
         16,
-        18,
-        48,
         74
       ],
       "mentions": [
         0,
+        2,
         4,
         24,
-        49,
-        62
+        49
       ],
       "attributions": {
         "Antinoüs": 15
       },
-      "locations": [
-        "Ithaca",
-        "Pylos"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -2834,7 +3006,7 @@
             15,
             2
           ],
-          "target": 124,
+          "target": 194,
           "beats": [
             "Telemachus receives a truce proposal.",
             "His father finds him negotiating with enemies.",
@@ -2846,14 +3018,34 @@
     {
       "unit": 4,
       "start": 60,
-      "title": "He spake; they praised his words and bade him…",
+      "title": "Medon overhears",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
-        1,
         15,
         16,
         46,
-        74,
+        74
+      ],
+      "mentions": [
+        0,
+        1
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 4,
+      "start": 61,
+      "title": "The herald warns Penelope",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
+      "cast": [
+        1,
+        46,
         124
       ],
       "mentions": [
@@ -2862,59 +3054,124 @@
         4,
         12,
         53,
+        74,
         75
       ],
-      "locations": [
-        "Pylos"
-      ],
-      "type": "Fight"
+      "type": "Romance"
     },
     {
       "unit": 4,
       "start": 68,
-      "title": "Then Eurycleia, the beloved nurse, Answered",
+      "title": "The nurse confesses",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
       "cast": [
         1,
-        3,
         14,
         124
       ],
       "mentions": [
         0,
+        3,
         4,
-        15,
-        74,
-        109
+        74
       ],
       "type": "Fight"
     },
     {
       "unit": 4,
-      "start": 79,
-      "title": "And then discreet Penelope replied, Still…",
+      "start": 72,
+      "title": "The suitors boast",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
+      "cast": [
+        15,
+        74
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 4,
+      "start": 75,
+      "title": "The ambush party sails",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour"
+      ],
+      "cast": [
+        15,
+        74
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 4,
+      "start": 76,
+      "title": "A dream of comfort",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
       "cast": [
         1,
-        3,
+        3
+      ],
+      "mentions": [
+        0,
+        74,
+        109
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 4,
+      "start": 79,
+      "title": "Penelope questions the phantom",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [
+        109
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 4,
+      "start": 85,
+      "title": "The suitors lie in wait",
+      "kind": "Scene",
+      "locations": [
+        "Asteris · strait"
+      ],
+      "cast": [
         15,
         74
       ],
       "mentions": [
         2,
-        75,
-        109
+        75
       ],
-      "locations": [
-        "Ithaca"
-      ],
-      "type": "Negotiation"
+      "type": "Narration"
     },
     {
       "unit": 5,
       "start": 0,
       "title": "Departure of Ulysses from Calypso",
       "kind": "Scene",
+      "locations": [
+        "Olympus"
+      ],
       "cast": [
         3,
         4,
@@ -2927,10 +3184,6 @@
         73,
         85
       ],
-      "locations": [
-        "Pylos",
-        "Sparta"
-      ],
       "objects": [
         "raft"
       ],
@@ -2941,6 +3194,9 @@
       "start": 7,
       "title": "But when he reached that island, far away…",
       "kind": "Scene",
+      "locations": [
+        "Ogygia · Calypso’s cave"
+      ],
       "cast": [
         6,
         7
@@ -2957,10 +3213,12 @@
     {
       "unit": 5,
       "start": 11,
-      "title": "He spake; Calypso, glorious goddess, heard…",
+      "title": "Calypso yields to Hermes",
       "kind": "Scene",
+      "locations": [
+        "Ogygia · Calypso’s cave"
+      ],
       "cast": [
-        0,
         6,
         7
       ],
@@ -2973,16 +3231,38 @@
       ],
       "objects": [
         "bow",
-        "arrows",
-        "raft"
+        "arrows"
       ],
       "type": "Meeting"
+    },
+    {
+      "unit": 5,
+      "start": 14,
+      "title": "Calypso finds Ulysses",
+      "kind": "Scene",
+      "locations": [
+        "Ogygia · rocky shore"
+      ],
+      "cast": [
+        0,
+        7
+      ],
+      "mentions": [
+        4
+      ],
+      "objects": [
+        "raft"
+      ],
+      "type": "Journey"
     },
     {
       "unit": 5,
       "start": 18,
       "title": "He spake; Calypso, glorious goddess, smiled…",
       "kind": "Scene",
+      "locations": [
+        "Ogygia"
+      ],
       "cast": [
         0,
         7
@@ -3004,7 +3284,7 @@
             7,
             0
           ],
-          "target": 44,
+          "target": 63,
           "beats": [
             "Calypso withholds the tools.",
             "Nausicaä finds an empty shore.",
@@ -3018,7 +3298,7 @@
             0,
             7
           ],
-          "target": 178,
+          "target": 264,
           "beats": [
             "The raft stays unfinished.",
             "Penelope stops waiting when a divine messenger arrives.",
@@ -3030,34 +3310,67 @@
     {
       "unit": 5,
       "start": 25,
-      "title": "Trees then he felled, and soon the task was done",
+      "title": "Building the raft",
       "kind": "Scene",
+      "locations": [
+        "Ogygia · forest"
+      ],
       "cast": [
         0,
-        5,
         7
+      ],
+      "mentions": [],
+      "objects": [
+        "raft"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 5,
+      "start": 26,
+      "title": "Provisioned for departure",
+      "kind": "Scene",
+      "locations": [
+        "Ogygia · beach"
+      ],
+      "cast": [
+        0,
+        7
+      ],
+      "mentions": [
+        122
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 27,
+      "title": "Neptune spots the raft",
+      "kind": "Scene",
+      "locations": [
+        "Sea off Scheria"
+      ],
+      "cast": [
+        0,
+        5
       ],
       "mentions": [
         4,
         31,
         73,
         75,
-        81,
-        122
+        81
       ],
-      "locations": [
-        "Troy"
-      ],
-      "objects": [
-        "raft"
-      ],
-      "type": "Aftermath"
+      "type": "Action"
     },
     {
       "unit": 5,
       "start": 31,
       "title": "As thus he spake, upon him, from on high, A…",
       "kind": "Scene",
+      "locations": [
+        "Sea off Scheria"
+      ],
       "cast": [
         0,
         5,
@@ -3081,7 +3394,7 @@
             5,
             0
           ],
-          "target": 44,
+          "target": 63,
           "beats": [
             "Ulysses lands with provisions.",
             "He reaches the palace without depending on Nausicaä.",
@@ -3095,6 +3408,9 @@
       "start": 38,
       "title": "Thus having said he urged his coursers on…",
       "kind": "Scene",
+      "locations": [
+        "Sea off Scheria"
+      ],
       "cast": [
         0,
         3
@@ -3111,6 +3427,9 @@
       "start": 43,
       "title": "He spoke: the river stayed his current…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · river mouth"
+      ],
       "cast": [
         0,
         3
@@ -3123,16 +3442,18 @@
     {
       "unit": 6,
       "start": 0,
-      "title": "Ulysses Discovered by Nausicaä",
+      "title": "Athena sends a dream",
       "kind": "Scene",
+      "locations": [
+        "Scheria · Nausicaä’s chamber"
+      ],
       "cast": [
         0,
         3,
-        9,
-        10,
         11
       ],
       "mentions": [
+        9,
         27,
         73,
         119
@@ -3141,12 +3462,50 @@
     },
     {
       "unit": 6,
-      "start": 8,
-      "title": "She ended, for she shrank from saying aught Of…",
+      "start": 6,
+      "title": "Nausicaä asks for a wagon",
       "kind": "Scene",
+      "locations": [
+        "Scheria · palace"
+      ],
       "cast": [
-        0,
-        3,
+        9,
+        10,
+        11
+      ],
+      "mentions": [
+        73
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 6,
+      "start": 8,
+      "title": "The wagon is loaded",
+      "kind": "Scene",
+      "locations": [
+        "Scheria · palace courtyard"
+      ],
+      "cast": [
+        9,
+        10,
+        11
+      ],
+      "mentions": [
+        124
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 6,
+      "start": 9,
+      "title": "Washing at the river",
+      "kind": "Scene",
+      "inline": 793,
+      "locations": [
+        "Scheria · riverbank"
+      ],
+      "cast": [
         11
       ],
       "mentions": [
@@ -3154,13 +3513,34 @@
         77,
         124
       ],
-      "type": "Reveal"
+      "type": "Narration"
+    },
+    {
+      "unit": 6,
+      "start": 10,
+      "title": "A ball wakes the stranger",
+      "kind": "Scene",
+      "locations": [
+        "Scheria · riverbank"
+      ],
+      "cast": [
+        0,
+        3,
+        11
+      ],
+      "mentions": [
+        77
+      ],
+      "type": "Action"
     },
     {
       "unit": 6,
       "start": 12,
       "title": "Thus having said, the great Ulysses left The…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · riverbank"
+      ],
       "cast": [
         0,
         3,
@@ -3174,7 +3554,7 @@
         73,
         124
       ],
-      "type": "Reveal",
+      "type": "Escape",
       "paths": [
         {
           "original": "Help the stranger",
@@ -3183,7 +3563,7 @@
             11,
             0
           ],
-          "target": 49,
+          "target": 71,
           "beats": [
             "Ulysses enters under escort.",
             "The queen sees a prisoner in borrowed clothes.",
@@ -3197,6 +3577,9 @@
       "start": 14,
       "title": "So spake the damsel, and commanded thus Her…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · riverbank"
+      ],
       "cast": [
         0,
         3,
@@ -3209,13 +3592,16 @@
         73,
         124
       ],
-      "type": "Reveal"
+      "type": "Escape"
     },
     {
       "unit": 6,
       "start": 20,
       "title": "White-armed Nausicaä then had other cares",
       "kind": "Scene",
+      "locations": [
+        "Scheria · riverbank"
+      ],
       "cast": [
         0,
         3,
@@ -3231,22 +3617,42 @@
       "objects": [
         "bow"
       ],
-      "type": "Reveal"
+      "type": "Meeting"
     },
     {
       "unit": 7,
       "start": 0,
-      "title": "Reception of Ulysses by Alcinoüs",
+      "title": "Nausicaä returns home",
       "kind": "Scene",
+      "locations": [
+        "Scheria · palace of Alcinous"
+      ],
       "cast": [
-        0,
-        3,
         9,
         10,
         11
       ],
       "mentions": [
+        0
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 7,
+      "start": 4,
+      "title": "A young guide",
+      "kind": "Scene",
+      "locations": [
+        "Scheria · city gate"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
         5,
+        9,
+        10,
         60,
         73,
         106,
@@ -3255,13 +3661,16 @@
       "objects": [
         "bow"
       ],
-      "type": "Journey"
+      "type": "Suspense"
     },
     {
       "unit": 7,
       "start": 9,
       "title": "The blue-eyed Pallas, having spoken thus…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · streets"
+      ],
       "cast": [
         0,
         3
@@ -3277,6 +3686,9 @@
       "start": 10,
       "title": "Ulysses, the great sufferer, standing there…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · palace of Alcinous"
+      ],
       "cast": [
         0,
         9,
@@ -3299,6 +3711,9 @@
       "start": 17,
       "title": "Ulysses the sagacious answered him",
       "kind": "Scene",
+      "locations": [
+        "Scheria · palace of Alcinous"
+      ],
       "cast": [
         0,
         9,
@@ -3322,6 +3737,9 @@
       "start": 21,
       "title": "And then Alcinoüs answered him and said",
       "kind": "Scene",
+      "locations": [
+        "Scheria · palace of Alcinous"
+      ],
       "cast": [
         0,
         9,
@@ -3342,7 +3760,7 @@
             9,
             0
           ],
-          "target": 101,
+          "target": 160,
           "beats": [
             "Ulysses must earn his ship.",
             "The suitors have time to entrench themselves.",
@@ -3354,32 +3772,68 @@
     {
       "unit": 8,
       "start": 0,
-      "title": "Festivals in Honor of Ulysses",
+      "title": "Athena gathers the people",
       "kind": "Scene",
+      "locations": [
+        "Scheria · assembly"
+      ],
       "cast": [
         0,
         3,
+        9,
+        73
+      ],
+      "mentions": [
+        12,
+        38,
+        56
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 8,
+      "title": "A ship made ready",
+      "kind": "Scene",
+      "inline": 133,
+      "locations": [
+        "Scheria · harbour"
+      ],
+      "cast": [
+        73
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 8,
+      "start": 8,
+      "title": "The bard takes his seat",
+      "kind": "Scene",
+      "inline": 490,
+      "locations": [
+        "Scheria · banquet hall"
+      ],
+      "cast": [
+        0,
         9,
         38,
         73
       ],
       "mentions": [
-        12,
-        56,
         59,
         128
-      ],
-      "locations": [
-        "Ithaca",
-        "Troy"
       ],
       "type": "Romance"
     },
     {
       "unit": 8,
       "start": 9,
-      "title": "And when their thirst and hunger were allayed…",
+      "title": "The bard’s first song",
       "kind": "Scene",
+      "locations": [
+        "Scheria · banquet hall"
+      ],
       "cast": [
         0,
         9,
@@ -3398,9 +3852,29 @@
     },
     {
       "unit": 8,
+      "start": 11,
+      "title": "A call for games",
+      "kind": "Scene",
+      "locations": [
+        "Scheria · festival grounds"
+      ],
+      "cast": [
+        0,
+        9,
+        38,
+        73
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 8,
       "start": 12,
       "title": "Games for the stranger",
       "kind": "Scene",
+      "locations": [
+        "Scheria · festival grounds"
+      ],
       "cast": [
         0,
         9,
@@ -3424,6 +3898,9 @@
       "start": 20,
       "title": "Ulysses, the sagacious, frowned and said",
       "kind": "Scene",
+      "locations": [
+        "Scheria · festival grounds"
+      ],
       "cast": [
         0,
         3,
@@ -3437,9 +3914,6 @@
         75,
         108
       ],
-      "locations": [
-        "Troy"
-      ],
       "objects": [
         "bow",
         "arrows"
@@ -3451,6 +3925,9 @@
       "start": 25,
       "title": "He ended here, and all the assembly sat In…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · festival grounds"
+      ],
       "cast": [
         0,
         9,
@@ -3471,6 +3948,9 @@
       "start": 28,
       "title": "The song of Mars and Venus",
       "kind": "Anecdote",
+      "locations": [
+        "Scheria · festival grounds"
+      ],
       "cast": [
         0,
         9,
@@ -3496,6 +3976,9 @@
       "start": 44,
       "title": "The Phaeacians bring gifts",
       "kind": "Scene",
+      "locations": [
+        "Scheria · festival grounds"
+      ],
       "cast": [
         0,
         9,
@@ -3515,6 +3998,9 @@
       "start": 54,
       "title": "Ulysses, the sagacious, heard, and straight He…",
       "kind": "Scene",
+      "locations": [
+        "Scheria · banquet hall"
+      ],
       "cast": [
         0,
         9,
@@ -3537,6 +4023,9 @@
       "start": 60,
       "title": "The wooden horse",
       "kind": "Anecdote",
+      "locations": [
+        "Scheria · banquet hall"
+      ],
       "cast": [
         0,
         9,
@@ -3553,9 +4042,6 @@
         98,
         102
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
@@ -3563,6 +4049,9 @@
       "start": 62,
       "title": "So sang renowned Demodocus",
       "kind": "Anecdote",
+      "locations": [
+        "Scheria · banquet hall"
+      ],
       "cast": [
         0,
         9,
@@ -3573,9 +4062,6 @@
         5,
         119
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Anecdote",
       "paths": [
         {
@@ -3585,7 +4071,7 @@
             0,
             38
           ],
-          "target": 64,
+          "target": 90,
           "beats": [
             "The bard’s audience hears no confession.",
             "The islanders never learn why Neptune pursues him.",
@@ -3597,23 +4083,37 @@
     {
       "unit": 9,
       "start": 0,
-      "title": "The raid on the Ciconians",
+      "title": "Ulysses names his homeland",
       "kind": "Anecdote",
+      "locations": [
+        "Scheria · banquet hall"
+      ],
       "cast": [
         0,
-        9,
-        76
+        9
       ],
       "mentions": [
         4,
         7,
         8,
-        12,
-        56
+        12
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 5,
+      "title": "The raid on the Ciconians",
+      "kind": "Anecdote",
       "locations": [
-        "Ithaca",
-        "Troy"
+        "Ismarus"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        4
       ],
       "type": "Anecdote",
       "paths": [
@@ -3624,7 +4124,7 @@
             0,
             36
           ],
-          "target": 65,
+          "target": 93,
           "beats": [
             "No plunder delays departure.",
             "The fleet reaches the lotus coast with more hands.",
@@ -3635,19 +4135,36 @@
     },
     {
       "unit": 9,
-      "start": 8,
-      "title": "The lotus eaters",
+      "start": 7,
+      "title": "A storm scatters the fleet",
       "kind": "Anecdote",
+      "locations": [
+        "Open sea"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        4,
+        56
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 8,
+      "title": "The men forget their homes",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the Lotus-Eaters"
+      ],
       "cast": [
         0,
         72,
         76
       ],
-      "mentions": [
-        4,
-        27,
-        56
-      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -3657,7 +4174,7 @@
             0,
             36
           ],
-          "target": 66,
+          "target": 95,
           "beats": [
             "Three benches stand empty.",
             "The crew debates whether home is compulsory.",
@@ -3668,18 +4185,71 @@
     },
     {
       "unit": 9,
-      "start": 10,
-      "title": "The island of the Cyclopes",
+      "start": 9,
+      "title": "Across from the Cyclopes",
       "kind": "Anecdote",
+      "locations": [
+        "Goat island"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        4,
+        27,
+        56
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 10,
+      "title": "Choosing a crew",
+      "kind": "Anecdote",
+      "locations": [
+        "Goat island"
+      ],
       "cast": [
         0,
         76
       ],
       "mentions": [
         56,
-        60,
         77
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 12,
+      "title": "The ship crosses over",
+      "kind": "Anecdote",
+      "locations": [
+        "Cyclopes’ coast"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        60
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 13,
+      "title": "Waiting for the host",
+      "kind": "Anecdote",
+      "locations": [
+        "Cyclops’s cave"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -3689,7 +4259,7 @@
             0,
             27
           ],
-          "target": 73,
+          "target": 106,
           "beats": [
             "The raiders reach the ships unseen.",
             "The Cyclops never invokes his father.",
@@ -3703,6 +4273,9 @@
       "start": 14,
       "title": "Polyphemus returns",
       "kind": "Anecdote",
+      "locations": [
+        "Cyclops’s cave"
+      ],
       "cast": [
         0,
         27,
@@ -3723,6 +4296,9 @@
       "start": 20,
       "title": "I spake; the savage answered not, but sprang…",
       "kind": "Anecdote",
+      "locations": [
+        "Cyclops’s cave"
+      ],
       "cast": [
         0,
         27,
@@ -3742,7 +4318,7 @@
             0,
             27
           ],
-          "target": 71,
+          "target": 102,
           "beats": [
             "The giant falls beside the stone.",
             "The sheep cannot open the blocked entrance.",
@@ -3756,6 +4332,9 @@
       "start": 22,
       "title": "Wine for the Cyclops",
       "kind": "Anecdote",
+      "locations": [
+        "Cyclops’s cave"
+      ],
       "cast": [
         0,
         27,
@@ -3773,7 +4352,7 @@
             0,
             27
           ],
-          "target": 70,
+          "target": 101,
           "beats": [
             "The giant learns his prisoner’s identity.",
             "Neighbours understand his cry for help.",
@@ -3787,6 +4366,9 @@
       "start": 29,
       "title": "The burning stake",
       "kind": "Anecdote",
+      "locations": [
+        "Cyclops’s cave"
+      ],
       "cast": [
         0,
         27,
@@ -3805,7 +4387,7 @@
             0,
             27
           ],
-          "target": 72,
+          "target": 105,
           "beats": [
             "The giant opens the cave for a promised cask.",
             "The crew races to load the ship before he sobers.",
@@ -3817,17 +4399,53 @@
     {
       "unit": 9,
       "start": 34,
-      "title": "Beneath the sheep",
+      "title": "Under the sheep",
       "kind": "Anecdote",
+      "locations": [
+        "Cyclops’s cave"
+      ],
       "cast": [
         0,
         27,
         76
       ],
       "mentions": [
-        4,
         56
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 37,
+      "title": "The captives reach their ship",
+      "kind": "Anecdote",
+      "locations": [
+        "Cyclopes’ coast"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        4,
+        27
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 38,
+      "title": "The first rock",
+      "kind": "Anecdote",
+      "locations": [
+        "Sea below the cave"
+      ],
+      "cast": [
+        0,
+        27,
+        76
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -3835,6 +4453,9 @@
       "start": 40,
       "title": "Ulysses gives his name",
       "kind": "Anecdote",
+      "locations": [
+        "Sea below the cave"
+      ],
       "cast": [
         0,
         27,
@@ -3843,9 +4464,6 @@
       "mentions": [
         5,
         12
-      ],
-      "locations": [
-        "Ithaca"
       ],
       "type": "Anecdote",
       "paths": [
@@ -3856,7 +4474,7 @@
             0,
             5
           ],
-          "target": 100,
+          "target": 156,
           "beats": [
             "The giant has no name for the curse.",
             "The crew faces danger without a personal enemy at sea.",
@@ -3868,16 +4486,36 @@
     {
       "unit": 9,
       "start": 44,
-      "title": "The Cyclops calls on Neptune",
+      "title": "Polyphemus calls on Neptune",
       "kind": "Anecdote",
+      "locations": [
+        "Sea below the cave"
+      ],
       "cast": [
         0,
+        5,
         27,
+        76
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 45,
+      "title": "The ships reunite",
+      "kind": "Anecdote",
+      "inline": 369,
+      "locations": [
+        "Goat island"
+      ],
+      "cast": [
+        0,
         76
       ],
       "mentions": [
         4,
-        5,
+        27,
         56,
         132
       ],
@@ -3888,6 +4526,9 @@
       "start": 0,
       "title": "Aeolus, the Lestrigonians, and Circè",
       "kind": "Anecdote",
+      "locations": [
+        "Aeolus’s island"
+      ],
       "cast": [
         0,
         26,
@@ -3896,24 +4537,22 @@
       "mentions": [
         132
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 10,
       "start": 4,
-      "title": "The bag of winds",
+      "title": "The bag is opened",
       "kind": "Anecdote",
+      "locations": [
+        "Sea off Ithaca"
+      ],
       "cast": [
         0,
-        26,
         76
       ],
-      "mentions": [],
-      "locations": [
-        "Troy"
+      "mentions": [
+        26
       ],
       "type": "Anecdote",
       "paths": [
@@ -3924,7 +4563,7 @@
             0,
             26
           ],
-          "target": 76,
+          "target": 111,
           "beats": [
             "The men guard the winds while Ulysses sleeps.",
             "The fleet misses the cannibals’ harbour.",
@@ -3935,18 +4574,49 @@
     },
     {
       "unit": 10,
-      "start": 12,
-      "title": "The Laestrygonians",
+      "start": 7,
+      "title": "A second appeal",
       "kind": "Anecdote",
+      "locations": [
+        "Aeolus’s palace"
+      ],
       "cast": [
         0,
-        76,
-        87
+        26,
+        76
       ],
-      "mentions": [
-        8,
-        57
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 12,
+      "title": "Aeolus sends them away",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeolus’s palace"
       ],
+      "cast": [
+        0,
+        26,
+        76
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 13,
+      "title": "A dangerous anchorage",
+      "kind": "Anecdote",
+      "locations": [
+        "Laestrygonian harbour"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -3956,7 +4626,7 @@
             0,
             36
           ],
-          "target": 77,
+          "target": 115,
           "beats": [
             "Boulders seal the last escape.",
             "No ship reaches Circè.",
@@ -3967,9 +4637,46 @@
     },
     {
       "unit": 10,
-      "start": 16,
-      "title": "The island of Circè",
+      "start": 14,
+      "title": "The Laestrygonians attack",
       "kind": "Anecdote",
+      "locations": [
+        "Laestrygonian harbour"
+      ],
+      "cast": [
+        0,
+        76,
+        87
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 15,
+      "title": "One ship escapes",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · sheltered bay"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        8,
+        57
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 16,
+      "title": "Two parties chosen",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · shore"
+      ],
       "cast": [
         0,
         36,
@@ -3986,21 +4693,35 @@
     },
     {
       "unit": 10,
-      "start": 24,
-      "title": "The enchanted cup",
+      "start": 23,
+      "title": "A house among the trees",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
+      ],
       "cast": [
-        0,
-        8,
         36,
         76
       ],
       "mentions": [
-        4
+        8
       ],
-      "objects": [
-        "bow"
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 24,
+      "title": "The men enter without Eurylochus",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
       ],
+      "cast": [
+        8,
+        36,
+        76
+      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -4010,7 +4731,7 @@
             36,
             0
           ],
-          "target": 79,
+          "target": 119,
           "beats": [
             "No scout escapes the spell.",
             "Ulysses has no warning when he approaches.",
@@ -4021,19 +4742,57 @@
     },
     {
       "unit": 10,
-      "start": 32,
-      "title": "A sword against the enchantress",
+      "start": 27,
+      "title": "A survivor brings news",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · beach"
+      ],
       "cast": [
         0,
-        6,
+        36,
+        76
+      ],
+      "mentions": [
+        4
+      ],
+      "objects": [
+        "bow"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 32,
+      "title": "Hermes offers a remedy",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · woodland path"
+      ],
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [
+        8,
+        76
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 35,
+      "title": "Ulysses confronts Circe",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
+      ],
+      "cast": [
+        0,
         8
       ],
       "mentions": [
-        76
-      ],
-      "locations": [
-        "Troy"
+        6
       ],
       "type": "Anecdote",
       "paths": [
@@ -4044,7 +4803,7 @@
             0,
             8
           ],
-          "target": 81,
+          "target": 122,
           "beats": [
             "Ulysses lowers his sword too soon.",
             "The crew remain animals as hostages.",
@@ -4058,6 +4817,9 @@
       "start": 38,
       "title": "I spake; she straightway took the oath…",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
+      ],
       "cast": [
         0,
         8,
@@ -4067,16 +4829,36 @@
         12,
         124
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 10,
       "start": 44,
-      "title": "The crew returns",
+      "title": "Eurylochus objects",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · shore"
+      ],
+      "cast": [
+        0,
+        36,
+        76
+      ],
+      "mentions": [
+        4,
+        8,
+        27
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 50,
+      "title": "A year in Circe’s house",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
+      ],
       "cast": [
         0,
         8,
@@ -4084,12 +4866,7 @@
         76
       ],
       "mentions": [
-        4,
-        12,
-        27
-      ],
-      "locations": [
-        "Ithaca"
+        12
       ],
       "type": "Anecdote",
       "paths": [
@@ -4100,7 +4877,7 @@
             0,
             8
           ],
-          "target": 84,
+          "target": 128,
           "beats": [
             "The crew puts to sea before winter.",
             "The visit to the dead comes months earlier.",
@@ -4114,6 +4891,9 @@
       "start": 54,
       "title": "Directions to the dead",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
+      ],
       "cast": [
         0,
         8
@@ -4125,16 +4905,16 @@
         67,
         121
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 10,
       "start": 60,
-      "title": "She spake; and while she spake the Morn looked…",
+      "title": "Elpenor’s fall",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · Circe’s house"
+      ],
       "cast": [
         0,
         8,
@@ -4142,11 +4922,44 @@
         76
       ],
       "mentions": [
+        56
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 63,
+      "title": "The crew learns its destination",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · path to the ship"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        8,
         30,
-        56,
         66,
         67
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 10,
+      "start": 65,
+      "title": "Offerings at the ship",
+      "kind": "Anecdote",
+      "locations": [
+        "Aeaea · beach"
+      ],
+      "cast": [
+        0,
+        8,
+        76
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -4154,6 +4967,9 @@
       "start": 0,
       "title": "Visit of Ulysses to the Land of the Dead",
       "kind": "Anecdote",
+      "locations": [
+        "Oceanus · shore of the dead"
+      ],
       "cast": [
         0,
         37,
@@ -4169,9 +4985,6 @@
         67,
         121
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Anecdote"
     },
     {
@@ -4179,6 +4992,9 @@
       "start": 10,
       "title": "Anticleia and the seer",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
         30,
@@ -4190,10 +5006,6 @@
         57,
         76
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Anecdote",
       "paths": [
         {
@@ -4203,7 +5015,7 @@
             0,
             30
           ],
-          "target": 87,
+          "target": 132,
           "beats": [
             "Anticleia tells him about Penelope.",
             "Grief distracts him from the warning about the cattle.",
@@ -4215,24 +5027,41 @@
     {
       "unit": 11,
       "start": 16,
-      "title": "The soul of King Tiresias, saying this, Passed…",
+      "title": "The seer departs",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
         30,
         34
       ],
       "mentions": [
+        66
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 17,
+      "title": "Mother and son",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0,
+        34
+      ],
+      "mentions": [
         2,
         20,
+        30,
         61,
         66,
         75,
         121
-      ],
-      "locations": [
-        "Ithaca",
-        "Troy"
       ],
       "objects": [
         "bow",
@@ -4245,6 +5074,9 @@
       "start": 20,
       "title": "A mother beyond reach",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
         34,
@@ -4262,41 +5094,83 @@
         120,
         139
       ],
-      "locations": [
-        "Pylos"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 11,
       "start": 28,
-      "title": "The mother, too, of Oedipus I saw, Beautiful…",
+      "title": "The shades of queens",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4,
+        17,
+        91,
+        120
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 30,
+      "title": "Leda’s sons",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
-        9,
-        10,
-        73,
-        84,
-        114,
-        130
+        114
       ],
       "mentions": [
         4,
         5,
-        17,
-        61,
-        91,
         96,
+        122
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 32,
+      "title": "Procris and Ariadne",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0,
+        84,
+        130
+      ],
+      "mentions": [
+        61,
         118,
-        120,
-        122,
         136
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 33,
+      "title": "The storyteller pauses",
+      "kind": "Anecdote",
+      "inline": 194,
       "locations": [
-        "Pylos",
-        "Crete"
+        "Scheria · banquet hall"
       ],
+      "cast": [
+        0,
+        9,
+        10,
+        73
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -4304,6 +5178,9 @@
       "start": 34,
       "title": "The listeners interrupt",
       "kind": "Scene",
+      "locations": [
+        "Scheria · banquet hall"
+      ],
       "cast": [
         0,
         9,
@@ -4314,24 +5191,19 @@
       "mentions": [
         76
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
       "unit": 11,
       "start": 42,
-      "title": "Agamemnon among the dead",
+      "title": "Agamemnon’s warning",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
-        20,
-        31,
-        32,
-        33,
-        80
+        20
       ],
       "mentions": [
         1,
@@ -4343,18 +5215,33 @@
         21,
         22,
         23,
-        75,
         76,
         81,
         97,
         109,
-        123,
         129,
         131
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 48,
+      "title": "The warriors approach",
+      "kind": "Anecdote",
       "locations": [
-        "Pylos",
-        "Sparta"
+        "Land of the dead"
+      ],
+      "cast": [
+        0,
+        31,
+        32,
+        33,
+        80
+      ],
+      "mentions": [
+        75,
+        123
       ],
       "type": "Anecdote"
     },
@@ -4363,6 +5250,9 @@
       "start": 49,
       "title": "Achilles and Ajax",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
         31,
@@ -4380,10 +5270,6 @@
         123,
         129
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
@@ -4391,6 +5277,9 @@
       "start": 53,
       "title": "I spake. The soul of swift Aeacides Over the…",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
         31,
@@ -4406,23 +5295,80 @@
         75,
         123
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 11,
       "start": 58,
-      "title": "Judgment in the underworld",
+      "title": "Orion hunts",
       "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
       "cast": [
         0,
-        76,
-        108,
-        122,
-        133,
+        122
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 59,
+      "title": "The torment of Tityus",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 60,
+      "title": "Tantalus reaches for water",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0,
         134
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 61,
+      "title": "Sisyphus and the stone",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0,
+        133
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 62,
+      "title": "The image of Hercules",
+      "kind": "Anecdote",
+      "locations": [
+        "Land of the dead"
+      ],
+      "cast": [
+        0,
+        108
       ],
       "mentions": [
         3,
@@ -4432,7 +5378,6 @@
         65,
         66,
         67,
-        121,
         136
       ],
       "objects": [
@@ -4441,10 +5386,31 @@
       "type": "Anecdote"
     },
     {
+      "unit": 11,
+      "start": 64,
+      "title": "The crew pulls away",
+      "kind": "Anecdote",
+      "inline": 544,
+      "locations": [
+        "Oceanus · shore"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        121
+      ],
+      "type": "Anecdote"
+    },
+    {
       "unit": 12,
       "start": 0,
       "title": "The Sirens, Scylla, and Charybdis",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea"
+      ],
       "cast": [
         0,
         8,
@@ -4468,6 +5434,9 @@
       "start": 9,
       "title": "Two are the rocks",
       "kind": "Anecdote",
+      "locations": [
+        "Aeaea · shore"
+      ],
       "cast": [
         0,
         8,
@@ -4481,9 +5450,6 @@
         57,
         77
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "objects": [
         "bow"
       ],
@@ -4494,6 +5460,9 @@
       "start": 15,
       "title": "The song of the Sirens",
       "kind": "Anecdote",
+      "locations": [
+        "Sirens’ coast"
+      ],
       "cast": [
         0,
         58,
@@ -4505,9 +5474,6 @@
         57,
         75
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Anecdote",
       "paths": [
         {
@@ -4517,7 +5483,7 @@
             0,
             36
           ],
-          "target": 97,
+          "target": 151,
           "beats": [
             "The crew sees no struggle at the mast.",
             "More hands are free to steer past the rocks.",
@@ -4531,6 +5497,9 @@
       "start": 19,
       "title": "Between Scylla and Charybdis",
       "kind": "Anecdote",
+      "locations": [
+        "Strait of Scylla and Charybdis"
+      ],
       "cast": [
         0,
         28,
@@ -4553,7 +5522,7 @@
             0,
             28
           ],
-          "target": 98,
+          "target": 152,
           "beats": [
             "The rowers demand a say.",
             "Some refuse the dangerous passage.",
@@ -4567,6 +5536,9 @@
       "start": 24,
       "title": "The island of the Sun",
       "kind": "Anecdote",
+      "locations": [
+        "Thrinacia"
+      ],
       "cast": [
         0,
         36,
@@ -4584,9 +5556,6 @@
       "attributions": {
         "Eurylochus": 36
       },
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Anecdote",
       "paths": [
         {
@@ -4596,7 +5565,7 @@
             0,
             36
           ],
-          "target": 99,
+          "target": 153,
           "beats": [
             "The hungry crew stays aboard.",
             "Eurylochus has no sacred herd to slaughter.",
@@ -4608,18 +5577,16 @@
     {
       "unit": 12,
       "start": 33,
-      "title": "The slaughter of the cattle",
+      "title": "The hungry crew sacrifices cattle",
       "kind": "Anecdote",
+      "locations": [
+        "Thrinacia"
+      ],
       "cast": [
-        0,
-        4,
         36,
-        57,
         76
       ],
-      "mentions": [
-        12
-      ],
+      "mentions": [],
       "attributions": {
         "Eurylochus": 36
       },
@@ -4632,7 +5599,7 @@
             36,
             0
           ],
-          "target": 100,
+          "target": 156,
           "beats": [
             "The herd stays untouched.",
             "Jove has no sacrifice to avenge.",
@@ -4643,23 +5610,110 @@
     },
     {
       "unit": 12,
-      "start": 39,
-      "title": "A ship destroyed",
+      "start": 34,
+      "title": "Ulysses wakes",
       "kind": "Anecdote",
+      "locations": [
+        "Thrinacia"
+      ],
       "cast": [
         0,
-        7,
-        29,
+        76
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 12,
+      "start": 36,
+      "title": "The Sun demands redress",
+      "kind": "Anecdote",
+      "locations": [
+        "Olympus"
+      ],
+      "cast": [
+        4,
+        57
+      ],
+      "mentions": [
+        0,
+        12,
+        76
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 12,
+      "start": 39,
+      "title": "Warnings before departure",
+      "kind": "Anecdote",
+      "locations": [
+        "Thrinacia"
+      ],
+      "cast": [
+        0,
         76
       ],
       "mentions": [
         4,
         6,
-        28,
-        57,
-        74,
+        7,
+        57
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 12,
+      "start": 41,
+      "title": "The ship breaks apart",
+      "kind": "Anecdote",
+      "locations": [
+        "Open sea"
+      ],
+      "cast": [
+        0,
+        76
+      ],
+      "mentions": [
+        4,
         132
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 12,
+      "start": 42,
+      "title": "Swept back to the whirlpool",
+      "kind": "Anecdote",
+      "locations": [
+        "Charybdis"
+      ],
+      "cast": [
+        0,
+        29
+      ],
+      "mentions": [
+        28,
+        74
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 12,
+      "start": 42,
+      "title": "Calypso takes him in",
+      "kind": "Anecdote",
+      "inline": 1357,
+      "locations": [
+        "Ogygia"
+      ],
+      "cast": [
+        0,
+        7
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -4667,6 +5721,9 @@
       "start": 0,
       "title": "Arrival of Ulysses at Ithaca",
       "kind": "Scene",
+      "locations": [
+        "Scheria"
+      ],
       "cast": [
         0,
         9,
@@ -4684,16 +5741,16 @@
       "attributions": {
         "Alcinoüs": 9
       },
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 13,
       "start": 9,
-      "title": "He spake; Pontonoüs mingled for the guests The…",
+      "title": "Farewell to the queen",
       "kind": "Scene",
+      "locations": [
+        "Scheria · palace"
+      ],
       "cast": [
         0,
         9,
@@ -4701,53 +5758,161 @@
         73,
         128
       ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 13,
+      "start": 11,
+      "title": "The sleeping passenger",
+      "kind": "Scene",
+      "inline": 129,
+      "locations": [
+        "Scheria · port"
+      ],
+      "cast": [
+        0,
+        73
+      ],
+      "mentions": [
+        10
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 13,
+      "start": 12,
+      "title": "The harbour at daybreak",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
+      "cast": [
+        0,
+        73
+      ],
       "mentions": [
         56,
         77
       ],
-      "locations": [
-        "Ithaca"
-      ],
-      "type": "Meeting"
+      "type": "Narration"
     },
     {
       "unit": 13,
       "start": 14,
-      "title": "They touched the land, for well they knew the…",
+      "title": "The sleeping king is laid ashore",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
       "cast": [
         0,
-        4,
-        5,
-        9,
         73
       ],
       "mentions": [
         3
       ],
-      "locations": [
-        "Ithaca"
-      ],
-      "type": "Meeting"
+      "type": "Journey"
     },
     {
       "unit": 13,
-      "start": 24,
-      "title": "He spake, and they were awed and straightway…",
+      "start": 14,
+      "title": "Neptune asks for vengeance",
       "kind": "Scene",
+      "inline": 616,
+      "locations": [
+        "Olympus"
+      ],
       "cast": [
+        4,
+        5
+      ],
+      "mentions": [
         0,
-        3,
+        73
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 13,
+      "start": 19,
+      "title": "The ship becomes stone",
+      "kind": "Scene",
+      "locations": [
+        "Scheria · harbour"
+      ],
+      "cast": [
+        5,
+        73
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 13,
+      "start": 22,
+      "title": "Alcinoüs recalls a prophecy",
+      "kind": "Scene",
+      "locations": [
+        "Scheria · assembly"
+      ],
+      "cast": [
         9,
         73
       ],
       "mentions": [
-        4,
         5
       ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 13,
+      "start": 24,
+      "title": "The people pray",
+      "kind": "Scene",
       "locations": [
-        "Ithaca"
+        "Scheria"
       ],
+      "cast": [
+        9,
+        73
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 13,
+      "start": 25,
+      "title": "A strange homeland",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3,
+        4,
+        73
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 13,
+      "start": 27,
+      "title": "A shepherd appears",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
       "type": "Meeting"
     },
     {
@@ -4755,6 +5920,9 @@
       "start": 30,
       "title": "She spake; Ulysses, the great sufferer…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
       "cast": [
         0,
         3
@@ -4764,19 +5932,16 @@
         76,
         110
       ],
-      "locations": [
-        "Ithaca",
-        "Troy",
-        "Pylos",
-        "Crete"
-      ],
-      "type": "Meeting"
+      "type": "Escape"
     },
     {
       "unit": 13,
       "start": 34,
       "title": "Ulysses, the sagacious, thus rejoined",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
       "cast": [
         0,
         3
@@ -4790,17 +5955,16 @@
         77,
         129
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
-      "type": "Meeting"
+      "type": "Suspense"
     },
     {
       "unit": 13,
       "start": 39,
       "title": "The goddess said these words, and took her way…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour of Phorcys"
+      ],
       "cast": [
         0,
         3
@@ -4817,10 +5981,7 @@
         81,
         93
       ],
-      "locations": [
-        "Sparta"
-      ],
-      "type": "Meeting",
+      "type": "Reveal",
       "paths": [
         {
           "original": "Accept the disguise",
@@ -4829,7 +5990,7 @@
             0,
             3
           ],
-          "target": 124,
+          "target": 194,
           "beats": [
             "The town sees its king.",
             "The suitors organize before father and son meet.",
@@ -4843,6 +6004,9 @@
       "start": 0,
       "title": "Meeting of Ulysses and Eumaeus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -4855,9 +6019,6 @@
         20,
         74
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Meeting",
       "paths": [
         {
@@ -4867,7 +6028,7 @@
             13,
             0
           ],
-          "target": 124,
+          "target": 194,
           "beats": [
             "Ulysses enters enemy territory alone.",
             "Telemachus misses the private reunion.",
@@ -4881,6 +6042,9 @@
       "start": 9,
       "title": "He spake, and girt his tunic round his loins…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -4890,9 +6054,6 @@
         20,
         74
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Confrontation"
     },
     {
@@ -4900,6 +6061,9 @@
       "start": 14,
       "title": "Ulysses, the great sufferer, thus replied",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -4912,10 +6076,6 @@
         74,
         132
       ],
-      "locations": [
-        "Ithaca",
-        "Pylos"
-      ],
       "type": "Investigation"
     },
     {
@@ -4923,6 +6083,9 @@
       "start": 16,
       "title": "The disguised stranger’s Cretan past",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -4937,10 +6100,6 @@
         110,
         129
       ],
-      "locations": [
-        "Troy",
-        "Crete"
-      ],
       "objects": [
         "arrows"
       ],
@@ -4951,6 +6110,9 @@
       "start": 18,
       "title": "There heard I of Ulysses",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -4963,10 +6125,6 @@
         110,
         132
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
@@ -4974,6 +6132,9 @@
       "start": 22,
       "title": "Supper with Eumaeus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -4993,6 +6154,9 @@
       "start": 28,
       "title": "A cloak at Troy",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -5010,9 +6174,6 @@
       "attributions": {
         "Ulysses": 0
       },
-      "locations": [
-        "Troy"
-      ],
       "type": "Anecdote"
     },
     {
@@ -5020,6 +6181,9 @@
       "start": 34,
       "title": "The swineherd keeps watch",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -5032,6 +6196,9 @@
       "start": 0,
       "title": "Return of Telemachus",
       "kind": "Scene",
+      "locations": [
+        "Sparta"
+      ],
       "cast": [
         2,
         3,
@@ -5048,10 +6215,6 @@
         81,
         124
       ],
-      "locations": [
-        "Ithaca",
-        "Pylos"
-      ],
       "type": "Meeting"
     },
     {
@@ -5059,6 +6222,9 @@
       "start": 8,
       "title": "He spake, and quickly on her car of gold…",
       "kind": "Scene",
+      "locations": [
+        "Sparta"
+      ],
       "cast": [
         2,
         18,
@@ -5081,6 +6247,9 @@
       "start": 16,
       "title": "So spake she, placing in his hands the robe",
       "kind": "Scene",
+      "locations": [
+        "Sparta · palace gates"
+      ],
       "cast": [
         2,
         18,
@@ -5094,28 +6263,63 @@
         63,
         65
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Journey"
     },
     {
       "unit": 15,
       "start": 24,
-      "title": "He spake, and touched the coursers with the lash",
+      "title": "A stop with Diocles",
       "kind": "Scene",
+      "locations": [
+        "Pherae"
+      ],
       "cast": [
         2,
         48,
         100
       ],
       "mentions": [
-        3,
+        56
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 15,
+      "start": 24,
+      "title": "A request to Pisistratus",
+      "kind": "Scene",
+      "inline": 483,
+      "locations": [
+        "Road to Pylos"
+      ],
+      "cast": [
+        2,
+        48
+      ],
+      "mentions": [
         4,
         17,
-        18,
-        56,
+        18
+      ],
+      "attributions": {
+        "Telemachus": 2
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 15,
+      "start": 28,
+      "title": "Telemachus prepares to sail",
+      "kind": "Scene",
+      "locations": [
+        "Pylos · harbour"
+      ],
+      "cast": [
+        2
+      ],
+      "mentions": [
+        3,
+        4,
         60,
         76,
         83,
@@ -5124,43 +6328,56 @@
         117,
         120
       ],
-      "attributions": {
-        "Telemachus": 2
-      },
-      "locations": [
-        "Pylos"
-      ],
-      "type": "Suspense"
+      "type": "Escape"
     },
     {
       "unit": 15,
       "start": 31,
-      "title": "It was his son who now approached",
+      "title": "The fugitive seeks passage",
       "kind": "Scene",
+      "locations": [
+        "Pylos · ship"
+      ],
       "cast": [
-        0,
         2,
-        13,
         47
       ],
       "mentions": [
-        1,
+        0,
         3,
         4,
-        74,
         75,
         76
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 37,
+      "title": "Ulysses tests his host",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
+      "cast": [
+        0,
+        13
+      ],
+      "mentions": [
+        1,
+        74,
+        76
+      ],
+      "type": "Suspense"
     },
     {
       "unit": 15,
       "start": 39,
       "title": "And thou, Eumasus, keeper of the swine, Didst…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -5177,6 +6394,9 @@
       "start": 44,
       "title": "How Eumaeus was stolen",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         13
@@ -5188,9 +6408,6 @@
         61,
         124
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "objects": [
         "bow"
       ],
@@ -5199,16 +6416,35 @@
     {
       "unit": 15,
       "start": 52,
-      "title": "The end of the tale",
+      "title": "The swineherd finishes his tale",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
+        13
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 15,
+      "start": 53,
+      "title": "Telemachus gives orders",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · landing place"
+      ],
+      "cast": [
         2,
-        13,
         47,
         54
       ],
       "mentions": [
+        0,
         4,
         16,
         56,
@@ -5217,20 +6453,19 @@
         76,
         126
       ],
-      "locations": [
-        "Ithaca",
-        "Pylos"
-      ],
       "objects": [
         "loom"
       ],
-      "type": "Action"
+      "type": "Meeting"
     },
     {
       "unit": 16,
       "start": 0,
       "title": "Ulysses Discovering Himself to Telemachus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         2,
@@ -5241,10 +6476,6 @@
         "Eumaeus": 13,
         "Telemachus": 2
       },
-      "locations": [
-        "Ithaca",
-        "Pylos"
-      ],
       "type": "Meeting"
     },
     {
@@ -5252,6 +6483,9 @@
       "start": 13,
       "title": "And thus, Eumaeus, thou didst make reply",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         2,
@@ -5268,34 +6502,69 @@
       "attributions": {
         "Ulysses": 0
       },
-      "locations": [
-        "Ithaca",
-        "Pylos",
-        "Crete"
-      ],
       "type": "Escape"
     },
     {
       "unit": 16,
       "start": 17,
-      "title": "Then thus, Eumaeus, thou didst make reply",
+      "title": "Eumaeus is sent away",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         2,
-        3,
         13
       ],
       "mentions": [
+        3,
         12
       ],
       "type": "Aftermath"
     },
     {
       "unit": 16,
+      "start": 19,
+      "title": "Athena changes the stranger",
+      "kind": "Scene",
+      "inline": 514,
+      "locations": [
+        "Ithaca · outside the hut"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        12
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 16,
+      "start": 21,
+      "title": "A father revealed",
+      "kind": "Scene",
+      "inline": 190,
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 16,
       "start": 26,
       "title": "Ulysses, the sagacious, answered thus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
         2
@@ -5306,9 +6575,6 @@
         46,
         73,
         74
-      ],
-      "locations": [
-        "Ithaca"
       ],
       "objects": [
         "loom"
@@ -5322,7 +6588,7 @@
             0,
             2
           ],
-          "target": 148,
+          "target": 228,
           "beats": [
             "Telemachus treats him as a guest.",
             "No ally helps remove the weapons.",
@@ -5334,36 +6600,85 @@
     {
       "unit": 16,
       "start": 33,
-      "title": "Once more Ulysses, the great sufferer, spake",
+      "title": "Father and son plan",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
+        2
+      ],
+      "mentions": [
         1,
-        2,
-        13,
+        3,
+        4,
+        12,
+        74,
+        132
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 16,
+      "start": 35,
+      "title": "Two messengers arrive",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · harbour"
+      ],
+      "cast": [
+        13
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 16,
+      "start": 35,
+      "title": "Penelope receives the news",
+      "kind": "Scene",
+      "inline": 588,
+      "locations": [
+        "Ithaca · palace"
+      ],
+      "cast": [
+        1,
+        13
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 37,
+      "title": "The suitors learn of the return",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · palace courtyard"
+      ],
+      "cast": [
         15,
         16,
         74
       ],
       "mentions": [
-        3,
-        4,
-        12,
-        126,
-        132
+        2,
+        126
       ],
-      "locations": [
-        "Ithaca",
-        "Troy",
-        "Pylos"
-      ],
-      "type": "Fight"
+      "type": "Journey"
     },
     {
       "unit": 16,
       "start": 39,
       "title": "Scarce had he spoken when Amphinomus, In…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · assembly"
+      ],
       "cast": [
         15,
         16,
@@ -5382,62 +6697,103 @@
     {
       "unit": 16,
       "start": 45,
-      "title": "He spake, and all approved",
+      "title": "Penelope confronts the suitors",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
-        0,
         1,
-        2,
-        3,
-        13,
         15,
         16,
         46,
         74
       ],
       "mentions": [
+        0,
+        2,
+        3,
         4,
-        6,
-        76,
         109,
         126
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 16,
+      "start": 49,
+      "title": "Eumaeus returns",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        13
+      ],
+      "mentions": [
+        1,
+        6,
+        74,
+        76
       ],
       "attributions": {
         "Telemachus": 2
       },
-      "type": "Escape"
+      "type": "Reveal"
     },
     {
       "unit": 17,
       "start": 0,
-      "title": "Return of Ulysses to His Palace",
+      "title": "Telemachus sets off",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Eumaeus’s hut"
+      ],
       "cast": [
         0,
+        2,
+        13
+      ],
+      "mentions": [
+        56
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 17,
+      "start": 6,
+      "title": "A mother welcomes her son",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
+      "cast": [
         1,
         2,
-        13,
         14,
         124
       ],
       "mentions": [
+        0,
         4,
         54,
-        56,
         61,
         64,
         74
       ],
-      "locations": [
-        "Pylos"
-      ],
-      "type": "Escape"
+      "type": "Meeting"
     },
     {
       "unit": 17,
       "start": 9,
       "title": "He spake, nor flew his words unheeded by",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         1,
         2,
@@ -5455,9 +6811,6 @@
         81,
         88
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Aftermath"
     },
     {
@@ -5465,6 +6818,9 @@
       "start": 14,
       "title": "And thus discreet Telemachus replied",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         1,
         2,
@@ -5485,9 +6841,6 @@
         75,
         81
       ],
-      "locations": [
-        "Pylos"
-      ],
       "type": "Aftermath"
     },
     {
@@ -5495,6 +6848,9 @@
       "start": 22,
       "title": "He spake; the suitors hearkened and obeyed…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · roadside spring"
+      ],
       "cast": [
         0,
         13,
@@ -5513,6 +6869,9 @@
       "start": 29,
       "title": "Melanthius, keeper of the goats, rejoined",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace gate"
+      ],
       "cast": [
         0,
         2,
@@ -5526,10 +6885,6 @@
         39,
         60
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "objects": [
         "bow"
       ],
@@ -5540,6 +6895,9 @@
       "start": 36,
       "title": "And thus, Eumaeus, thou didst make reply",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         2,
@@ -5556,9 +6914,6 @@
       "attributions": {
         "Melanthius": 41
       },
-      "locations": [
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
@@ -5566,6 +6921,9 @@
       "start": 45,
       "title": "And thus, Eumaeus, thou didst make reply",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         2,
@@ -5587,29 +6945,24 @@
     {
       "unit": 17,
       "start": 50,
-      "title": "Antinoüs lifted up his voice, and said",
+      "title": "Antinoüs strikes the beggar",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
-        1,
         2,
         13,
         15,
-        40,
-        74,
-        124
+        74
       ],
       "mentions": [
-        49,
-        60
+        49
       ],
       "attributions": {
-        "suitors": 74,
-        "maidens": 124
+        "suitors": 74
       },
-      "objects": [
-        "bow"
-      ],
       "type": "Fight",
       "paths": [
         {
@@ -5619,7 +6972,7 @@
             15,
             0
           ],
-          "target": 170,
+          "target": 254,
           "beats": [
             "The hall sees an unexpected kindness.",
             "Ulysses hesitates before choosing the first target.",
@@ -5630,9 +6983,57 @@
     },
     {
       "unit": 17,
+      "start": 59,
+      "title": "Penelope hears the news",
+      "kind": "Scene",
+      "inline": 228,
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
+      "cast": [
+        1,
+        40,
+        124
+      ],
+      "mentions": [
+        0,
+        15,
+        60
+      ],
+      "attributions": {
+        "maidens": 124
+      },
+      "objects": [
+        "bow"
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 17,
+      "start": 64,
+      "title": "Eumaeus is summoned",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
+      "cast": [
+        1,
+        13,
+        124
+      ],
+      "mentions": [
+        0
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 17,
       "start": 65,
       "title": "And thus, Eumaeus, thou didst make reply",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         1,
@@ -5648,9 +7049,6 @@
       "attributions": {
         "Eumaeus": 13
       },
-      "locations": [
-        "Crete"
-      ],
       "type": "Escape"
     },
     {
@@ -5658,6 +7056,9 @@
       "start": 72,
       "title": "He spake; the swineherd went, and as he…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         1,
@@ -5676,6 +7077,9 @@
       "start": 0,
       "title": "Combat of Ulysses and Irus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         2,
@@ -5687,9 +7091,6 @@
         12,
         49
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Fight"
     },
     {
@@ -5697,6 +7098,9 @@
       "start": 13,
       "title": "He spake; the suitor-train, assenting, took…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         2,
@@ -5711,32 +7115,54 @@
         4,
         75
       ],
-      "type": "Fight"
+      "type": "Suspense"
     },
     {
       "unit": 18,
       "start": 25,
-      "title": "Ulysses, the sagacious, answered thus",
+      "title": "A warning to Amphinomus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
-        1,
-        3,
-        40,
         50,
         74
       ],
       "mentions": [
         2,
+        3
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 18,
+      "start": 27,
+      "title": "Athena inspires Penelope",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · queen’s chamber"
+      ],
+      "cast": [
+        1,
+        3,
+        40
+      ],
+      "mentions": [
+        74,
         109
       ],
-      "type": "Fight"
+      "type": "Journey"
     },
     {
       "unit": 18,
       "start": 31,
       "title": "She spake, the aged dame went forth to bear…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         1,
@@ -5764,6 +7190,9 @@
       "start": 38,
       "title": "To this the sage Penelope replied",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         1,
@@ -5783,16 +7212,16 @@
       "attributions": {
         "Antinoüs": 15
       },
-      "locations": [
-        "Troy"
-      ],
-      "type": "Fight"
+      "type": "Journey"
     },
     {
       "unit": 18,
       "start": 43,
       "title": "So spake he, and the maidens, as they heard…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         1,
@@ -5814,13 +7243,16 @@
         "Eurymachus": 16,
         "Ulysses": 0
       },
-      "type": "Fight"
+      "type": "Escape"
     },
     {
       "unit": 18,
       "start": 52,
       "title": "He spake. Eurymachus grew yet more wroth, And…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace"
+      ],
       "cast": [
         0,
         2,
@@ -5831,13 +7263,16 @@
       "mentions": [
         43
       ],
-      "type": "Fight"
+      "type": "Escape"
     },
     {
       "unit": 19,
       "start": 0,
       "title": "Ulysses Recognized by Eurycleia",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         2,
@@ -5851,11 +7286,6 @@
       "attributions": {
         "Telemachus": 2
       },
-      "locations": [
-        "Ithaca",
-        "Troy",
-        "Crete"
-      ],
       "type": "Journey"
     },
     {
@@ -5863,6 +7293,9 @@
       "start": 12,
       "title": "A beggar faces Penelope",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1,
@@ -5893,7 +7326,7 @@
             0,
             1
           ],
-          "target": 163,
+          "target": 245,
           "beats": [
             "Penelope learns who sits before her.",
             "The bow contest becomes their joint signal.",
@@ -5907,6 +7340,9 @@
       "start": 22,
       "title": "Ulysses, the sagacious, answered thus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1
@@ -5917,10 +7353,6 @@
         74,
         124
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
@@ -5928,6 +7360,9 @@
       "start": 24,
       "title": "The stranger describes a guest in Crete",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1
@@ -5942,10 +7377,6 @@
         110,
         118
       ],
-      "locations": [
-        "Troy",
-        "Crete"
-      ],
       "type": "Anecdote"
     },
     {
@@ -5953,6 +7384,9 @@
       "start": 30,
       "title": "Penelope puts him to the test",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1
@@ -5971,6 +7405,9 @@
       "start": 32,
       "title": "Then spake the sage Penelope again",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1,
@@ -5983,28 +7420,57 @@
         56,
         124
       ],
-      "locations": [
-        "Crete"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 19,
       "start": 38,
-      "title": "The scar and the boar hunt",
+      "title": "The old nurse prepares the water",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1,
-        14,
-        35
+        14
       ],
       "mentions": [
         6,
-        56
+        35
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 19,
+      "start": 39,
+      "title": "Autolycus names the child",
+      "kind": "Anecdote",
       "locations": [
-        "Ithaca"
+        "Ithaca · memory of a naming"
+      ],
+      "cast": [
+        0,
+        14,
+        35
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 19,
+      "start": 41,
+      "title": "The boar hunt",
+      "kind": "Anecdote",
+      "locations": [
+        "Parnassus"
+      ],
+      "cast": [
+        0,
+        35
+      ],
+      "mentions": [
+        56
       ],
       "type": "Anecdote"
     },
@@ -6013,6 +7479,9 @@
       "start": 42,
       "title": "Eurycleia knows her master",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1,
@@ -6031,7 +7500,7 @@
             14,
             0
           ],
-          "target": 163,
+          "target": 245,
           "beats": [
             "The queen summons the nurse in private.",
             "She questions the stranger before offering the bow.",
@@ -6045,6 +7514,9 @@
       "start": 49,
       "title": "Penelope’s dream",
       "kind": "Anecdote",
+      "locations": [
+        "Ithaca · palace hearth"
+      ],
       "cast": [
         0,
         1,
@@ -6056,9 +7528,6 @@
         74,
         109
       ],
-      "locations": [
-        "Troy"
-      ],
       "objects": [
         "bow"
       ],
@@ -6069,6 +7538,9 @@
       "start": 0,
       "title": "The Last Banquet of the Suitors",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         3,
@@ -6089,6 +7561,9 @@
       "start": 9,
       "title": "She spake, and, shedding slumber on his lids…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         1,
@@ -6102,9 +7577,6 @@
         65,
         74
       ],
-      "locations": [
-        "Troy"
-      ],
       "type": "Romance"
     },
     {
@@ -6112,6 +7584,9 @@
       "start": 15,
       "title": "She spake; the omen of the woman’s words And…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6132,6 +7607,9 @@
       "start": 26,
       "title": "Philoetius now, a master-herdsman, came, And…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6152,6 +7630,9 @@
       "start": 34,
       "title": "So spake Amphinomus, and to his words They all…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6180,6 +7661,9 @@
       "start": 44,
       "title": "He ended, and the assembly all sat mute Till…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         1,
@@ -6196,9 +7680,6 @@
         109,
         126
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Escape"
     },
     {
@@ -6206,6 +7687,9 @@
       "start": 0,
       "title": "The Bending of the Bow of Ulysses",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · storeroom"
+      ],
       "cast": [
         1,
         3
@@ -6218,9 +7702,6 @@
         109,
         112
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "objects": [
         "bow",
         "arrows"
@@ -6232,6 +7713,9 @@
       "start": 4,
       "title": "Now when the glorious lady reached the room…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         1,
@@ -6247,10 +7731,6 @@
       "attributions": {
         "suitors": 74
       },
-      "locations": [
-        "Ithaca",
-        "Pylos"
-      ],
       "objects": [
         "bow",
         "arrows"
@@ -6264,7 +7744,7 @@
             1,
             2
           ],
-          "target": 170,
+          "target": 254,
           "beats": [
             "The bow stays locked away.",
             "The suitors challenge the heir openly.",
@@ -6278,6 +7758,9 @@
       "start": 10,
       "title": "He spake and, rising, from his shoulders took…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6304,8 +7787,11 @@
     {
       "unit": 21,
       "start": 19,
-      "title": "He spake; Melanthius kindled instantly A…",
+      "title": "The suitors try the bow",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6316,10 +7802,7 @@
         74,
         125
       ],
-      "mentions": [
-        4,
-        35
-      ],
+      "mentions": [],
       "objects": [
         "bow"
       ],
@@ -6327,9 +7810,57 @@
     },
     {
       "unit": 21,
+      "start": 20,
+      "title": "Ulysses reveals his scar",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · outside the gate"
+      ],
+      "cast": [
+        0,
+        13,
+        125
+      ],
+      "mentions": [
+        2,
+        4,
+        35,
+        74
+      ],
+      "objects": [
+        "bow"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 21,
+      "start": 27,
+      "title": "Returning to the contest",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
+      "cast": [
+        0,
+        2,
+        13,
+        15,
+        16,
+        41,
+        74,
+        125
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 21,
       "start": 28,
       "title": "Eurymachus was busy with the bow, Turning and…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6348,9 +7879,6 @@
       "attributions": {
         "Antinoüs": 15
       },
-      "locations": [
-        "Ithaca"
-      ],
       "objects": [
         "bow"
       ],
@@ -6361,6 +7889,9 @@
       "start": 35,
       "title": "Then spake the sage Penelope again",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         1,
@@ -6381,9 +7912,6 @@
       "attributions": {
         "Telemachus": 2
       },
-      "locations": [
-        "Ithaca"
-      ],
       "objects": [
         "bow"
       ],
@@ -6394,6 +7922,9 @@
       "start": 44,
       "title": "He spake, and all with hearty laughter heard…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6419,7 +7950,7 @@
             13,
             0
           ],
-          "target": 170,
+          "target": 254,
           "beats": [
             "The bow goes back into storage.",
             "Ulysses loses his first unopposed shot.",
@@ -6433,6 +7964,9 @@
       "start": 0,
       "title": "Death of the Suitors",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6447,9 +7981,6 @@
         75,
         132
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "objects": [
         "bow",
         "arrows"
@@ -6461,6 +7992,9 @@
       "start": 11,
       "title": "Sternly the wise Ulysses frowned, and said",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6486,7 +8020,7 @@
             0,
             16
           ],
-          "target": 184,
+          "target": 270,
           "beats": [
             "The remaining suitors lay down their arms.",
             "Fewer families call for revenge.",
@@ -6500,6 +8034,9 @@
       "start": 18,
       "title": "In the strong wall there was a postern door…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · armoury"
+      ],
       "cast": [
         0,
         2,
@@ -6524,6 +8061,9 @@
       "start": 30,
       "title": "They left him in that painful plight, and put…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6547,10 +8087,6 @@
       "attributions": {
         "Ulysses": 0
       },
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "objects": [
         "bow"
       ],
@@ -6561,6 +8097,9 @@
       "start": 41,
       "title": "He spake, and, aiming opposite, they cast…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6583,6 +8122,9 @@
       "start": 47,
       "title": "He spake, and seizing with his powerful hand A…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6608,6 +8150,9 @@
       "start": 58,
       "title": "So spake the chief",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
@@ -6623,27 +8168,67 @@
     {
       "unit": 22,
       "start": 68,
-      "title": "He spake, and made the hawser of a ship Fast…",
+      "title": "Punishment outside",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · courtyard"
+      ],
+      "cast": [
+        2,
+        13,
+        41,
+        124,
+        125
+      ],
+      "mentions": [],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 22,
+      "start": 68,
+      "title": "Ulysses orders the hall cleansed",
+      "kind": "Scene",
+      "inline": 745,
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         2,
         13,
         14,
-        41,
-        124,
         125
       ],
       "mentions": [
-        1
+        1,
+        124
       ],
-      "type": "Confrontation"
+      "type": "Action"
+    },
+    {
+      "unit": 22,
+      "start": 72,
+      "title": "The household gathers",
+      "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
+      "cast": [
+        0,
+        14,
+        124
+      ],
+      "mentions": [],
+      "type": "Action"
     },
     {
       "unit": 23,
       "start": 0,
       "title": "Ulysses and Penelope After the Slaughter",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · royal chambers"
+      ],
       "cast": [
         1,
         14
@@ -6653,9 +8238,6 @@
         2,
         74
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Journey"
     },
     {
@@ -6663,6 +8245,9 @@
       "start": 11,
       "title": "Then Eurycleia, the dear nurse, rejoined",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         1,
@@ -6677,9 +8262,6 @@
       "attributions": {
         "Telemachus": 2
       },
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Romance"
     },
     {
@@ -6687,6 +8269,9 @@
       "start": 20,
       "title": "He spake; they hearkened and obeyed. They took…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · great hall"
+      ],
       "cast": [
         0,
         1,
@@ -6696,9 +8281,6 @@
         40
       ],
       "mentions": [],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Romance",
       "paths": [
         {
@@ -6708,7 +8290,7 @@
             1,
             0
           ],
-          "target": 182,
+          "target": 268,
           "beats": [
             "The reunion comes sooner.",
             "Penelope has no private proof against an impostor.",
@@ -6722,6 +8304,9 @@
       "start": 27,
       "title": "He spake, and her knees faltered and her heart…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · royal chambers"
+      ],
       "cast": [
         0,
         1,
@@ -6744,6 +8329,9 @@
       "start": 32,
       "title": "Ulysses, the sagacious, answered thus",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · royal chambers"
+      ],
       "cast": [
         0,
         1,
@@ -6772,6 +8360,9 @@
       "start": 36,
       "title": "The blue-eyed Pallas had yet new designs",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · royal chambers"
+      ],
       "cast": [
         0,
         1,
@@ -6794,6 +8385,9 @@
       "start": 0,
       "title": "Conclusion",
       "kind": "Scene",
+      "locations": [
+        "Underworld"
+      ],
       "cast": [
         6,
         20,
@@ -6813,10 +8407,6 @@
         81,
         123
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
@@ -6824,6 +8414,9 @@
       "start": 8,
       "title": "He spake; his words withheld the valiant…",
       "kind": "Scene",
+      "locations": [
+        "Underworld"
+      ],
       "cast": [
         20,
         31,
@@ -6848,10 +8441,6 @@
         123,
         135
       ],
-      "locations": [
-        "Ithaca",
-        "Troy"
-      ],
       "type": "Escape"
     },
     {
@@ -6859,6 +8448,9 @@
       "start": 11,
       "title": "The soul of dead Amphimedon replied",
       "kind": "Scene",
+      "locations": [
+        "Underworld"
+      ],
       "cast": [
         20,
         31,
@@ -6872,38 +8464,69 @@
         12,
         15
       ],
-      "locations": [
-        "Pylos"
-      ],
       "objects": [
         "bow",
         "arrows",
         "loom"
       ],
-      "type": "Romance"
+      "type": "Aftermath"
     },
     {
       "unit": 24,
       "start": 12,
-      "title": "In turn the soul of Agamemnon spake",
+      "title": "Agamemnon praises Penelope",
       "kind": "Scene",
+      "locations": [
+        "Underworld"
+      ],
       "cast": [
-        0,
-        2,
-        12,
-        13,
         20,
-        51,
-        125
+        51
       ],
       "mentions": [
+        0,
         1,
-        53,
+        12,
         66,
         109
       ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 24,
+      "start": 13,
+      "title": "The men reach the farm",
+      "kind": "Scene",
+      "inline": 91,
       "locations": [
-        "Ithaca"
+        "Ithaca · Laertes’s farm"
+      ],
+      "cast": [
+        0,
+        2,
+        13,
+        125
+      ],
+      "mentions": [
+        12
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 24,
+      "start": 15,
+      "title": "A son tests his father",
+      "kind": "Scene",
+      "locations": [
+        "Laertes’s orchard"
+      ],
+      "cast": [
+        0,
+        12
+      ],
+      "mentions": [
+        53,
+        66
       ],
       "type": "Romance"
     },
@@ -6912,6 +8535,9 @@
       "start": 17,
       "title": "And then his father answered, shedding tears",
       "kind": "Scene",
+      "locations": [
+        "Laertes’s orchard"
+      ],
       "cast": [
         0,
         12
@@ -6923,9 +8549,6 @@
         74,
         103
       ],
-      "locations": [
-        "Ithaca"
-      ],
       "type": "Journey"
     },
     {
@@ -6933,6 +8556,9 @@
       "start": 23,
       "title": "He spake; a trembling seized the old man’s…",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · Laertes’s farm"
+      ],
       "cast": [
         0,
         2,
@@ -6953,12 +8579,12 @@
     {
       "unit": 24,
       "start": 35,
-      "title": "Now through the city meantime swiftly ran The…",
+      "title": "Relatives demand revenge",
       "kind": "Scene",
+      "locations": [
+        "Ithaca · assembly"
+      ],
       "cast": [
-        3,
-        4,
-        24,
         46,
         49,
         78
@@ -6966,21 +8592,82 @@
       "mentions": [
         0,
         15,
+        24,
         74,
-        75,
-        132
-      ],
-      "locations": [
-        "Ithaca",
-        "Pylos"
+        75
       ],
       "type": "Aftermath"
     },
     {
       "unit": 24,
-      "start": 43,
-      "title": "And cloud-compelling Jove made answer thus",
+      "start": 42,
+      "title": "Athena consults Jove",
       "kind": "Scene",
+      "locations": [
+        "Olympus"
+      ],
+      "cast": [
+        3,
+        4
+      ],
+      "mentions": [
+        132
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 24,
+      "start": 43,
+      "title": "Jove decrees peace",
+      "kind": "Scene",
+      "locations": [
+        "Olympus"
+      ],
+      "cast": [
+        3,
+        4
+      ],
+      "mentions": [
+        0,
+        74
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 24,
+      "start": 44,
+      "title": "The armed men approach",
+      "kind": "Scene",
+      "locations": [
+        "Laertes’s farm"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        12,
+        13,
+        49,
+        53,
+        125
+      ],
+      "mentions": [
+        4,
+        24
+      ],
+      "attributions": {
+        "Ulysses": 0
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 24,
+      "start": 53,
+      "title": "Athena stops the fighting",
+      "kind": "Scene",
+      "locations": [
+        "Laertes’s farm"
+      ],
       "cast": [
         0,
         2,
@@ -6994,16 +8681,9 @@
       ],
       "mentions": [
         24,
-        74,
         132
       ],
-      "attributions": {
-        "Ulysses": 0
-      },
-      "locations": [
-        "Ithaca"
-      ],
-      "type": "Escape",
+      "type": "Fight",
       "paths": [
         {
           "original": "Stop the blood feud",
@@ -7012,7 +8692,7 @@
             3,
             0
           ],
-          "target": 191,
+          "target": 282,
           "beats": [
             "The families renew the fighting.",
             "Laertes must fight beside his son again.",

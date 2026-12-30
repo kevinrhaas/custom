@@ -1,0 +1,11 @@
+1:0c827c7e|0,1|Washington, D.C. · Irving Street|Anna and Pete meet
+1+100|0,1|Washington, D.C. · Irving Street|Learning Anna’s name|1,2
+2:9bf96b77|0,1,2|Apartment building · lobby|Jonathan welcomes Anna|1
+2+323|0,1,2|Apartment building · lobby|Pete reminds Anna to call|2
+2+514|0|Apartment building · hallway|On to C2
+3:19e067ab|0|Apartment C2|Anna arrives home
+3+76|0|Apartment C2 · kitchen|Where can Anna buy food?
+4:693ae1ed|0,4|Apartment C2 · phone call
+5:7b96e82d|0|Apartment C2 · phone call|Anna redials|1
+5+49|0,3|Apartment C2 · phone call|Marsha gives directions|2
+6:99eb727e|0|Apartment C2

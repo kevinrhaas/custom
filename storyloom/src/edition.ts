@@ -28,6 +28,8 @@ export type EditionData = {
   cards: {
     unit: number;
     start: number;
+    inline?: number;
+    next?: number[];
     title: string;
     kind: string;
     type: string;
@@ -43,7 +45,7 @@ export type EditionData = {
 export async function fetchEdition(key: string, signal: AbortSignal) {
   const meta = editions.get(key)!;
   const res = await fetch(
-    "./editions/" + meta.slug + ".json?cast=3&paths=" + meta.graphSize,
+    "./editions/" + meta.slug + ".json?scenes=4&paths=" + meta.graphSize,
     { signal },
   );
   if (!res.ok) throw Error();
@@ -149,11 +151,11 @@ export function buildEdition(key: string, data: EditionData): Story {
   };
   const speakerIds = (map: Record<string, number>) =>
     Object.fromEntries(Object.entries(map).map(([cue, n]) => [cue, people[n]]));
-  const starts = new Map<number, number>();
+
   cards.forEach((card, i) => {
     const unit = units[card.unit],
       next = cards[i + 1];
-    if (!card.start) starts.set(card.unit, i);
+
     const name = group(unit);
     if (s.acts.at(-1)?.name !== name) s.acts.push(act(name));
     const strand =
@@ -172,9 +174,17 @@ export function buildEdition(key: string, data: EditionData): Story {
     const c = scene(s, s.acts.at(-1)!.id, track.id);
     c.title = card.title;
     c.art = seed.art;
-    c.text = paragraphs[card.unit]
-      .slice(card.start, next?.unit === card.unit ? next.start : undefined)
-      .join(separator);
+    // The next piece can begin inside this paragraph (e.g. a stage exit
+    // mid-speech). Keep the exact original join for plain text export.
+    const end = next?.unit === card.unit ? next : undefined;
+    const lines = paragraphs[card.unit].slice(
+      card.start,
+      end && end.start + (end.inline ? 1 : 0),
+    );
+    if (end?.inline)
+      lines[lines.length - 1] = lines.at(-1)!.slice(0, end.inline);
+    c.text = lines.join(separator).slice(card.inline ?? 0);
+    c.narration = !card.locations?.length;
     c.sceneType = card.type;
     c.source = {
       unit: card.unit,
@@ -192,6 +202,11 @@ export function buildEdition(key: string, data: EditionData): Story {
       ...(card.attributions
         ? { attributions: speakerIds(card.attributions) }
         : {}),
+      ...(card.inline
+        ? { inline: true }
+        : s.edition === "The Intercept" && card.start
+          ? { inline: false }
+          : {}),
       ...(separator === "\n" && card.start ? { singleBreak: true } : {}),
     };
     const excerpt = (
@@ -217,15 +232,17 @@ export function buildEdition(key: string, data: EditionData): Story {
     s.scenes.push(c);
   });
   cards.forEach((card, i) => {
-    const u = units[card.unit],
-      from = s.scenes[i];
-    const exits =
-      u.next?.map((j) => starts.get(j)!) ??
-      (i + 1 < cards.length ? [i + 1] : []);
+    const from = s.scenes[i];
+    const exits = card.next ?? (i + 1 < cards.length ? [i + 1] : []);
     for (const j of exits) {
       const to = s.scenes[j];
       s.edges.push(
-        edge(from.id, to.id, to.arc, u.next ? "Possible Ink divert" : ""),
+        edge(
+          from.id,
+          to.id,
+          to.arc,
+          exits.length > 1 ? "Possible Ink divert" : "",
+        ),
       );
       if (exits.length > 1) {
         const [actor, label] = [0, to.title];

@@ -1683,6 +1683,9 @@
       "start": 0,
       "title": "Netherfield is let",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         4,
         5
@@ -1697,9 +1700,6 @@
         29,
         53
       ],
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Reveal"
     },
     {
@@ -1707,6 +1707,9 @@
       "start": 0,
       "title": "A secret visit",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -1748,40 +1751,92 @@
     {
       "unit": 2,
       "start": 0,
-      "title": "The Meryton assembly",
+      "title": "The girls press for news",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
-        1,
         2,
-        3,
         4,
         5,
         6,
         7,
-        8,
-        11,
-        12,
-        13,
-        14,
+        8
+      ],
+      "mentions": [
+        3,
         20,
         21
       ],
+      "attributions": {
+        "Mrs. Bennet": 5
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 2,
+      "start": 3,
+      "title": "Bingley returns the call",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
+      "cast": [
+        3,
+        4
+      ],
       "mentions": [],
       "attributions": {
-        "Mrs. Bennet": 5,
         "Mr. Bennet": 4
       },
+      "type": "Journey"
+    },
+    {
+      "unit": 2,
+      "start": 4,
+      "title": "The dinner invitation",
+      "kind": "Scene",
       "locations": [
-        "Netherfield"
+        "Longbourn"
       ],
-      "type": "Reveal"
+      "cast": [
+        5,
+        21
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 2,
+      "start": 4,
+      "title": "The Netherfield party arrives",
+      "kind": "Scene",
+      "inline": 1050,
+      "locations": [
+        "Meryton assembly rooms"
+      ],
+      "cast": [
+        1,
+        3,
+        12,
+        13,
+        14
+      ],
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 2,
       "start": 6,
       "title": "Mr. Bingley had soon made himself acquainted…",
       "kind": "Scene",
+      "locations": [
+        "Meryton assembly rooms"
+      ],
       "cast": [
         0,
         1,
@@ -1804,9 +1859,6 @@
       "attributions": {
         "Bingley": 3
       },
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Confrontation",
       "paths": [
         {
@@ -1816,7 +1868,7 @@
             1,
             0
           ],
-          "target": 36,
+          "target": 67,
           "beats": [
             "Elizabeth meets a nervous stranger.",
             "Wickham finds a less receptive listener.",
@@ -1828,8 +1880,34 @@
     {
       "unit": 2,
       "start": 15,
-      "title": "The evening altogether passed off pleasantly…",
+      "title": "The evening ends",
       "kind": "Scene",
+      "locations": [
+        "Meryton assembly rooms"
+      ],
+      "cast": [
+        0,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mentions": [
+        3,
+        12
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 2,
+      "start": 15,
+      "title": "Mrs Bennet reports to her husband",
+      "kind": "Scene",
+      "inline": 592,
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -1842,7 +1920,6 @@
       "mentions": [
         1,
         3,
-        12,
         13,
         22,
         30
@@ -1850,17 +1927,16 @@
       "attributions": {
         "Mrs. Bennet": 5
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
-      "type": "Journey"
+      "type": "Negotiation"
     },
     {
       "unit": 3,
       "start": 0,
       "title": "Jane and Elizabeth compare impressions",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -1872,9 +1948,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Reveal"
     },
     {
@@ -1882,6 +1955,9 @@
       "start": 13,
       "title": "His sisters were very anxious for his having…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         1,
         3,
@@ -1891,17 +1967,30 @@
       "mentions": [
         2
       ],
-      "locations": [
-        "Netherfield",
-        "Meryton"
-      ],
       "type": "Suspense"
     },
     {
       "unit": 4,
       "start": 0,
-      "title": "The Lucases call",
+      "title": "The Lucas family",
       "kind": "Scene",
+      "cast": [],
+      "mentions": [
+        0,
+        5,
+        20,
+        21
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 4,
+      "start": 3,
+      "title": "The morning after the ball",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -1915,8 +2004,6 @@
         1,
         3,
         12,
-        20,
-        21,
         29,
         49
       ],
@@ -1925,18 +2012,16 @@
         "Charlotte": 11,
         "Jane": 2
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Meryton"
-      ],
-      "type": "Confrontation"
+      "type": "Meeting"
     },
     {
       "unit": 4,
       "start": 15,
       "title": "I do not mind his not talking to Mrs. Long,",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -1959,8 +2044,11 @@
     {
       "unit": 5,
       "start": 0,
-      "title": "Darcy notices Elizabeth",
+      "title": "Visits between neighbours",
       "kind": "Scene",
+      "locations": [
+        "Longbourn and Netherfield"
+      ],
       "cast": [
         0,
         2,
@@ -1974,11 +2062,6 @@
         "Charlotte": 11,
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Meryton"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -1988,7 +2071,7 @@
             2,
             3
           ],
-          "target": 57,
+          "target": 93,
           "beats": [
             "Bingley stops guessing.",
             "Darcy cannot argue Jane is indifferent.",
@@ -2000,8 +2083,31 @@
     {
       "unit": 5,
       "start": 8,
-      "title": "Not as you represent it",
+      "title": "Charlotte’s theory of marriage",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        11
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Charlotte": 11
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 5,
+      "start": 12,
+      "title": "Darcy begins to watch Elizabeth",
+      "kind": "Scene",
+      "locations": [
+        "Lucas Lodge"
+      ],
       "cast": [
         0,
         1,
@@ -2014,19 +2120,16 @@
         32
       ],
       "mentions": [],
-      "attributions": {
-        "Charlotte": 11
-      },
-      "locations": [
-        "Meryton"
-      ],
-      "type": "Negotiation"
+      "type": "Meeting"
     },
     {
       "unit": 5,
       "start": 24,
       "title": "Mary had neither genius nor taste",
       "kind": "Scene",
+      "locations": [
+        "Lucas Lodge"
+      ],
       "cast": [
         0,
         1,
@@ -2041,10 +2144,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Pemberley",
-        "Meryton"
-      ],
       "type": "Fight"
     },
     {
@@ -2052,6 +2151,9 @@
       "start": 0,
       "title": "Jane rides into the rain",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2075,33 +2177,16 @@
         "Mrs. Bennet": 5,
         "Lydia": 8
       },
-      "locations": [
-        "Longbourn",
-        "Meryton"
-      ],
-      "type": "Reveal",
-      "paths": [
-        {
-          "original": "Send Jane on horseback",
-          "alternate": "Provide the carriage",
-          "cast": [
-            5,
-            2
-          ],
-          "target": 15,
-          "beats": [
-            "Jane returns dry.",
-            "Elizabeth never stays at Netherfield as nurse.",
-            "Darcy knows her mainly through the assembly."
-          ]
-        }
-      ]
+      "type": "Reveal"
     },
     {
       "unit": 6,
       "start": 14,
-      "title": "Mrs. Bennet was prevented replying by the…",
+      "title": "The carriage is unavailable",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2115,52 +2200,121 @@
         3,
         12,
         13,
-        25,
-        55
+        25
       ],
       "attributions": {
         "Jane": 2,
         "Lydia": 8,
         "Mrs. Bennet": 5,
-        "Elizabeth": 0,
-        "Mr. Bennet": 4
+        "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Meryton"
-      ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Send Jane on horseback",
+          "alternate": "Provide the carriage",
+          "cast": [
+            5,
+            2
+          ],
+          "target": 29,
+          "beats": [
+            "Jane returns dry.",
+            "Elizabeth never stays at Netherfield as nurse.",
+            "Darcy knows her mainly through the assembly."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
-      "start": 37,
-      "title": "Elizabeth, feeling really anxious, was…",
+      "start": 30,
+      "title": "Jane rides away",
       "kind": "Scene",
+      "inline": 87,
+      "locations": [
+        "Longbourn · doorway"
+      ],
+      "cast": [
+        2,
+        5
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 6,
+      "start": 30,
+      "title": "Rain falls",
+      "kind": "Scene",
+      "inline": 219,
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
-        1,
-        2,
-        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Mrs. Bennet": 5
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 6,
+      "start": 31,
+      "title": "Jane sends word of her illness",
+      "kind": "Scene",
+      "inline": 128,
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
         4,
         5,
         6,
         7,
-        8,
-        12,
-        13,
-        14
+        8
       ],
       "mentions": [
+        3,
+        55
+      ],
+      "attributions": {
+        "Mr. Bennet": 4
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 6,
+      "start": 37,
+      "title": "Elizabeth insists on walking",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mentions": [
+        2,
         35
       ],
       "attributions": {
         "Lydia": 8
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Meryton"
-      ],
       "type": "Suspense",
       "paths": [
         {
@@ -2170,7 +2324,7 @@
             0,
             2
           ],
-          "target": 25,
+          "target": 48,
           "beats": [
             "Jane relies on Caroline.",
             "Darcy misses the spirited debates.",
@@ -2180,35 +2334,164 @@
       ]
     },
     {
-      "unit": 7,
-      "start": 0,
-      "title": "The Netherfield drawing room",
+      "unit": 6,
+      "start": 45,
+      "title": "The sisters part",
       "kind": "Scene",
+      "locations": [
+        "Meryton"
+      ],
+      "cast": [
+        0,
+        7,
+        8
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 6,
+      "start": 45,
+      "title": "Over the stiles",
+      "kind": "Scene",
+      "inline": 97,
+      "locations": [
+        "Fields beyond Meryton"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 6,
+      "start": 46,
+      "title": "An unexpected arrival",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · breakfast parlour"
+      ],
       "cast": [
         0,
         1,
-        2,
         3,
         12,
         13,
         14
       ],
+      "mentions": [
+        2
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 6,
+      "start": 47,
+      "title": "Elizabeth sees Jane",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · Jane’s room"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        12
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 6,
+      "start": 48,
+      "title": "The sisters come upstairs",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · Jane’s room"
+      ],
+      "cast": [
+        0,
+        2,
+        12,
+        13
+      ],
       "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "Preparing to dine",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · Jane’s room"
+      ],
+      "cast": [
+        0,
+        2,
+        12,
+        13
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 7,
+      "start": 1,
+      "title": "Dinner without Jane",
+      "kind": "Scene",
+      "inline": 49,
+      "locations": [
+        "Netherfield · dining room"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        12,
+        13,
+        14
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 7,
+      "start": 3,
+      "title": "Caroline criticizes their guest",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · dining room"
+      ],
+      "cast": [
+        1,
+        3,
+        12,
+        13,
+        14
+      ],
+      "mentions": [
+        0,
+        2
+      ],
       "attributions": {
         "Bingley": 3,
         "Miss Bingley": 12,
         "Darcy": 1
       },
-      "locations": [
-        "Meryton"
-      ],
-      "type": "Escape"
+      "type": "Journey"
     },
     {
       "unit": 7,
       "start": 20,
       "title": "To this speech Bingley made no answer",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2223,28 +2506,26 @@
         "Elizabeth": 0,
         "Bingley": 3
       },
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Journey"
     },
     {
       "unit": 7,
       "start": 39,
-      "title": "Elizabeth was so much caught by what passed…",
+      "title": "The accomplishments of women",
       "kind": "Scene",
+      "locations": [
+        "Netherfield · drawing room"
+      ],
       "cast": [
         0,
         1,
-        2,
         3,
         12,
         13,
         14
       ],
       "mentions": [
-        15,
-        55
+        15
       ],
       "attributions": {
         "Miss Bingley": 12,
@@ -2257,22 +2538,89 @@
       "type": "Meeting"
     },
     {
-      "unit": 8,
-      "start": 0,
-      "title": "Mrs Bennet visits Jane",
+      "unit": 7,
+      "start": 58,
+      "title": "Caroline’s verdict",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
+      "cast": [
+        1,
+        3,
+        12,
+        13,
+        14
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 7,
+      "start": 59,
+      "title": "Elizabeth brings news",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
+        12,
+        13,
+        14
+      ],
+      "mentions": [
+        55
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "A visit from Longbourn",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · Jane’s room"
+      ],
+      "cast": [
+        0,
+        2,
         5,
         7,
         8,
-        12,
         55
       ],
-      "mentions": [],
+      "mentions": [
+        3,
+        12
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 8,
+      "start": 2,
+      "title": "Mrs Bennet thanks her hosts",
+      "kind": "Scene",
+      "inline": 606,
+      "locations": [
+        "Netherfield · breakfast parlour"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        12
+      ],
+      "mentions": [
+        2,
+        55
+      ],
       "attributions": {
         "Bingley": 3,
         "Miss Bingley": 12,
@@ -2280,17 +2628,16 @@
         "Darcy": 1,
         "Mrs. Bennet": 5
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
-      "type": "Suspense"
+      "type": "Negotiation"
     },
     {
       "unit": 8,
       "start": 22,
       "title": "When I am in the country,",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2312,10 +2659,6 @@
         "Bingley": 3,
         "Darcy": 1
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
       "type": "Meeting"
     },
     {
@@ -2323,6 +2666,9 @@
       "start": 36,
       "title": "Lydia was a stout, well-grown girl of fifteen…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2338,9 +2684,6 @@
         32,
         35
       ],
-      "locations": [
-        "Meryton"
-      ],
       "type": "Romance"
     },
     {
@@ -2348,6 +2691,9 @@
       "start": 0,
       "title": "Writing to Georgiana",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2369,6 +2715,9 @@
       "start": 14,
       "title": "He was silent. Tell your sister I am delighted…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2387,9 +2736,6 @@
         "Darcy": 1,
         "Bingley": 3
       },
-      "locations": [
-        "Netherfield"
-      ],
       "objects": [
         "letter"
       ],
@@ -2400,6 +2746,9 @@
       "start": 32,
       "title": "Would Mr. Darcy then consider the rashness of…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2424,32 +2773,123 @@
     {
       "unit": 9,
       "start": 46,
-      "title": "Mrs. Hurst sang with her sister, and while…",
+      "title": "Music and a reel",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
-        2,
         3,
         12,
         13,
         14
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 9,
+      "start": 52,
+      "title": "Darcy’s gallantry",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        12,
+        13,
+        14
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 9,
+      "start": 54,
+      "title": "Caroline teases Darcy",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · garden"
+      ],
+      "cast": [
+        1,
+        12
+      ],
+      "mentions": [
+        0
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 9,
+      "start": 59,
+      "title": "A narrow path",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield · garden"
+      ],
+      "cast": [
+        0,
+        1,
+        12,
+        13
       ],
       "mentions": [],
       "attributions": {
         "Miss Bingley": 12,
         "Mrs. Hurst": 13
       },
+      "type": "Meeting"
+    },
+    {
+      "unit": 9,
+      "start": 66,
+      "title": "Jane feels better",
+      "kind": "Scene",
       "locations": [
-        "Pemberley"
+        "Netherfield · Jane’s room"
       ],
-      "type": "Reveal"
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
     },
     {
       "unit": 10,
       "start": 0,
-      "title": "A turn about the room",
+      "title": "Jane comes downstairs",
       "kind": "Scene",
+      "locations": [
+        "Netherfield · drawing room"
+      ],
+      "cast": [
+        0,
+        2,
+        12,
+        13
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 10,
+      "start": 2,
+      "title": "The gentlemen join them",
+      "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2462,9 +2902,6 @@
       "mentions": [
         45
       ],
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Meeting"
     },
     {
@@ -2472,6 +2909,9 @@
       "start": 12,
       "title": "Elizabeth was surprised, but agreed to it…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
@@ -2495,36 +2935,55 @@
     {
       "unit": 11,
       "start": 0,
-      "title": "The sisters return",
+      "title": "The sisters arrange to leave",
       "kind": "Scene",
+      "locations": [
+        "Netherfield Park"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
-        4,
-        5,
-        6,
-        7,
-        8,
         12,
         13,
         14
       ],
       "mentions": [
-        32
-      ],
-      "locations": [
-        "Netherfield",
-        "Longbourn"
+        5
       ],
       "type": "Escape"
+    },
+    {
+      "unit": 11,
+      "start": 6,
+      "title": "A cool welcome",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mentions": [
+        32
+      ],
+      "type": "Meeting"
     },
     {
       "unit": 12,
       "start": 0,
       "title": "The heir to Longbourn",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2543,10 +3002,6 @@
       "attributions": {
         "Mr. Bennet": 4
       },
-      "locations": [
-        "Longbourn",
-        "Hunsford"
-      ],
       "objects": [
         "letter"
       ],
@@ -2559,7 +3014,7 @@
             4,
             10
           ],
-          "target": 51,
+          "target": 83,
           "beats": [
             "Collins receives a financial question.",
             "His proposal loses its claim to rescue the family.",
@@ -2573,6 +3028,9 @@
       "start": 15,
       "title": "The disagreement subsisting between yourself…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2591,9 +3049,6 @@
         "Mr. Bennet": 4,
         "Jane": 2
       },
-      "locations": [
-        "Longbourn"
-      ],
       "objects": [
         "letter"
       ],
@@ -2604,6 +3059,9 @@
       "start": 20,
       "title": "Elizabeth was chiefly struck with his…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2630,6 +3088,9 @@
       "start": 0,
       "title": "Collins reads aloud",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2648,9 +3109,6 @@
         "Mrs. Bennet": 5,
         "Mr. Bennet": 4
       },
-      "locations": [
-        "Rosings"
-      ],
       "type": "Negotiation"
     },
     {
@@ -2658,6 +3116,9 @@
       "start": 12,
       "title": "Mr. Bennet’s expectations were fully answered",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2673,41 +3134,102 @@
         32,
         34
       ],
-      "locations": [
-        "Meryton"
-      ],
       "type": "Indoor discussion"
     },
     {
       "unit": 14,
       "start": 0,
-      "title": "An officer in Meryton",
+      "title": "The heir’s intentions",
       "kind": "Scene",
+      "cast": [],
+      "mentions": [
+        10,
+        16
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 14,
+      "start": 3,
+      "title": "Collins changes his choice",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        5,
+        10
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 14,
+      "start": 6,
+      "title": "Mr Bennet arranges a walk",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
       "cast": [
         0,
         2,
         4,
-        5,
-        6,
         7,
         8,
         10
       ],
       "mentions": [
-        16
-      ],
-      "locations": [
-        "Longbourn",
-        "Meryton",
-        "Hunsford"
+        6
       ],
       "type": "Negotiation"
     },
     {
       "unit": 14,
       "start": 7,
-      "title": "In pompous nothings on his side, and civil…",
+      "title": "Denny introduces Wickham",
       "kind": "Scene",
+      "locations": [
+        "Meryton · high street"
+      ],
+      "cast": [
+        0,
+        2,
+        7,
+        8,
+        9,
+        10,
+        34
+      ],
+      "mentions": [],
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Cultivate Elizabeth",
+          "alternate": "Avoid the Bennets",
+          "cast": [
+            9,
+            0
+          ],
+          "target": 67,
+          "beats": [
+            "Wickham never gains a sympathetic audience.",
+            "Darcy’s history remains private.",
+            "Elizabeth judges the proposal on its own terms."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 14,
+      "start": 8,
+      "title": "Darcy and Wickham meet",
+      "kind": "Scene",
+      "locations": [
+        "Meryton · high street"
+      ],
       "cast": [
         0,
         1,
@@ -2719,37 +3241,17 @@
         10,
         34
       ],
-      "mentions": [
-        27,
-        28
-      ],
-      "locations": [
-        "Longbourn",
-        "Meryton"
-      ],
-      "type": "Meeting",
-      "paths": [
-        {
-          "original": "Cultivate Elizabeth",
-          "alternate": "Avoid the Bennets",
-          "cast": [
-            9,
-            0
-          ],
-          "target": 36,
-          "beats": [
-            "Wickham never gains a sympathetic audience.",
-            "Darcy’s history remains private.",
-            "Elizabeth judges the proposal on its own terms."
-          ]
-        }
-      ]
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 14,
-      "start": 11,
-      "title": "Mrs. Philips was always glad to see her…",
+      "start": 10,
+      "title": "An invitation from the window",
       "kind": "Scene",
+      "locations": [
+        "Mrs Phillips’s doorstep"
+      ],
       "cast": [
         0,
         2,
@@ -2761,22 +3263,79 @@
         34
       ],
       "mentions": [
-        5,
-        16,
+        27
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 11,
+      "title": "An invitation for tomorrow",
+      "kind": "Scene",
+      "locations": [
+        "Mrs Phillips’s house"
+      ],
+      "cast": [
+        0,
+        2,
+        7,
+        8,
+        10,
+        28
+      ],
+      "mentions": [
+        9,
+        34,
         54,
         55
       ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 14,
+      "start": 12,
+      "title": "Collins praises their aunt",
+      "kind": "Scene",
       "locations": [
-        "Netherfield",
+        "Road to Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        7,
+        8,
+        10
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 13,
+      "title": "Collins makes his report",
+      "kind": "Scene",
+      "locations": [
         "Longbourn"
       ],
-      "type": "Reveal"
+      "cast": [
+        4,
+        5,
+        10
+      ],
+      "mentions": [
+        16,
+        28
+      ],
+      "type": "Meeting"
     },
     {
       "unit": 15,
       "start": 0,
       "title": "Wickham’s account",
       "kind": "Scene",
+      "locations": [
+        "Mrs Phillips’s house"
+      ],
       "cast": [
         0,
         2,
@@ -2795,11 +3354,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Rosings",
-        "Meryton"
-      ],
       "type": "Fight"
     },
     {
@@ -2807,6 +3361,9 @@
       "start": 10,
       "title": "Wickham describes his lost living",
       "kind": "Anecdote",
+      "locations": [
+        "Mrs Phillips’s house"
+      ],
       "cast": [
         0,
         9
@@ -2820,10 +3377,6 @@
         "Wickham": 9,
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Meryton"
-      ],
       "type": "Anecdote",
       "paths": [
         {
@@ -2833,7 +3386,7 @@
             0,
             9
           ],
-          "target": 94,
+          "target": 150,
           "beats": [
             "Jane asks Bingley for details.",
             "Elizabeth knows the debt story is disputed.",
@@ -2847,6 +3400,9 @@
       "start": 23,
       "title": "It was the prospect of constant society, and…",
       "kind": "Anecdote",
+      "locations": [
+        "Mrs Phillips’s house"
+      ],
       "cast": [
         0,
         9
@@ -2860,10 +3416,6 @@
         "Elizabeth": 0,
         "Wickham": 9
       },
-      "locations": [
-        "Netherfield",
-        "Meryton"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2871,6 +3423,9 @@
       "start": 36,
       "title": "Elizabeth was again deep in thought, and after…",
       "kind": "Anecdote",
+      "locations": [
+        "Mrs Phillips’s house"
+      ],
       "cast": [
         0,
         9
@@ -2886,9 +3441,6 @@
         "Elizabeth": 0,
         "Wickham": 9
       },
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2896,6 +3448,9 @@
       "start": 49,
       "title": "Talk turns to Lady Catherine",
       "kind": "Scene",
+      "locations": [
+        "Mrs Phillips’s house"
+      ],
       "cast": [
         0,
         2,
@@ -2917,16 +3472,35 @@
         "Elizabeth": 0,
         "Wickham": 9
       },
-      "locations": [
-        "Longbourn"
-      ],
       "type": "Indoor discussion"
     },
     {
       "unit": 16,
       "start": 0,
+      "title": "Elizabeth recounts Wickham’s tale",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1,
+        3,
+        9
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 16,
+      "start": 9,
       "title": "An invitation to the ball",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2935,20 +3509,17 @@
         12,
         13
       ],
-      "mentions": [
-        1,
-        9
-      ],
-      "locations": [
-        "Netherfield"
-      ],
-      "type": "Escape"
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 16,
       "start": 10,
       "title": "The prospect of the Netherfield ball was…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -2964,12 +3535,6 @@
         9,
         16
       ],
-      "locations": [
-        "Netherfield",
-        "Rosings",
-        "Meryton",
-        "Hunsford"
-      ],
       "type": "Negotiation"
     },
     {
@@ -2977,6 +3542,9 @@
       "start": 0,
       "title": "The Netherfield ball",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -2991,9 +3559,6 @@
       "mentions": [
         9
       ],
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Meeting",
       "paths": [
         {
@@ -3003,7 +3568,7 @@
             0,
             1
           ],
-          "target": 94,
+          "target": 150,
           "beats": [
             "The public exchange never happens.",
             "Darcy doubts Elizabeth wants his company.",
@@ -3017,6 +3582,9 @@
       "start": 8,
       "title": "When the dancing recommenced, however, and…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3028,9 +3596,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Meryton"
-      ],
       "type": "Journey"
     },
     {
@@ -3038,6 +3603,9 @@
       "start": 21,
       "title": "Darcy made no answer, and seemed desirous of…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3053,6 +3621,9 @@
       "start": 43,
       "title": "They had not long separated when Miss Bingley…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3070,9 +3641,6 @@
         "Miss Bingley": 12,
         "Jane": 2
       },
-      "locations": [
-        "Meryton"
-      ],
       "type": "Suspense"
     },
     {
@@ -3080,6 +3648,9 @@
       "start": 55,
       "title": "She then changed the discourse to one more…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3091,9 +3662,6 @@
         16,
         17
       ],
-      "locations": [
-        "Hunsford"
-      ],
       "type": "Investigation"
     },
     {
@@ -3101,6 +3669,9 @@
       "start": 62,
       "title": "As Elizabeth had no longer any interest of her…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3117,6 +3688,9 @@
       "start": 67,
       "title": "At length, however, Mrs. Bennet had no more to…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3139,6 +3713,9 @@
       "start": 71,
       "title": "To Elizabeth it appeared, that had her family…",
       "kind": "Scene",
+      "locations": [
+        "Netherfield ballroom"
+      ],
       "cast": [
         0,
         1,
@@ -3157,17 +3734,16 @@
       "mentions": [
         9
       ],
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
       "type": "Escape"
     },
     {
       "unit": 18,
       "start": 0,
-      "title": "Collins proposes",
+      "title": "Collins asks for privacy",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         5,
@@ -3175,10 +3751,25 @@
         10
       ],
       "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 18,
+      "start": 2,
+      "title": "A formal proposal",
+      "kind": "Scene",
       "locations": [
         "Longbourn"
       ],
-      "type": "Aftermath",
+      "cast": [
+        0,
+        10
+      ],
+      "mentions": [
+        5,
+        7
+      ],
+      "type": "Escape",
       "paths": [
         {
           "original": "Propose to Elizabeth",
@@ -3187,7 +3778,7 @@
             10,
             0
           ],
-          "target": 60,
+          "target": 98,
           "beats": [
             "Charlotte can consider the offer quietly.",
             "Elizabeth avoids a public family quarrel.",
@@ -3201,6 +3792,9 @@
       "start": 7,
       "title": "The idea of Mr. Collins, with all his solemn…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         10
@@ -3210,10 +3804,6 @@
         17,
         31
       ],
-      "locations": [
-        "Longbourn",
-        "Hunsford"
-      ],
       "type": "Escape"
     },
     {
@@ -3221,6 +3811,9 @@
       "start": 9,
       "title": "It was absolutely necessary to interrupt him now",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         10
@@ -3232,9 +3825,6 @@
         "Mr. Collins": 10,
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn"
-      ],
       "type": "Aftermath",
       "paths": [
         {
@@ -3244,7 +3834,7 @@
             0,
             10
           ],
-          "target": 78,
+          "target": 127,
           "beats": [
             "Mrs Bennet secures the estate.",
             "Elizabeth receives Darcy as mistress of the parsonage.",
@@ -3256,19 +3846,59 @@
     {
       "unit": 19,
       "start": 0,
-      "title": "Mr Bennet takes a side",
+      "title": "Mrs Bennet hears of the refusal",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
-        4,
         5,
         10
       ],
-      "mentions": [],
+      "mentions": [
+        4
+      ],
       "attributions": {
         "Mr. Collins": 10,
         "Mrs. Bennet": 5
       },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 19,
+      "start": 6,
+      "title": "An appeal to Mr Bennet",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
+      "cast": [
+        4,
+        5
+      ],
+      "mentions": [
+        0,
+        10
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 19,
+      "start": 13,
+      "title": "A choice between parents",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        10
+      ],
       "type": "Negotiation",
       "paths": [
         {
@@ -3278,7 +3908,7 @@
             4,
             0
           ],
-          "target": 60,
+          "target": 98,
           "beats": [
             "Elizabeth loses her strongest ally.",
             "Charlotte offers her shelter instead of courting Collins.",
@@ -3290,8 +3920,30 @@
     {
       "unit": 19,
       "start": 19,
-      "title": "Elizabeth could not but smile at such a…",
+      "title": "The proposal’s aftermath",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        5,
+        10
+      ],
+      "mentions": [
+        2,
+        4
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 19,
+      "start": 24,
+      "title": "Charlotte arrives",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3301,9 +3953,7 @@
         10,
         11
       ],
-      "mentions": [
-        4
-      ],
+      "mentions": [],
       "attributions": {
         "Mrs. Bennet": 5
       },
@@ -3314,6 +3964,9 @@
       "start": 29,
       "title": "Elizabeth passed quietly out of the room, Jane…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3331,26 +3984,59 @@
     {
       "unit": 20,
       "start": 0,
-      "title": "Caroline writes from London",
+      "title": "Collins avoids Elizabeth",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
         7,
         8,
-        9,
         10,
         11
       ],
       "mentions": [
-        1,
-        5,
-        12
+        5
       ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 20,
+      "start": 3,
+      "title": "Wickham joins the sisters",
+      "kind": "Scene",
       "locations": [
-        "Netherfield",
-        "Longbourn",
         "Meryton"
+      ],
+      "cast": [
+        0,
+        2,
+        7,
+        8,
+        9
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 20,
+      "start": 6,
+      "title": "A letter from Caroline",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        9,
+        12
       ],
       "objects": [
         "letter"
@@ -3362,6 +4048,9 @@
       "start": 7,
       "title": "She then read the first sentence aloud, which…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -3377,9 +4066,6 @@
       "attributions": {
         "Jane": 2
       },
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Reveal",
       "paths": [
         {
@@ -3389,7 +4075,7 @@
             12,
             2
           ],
-          "target": 66,
+          "target": 108,
           "beats": [
             "Jane enters Bingley’s London circle.",
             "The supposed indifference dissolves.",
@@ -3403,6 +4089,9 @@
       "start": 19,
       "title": "Jane shook her head",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -3419,29 +4108,38 @@
         "Jane": 2,
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
       "type": "Romance"
     },
     {
       "unit": 21,
       "start": 0,
-      "title": "Charlotte secures a home",
+      "title": "Charlotte listens to Collins",
       "kind": "Scene",
+      "locations": [
+        "Lucas Lodge"
+      ],
       "cast": [
         0,
         10,
-        11,
-        20,
-        21
+        11
       ],
       "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 21,
+      "start": 2,
+      "title": "Charlotte accepts",
+      "kind": "Scene",
       "locations": [
-        "Longbourn"
+        "Lucas Lodge"
       ],
-      "type": "Escape",
+      "cast": [
+        10,
+        11
+      ],
+      "mentions": [],
+      "type": "Meeting",
       "paths": [
         {
           "original": "Accept Collins",
@@ -3450,7 +4148,7 @@
             11,
             10
           ],
-          "target": 78,
+          "target": 127,
           "beats": [
             "Collins leaves Hertfordshire alone.",
             "Elizabeth has no friend to visit at Hunsford.",
@@ -3462,29 +4160,47 @@
     {
       "unit": 21,
       "start": 3,
-      "title": "Sir William and Lady Lucas were speedily…",
+      "title": "The Lucases give consent",
       "kind": "Scene",
+      "locations": [
+        "Lucas Lodge"
+      ],
       "cast": [
-        4,
-        5,
         10,
         11,
         20,
         21
       ],
       "mentions": [
-        0
-      ],
-      "locations": [
-        "Longbourn"
+        0,
+        4
       ],
       "type": "Reveal"
     },
     {
       "unit": 21,
-      "start": 6,
-      "title": "They were all astonished",
+      "start": 4,
+      "title": "Collins promises another visit",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        4,
+        5,
+        10
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 21,
+      "start": 6,
+      "title": "A promise to return",
+      "kind": "Scene",
+      "locations": [
+        "Lucas Lodge"
+      ],
       "cast": [
         0,
         2,
@@ -3493,15 +4209,13 @@
         6,
         7,
         8,
-        10,
-        11
+        10
       ],
       "mentions": [
         16
       ],
       "attributions": {
-        "Mr. Collins": 10,
-        "Charlotte": 11
+        "Mr. Collins": 10
       },
       "objects": [
         "letter"
@@ -3509,10 +4223,52 @@
       "type": "Suspense"
     },
     {
+      "unit": 21,
+      "start": 11,
+      "title": "Charlotte confides in Elizabeth",
+      "kind": "Scene",
+      "inline": 651,
+      "locations": [
+        "Lucas Lodge"
+      ],
+      "cast": [
+        0,
+        11
+      ],
+      "mentions": [
+        10
+      ],
+      "attributions": {
+        "Charlotte": 11
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 21,
+      "start": 18,
+      "title": "Elizabeth reflects on her friend’s choice",
+      "kind": "Scene",
+      "inline": 112,
+      "locations": [
+        "Lucas Lodge"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        10,
+        11
+      ],
+      "type": "Romance"
+    },
+    {
       "unit": 22,
       "start": 0,
       "title": "News of the engagement",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3528,11 +4284,6 @@
         10,
         21
       ],
-      "locations": [
-        "Longbourn",
-        "Meryton",
-        "Hunsford"
-      ],
       "type": "Romance"
     },
     {
@@ -3540,6 +4291,9 @@
       "start": 10,
       "title": "Jane had sent Caroline an early answer to her…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3553,21 +4307,19 @@
         15,
         16
       ],
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Meryton"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Romance"
+      "type": "Journey"
     },
     {
       "unit": 22,
       "start": 16,
       "title": "Mrs. Bennet was really in a most pitiable state",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         4,
@@ -3580,16 +4332,16 @@
       "attributions": {
         "Mr. Bennet": 4
       },
-      "locations": [
-        "Longbourn"
-      ],
-      "type": "Romance"
+      "type": "Aftermath"
     },
     {
       "unit": 23,
       "start": 0,
       "title": "Jane loses hope",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -3610,6 +4362,9 @@
       "start": 4,
       "title": "A day or two passed before Jane had courage to…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -3623,9 +4378,6 @@
         "Jane": 2,
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Romance"
     },
     {
@@ -3633,6 +4385,9 @@
       "start": 13,
       "title": "I must think your language too strong in…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3653,6 +4408,9 @@
       "start": 26,
       "title": "Mr. Bennet treated the matter differently",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3665,39 +4423,25 @@
       "attributions": {
         "Mr. Bennet": 4
       },
-      "locations": [
-        "Longbourn",
-        "Meryton"
-      ],
       "type": "Romance"
     },
     {
       "unit": 24,
       "start": 0,
-      "title": "The Gardiners arrive",
+      "title": "Collins leaves Hertfordshire",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
         4,
         5,
-        10,
-        24,
-        25
+        10
       ],
       "mentions": [
-        3,
-        11,
-        21,
-        28,
-        54
-      ],
-      "attributions": {
-        "Elizabeth": 0
-      },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
+        11
       ],
       "objects": [
         "letter"
@@ -3706,9 +4450,58 @@
     },
     {
       "unit": 24,
+      "start": 2,
+      "title": "The Gardiners visit",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        4,
+        5,
+        24,
+        25
+      ],
+      "mentions": [
+        3,
+        10,
+        21,
+        28,
+        54
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 24,
+      "start": 6,
+      "title": "A private conversation",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        25
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "attributions": {
+        "Elizabeth": 0
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 24,
       "start": 11,
       "title": "Elizabeth was exceedingly pleased with this…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3726,10 +4519,6 @@
       "attributions": {
         "Mrs. Gardiner": 25
       },
-      "locations": [
-        "Longbourn",
-        "Pemberley"
-      ],
       "type": "Meeting"
     },
     {
@@ -3737,6 +4526,9 @@
       "start": 0,
       "title": "A warning about Wickham",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         25
@@ -3753,8 +4545,11 @@
     {
       "unit": 25,
       "start": 11,
-      "title": "Mr. Collins returned into Hertfordshire soon…",
+      "title": "The friends say farewell",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -3764,32 +4559,63 @@
         25
       ],
       "mentions": [
-        1,
         5,
-        12,
-        13,
-        15,
-        16,
         22
       ],
       "attributions": {
         "Charlotte": 11
       },
+      "type": "Romance"
+    },
+    {
+      "unit": 25,
+      "start": 19,
+      "title": "Charlotte marries",
+      "kind": "Scene",
       "locations": [
-        "Longbourn",
-        "Rosings",
-        "Hunsford"
+        "Lucas Lodge"
+      ],
+      "cast": [
+        0,
+        10,
+        11
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 25,
+      "start": 20,
+      "title": "Jane writes from London",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2,
+        12,
+        13,
+        15
       ],
       "objects": [
         "letter"
       ],
-      "type": "Romance"
+      "type": "Meeting"
     },
     {
       "unit": 25,
       "start": 24,
       "title": "Elizabeth shook her head over this letter",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0
       ],
@@ -3801,10 +4627,6 @@
         20,
         22
       ],
-      "locations": [
-        "Netherfield",
-        "Hunsford"
-      ],
       "objects": [
         "letter"
       ],
@@ -3815,6 +4637,9 @@
       "start": 28,
       "title": "This letter gave Elizabeth some pain",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         9
@@ -3840,7 +4665,7 @@
             25,
             0
           ],
-          "target": 113,
+          "target": 176,
           "beats": [
             "Mr Bennet asks about the officer’s debts.",
             "Lydia travels under stricter supervision.",
@@ -3852,26 +4677,21 @@
     {
       "unit": 26,
       "start": 0,
-      "title": "Through London to Kent",
+      "title": "The farewell to Wickham",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
-        2,
-        9,
-        20,
-        22,
-        24,
-        25
+        9
       ],
       "mentions": [
+        2,
         10,
         11,
-        16
-      ],
-      "locations": [
-        "Longbourn",
-        "Meryton",
-        "Hunsford"
+        16,
+        20
       ],
       "objects": [
         "letter"
@@ -3880,9 +4700,28 @@
     },
     {
       "unit": 26,
-      "start": 5,
-      "title": "It was a journey of only twenty-four miles…",
+      "start": 4,
+      "title": "Elizabeth joins the Lucases",
       "kind": "Scene",
+      "locations": [
+        "Road to London"
+      ],
+      "cast": [
+        0,
+        20,
+        22
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 26,
+      "start": 5,
+      "title": "The London stop",
+      "kind": "Scene",
+      "locations": [
+        "London · Gracechurch Street"
+      ],
       "cast": [
         0,
         2,
@@ -3891,22 +4730,78 @@
         24,
         25
       ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 26,
+      "start": 6,
+      "title": "News of Wickham",
+      "kind": "Scene",
+      "locations": [
+        "London · Gracechurch Street"
+      ],
+      "cast": [
+        0,
+        25
+      ],
       "mentions": [
+        2,
         9,
         12,
         30
       ],
       "attributions": {
-        "Elizabeth": 0,
+        "Elizabeth": 0
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 26,
+      "start": 21,
+      "title": "A holiday proposed",
+      "kind": "Scene",
+      "locations": [
+        "London · on the way to the theatre"
+      ],
+      "cast": [
+        0,
+        2,
+        20,
+        22,
+        24,
+        25
+      ],
+      "mentions": [],
+      "attributions": {
         "Mrs. Gardiner": 25
       },
-      "type": "Journey"
+      "type": "Conversation"
     },
     {
       "unit": 27,
       "start": 0,
-      "title": "The parsonage at Hunsford",
+      "title": "Through Kent",
       "kind": "Scene",
+      "locations": [
+        "Road to Hunsford"
+      ],
+      "cast": [
+        0,
+        20,
+        22
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 27,
+      "start": 3,
+      "title": "Charlotte welcomes Elizabeth",
+      "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         10,
@@ -3915,17 +4810,57 @@
         22
       ],
       "mentions": [],
-      "locations": [
-        "Rosings",
-        "Hunsford"
-      ],
-      "type": "Journey"
+      "type": "Romance"
     },
     {
       "unit": 27,
       "start": 5,
-      "title": "From his garden, Mr. Collins would have led…",
+      "title": "Collins displays his improvements",
       "kind": "Scene",
+      "locations": [
+        "Hunsford · garden"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        20,
+        22
+      ],
+      "mentions": [
+        16
+      ],
+      "attributions": {
+        "Charlotte": 11
+      },
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 27,
+      "start": 10,
+      "title": "An evening at the parsonage",
+      "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        20,
+        22
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 27,
+      "start": 11,
+      "title": "A phaeton at the gate",
+      "kind": "Scene",
+      "locations": [
+        "Hunsford · parsonage gate"
+      ],
       "cast": [
         0,
         10,
@@ -3939,20 +4874,19 @@
         16
       ],
       "attributions": {
-        "Charlotte": 11,
         "Elizabeth": 0,
         "Maria": 22
       },
-      "locations": [
-        "Rosings"
-      ],
-      "type": "Fight"
+      "type": "Meeting"
     },
     {
       "unit": 28,
       "start": 0,
       "title": "Dinner at Rosings",
       "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         10,
@@ -3969,9 +4903,6 @@
       "attributions": {
         "Sir William": 20
       },
-      "locations": [
-        "Rosings"
-      ],
       "type": "Suspense"
     },
     {
@@ -3979,6 +4910,9 @@
       "start": 9,
       "title": "When they ascended the steps to the hall…",
       "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         10,
@@ -4000,6 +4934,9 @@
       "start": 15,
       "title": "When the ladies returned to the drawing-room…",
       "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         11,
@@ -4016,13 +4953,16 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "type": "Negotiation"
+      "type": "Journey"
     },
     {
       "unit": 28,
       "start": 40,
       "title": "When the gentlemen had joined them, and tea…",
       "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         10,
@@ -4034,53 +4974,106 @@
         31
       ],
       "mentions": [],
-      "locations": [
-        "Rosings"
-      ],
       "type": "Negotiation"
     },
     {
       "unit": 29,
       "start": 0,
-      "title": "Darcy arrives in Kent",
+      "title": "Sir William’s stay",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        20,
+        22
+      ],
+      "mentions": [
+        17
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 29,
+      "start": 3,
+      "title": "The routine of the parsonage",
+      "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        22
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 29,
+      "start": 5,
+      "title": "Regular dinners with Lady Catherine",
+      "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         10,
         11,
         16,
         17,
-        20,
         22
       ],
-      "mentions": [],
-      "locations": [
-        "Rosings",
-        "Hunsford"
+      "mentions": [
+        20
       ],
-      "type": "Journey"
+      "type": "Aftermath"
     },
     {
       "unit": 29,
       "start": 6,
-      "title": "In this quiet way, the first fortnight of her…",
+      "title": "Easter approaches",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        22
+      ],
+      "mentions": [
+        1,
+        12,
+        16,
+        19
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 29,
+      "start": 9,
+      "title": "The cousins call",
+      "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1,
         10,
         11,
-        16,
         19,
         22
       ],
       "mentions": [
-        2,
-        12
-      ],
-      "locations": [
-        "Rosings",
-        "Hunsford"
+        2
       ],
       "type": "Meeting"
     },
@@ -4089,6 +5082,9 @@
       "start": 0,
       "title": "Elizabeth at the piano",
       "kind": "Scene",
+      "locations": [
+        "Rosings · drawing room"
+      ],
       "cast": [
         0,
         1,
@@ -4107,9 +5103,6 @@
       "attributions": {
         "Lady Catherine": 16
       },
-      "locations": [
-        "Rosings"
-      ],
       "objects": [
         "pianoforte"
       ],
@@ -4120,6 +5113,9 @@
       "start": 11,
       "title": "Mr. Darcy looked a little ashamed of his…",
       "kind": "Scene",
+      "locations": [
+        "Rosings · drawing room"
+      ],
       "cast": [
         0,
         1,
@@ -4147,6 +5143,9 @@
       "start": 26,
       "title": "Darcy smiled and said, “You are perfectly right",
       "kind": "Scene",
+      "locations": [
+        "Rosings · drawing room"
+      ],
       "cast": [
         0,
         1,
@@ -4169,6 +5168,9 @@
       "start": 0,
       "title": "An unexpected call",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1
@@ -4185,12 +5187,6 @@
         "Darcy": 1,
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Rosings",
-        "Hunsford"
-      ],
       "objects": [
         "letter"
       ],
@@ -4201,6 +5197,9 @@
       "start": 21,
       "title": "As he spoke there was a sort of smile, which…",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1,
@@ -4216,39 +5215,49 @@
       "attributions": {
         "Charlotte": 11
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Rosings",
-        "Hunsford"
-      ],
       "type": "Negotiation"
     },
     {
       "unit": 32,
       "start": 0,
-      "title": "Fitzwilliam lets a secret slip",
+      "title": "Unexpected meetings",
       "kind": "Scene",
+      "locations": [
+        "Rosings · grove"
+      ],
       "cast": [
         0,
-        1,
+        1
+      ],
+      "mentions": [
+        11,
+        19
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 32,
+      "start": 2,
+      "title": "Elizabeth walks with the colonel",
+      "kind": "Scene",
+      "locations": [
+        "Rosings · grove"
+      ],
+      "cast": [
+        0,
         19
       ],
       "mentions": [
-        2,
-        11
+        1,
+        2
       ],
       "attributions": {
         "Colonel Fitzwilliam": 19
       },
-      "locations": [
-        "Rosings",
-        "Hunsford"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Reveal",
+      "type": "Journey",
       "paths": [
         {
           "original": "Reveal Darcy’s intervention",
@@ -4257,7 +5266,7 @@
             19,
             0
           ],
-          "target": 94,
+          "target": 150,
           "beats": [
             "Elizabeth remains unaware of Darcy’s role.",
             "The proposal fails over Wickham alone.",
@@ -4271,6 +5280,9 @@
       "start": 16,
       "title": "He answered her in the same style, and the…",
       "kind": "Scene",
+      "locations": [
+        "Rosings · grove"
+      ],
       "cast": [
         0,
         19
@@ -4286,13 +5298,16 @@
         "Colonel Fitzwilliam": 19,
         "Elizabeth": 0
       },
-      "type": "Reveal"
+      "type": "Romance"
     },
     {
       "unit": 32,
       "start": 38,
       "title": "This was spoken jestingly, but it appeared to…",
       "kind": "Scene",
+      "locations": [
+        "Rosings · grove"
+      ],
       "cast": [
         0,
         10,
@@ -4306,16 +5321,16 @@
         12,
         16
       ],
-      "locations": [
-        "Rosings"
-      ],
-      "type": "Reveal"
+      "type": "Indoor discussion"
     },
     {
       "unit": 33,
       "start": 0,
       "title": "Darcy proposes",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1
@@ -4323,9 +5338,6 @@
       "mentions": [
         2,
         19
-      ],
-      "locations": [
-        "Rosings"
       ],
       "type": "Romance",
       "paths": [
@@ -4336,7 +5348,7 @@
             1,
             0
           ],
-          "target": 99,
+          "target": 158,
           "beats": [
             "Darcy hears her grievances before declaring himself.",
             "His explanation becomes a conversation.",
@@ -4350,6 +5362,9 @@
       "start": 6,
       "title": "In spite of her deeply-rooted dislike, she…",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1
@@ -4362,6 +5377,9 @@
       "start": 13,
       "title": "She paused, and saw with no slight indignation…",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1
@@ -4378,18 +5396,16 @@
     {
       "unit": 33,
       "start": 27,
-      "title": "Again his astonishment was obvious",
+      "title": "A final refusal",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         1
       ],
-      "mentions": [
-        2,
-        9,
-        11,
-        16
-      ],
+      "mentions": [],
       "type": "Romance",
       "paths": [
         {
@@ -4399,7 +5415,7 @@
             0,
             1
           ],
-          "target": 120,
+          "target": 187,
           "beats": [
             "Darcy stays in Kent.",
             "Elizabeth visits Pemberley as a possible fiancée.",
@@ -4409,28 +5425,84 @@
       ]
     },
     {
+      "unit": 33,
+      "start": 31,
+      "title": "Elizabeth alone",
+      "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2,
+        9,
+        11,
+        16
+      ],
+      "type": "Negotiation"
+    },
+    {
       "unit": 34,
       "start": 0,
-      "title": "Darcy’s defence",
+      "title": "Elizabeth wakes",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 34,
+      "start": 2,
+      "title": "Darcy delivers a letter",
+      "kind": "Scene",
+      "locations": [
+        "Rosings · park walk"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [],
-      "locations": [
-        "Rosings"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Reveal"
+      "type": "Conversation"
+    },
+    {
+      "unit": 34,
+      "start": 3,
+      "title": "Elizabeth opens the letter",
+      "kind": "Scene",
+      "locations": [
+        "Rosings · park walk"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "letter"
+      ],
+      "type": "Narration"
     },
     {
       "unit": 34,
       "start": 4,
       "title": "Darcy’s letter",
       "kind": "Letter",
+      "locations": [
+        "Rosings · park walk"
+      ],
       "cast": [
         0
       ],
@@ -4445,10 +5517,6 @@
         20,
         39
       ],
-      "locations": [
-        "Netherfield",
-        "Pemberley"
-      ],
       "objects": [
         "letter"
       ],
@@ -4461,7 +5529,7 @@
             1,
             15
           ],
-          "target": 100,
+          "target": 159,
           "beats": [
             "Wickham’s conduct remains unproved.",
             "Elizabeth keeps part of her prejudice.",
@@ -4475,6 +5543,9 @@
       "start": 0,
       "title": "Elizabeth rereads the evidence",
       "kind": "Reflection",
+      "locations": [
+        "Rosings · park walk"
+      ],
       "cast": [
         0
       ],
@@ -4482,10 +5553,6 @@
         1,
         9,
         37
-      ],
-      "locations": [
-        "Netherfield",
-        "Pemberley"
       ],
       "objects": [
         "letter"
@@ -4497,6 +5564,9 @@
       "start": 4,
       "title": "The extravagance and general profligacy which…",
       "kind": "Reflection",
+      "locations": [
+        "Rosings · park walk"
+      ],
       "cast": [
         0
       ],
@@ -4507,32 +5577,26 @@
         19,
         27
       ],
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Reflection"
     },
     {
       "unit": 35,
       "start": 6,
-      "title": "How differently did everything now appear in…",
+      "title": "Elizabeth reconsiders",
       "kind": "Reflection",
+      "locations": [
+        "Rosings · park walk"
+      ],
       "cast": [
-        0,
-        10,
-        11
+        0
       ],
       "mentions": [
         1,
         2,
         3,
         9,
-        19,
+        11,
         30
-      ],
-      "locations": [
-        "Netherfield",
-        "Rosings"
       ],
       "objects": [
         "letter"
@@ -4546,7 +5610,7 @@
             0,
             9
           ],
-          "target": 113,
+          "target": 176,
           "beats": [
             "Mr Bennet learns about Ramsgate.",
             "Lydia is refused the Brighton invitation.",
@@ -4556,10 +5620,54 @@
       ]
     },
     {
+      "unit": 35,
+      "start": 12,
+      "title": "News of the callers",
+      "kind": "Reflection",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11
+      ],
+      "mentions": [
+        1,
+        19
+      ],
+      "objects": [
+        "letter"
+      ],
+      "type": "Reflection"
+    },
+    {
       "unit": 36,
       "start": 0,
-      "title": "Lady Catherine offers advice",
+      "title": "The cousins depart",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        22
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 36,
+      "start": 2,
+      "title": "Lady Catherine’s travel advice",
+      "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         10,
@@ -4579,16 +5687,16 @@
         "Lady Catherine": 16,
         "Elizabeth": 0
       },
-      "locations": [
-        "Rosings"
-      ],
-      "type": "Suspense"
+      "type": "Journey"
     },
     {
       "unit": 36,
       "start": 12,
       "title": "Lady Catherine seemed resigned",
       "kind": "Scene",
+      "locations": [
+        "Rosings Park"
+      ],
       "cast": [
         0,
         10,
@@ -4607,13 +5715,6 @@
         15,
         36
       ],
-      "locations": [
-        "Longbourn",
-        "Pemberley",
-        "Rosings",
-        "Meryton",
-        "Hunsford"
-      ],
       "objects": [
         "letter"
       ],
@@ -4624,6 +5725,9 @@
       "start": 0,
       "title": "Farewell to Hunsford",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
       "cast": [
         0,
         10,
@@ -4632,22 +5736,41 @@
       "mentions": [
         16
       ],
-      "locations": [
-        "Rosings",
-        "Hunsford"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 37,
       "start": 8,
-      "title": "At length the chaise arrived, the trunks were…",
+      "title": "The chaise arrives",
       "kind": "Scene",
+      "locations": [
+        "Hunsford parsonage"
+      ],
+      "cast": [
+        0,
+        10,
+        11,
+        22
+      ],
+      "mentions": [
+        25
+      ],
+      "attributions": {
+        "Maria": 22
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 37,
+      "start": 15,
+      "title": "The sisters reunited",
+      "kind": "Scene",
+      "locations": [
+        "London · Gracechurch Street"
+      ],
       "cast": [
         0,
         2,
-        10,
-        11,
         22,
         24,
         25
@@ -4656,14 +5779,6 @@
         1,
         3
       ],
-      "attributions": {
-        "Maria": 22
-      },
-      "locations": [
-        "Longbourn",
-        "Rosings",
-        "Hunsford"
-      ],
       "type": "Journey"
     },
     {
@@ -4671,6 +5786,9 @@
       "start": 0,
       "title": "Lydia meets the carriage",
       "kind": "Scene",
+      "locations": [
+        "Inn on the road home"
+      ],
       "cast": [
         0,
         2,
@@ -4688,28 +5806,26 @@
         "Elizabeth": 0,
         "Jane": 2
       },
-      "locations": [
-        "Meryton",
-        "Brighton"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 38,
       "start": 16,
-      "title": "As soon as all had ate, and the elder ones…",
+      "title": "Lydia’s news",
       "kind": "Scene",
+      "locations": [
+        "Carriage to Longbourn"
+      ],
       "cast": [
         0,
         2,
-        4,
-        5,
-        6,
         7,
         8,
         22
       ],
       "mentions": [
+        4,
+        5,
         9,
         10,
         25,
@@ -4722,9 +5838,27 @@
       "attributions": {
         "Lydia": 8
       },
+      "type": "Conversation"
+    },
+    {
+      "unit": 38,
+      "start": 21,
+      "title": "The family together",
+      "kind": "Scene",
       "locations": [
         "Longbourn"
       ],
+      "cast": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        22
+      ],
+      "mentions": [],
       "type": "Meeting"
     },
     {
@@ -4732,6 +5866,9 @@
       "start": 23,
       "title": "To this, Mary very gravely replied, “Far be it…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -4743,10 +5880,6 @@
       "mentions": [
         9
       ],
-      "locations": [
-        "Meryton",
-        "Brighton"
-      ],
       "type": "Chase"
     },
     {
@@ -4754,6 +5887,9 @@
       "start": 0,
       "title": "Jane learns the truth",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -4777,7 +5913,7 @@
             0,
             2
           ],
-          "target": 135,
+          "target": 208,
           "beats": [
             "Lydia hears how a previous elopement failed.",
             "She demands proof of marriage before leaving Brighton.",
@@ -4791,6 +5927,9 @@
       "start": 11,
       "title": "It was some time, however, before a smile…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -4800,19 +5939,19 @@
         3,
         9
       ],
-      "locations": [
-        "Meryton"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Reveal"
+      "type": "Suspense"
     },
     {
       "unit": 39,
       "start": 26,
       "title": "She was now, on being settled at home, at…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -4825,17 +5964,16 @@
       "attributions": {
         "Mrs. Bennet": 5
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
-      "type": "Reveal"
+      "type": "Romance"
     },
     {
       "unit": 40,
       "start": 0,
       "title": "Lydia goes to Brighton",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         5,
@@ -4851,11 +5989,6 @@
         "Lydia": 8,
         "Kitty": 7
       },
-      "locations": [
-        "Longbourn",
-        "Meryton",
-        "Brighton"
-      ],
       "type": "Negotiation"
     },
     {
@@ -4863,6 +5996,9 @@
       "start": 14,
       "title": "In vain did Elizabeth attempt to make her…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         4
@@ -4877,10 +6013,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn",
-        "Brighton"
-      ],
       "type": "Romance",
       "paths": [
         {
@@ -4890,7 +6022,7 @@
             4,
             8
           ],
-          "target": 135,
+          "target": 208,
           "beats": [
             "Mrs Forster leaves without her companion.",
             "Jane sends ordinary family news to Derbyshire.",
@@ -4902,35 +6034,50 @@
     {
       "unit": 40,
       "start": 21,
-      "title": "With this answer Elizabeth was forced to be…",
+      "title": "Elizabeth’s misgivings",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        8,
+        9
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 40,
+      "start": 26,
+      "title": "A last conversation with Wickham",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         9
       ],
       "mentions": [
         1,
-        8,
         19
       ],
       "attributions": {
         "Wickham": 9,
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn",
-        "Rosings",
-        "Meryton",
-        "Brighton",
-        "Hunsford"
-      ],
-      "type": "Meeting"
+      "type": "Escape"
     },
     {
       "unit": 40,
       "start": 36,
-      "title": "When I said that he improved on acquaintance…",
+      "title": "The regiment’s farewell",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -4944,16 +6091,34 @@
         1,
         17
       ],
-      "locations": [
-        "Meryton"
-      ],
       "type": "Negotiation"
+    },
+    {
+      "unit": 40,
+      "start": 40,
+      "title": "Lydia leaves with Mrs Forster",
+      "kind": "Scene",
+      "locations": [
+        "Road to Meryton"
+      ],
+      "cast": [
+        8,
+        33
+      ],
+      "mentions": [
+        5,
+        7
+      ],
+      "type": "Journey"
     },
     {
       "unit": 41,
       "start": 0,
       "title": "The road to Derbyshire",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         4,
@@ -4968,8 +6133,36 @@
     {
       "unit": 41,
       "start": 5,
-      "title": "When Lydia went away, she promised to write…",
+      "title": "A delayed journey",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        5,
+        7
+      ],
+      "mentions": [
+        8,
+        24,
+        25,
+        33
+      ],
+      "objects": [
+        "letter"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 41,
+      "start": 10,
+      "title": "The Gardiners arrive",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -4979,25 +6172,33 @@
         25,
         26
       ],
-      "mentions": [
-        8,
-        33
-      ],
-      "locations": [
-        "Longbourn",
-        "Pemberley",
-        "Meryton"
-      ],
-      "objects": [
-        "letter"
-      ],
-      "type": "Journey"
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 41,
       "start": 11,
-      "title": "The Gardiners stayed only one night at…",
+      "title": "The travellers set off",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        24,
+        25
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 41,
+      "start": 12,
+      "title": "A visit to Derbyshire",
+      "kind": "Scene",
+      "locations": [
+        "Derbyshire · Lambton"
+      ],
       "cast": [
         0,
         24,
@@ -5007,28 +6208,22 @@
         1,
         9
       ],
-      "locations": [
-        "Longbourn",
-        "Pemberley"
-      ],
-      "type": "Journey"
+      "type": "Meeting"
     },
     {
       "unit": 42,
       "start": 0,
-      "title": "Pemberley",
+      "title": "A first glimpse of Pemberley",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · carriage drive"
+      ],
       "cast": [
         0,
         24,
-        25,
-        40
+        25
       ],
       "mentions": [],
-      "locations": [
-        "Pemberley",
-        "Rosings"
-      ],
       "type": "Meeting",
       "paths": [
         {
@@ -5038,7 +6233,7 @@
             0,
             25
           ],
-          "target": 128,
+          "target": 199,
           "beats": [
             "The Gardiners meet the housekeeper alone.",
             "Georgiana misses her introduction.",
@@ -5049,9 +6244,29 @@
     },
     {
       "unit": 42,
+      "start": 4,
+      "title": "The housekeeper receives them",
+      "kind": "Scene",
+      "locations": [
+        "Pemberley · entrance hall"
+      ],
+      "cast": [
+        0,
+        24,
+        25,
+        40
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 42,
       "start": 7,
       "title": "This was a lucky recollection—it saved her…",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · interior"
+      ],
       "cast": [
         0,
         24,
@@ -5068,9 +6283,6 @@
         "Mrs. Gardiner": 25,
         "Mr. Gardiner": 24
       },
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Journey"
     },
     {
@@ -5078,6 +6290,9 @@
       "start": 31,
       "title": "This was praise, of all others most…",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · gallery"
+      ],
       "cast": [
         0,
         24,
@@ -5092,28 +6307,57 @@
         "Mrs. Gardiner": 25,
         "Elizabeth": 0
       },
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 42,
       "start": 48,
-      "title": "There was certainly at this moment, in…",
+      "title": "Darcy’s portrait",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · gallery"
+      ],
       "cast": [
         0,
         24,
         25,
         40
       ],
-      "mentions": [
-        1
-      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 42,
+      "start": 49,
+      "title": "The tour ends",
+      "kind": "Scene",
       "locations": [
-        "Longbourn"
+        "Pemberley · stairs"
       ],
+      "cast": [
+        0,
+        24,
+        25,
+        40
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 42,
+      "start": 50,
+      "title": "Darcy appears",
+      "kind": "Scene",
+      "locations": [
+        "Pemberley · lawn"
+      ],
+      "cast": [
+        0,
+        1,
+        24,
+        25
+      ],
+      "mentions": [],
       "type": "Negotiation"
     },
     {
@@ -5121,6 +6365,9 @@
       "start": 53,
       "title": "At length, every idea seemed to fail him",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · lawn"
+      ],
       "cast": [
         0,
         1,
@@ -5128,10 +6375,6 @@
         25
       ],
       "mentions": [],
-      "locations": [
-        "Pemberley",
-        "Rosings"
-      ],
       "objects": [
         "letter"
       ],
@@ -5139,9 +6382,30 @@
     },
     {
       "unit": 42,
+      "start": 55,
+      "title": "The visitors continue alone",
+      "kind": "Scene",
+      "locations": [
+        "Pemberley · woodland walk"
+      ],
+      "cast": [
+        0,
+        24,
+        25
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 42,
       "start": 56,
       "title": "At length, however, the remarks of her…",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · riverside"
+      ],
       "cast": [
         0,
         1,
@@ -5149,9 +6413,6 @@
         25
       ],
       "mentions": [],
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Chase"
     },
     {
@@ -5159,6 +6420,9 @@
       "start": 59,
       "title": "The introduction, however, was immediately made",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · grounds"
+      ],
       "cast": [
         0,
         1,
@@ -5169,9 +6433,6 @@
         3,
         15
       ],
-      "locations": [
-        "Hunsford"
-      ],
       "type": "Meeting"
     },
     {
@@ -5179,6 +6440,9 @@
       "start": 65,
       "title": "They now walked on in silence",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · carriage"
+      ],
       "cast": [
         0,
         1,
@@ -5196,8 +6460,29 @@
     {
       "unit": 43,
       "start": 0,
-      "title": "Georgiana visits",
+      "title": "An unexpected carriage",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
+      "cast": [
+        0,
+        24,
+        25
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 43,
+      "start": 3,
+      "title": "Darcy introduces Georgiana",
+      "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         1,
@@ -5206,10 +6491,7 @@
         25
       ],
       "mentions": [],
-      "locations": [
-        "Pemberley"
-      ],
-      "type": "Journey",
+      "type": "Narration",
       "paths": [
         {
           "original": "Introduce his sister",
@@ -5218,7 +6500,7 @@
             1,
             15
           ],
-          "target": 132,
+          "target": 205,
           "beats": [
             "Georgiana loses a potential friend.",
             "Caroline’s account goes unanswered.",
@@ -5232,6 +6514,9 @@
       "start": 5,
       "title": "They had not been long together before Darcy…",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         1,
@@ -5242,10 +6527,6 @@
       ],
       "mentions": [
         2
-      ],
-      "locations": [
-        "Netherfield",
-        "Longbourn"
       ],
       "type": "Confrontation"
     },
@@ -5254,6 +6535,9 @@
       "start": 10,
       "title": "It was not often that she could turn her eyes…",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         1,
@@ -5265,19 +6549,16 @@
       "mentions": [
         2
       ],
-      "locations": [
-        "Netherfield",
-        "Pemberley",
-        "Rosings",
-        "Hunsford"
-      ],
       "type": "Fight"
     },
     {
       "unit": 43,
       "start": 14,
-      "title": "Of Mr. Darcy it was now a matter of anxiety to…",
+      "title": "The Gardiners discuss Darcy",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         24,
@@ -5288,8 +6569,22 @@
         9,
         15
       ],
+      "type": "Romance"
+    },
+    {
+      "unit": 43,
+      "start": 18,
+      "title": "The ladies return the call",
+      "kind": "Scene",
       "locations": [
-        "Pemberley"
+        "Road to Pemberley"
+      ],
+      "cast": [
+        0,
+        25
+      ],
+      "mentions": [
+        24
       ],
       "type": "Romance"
     },
@@ -5298,6 +6593,9 @@
       "start": 0,
       "title": "Questions about Wickham",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · saloon"
+      ],
       "cast": [
         0,
         12,
@@ -5309,9 +6607,6 @@
       "mentions": [
         1
       ],
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Suspense"
     },
     {
@@ -5319,6 +6614,9 @@
       "start": 8,
       "title": "He had been some time with Mr. Gardiner, who…",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · saloon"
+      ],
       "cast": [
         0,
         1,
@@ -5334,9 +6632,6 @@
         9,
         24
       ],
-      "locations": [
-        "Meryton"
-      ],
       "type": "Meeting"
     },
     {
@@ -5344,6 +6639,9 @@
       "start": 12,
       "title": "Their visit did not continue long after the…",
       "kind": "Scene",
+      "locations": [
+        "Pemberley · saloon"
+      ],
       "cast": [
         0,
         1,
@@ -5357,16 +6655,16 @@
       "attributions": {
         "Darcy": 1
       },
-      "locations": [
-        "Netherfield"
-      ],
-      "type": "Negotiation"
+      "type": "Meeting"
     },
     {
       "unit": 45,
       "start": 0,
       "title": "News of the elopement",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0
       ],
@@ -5381,11 +6679,34 @@
     {
       "unit": 45,
       "start": 2,
-      "title": "Jane writes of Lydia’s flight",
+      "title": "Letters at last",
       "kind": "Letter",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
-        1
+        24,
+        25
+      ],
+      "mentions": [
+        7,
+        8,
+        9,
+        32
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 45,
+      "start": 4,
+      "title": "Worse news from Jane",
+      "kind": "Letter",
+      "locations": [
+        "Lambton inn"
+      ],
+      "cast": [
+        0
       ],
       "mentions": [
         7,
@@ -5394,13 +6715,6 @@
         24,
         32,
         34
-      ],
-      "attributions": {
-        "Elizabeth": 0
-      },
-      "locations": [
-        "Longbourn",
-        "Brighton"
       ],
       "objects": [
         "letter"
@@ -5414,7 +6728,7 @@
             8,
             9
           ],
-          "target": 151,
+          "target": 230,
           "beats": [
             "Lydia reveals his debts.",
             "The Gardiners bar him from Longbourn.",
@@ -5425,9 +6739,36 @@
     },
     {
       "unit": 45,
+      "start": 6,
+      "title": "Darcy finds Elizabeth in distress",
+      "kind": "Letter",
+      "locations": [
+        "Lambton inn"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        8,
+        24
+      ],
+      "attributions": {
+        "Elizabeth": 0
+      },
+      "objects": [
+        "letter"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 45,
       "start": 7,
       "title": "Darcy learns of the elopement",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         1
@@ -5441,10 +6782,6 @@
       "attributions": {
         "Darcy": 1
       },
-      "locations": [
-        "Longbourn",
-        "Brighton"
-      ],
       "objects": [
         "letter"
       ],
@@ -5457,7 +6794,7 @@
             0,
             1
           ],
-          "target": 161,
+          "target": 245,
           "beats": [
             "Darcy cannot follow the trail.",
             "The Gardiners must meet the whole cost.",
@@ -5469,31 +6806,50 @@
     {
       "unit": 45,
       "start": 20,
-      "title": "But self, though it would intrude, could not…",
+      "title": "Darcy promises discretion",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [
-        2,
         8,
-        9,
         15
       ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 45,
+      "start": 23,
+      "title": "Elizabeth weighs her loss",
+      "kind": "Scene",
       "locations": [
-        "Pemberley"
+        "Lambton inn"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2,
+        8,
+        9
       ],
       "objects": [
         "letter"
       ],
-      "type": "Negotiation"
+      "type": "Aftermath"
     },
     {
       "unit": 45,
       "start": 25,
       "title": "She had never perceived, while the regiment…",
       "kind": "Scene",
+      "locations": [
+        "Lambton inn"
+      ],
       "cast": [
         0,
         24,
@@ -5507,10 +6863,6 @@
       "attributions": {
         "Mrs. Gardiner": 25
       },
-      "locations": [
-        "Longbourn",
-        "Pemberley"
-      ],
       "type": "Negotiation"
     },
     {
@@ -5518,6 +6870,9 @@
       "start": 0,
       "title": "Back to Longbourn",
       "kind": "Scene",
+      "locations": [
+        "Road to Longbourn"
+      ],
       "cast": [
         0,
         24,
@@ -5541,6 +6896,9 @@
       "start": 10,
       "title": "It does seem, and it is most shocking indeed,",
       "kind": "Scene",
+      "locations": [
+        "Road to Longbourn"
+      ],
       "cast": [
         0,
         24,
@@ -5559,19 +6917,34 @@
         "Elizabeth": 0,
         "Mrs. Gardiner": 25
       },
-      "locations": [
-        "Longbourn",
-        "Pemberley",
-        "Meryton",
-        "Brighton"
-      ],
       "type": "Romance"
     },
     {
       "unit": 47,
       "start": 0,
-      "title": "Back to Longbourn",
+      "title": "A hurried journey",
       "kind": "Scene",
+      "locations": [
+        "Road to Longbourn"
+      ],
+      "cast": [
+        0,
+        24,
+        25
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 47,
+      "start": 2,
+      "title": "The children run to meet them",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · drive"
+      ],
       "cast": [
         0,
         2,
@@ -5579,17 +6952,30 @@
         25,
         26
       ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 47,
+      "start": 4,
+      "title": "Jane explains",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2
+      ],
       "mentions": [
         6,
-        7
+        7,
+        25
       ],
       "attributions": {
         "Jane": 2,
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn"
-      ],
       "type": "Journey"
     },
     {
@@ -5597,6 +6983,9 @@
       "start": 14,
       "title": "When they were all in the drawing-room, the…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5612,9 +7001,6 @@
       "attributions": {
         "Mrs. Bennet": 5
       },
-      "locations": [
-        "Brighton"
-      ],
       "objects": [
         "letter"
       ],
@@ -5625,6 +7011,9 @@
       "start": 20,
       "title": "But Mr. Gardiner, though he assured her again…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5644,6 +7033,9 @@
       "start": 28,
       "title": "And was Denny convinced that Wickham would not…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -5660,11 +7052,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn",
-        "Meryton",
-        "Brighton"
-      ],
       "objects": [
         "letter"
       ],
@@ -5675,6 +7062,9 @@
       "start": 46,
       "title": "I never saw anyone so shocked",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5686,16 +7076,16 @@
         "Elizabeth": 0,
         "Jane": 2
       },
-      "locations": [
-        "Longbourn"
-      ],
       "type": "Suspense"
     },
     {
       "unit": 48,
       "start": 0,
-      "title": "The search in London",
+      "title": "Mr Gardiner sets out",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5704,14 +7094,33 @@
         25
       ],
       "mentions": [
+        4
+      ],
+      "objects": [
+        "letter"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 48,
+      "start": 2,
+      "title": "The family waits",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        5,
+        25
+      ],
+      "mentions": [
         4,
         9,
+        24,
         32,
         54
-      ],
-      "locations": [
-        "Longbourn",
-        "Meryton"
       ],
       "objects": [
         "letter"
@@ -5723,6 +7132,9 @@
       "start": 7,
       "title": "Elizabeth was at no loss to understand from…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2
@@ -5734,9 +7146,6 @@
         16,
         24
       ],
-      "locations": [
-        "Longbourn"
-      ],
       "objects": [
         "letter"
       ],
@@ -5747,6 +7156,9 @@
       "start": 14,
       "title": "Mr. Gardiner did not write again till he had…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5761,11 +7173,6 @@
         24,
         32
       ],
-      "locations": [
-        "Longbourn",
-        "Pemberley",
-        "Brighton"
-      ],
       "objects": [
         "letter"
       ],
@@ -5776,6 +7183,9 @@
       "start": 20,
       "title": "When Mr. Bennet arrived, he had all the…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5790,28 +7200,80 @@
         "Elizabeth": 0,
         "Kitty": 7
       },
-      "locations": [
-        "Brighton"
-      ],
       "type": "Journey"
     },
     {
       "unit": 49,
       "start": 0,
-      "title": "Gardiner’s terms",
+      "title": "Hill brings news",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · shrubbery"
+      ],
       "cast": [
         0,
         2,
-        4,
         41
       ],
       "mentions": [
+        4,
         24
       ],
       "attributions": {
         "Mrs. Hill": 41
       },
+      "objects": [
+        "letter"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 49,
+      "start": 4,
+      "title": "A search for Mr Bennet",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · house"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 49,
+      "start": 6,
+      "title": "Across the lawn",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · paddock"
+      ],
+      "cast": [
+        0,
+        2,
+        4
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 49,
+      "start": 7,
+      "title": "The terms of the settlement",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · paddock"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        2,
+        24
+      ],
       "objects": [
         "letter"
       ],
@@ -5824,7 +7286,7 @@
             24,
             9
           ],
-          "target": 158,
+          "target": 240,
           "beats": [
             "Wickham leaves without a settlement.",
             "Lydia faces the neighbours openly.",
@@ -5838,6 +7300,9 @@
       "start": 16,
       "title": "At last I am able to send you some tidings of…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5853,19 +7318,19 @@
         "Jane": 2,
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Negotiation"
+      "type": "Reveal"
     },
     {
       "unit": 49,
       "start": 39,
       "title": "Mr. Bennet made no answer, and each of them…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5888,13 +7353,16 @@
       "objects": [
         "letter"
       ],
-      "type": "Negotiation"
+      "type": "Romance"
     },
     {
       "unit": 49,
       "start": 51,
       "title": "Her eldest daughter endeavoured to give some…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5909,9 +7377,6 @@
         24,
         29
       ],
-      "locations": [
-        "Meryton"
-      ],
       "type": "Negotiation"
     },
     {
@@ -5919,6 +7384,9 @@
       "start": 0,
       "title": "A wedding arranged",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         4,
         5
@@ -5926,9 +7394,6 @@
       "mentions": [
         8,
         9
-      ],
-      "locations": [
-        "Meryton"
       ],
       "objects": [
         "letter"
@@ -5940,6 +7405,9 @@
       "start": 7,
       "title": "It was a fortnight since Mrs. Bennet had been…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -5951,9 +7419,6 @@
         8,
         9
       ],
-      "locations": [
-        "Longbourn"
-      ],
       "type": "Romance"
     },
     {
@@ -5961,6 +7426,9 @@
       "start": 0,
       "title": "A wedding arranged",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         4,
@@ -5976,11 +7444,6 @@
         33,
         56
       ],
-      "locations": [
-        "Longbourn",
-        "Meryton",
-        "Brighton"
-      ],
       "objects": [
         "letter"
       ],
@@ -5989,8 +7452,28 @@
     {
       "unit": 52,
       "start": 0,
-      "title": "Lydia lets a name slip",
+      "title": "Waiting for the newlyweds",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        8
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 52,
+      "start": 2,
+      "title": "The Wickhams return",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6004,29 +7487,16 @@
       "mentions": [
         46
       ],
-      "type": "Romance",
-      "paths": [
-        {
-          "original": "Mention Darcy at the wedding",
-          "alternate": "Keep the secret",
-          "cast": [
-            8,
-            0
-          ],
-          "target": 161,
-          "beats": [
-            "Elizabeth never writes to her aunt.",
-            "Darcy’s intervention stays hidden.",
-            "His second proposal has to stand without gratitude."
-          ]
-        }
-      ]
+      "type": "Suspense"
     },
     {
       "unit": 52,
       "start": 10,
       "title": "It was not to be supposed that time would give…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6041,16 +7511,16 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Brighton"
-      ],
       "type": "Journey"
     },
     {
       "unit": 52,
       "start": 20,
-      "title": "Lydia was exceedingly fond of him",
+      "title": "Lydia lets a name slip",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6067,6 +7537,40 @@
         "Jane": 2,
         "Lydia": 8
       },
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Mention Darcy at the wedding",
+          "alternate": "Keep the secret",
+          "cast": [
+            8,
+            0
+          ],
+          "target": 245,
+          "beats": [
+            "Elizabeth never writes to her aunt.",
+            "Darcy’s intervention stays hidden.",
+            "His second proposal has to stand without gratitude."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 52,
+      "start": 32,
+      "title": "Elizabeth seeks an explanation",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1,
+        8
+      ],
       "objects": [
         "letter"
       ],
@@ -6077,6 +7581,9 @@
       "start": 0,
       "title": "Mrs Gardiner explains",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0
       ],
@@ -6091,6 +7598,9 @@
       "start": 2,
       "title": "How Darcy found the couple",
       "kind": "Letter",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0
       ],
@@ -6104,10 +7614,6 @@
         24,
         39
       ],
-      "locations": [
-        "Longbourn",
-        "Pemberley"
-      ],
       "objects": [
         "letter"
       ],
@@ -6120,7 +7626,7 @@
             1,
             9
           ],
-          "target": 183,
+          "target": 282,
           "beats": [
             "Wickham signs an account of the debts.",
             "Elizabeth sees the price of the rescue in print.",
@@ -6134,6 +7640,9 @@
       "start": 6,
       "title": "Elizabeth faces Wickham",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0
       ],
@@ -6152,6 +7661,9 @@
       "start": 7,
       "title": "She was roused from her seat, and her…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         9
@@ -6165,39 +7677,70 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Pemberley",
-        "Meryton"
-      ],
       "type": "Suspense"
     },
     {
       "unit": 54,
       "start": 0,
-      "title": "Bingley returns",
+      "title": "The Wickhams take leave",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
         4,
         5,
         8,
-        9,
+        9
+      ],
+      "mentions": [
+        20
+      ],
+      "attributions": {
+        "Mr. Bennet": 4
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 54,
+      "start": 9,
+      "title": "Mrs Bennet misses Lydia",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        8
+      ],
+      "attributions": {
+        "Elizabeth": 0
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 54,
+      "start": 13,
+      "title": "News of Bingley",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        5,
         28
       ],
       "mentions": [
         3,
-        20,
         25,
         45
-      ],
-      "attributions": {
-        "Mr. Bennet": 4,
-        "Elizabeth": 0
-      },
-      "locations": [
-        "Netherfield",
-        "Meryton"
       ],
       "type": "Meeting"
     },
@@ -6206,6 +7749,9 @@
       "start": 22,
       "title": "As soon as ever Mr. Bingley comes, my dear,",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6223,9 +7769,6 @@
         "Elizabeth": 0,
         "Kitty": 7
       },
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Romance"
     },
     {
@@ -6233,6 +7776,9 @@
       "start": 35,
       "title": "Jane looked at Elizabeth with surprise and…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6244,11 +7790,6 @@
       "mentions": [
         25
       ],
-      "locations": [
-        "Netherfield",
-        "Longbourn",
-        "Pemberley"
-      ],
       "objects": [
         "letter"
       ],
@@ -6259,6 +7800,9 @@
       "start": 44,
       "title": "She was in no humour for conversation with…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6278,9 +7822,6 @@
         "Mrs. Bennet": 5,
         "Bingley": 3
       },
-      "locations": [
-        "Longbourn"
-      ],
       "type": "Negotiation"
     },
     {
@@ -6288,6 +7829,9 @@
       "start": 0,
       "title": "Dinner at Longbourn",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · dining room"
+      ],
       "cast": [
         0,
         2
@@ -6306,6 +7850,9 @@
       "start": 0,
       "title": "Dinner at Longbourn",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6317,10 +7864,6 @@
       "mentions": [
         48
       ],
-      "locations": [
-        "Longbourn",
-        "Pemberley"
-      ],
       "type": "Meeting"
     },
     {
@@ -6328,6 +7871,9 @@
       "start": 15,
       "title": "When the tea-things were removed, and the card…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6342,16 +7888,33 @@
       "attributions": {
         "Miss Bennet": 2
       },
-      "locations": [
-        "Netherfield"
-      ],
       "type": "Romance"
     },
     {
       "unit": 57,
       "start": 0,
-      "title": "Bingley proposes",
+      "title": "Bingley calls alone",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 57,
+      "start": 6,
+      "title": "Dinner at Longbourn",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6362,35 +7925,73 @@
         7,
         42
       ],
-      "mentions": [
-        1
-      ],
+      "mentions": [],
       "attributions": {
         "Jane": 2
       },
-      "type": "Reveal",
-      "paths": [
-        {
-          "original": "Propose to Jane",
-          "alternate": "Ask Jane about London first",
-          "cast": [
-            3,
-            2
-          ],
-          "target": 187,
-          "beats": [
-            "Jane tells him who kept them apart.",
-            "Bingley confronts his sister and Darcy.",
-            "The marriage starts with firmer boundaries."
-          ]
-        }
-      ]
+      "type": "Action"
+    },
+    {
+      "unit": 57,
+      "start": 14,
+      "title": "Mrs Bennet calls Elizabeth away",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "mentions": [
+        7
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 57,
+      "start": 19,
+      "title": "Jane’s expectations",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1,
+        3
+      ],
+      "type": "Journey"
     },
     {
       "unit": 57,
       "start": 20,
-      "title": "Bingley was punctual to his appointment",
+      "title": "Bingley spends the morning with Mr Bennet",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · shooting grounds"
+      ],
+      "cast": [
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 57,
+      "start": 20,
+      "title": "Bingley stays to dinner",
+      "kind": "Scene",
+      "inline": 377,
+      "locations": [
+        "Longbourn · dining room"
+      ],
       "cast": [
         0,
         2,
@@ -6403,13 +8004,113 @@
       "objects": [
         "letter"
       ],
-      "type": "Negotiation"
+      "type": "Journey"
+    },
+    {
+      "unit": 57,
+      "start": 21,
+      "title": "Elizabeth discovers the engagement",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · drawing room"
+      ],
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "objects": [
+        "letter"
+      ],
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Propose to Jane",
+          "alternate": "Ask Jane about London first",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 288,
+          "beats": [
+            "Jane tells him who kept them apart.",
+            "Bingley confronts his sister and Darcy.",
+            "The marriage starts with firmer boundaries."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 57,
+      "start": 22,
+      "title": "Jane tells Elizabeth",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · drawing room"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 57,
+      "start": 26,
+      "title": "Jane rushes to her mother",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · upstairs"
+      ],
+      "cast": [
+        2,
+        5,
+        7
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 57,
+      "start": 27,
+      "title": "Elizabeth reflects",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · drawing room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 57,
+      "start": 29,
+      "title": "Elizabeth congratulates Bingley",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Conversation"
     },
     {
       "unit": 57,
       "start": 33,
       "title": "It was an evening of no common delight to them…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6427,10 +8128,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Netherfield",
-        "Longbourn"
-      ],
       "type": "Negotiation"
     },
     {
@@ -6438,6 +8135,9 @@
       "start": 51,
       "title": "Elizabeth was pleased to find, that he had not…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6452,26 +8152,44 @@
       "attributions": {
         "Jane": 2
       },
-      "locations": [
-        "Longbourn",
-        "Meryton"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 58,
       "start": 0,
-      "title": "Lady Catherine demands a promise",
+      "title": "A carriage approaches",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · breakfast room"
+      ],
       "cast": [
         0,
         2,
         3,
         5,
+        7
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 58,
+      "start": 3,
+      "title": "An unannounced visitor",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · sitting room"
+      ],
+      "cast": [
+        0,
+        5,
         7,
         16
       ],
       "mentions": [
+        2,
         11,
         20
       ],
@@ -6479,19 +8197,34 @@
         "Mrs. Bennet": 5,
         "Lady Catherine": 16
       },
-      "locations": [
-        "Rosings"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Romance"
+      "type": "Meeting"
+    },
+    {
+      "unit": 58,
+      "start": 20,
+      "title": "Lady Catherine leads Elizabeth away",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · wilderness walk"
+      ],
+      "cast": [
+        0,
+        16
+      ],
+      "mentions": [],
+      "type": "Suspense"
     },
     {
       "unit": 58,
       "start": 22,
       "title": "As soon as they entered the copse, Lady…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · wilderness walk"
+      ],
       "cast": [
         0,
         16
@@ -6503,16 +8236,16 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn"
-      ],
-      "type": "Aftermath"
+      "type": "Meeting"
     },
     {
       "unit": 58,
       "start": 42,
       "title": "Lady Catherine hesitated for a moment, and…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · wilderness walk"
+      ],
       "cast": [
         0,
         16
@@ -6530,11 +8263,13 @@
     {
       "unit": 58,
       "start": 55,
-      "title": "Though Elizabeth would not, for the mere…",
+      "title": "Elizabeth refuses a promise",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · wilderness walk"
+      ],
       "cast": [
         0,
-        5,
         16
       ],
       "mentions": [
@@ -6544,10 +8279,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Pemberley",
-        "Meryton"
-      ],
       "type": "Romance",
       "paths": [
         {
@@ -6557,7 +8288,7 @@
             16,
             0
           ],
-          "target": 183,
+          "target": 282,
           "beats": [
             "Elizabeth receives no warning.",
             "Darcy never hears about her spirited refusal.",
@@ -6571,7 +8302,7 @@
             0,
             16
           ],
-          "target": 183,
+          "target": 282,
           "beats": [
             "Lady Catherine leaves satisfied.",
             "Darcy hears a decisive rejection.",
@@ -6581,10 +8312,47 @@
       ]
     },
     {
+      "unit": 58,
+      "start": 72,
+      "title": "Lady Catherine leaves",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · carriage drive"
+      ],
+      "cast": [
+        0,
+        16
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 58,
+      "start": 74,
+      "title": "Mrs Bennet’s questions",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Journey"
+    },
+    {
       "unit": 59,
       "start": 0,
       "title": "A rumour from Collins",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         2,
@@ -6595,10 +8363,6 @@
         1,
         16
       ],
-      "locations": [
-        "Netherfield",
-        "Rosings"
-      ],
       "type": "Romance"
     },
     {
@@ -6606,6 +8370,9 @@
       "start": 0,
       "title": "A rumour from Collins",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
       "cast": [
         0,
         4
@@ -6627,6 +8394,9 @@
       "start": 14,
       "title": "Elizabeth tried to join in her father’s…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
       "cast": [
         0,
         4
@@ -6642,9 +8412,6 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn"
-      ],
       "objects": [
         "letter"
       ],
@@ -6653,8 +8420,11 @@
     {
       "unit": 61,
       "start": 0,
-      "title": "A second proposal",
+      "title": "An invitation to walk",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6665,21 +8435,53 @@
       ],
       "mentions": [
         6,
+        16
+      ],
+      "objects": [
+        "letter"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 61,
+      "start": 2,
+      "title": "The party separates",
+      "kind": "Scene",
+      "locations": [
+        "Lane toward Meryton"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "mentions": [
+        22
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 61,
+      "start": 3,
+      "title": "Elizabeth thanks Darcy",
+      "kind": "Scene",
+      "locations": [
+        "Lane toward Meryton"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
         8,
-        16,
-        22,
         25
       ],
       "attributions": {
         "Darcy": 1
       },
-      "locations": [
-        "Longbourn"
-      ],
-      "objects": [
-        "letter"
-      ],
-      "type": "Negotiation",
+      "type": "Reveal",
       "paths": [
         {
           "original": "Renew the proposal",
@@ -6688,7 +8490,7 @@
             1,
             0
           ],
-          "target": 187,
+          "target": 288,
           "beats": [
             "The walk ends in silence.",
             "Elizabeth must initiate the conversation.",
@@ -6702,6 +8504,9 @@
       "start": 9,
       "title": "They walked on, without knowing in what…",
       "kind": "Scene",
+      "locations": [
+        "Lane toward Meryton"
+      ],
       "cast": [
         0,
         1
@@ -6712,19 +8517,19 @@
       "attributions": {
         "Elizabeth": 0
       },
-      "locations": [
-        "Longbourn"
-      ],
       "objects": [
         "letter"
       ],
-      "type": "Negotiation"
+      "type": "Journey"
     },
     {
       "unit": 61,
       "start": 22,
       "title": "When I wrote that letter,",
       "kind": "Scene",
+      "locations": [
+        "Lane toward Meryton"
+      ],
       "cast": [
         0,
         1
@@ -6735,9 +8540,6 @@
       "attributions": {
         "Darcy": 1
       },
-      "locations": [
-        "Pemberley"
-      ],
       "objects": [
         "letter"
       ],
@@ -6748,6 +8550,9 @@
       "start": 34,
       "title": "She expressed her gratitude again, but it was…",
       "kind": "Scene",
+      "locations": [
+        "Lane toward Meryton"
+      ],
       "cast": [
         0,
         1
@@ -6764,30 +8569,50 @@
     {
       "unit": 62,
       "start": 0,
-      "title": "Consent at Longbourn",
+      "title": "The evening passes",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
         2,
         3
       ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 62,
+      "start": 3,
+      "title": "Elizabeth confides in Jane",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · bedroom"
+      ],
+      "cast": [
+        0,
+        2
+      ],
       "mentions": [
+        1,
+        3,
         8
       ],
       "attributions": {
         "Jane": 2
       },
-      "locations": [
-        "Pemberley"
-      ],
       "type": "Reveal"
     },
     {
       "unit": 63,
       "start": 0,
-      "title": "Consent at Longbourn",
+      "title": "A plan for the morning",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6802,7 +8627,71 @@
         "Mrs. Bennet": 5,
         "Mr. Bingley": 3
       },
-      "type": "Meeting",
+      "type": "Meeting"
+    },
+    {
+      "unit": 63,
+      "start": 7,
+      "title": "The couple decide to ask permission",
+      "kind": "Scene",
+      "locations": [
+        "Country lane"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 64,
+      "start": 0,
+      "title": "Darcy approaches Mr Bennet",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 64,
+      "start": 1,
+      "title": "Mr Bennet gives his consent",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn · library"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        10
+      ],
+      "attributions": {
+        "Elizabeth": 0
+      },
+      "objects": [
+        "letter"
+      ],
+      "type": "Suspense",
       "paths": [
         {
           "original": "Consent to the engagement",
@@ -6811,7 +8700,7 @@
             4,
             0
           ],
-          "target": 193,
+          "target": 299,
           "beats": [
             "Darcy must earn Mr Bennet’s confidence.",
             "The couple spend a season near Longbourn.",
@@ -6822,9 +8711,12 @@
     },
     {
       "unit": 64,
-      "start": 0,
-      "title": "Consent at Longbourn",
+      "start": 13,
+      "title": "Elizabeth rejoins the family",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6833,24 +8725,35 @@
         4,
         7
       ],
-      "mentions": [
-        6,
-        8,
-        10
-      ],
-      "attributions": {
-        "Elizabeth": 0
-      },
-      "objects": [
-        "letter"
-      ],
-      "type": "Suspense"
+      "mentions": [],
+      "type": "Narration"
     },
     {
       "unit": 64,
       "start": 14,
-      "title": "When her mother went up to her dressing-room…",
+      "title": "Elizabeth tells her mother",
       "kind": "Scene",
+      "locations": [
+        "Longbourn · dressing room"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 64,
+      "start": 19,
+      "title": "The family welcomes Darcy",
+      "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6861,13 +8764,16 @@
       "mentions": [
         9
       ],
-      "type": "Negotiation"
+      "type": "Conversation"
     },
     {
       "unit": 65,
       "start": 0,
       "title": "How it began",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1
@@ -6877,10 +8783,6 @@
         3,
         8,
         16
-      ],
-      "locations": [
-        "Netherfield",
-        "Longbourn"
       ],
       "objects": [
         "letter"
@@ -6892,6 +8794,9 @@
       "start": 20,
       "title": "From an unwillingness to confess how much her…",
       "kind": "Scene",
+      "locations": [
+        "Longbourn"
+      ],
       "cast": [
         0,
         1,
@@ -6909,10 +8814,6 @@
         15,
         16,
         25
-      ],
-      "locations": [
-        "Longbourn",
-        "Pemberley"
       ],
       "objects": [
         "letter"
@@ -6937,11 +8838,6 @@
         8,
         9
       ],
-      "locations": [
-        "Netherfield",
-        "Pemberley",
-        "Meryton"
-      ],
       "objects": [
         "letter"
       ],
@@ -6962,9 +8858,6 @@
         12,
         15,
         16
-      ],
-      "locations": [
-        "Pemberley"
       ],
       "objects": [
         "letter"

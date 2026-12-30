@@ -772,6 +772,9 @@
       "start": 0,
       "title": "Walton plans a polar voyage",
       "kind": "Letter",
+      "locations": [
+        "St Petersburg"
+      ],
       "cast": [
         2
       ],
@@ -788,7 +791,7 @@
             2,
             3
           ],
-          "target": 115,
+          "target": 210,
           "beats": [
             "Walton keeps the ship near settlements.",
             "His crew has an escape route before the pack closes.",
@@ -802,6 +805,9 @@
       "start": 0,
       "title": "A friend at sea",
       "kind": "Letter",
+      "locations": [
+        "Archangel"
+      ],
       "cast": [
         2,
         22,
@@ -820,6 +826,9 @@
       "start": 0,
       "title": "News from the north",
       "kind": "Letter",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
         2,
         23
@@ -832,13 +841,50 @@
     {
       "unit": 7,
       "start": 0,
-      "title": "Two sledges on the ice",
+      "title": "The ship is trapped",
       "kind": "Letter",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
-        0,
+        2,
+        23
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
+      "start": 5,
+      "title": "A giant on a sledge",
+      "kind": "Letter",
+      "locations": [
+        "Arctic ice field"
+      ],
+      "cast": [
         1,
         2,
-        22,
+        23
+      ],
+      "mentions": [],
+      "objects": [
+        "sledge"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
+      "start": 8,
+      "title": "A second traveller",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship · deck"
+      ],
+      "cast": [
+        0,
+        2,
         23,
         32
       ],
@@ -846,7 +892,6 @@
         3
       ],
       "objects": [
-        "journal",
         "sledge"
       ],
       "type": "Letter",
@@ -858,7 +903,7 @@
             2,
             0
           ],
-          "target": 116,
+          "target": 217,
           "beats": [
             "The crew reaches the creature before Victor can speak.",
             "Walton hears a different account of the pursuit.",
@@ -869,9 +914,55 @@
     },
     {
       "unit": 7,
+      "start": 12,
+      "title": "The stranger recovers",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship · cabin"
+      ],
+      "cast": [
+        0,
+        2,
+        22,
+        23
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "sledge"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
+      "start": 23,
+      "title": "Walton records his impressions",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
+      "cast": [
+        2
+      ],
+      "mentions": [
+        1,
+        3,
+        23
+      ],
+      "objects": [
+        "journal"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
       "start": 26,
       "title": "The stranger’s account",
       "kind": "Letter",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
         0,
         2
@@ -889,6 +980,9 @@
       "start": 35,
       "title": "Victor agrees to tell his story",
       "kind": "Letter",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
         0,
         2
@@ -899,16 +993,137 @@
     {
       "unit": 8,
       "start": 0,
-      "title": "How Elizabeth joined the family",
+      "title": "Victor’s family",
       "kind": "Anecdote",
+      "cast": [],
+      "mentions": [
+        6,
+        8
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 3,
+      "title": "Beaufort in hiding",
+      "kind": "Anecdote",
+      "locations": [
+        "Lucerne"
+      ],
+      "cast": [
+        7,
+        8
+      ],
+      "mentions": [
+        6
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 5,
+      "title": "Caroline loses her father",
+      "kind": "Anecdote",
+      "locations": [
+        "Lucerne · Beaufort’s lodgings"
+      ],
       "cast": [
         6,
         7,
         8
       ],
       "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 6,
+      "title": "A marriage",
+      "kind": "Anecdote",
       "locations": [
-        "Geneva"
+        "Italy"
+      ],
+      "cast": [
+        6,
+        7
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 7,
+      "title": "Victor’s birth",
+      "kind": "Anecdote",
+      "locations": [
+        "Naples"
+      ],
+      "cast": [
+        0,
+        6,
+        7
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 8,
+      "title": "A child among the peasants",
+      "kind": "Anecdote",
+      "locations": [
+        "Lake Como · cottage"
+      ],
+      "cast": [
+        0,
+        4,
+        7,
+        33
+      ],
+      "mentions": [
+        6
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 9,
+      "title": "Elizabeth’s foster mother explains",
+      "kind": "Anecdote",
+      "locations": [
+        "Lake Como · cottage"
+      ],
+      "cast": [
+        0,
+        4,
+        7,
+        33
+      ],
+      "mentions": [
+        26,
+        27
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 10,
+      "title": "Elizabeth joins the family",
+      "kind": "Anecdote",
+      "locations": [
+        "Lake Como · family lodgings"
+      ],
+      "cast": [
+        0,
+        4,
+        6,
+        7
+      ],
+      "mentions": [
+        1,
+        29
       ],
       "type": "Anecdote",
       "paths": [
@@ -920,7 +1135,7 @@
             4,
             0
           ],
-          "target": 106,
+          "target": 189,
           "beats": [
             "Elizabeth grows up with prospects of her own.",
             "Marriage becomes a choice she can postpone when Victor falls ill.",
@@ -930,47 +1145,13 @@
       ]
     },
     {
-      "unit": 8,
-      "start": 6,
-      "title": "There was a considerable difference between…",
-      "kind": "Anecdote",
-      "cast": [
-        0,
-        4,
-        6,
-        7,
-        33
-      ],
-      "mentions": [
-        1
-      ],
-      "type": "Anecdote"
-    },
-    {
-      "unit": 8,
-      "start": 9,
-      "title": "The peasant woman, perceiving that my mother…",
-      "kind": "Anecdote",
-      "cast": [
-        0,
-        4,
-        6,
-        7,
-        33
-      ],
-      "mentions": [
-        1,
-        26,
-        27,
-        29
-      ],
-      "type": "Anecdote"
-    },
-    {
       "unit": 9,
       "start": 0,
       "title": "The oak and the lightning",
       "kind": "Scene",
+      "locations": [
+        "Belrive"
+      ],
       "cast": [
         0,
         4,
@@ -979,46 +1160,63 @@
       "mentions": [
         31
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Reveal"
     },
     {
       "unit": 9,
       "start": 5,
-      "title": "Meanwhile Clerval occupied himself, so to…",
+      "title": "Childhood ambitions",
       "kind": "Scene",
+      "locations": [
+        "Belrive"
+      ],
       "cast": [
         0,
         4,
-        5,
-        6
+        5
       ],
       "mentions": [],
       "type": "Romance"
     },
     {
       "unit": 9,
+      "start": 7,
+      "title": "Victor discovers Agrippa",
+      "kind": "Scene",
+      "locations": [
+        "Thonon · inn"
+      ],
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 9,
       "start": 9,
       "title": "When I returned home, my first care was to…",
       "kind": "Scene",
+      "locations": [
+        "Belrive"
+      ],
       "cast": [
         0
       ],
       "mentions": [
         33
       ],
-      "locations": [
-        "Geneva"
-      ],
-      "type": "Reveal"
+      "type": "Journey"
     },
     {
       "unit": 9,
       "start": 13,
       "title": "When I was about fifteen years old we had…",
       "kind": "Scene",
+      "locations": [
+        "Belrive"
+      ],
       "cast": [
         0
       ],
@@ -1028,8 +1226,11 @@
     {
       "unit": 10,
       "start": 0,
-      "title": "The professors of Ingolstadt",
+      "title": "Caroline nurses Elizabeth",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         4,
@@ -1039,11 +1240,24 @@
         10
       ],
       "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 10,
+      "start": 4,
+      "title": "Departure postponed",
+      "kind": "Scene",
       "locations": [
-        "Geneva",
-        "Ingolstadt"
+        "Geneva"
       ],
-      "type": "Suspense",
+      "cast": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "mentions": [],
+      "type": "Aftermath",
       "paths": [
         {
           "original": "Pursue life in secret",
@@ -1052,7 +1266,7 @@
             0,
             14
           ],
-          "target": 24,
+          "target": 38,
           "beats": [
             "The professor inventories the instruments.",
             "The experiment acquires a witness and a plan for the first hours of life.",
@@ -1064,8 +1278,11 @@
     {
       "unit": 10,
       "start": 5,
-      "title": "She indeed veiled her grief, and strove to act…",
+      "title": "The last evening",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         4,
@@ -1073,16 +1290,47 @@
         6
       ],
       "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 10,
+      "start": 8,
+      "title": "Leaving home",
+      "kind": "Scene",
+      "locations": [
+        "Road to Ingolstadt"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4,
+        5
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 10,
+      "start": 9,
+      "title": "A stranger at university",
+      "kind": "Scene",
       "locations": [
         "Ingolstadt"
       ],
-      "type": "Aftermath"
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
     },
     {
       "unit": 10,
       "start": 10,
       "title": "The next morning I delivered my letters of…",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · Krempe’s rooms"
+      ],
       "cast": [
         0,
         13
@@ -1091,9 +1339,6 @@
         6,
         14
       ],
-      "locations": [
-        "Ingolstadt"
-      ],
       "type": "Meeting"
     },
     {
@@ -1101,6 +1346,9 @@
       "start": 15,
       "title": "Partly from curiosity, and partly from…",
       "kind": "Scene",
+      "locations": [
+        "University of Ingolstadt"
+      ],
       "cast": [
         0,
         14
@@ -1111,35 +1359,52 @@
     {
       "unit": 10,
       "start": 18,
-      "title": "I closed not my eyes that night",
+      "title": "A sleepless night",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        13,
+        14
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 10,
+      "start": 19,
+      "title": "A teacher offers guidance",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · Waldman’s rooms"
+      ],
       "cast": [
         0,
         14
       ],
-      "mentions": [
-        13
-      ],
+      "mentions": [],
       "attributions": {
         "M. Waldman": 14
       },
-      "type": "Meeting"
+      "type": "Conversation"
     },
     {
       "unit": 11,
       "start": 0,
       "title": "The secret of life",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · laboratory"
+      ],
       "cast": [
         0,
         13,
         14
       ],
       "mentions": [],
-      "locations": [
-        "Geneva",
-        "Ingolstadt"
-      ],
       "type": "Reveal"
     },
     {
@@ -1147,6 +1412,9 @@
       "start": 3,
       "title": "One of the phenomena which had peculiarly…",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · laboratory"
+      ],
       "cast": [
         0
       ],
@@ -1160,11 +1428,14 @@
       "start": 7,
       "title": "When I found so astonishing a power placed…",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · laboratory"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "type": "Reveal",
+      "type": "Chase",
       "paths": [
         {
           "original": "Animate a human body",
@@ -1173,7 +1444,7 @@
             0,
             1
           ],
-          "target": 53,
+          "target": 86,
           "beats": [
             "Victor dismantles the apparatus.",
             "No abandoned being has to learn fire and hunger alone.",
@@ -1187,30 +1458,31 @@
       "start": 10,
       "title": "The summer months passed while I was thus…",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · laboratory"
+      ],
       "cast": [
         0
       ],
       "mentions": [
         6
       ],
-      "type": "Reveal"
+      "type": "Chase"
     },
     {
       "unit": 12,
       "start": 0,
-      "title": "A November awakening",
+      "title": "The creature wakes",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · laboratory"
+      ],
       "cast": [
         0,
         1
       ],
-      "mentions": [
-        4
-      ],
-      "locations": [
-        "Ingolstadt"
-      ],
-      "type": "Escape",
+      "mentions": [],
+      "type": "Narration",
       "paths": [
         {
           "original": "Flee the awakened creature",
@@ -1219,53 +1491,140 @@
             0,
             1
           ],
-          "target": 72,
+          "target": 120,
           "beats": [
             "Victor teaches the creature a gesture for hunger.",
             "The creature can ask its maker for shelter after rejection.",
             "William survives and the family faces the public cost of acknowledging a new member."
-          ]
-        },
-        {
-          "original": "Conceal the experiment from Clerval",
-          "alternate": "Confide in Henry",
-          "cast": [
-            0,
-            5
-          ],
-          "target": 95,
-          "beats": [
-            "Henry documents what Victor has made.",
-            "He recognizes the danger of travelling alone near the workshop.",
-            "Two witnesses bring the creature’s demands before a magistrate."
           ]
         }
       ]
     },
     {
       "unit": 12,
-      "start": 5,
-      "title": "I passed the night wretchedly",
+      "start": 3,
+      "title": "A nightmare and a visitor",
       "kind": "Scene",
+      "inline": 472,
+      "locations": [
+        "Ingolstadt · bedchamber"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 12,
+      "start": 3,
+      "title": "Victor hides",
+      "kind": "Scene",
+      "inline": 1843,
+      "locations": [
+        "Ingolstadt · courtyard"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 12,
+      "start": 5,
+      "title": "Through the night",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · courtyard"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 12,
+      "start": 6,
+      "title": "Aimless flight",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · streets"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 12,
+      "start": 9,
+      "title": "Clerval steps down",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · coaching inn"
+      ],
       "cast": [
         0,
         5
       ],
       "mentions": [
-        1,
         4,
         6
       ],
-      "locations": [
-        "Ingolstadt"
-      ],
-      "type": "Reveal"
+      "type": "Journey"
     },
     {
       "unit": 12,
       "start": 14,
-      "title": "I trembled excessively",
+      "title": "Victor searches the rooms",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        5
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 12,
+      "start": 15,
+      "title": "Clerval comes upstairs",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 12,
+      "start": 19,
+      "title": "Nursed through fever",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
       "cast": [
         0,
         5
@@ -1276,13 +1635,32 @@
         6,
         26
       ],
-      "type": "Journey"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Conceal the experiment from Clerval",
+          "alternate": "Confide in Henry",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 171,
+          "beats": [
+            "Henry documents what Victor has made.",
+            "He recognizes the danger of travelling alone near the workshop.",
+            "Two witnesses bring the creature’s demands before a magistrate."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
       "start": 21,
       "title": "By very slow degrees, and with frequent…",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
       "cast": [
         0,
         5
@@ -1298,6 +1676,9 @@
       "start": 0,
       "title": "News from home",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
       "cast": [
         0,
         5
@@ -1312,6 +1693,9 @@
       "start": 2,
       "title": "Elizabeth writes of Justine",
       "kind": "Letter",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
       "cast": [
         0
       ],
@@ -1325,34 +1709,68 @@
         12,
         26
       ],
-      "locations": [
-        "Geneva",
-        "Ingolstadt"
-      ],
       "type": "Letter"
     },
     {
       "unit": 13,
       "start": 14,
-      "title": "Clerval helps Victor recover",
+      "title": "A reply to Elizabeth",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 13,
+      "start": 15,
+      "title": "Waldman’s praise",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · university"
+      ],
       "cast": [
         0,
         5,
-        13,
         14
       ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 13,
+      "start": 16,
+      "title": "Krempe joins in",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · university"
+      ],
+      "cast": [
+        0,
+        5,
+        13
+      ],
       "mentions": [
-        4,
+        14,
         31
       ],
-      "type": "Meeting"
+      "type": "Conversation"
     },
     {
       "unit": 13,
       "start": 18,
       "title": "Clerval had never sympathised in my tastes for…",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
       "cast": [
         0,
         5
@@ -1362,10 +1780,6 @@
         32,
         33
       ],
-      "locations": [
-        "Geneva",
-        "Ingolstadt"
-      ],
       "type": "Chase"
     },
     {
@@ -1373,6 +1787,9 @@
       "start": 0,
       "title": "William is dead",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt"
+      ],
       "cast": [
         0,
         5
@@ -1387,6 +1804,9 @@
       "start": 2,
       "title": "A father reports William’s murder",
       "kind": "Letter",
+      "locations": [
+        "Ingolstadt"
+      ],
       "cast": [
         0,
         5
@@ -1397,16 +1817,34 @@
         9,
         10
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Letter"
     },
     {
       "unit": 14,
       "start": 15,
-      "title": "Victor learns of the murder",
+      "title": "Henry reads the letter",
       "kind": "Scene",
+      "locations": [
+        "Ingolstadt · lodgings"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Henry": 5
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 14,
+      "start": 20,
+      "title": "Ordering horses",
+      "kind": "Scene",
+      "locations": [
+        "Ingolstadt · streets"
+      ],
       "cast": [
         0,
         5
@@ -1414,31 +1852,99 @@
       "mentions": [
         9
       ],
-      "attributions": {
-        "Henry": 5
-      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 14,
+      "start": 22,
+      "title": "The journey home",
+      "kind": "Scene",
       "locations": [
-        "Geneva"
+        "Road to Geneva"
       ],
-      "type": "Negotiation"
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 23,
+      "title": "A pause by the lake",
+      "kind": "Scene",
+      "locations": [
+        "Lausanne"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 24,
+      "title": "The familiar mountains",
+      "kind": "Scene",
+      "locations": [
+        "Road to Geneva"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reveal"
     },
     {
       "unit": 14,
       "start": 27,
-      "title": "It was completely dark when I arrived in the…",
+      "title": "The city gates are closed",
       "kind": "Scene",
+      "locations": [
+        "Sécheron"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        9
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 28,
+      "title": "Lightning reveals the creature",
+      "kind": "Scene",
+      "locations": [
+        "Plainpalais"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [
-        6,
         9
       ],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 32,
+      "title": "A secret at daybreak",
+      "kind": "Scene",
       "locations": [
-        "Geneva"
+        "Geneva · city gates"
       ],
-      "type": "Journey",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        6
+      ],
+      "type": "Reveal",
       "paths": [
         {
           "original": "Keep the sighting to himself",
@@ -1447,7 +1953,7 @@
             0,
             11
           ],
-          "target": 40,
+          "target": 68,
           "beats": [
             "Victor leads searchers up the mountain.",
             "Justine’s defence has a second suspect to investigate.",
@@ -1461,6 +1967,9 @@
       "start": 33,
       "title": "It was about five in the morning when I…",
       "kind": "Scene",
+      "locations": [
+        "Geneva · family home"
+      ],
       "cast": [
         0,
         6,
@@ -1477,9 +1986,6 @@
       "attributions": {
         "Ernest": 10
       },
-      "locations": [
-        "Ingolstadt"
-      ],
       "type": "Aftermath"
     },
     {
@@ -1487,6 +1993,9 @@
       "start": 42,
       "title": "This was a strange tale, but it did not shake…",
       "kind": "Scene",
+      "locations": [
+        "Geneva · family home"
+      ],
       "cast": [
         0,
         4,
@@ -1507,6 +2016,9 @@
       "start": 0,
       "title": "Justine on trial",
       "kind": "Scene",
+      "locations": [
+        "Geneva · courtroom"
+      ],
       "cast": [
         0,
         4,
@@ -1521,6 +2033,9 @@
       "start": 4,
       "title": "Justine was called on for her defence",
       "kind": "Scene",
+      "locations": [
+        "Geneva · courtroom"
+      ],
       "cast": [
         0,
         4,
@@ -1530,16 +2045,16 @@
       "mentions": [
         9
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Reveal"
     },
     {
       "unit": 15,
       "start": 9,
-      "title": "Several witnesses were called, who had known…",
+      "title": "Elizabeth defends Justine",
       "kind": "Scene",
+      "locations": [
+        "Geneva · courtroom"
+      ],
       "cast": [
         0,
         4,
@@ -1549,7 +2064,23 @@
       "mentions": [
         1
       ],
-      "type": "Confrontation",
+      "type": "Confrontation"
+    },
+    {
+      "unit": 15,
+      "start": 12,
+      "title": "The verdict",
+      "kind": "Scene",
+      "locations": [
+        "Geneva · courthouse"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        11
+      ],
+      "type": "Investigation",
       "paths": [
         {
           "original": "Let the verdict stand unchallenged",
@@ -1558,7 +2089,7 @@
             0,
             11
           ],
-          "target": 49,
+          "target": 81,
           "beats": [
             "Victor risks being certified insane.",
             "The glacier meeting takes place under pursuit by the authorities.",
@@ -1570,8 +2101,31 @@
     {
       "unit": 15,
       "start": 14,
-      "title": "This was strange and unexpected intelligence",
+      "title": "News of a confession",
       "kind": "Scene",
+      "locations": [
+        "Geneva · family home"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        11
+      ],
+      "attributions": {
+        "Elizabeth": 4
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 18,
+      "title": "Justine tells the truth",
+      "kind": "Scene",
+      "locations": [
+        "Geneva · prison"
+      ],
       "cast": [
         0,
         4,
@@ -1584,7 +2138,7 @@
       "attributions": {
         "Elizabeth": 4
       },
-      "type": "Escape",
+      "type": "Reveal",
       "paths": [
         {
           "original": "Confess under pressure",
@@ -1593,7 +2147,7 @@
             11,
             4
           ],
-          "target": 45,
+          "target": 75,
           "beats": [
             "Justine rejects the confessor’s bargain.",
             "Elizabeth can challenge the circumstances of the confession.",
@@ -1607,6 +2161,9 @@
       "start": 25,
       "title": "Justine shook her head mournfully",
       "kind": "Scene",
+      "locations": [
+        "Geneva · prison"
+      ],
       "cast": [
         0,
         4,
@@ -1627,6 +2184,9 @@
       "start": 0,
       "title": "The burden of silence",
       "kind": "Scene",
+      "locations": [
+        "Lake Geneva"
+      ],
       "cast": [
         0,
         6
@@ -1636,9 +2196,6 @@
         4,
         11
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Escape"
     },
     {
@@ -1646,6 +2203,9 @@
       "start": 6,
       "title": "At these moments I wept bitterly, and wished…",
       "kind": "Scene",
+      "locations": [
+        "Lake Geneva"
+      ],
       "cast": [
         0,
         4,
@@ -1661,8 +2221,11 @@
     {
       "unit": 16,
       "start": 8,
-      "title": "When I reflect, my dear cousin,",
+      "title": "Elizabeth despairs of justice",
       "kind": "Scene",
+      "locations": [
+        "Belrive"
+      ],
       "cast": [
         0,
         4
@@ -1676,9 +2239,26 @@
     },
     {
       "unit": 16,
-      "start": 13,
-      "title": "I performed the first part of my journey on…",
+      "start": 11,
+      "title": "Seeking relief in the mountains",
       "kind": "Scene",
+      "locations": [
+        "Road to Chamonix"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 16,
+      "start": 13,
+      "title": "Along the Arve",
+      "kind": "Scene",
+      "locations": [
+        "Arve valley"
+      ],
       "cast": [
         0
       ],
@@ -1688,17 +2268,45 @@
       "type": "Journey"
     },
     {
-      "unit": 17,
-      "start": 0,
-      "title": "A meeting on the glacier",
+      "unit": 16,
+      "start": 16,
+      "title": "Arrival in the valley",
       "kind": "Scene",
+      "locations": [
+        "Chamonix · inn"
+      ],
       "cast": [
         0
       ],
       "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "A day in the valley",
+      "kind": "Scene",
       "locations": [
-        "Montanvert"
+        "Chamonix valley"
       ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 17,
+      "start": 2,
+      "title": "The climb to Montanvert",
+      "kind": "Scene",
+      "locations": [
+        "Montanvert glacier"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
       "type": "Escape"
     },
     {
@@ -1706,6 +2314,9 @@
       "start": 5,
       "title": "It was nearly noon when I arrived at the top…",
       "kind": "Scene",
+      "locations": [
+        "Montanvert glacier"
+      ],
       "cast": [
         0,
         1
@@ -1714,9 +2325,6 @@
       "attributions": {
         "daemon": 1
       },
-      "locations": [
-        "Montanvert"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -1726,7 +2334,7 @@
             0,
             1
           ],
-          "target": 77,
+          "target": 134,
           "beats": [
             "The creature follows Victor down the mountain.",
             "There is no negotiation for a companion.",
@@ -1740,6 +2348,9 @@
       "start": 11,
       "title": "He easily eluded me, and said— “Be calm",
       "kind": "Scene",
+      "locations": [
+        "Montanvert glacier"
+      ],
       "cast": [
         0,
         1
@@ -1752,6 +2363,9 @@
       "start": 17,
       "title": "As he said this, he led the way across the ice",
       "kind": "Scene",
+      "locations": [
+        "Montanvert · hut"
+      ],
       "cast": [
         0,
         1
@@ -1762,22 +2376,53 @@
     {
       "unit": 18,
       "start": 0,
-      "title": "Fire and shelter",
+      "title": "First sensations",
       "kind": "Anecdote",
+      "locations": [
+        "Ingolstadt · outskirts"
+      ],
       "cast": [
         1
       ],
       "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 2,
+      "title": "The first night",
+      "kind": "Anecdote",
       "locations": [
-        "Ingolstadt"
+        "Forest near Ingolstadt"
       ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
       "unit": 18,
       "start": 5,
-      "title": "The moon had disappeared from the night, and…",
+      "title": "The discovery of fire",
       "kind": "Anecdote",
+      "locations": [
+        "Forest near Ingolstadt"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 8,
+      "title": "Hunger drives the traveller on",
+      "kind": "Anecdote",
+      "locations": [
+        "Country road"
+      ],
       "cast": [
         1
       ],
@@ -1787,15 +2432,47 @@
     {
       "unit": 18,
       "start": 9,
-      "title": "It was about seven in the morning, and I…",
+      "title": "The shepherd flees",
       "kind": "Anecdote",
+      "locations": [
+        "Shepherd’s hut"
+      ],
       "cast": [
         1
       ],
       "mentions": [
-        16,
+        16
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 10,
+      "title": "The villagers attack",
+      "kind": "Anecdote",
+      "locations": [
+        "Village"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [
         33
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 11,
+      "title": "A refuge",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -1803,6 +2480,9 @@
       "start": 12,
       "title": "As soon as morning dawned, I crept from my…",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1817,6 +2497,9 @@
       "start": 16,
       "title": "Soon after this the young man returned…",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1831,6 +2514,9 @@
       "start": 0,
       "title": "Learning from the cottagers",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1847,7 +2533,7 @@
             1,
             17
           ],
-          "target": 70,
+          "target": 115,
           "beats": [
             "Felix realizes someone supplies the firewood.",
             "The family can agree on a meeting before the blind father is approached.",
@@ -1861,6 +2547,9 @@
       "start": 8,
       "title": "I remember, the first time that I did this…",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1875,6 +2564,9 @@
       "start": 12,
       "title": "This reading had puzzled me extremely at first",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1891,6 +2583,9 @@
       "start": 0,
       "title": "Safie arrives",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1906,6 +2601,9 @@
       "start": 8,
       "title": "The next morning Felix went out to his work",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1923,6 +2621,9 @@
       "start": 16,
       "title": "Every conversation of the cottagers now opened…",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -1936,34 +2637,87 @@
     {
       "unit": 21,
       "start": 0,
-      "title": "The exile of the De Laceys",
+      "title": "The De Laceys before exile",
       "kind": "Anecdote",
+      "locations": [
+        "Paris"
+      ],
       "cast": [
         16,
         17,
-        18,
-        19,
-        20
+        18
       ],
       "mentions": [],
       "type": "Anecdote"
     },
     {
       "unit": 21,
-      "start": 8,
-      "title": "Safie related, that her mother was a Christian…",
+      "start": 3,
+      "title": "Felix hears the sentence",
       "kind": "Anecdote",
+      "locations": [
+        "Paris · court"
+      ],
       "cast": [
-        16,
         17,
-        18,
+        20
+      ],
+      "mentions": [
+        19
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 5,
+      "title": "A bargain with a prisoner",
+      "kind": "Anecdote",
+      "locations": [
+        "Paris · prison"
+      ],
+      "cast": [
+        17,
         19,
         20
+      ],
+      "mentions": [
+        16,
+        18
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 8,
+      "title": "Safie’s story",
+      "kind": "Anecdote",
+      "locations": [
+        "Paris"
+      ],
+      "cast": [
+        17,
+        19
       ],
       "mentions": [
         21,
         30
       ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 9,
+      "title": "The escape",
+      "kind": "Anecdote",
+      "locations": [
+        "Paris · prison"
+      ],
+      "cast": [
+        17,
+        19,
+        20
+      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -1973,7 +2727,7 @@
             17,
             19
           ],
-          "target": 67,
+          "target": 112,
           "beats": [
             "Felix gathers testimony against the sentence.",
             "The De Laceys keep their position in Paris while Safie fights for passage.",
@@ -1984,17 +2738,86 @@
     },
     {
       "unit": 21,
-      "start": 17,
-      "title": "When the news reached Leghorn, that Felix was…",
+      "start": 10,
+      "title": "Waiting for a ship",
       "kind": "Anecdote",
+      "locations": [
+        "Leghorn"
+      ],
       "cast": [
         17,
         19,
         20
       ],
-      "mentions": [
-        16
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 13,
+      "title": "The family pays for the escape",
+      "kind": "Anecdote",
+      "locations": [
+        "Paris · prison"
       ],
+      "cast": [
+        16,
+        17,
+        18
+      ],
+      "mentions": [
+        19
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 15,
+      "title": "Exile",
+      "kind": "Anecdote",
+      "locations": [
+        "Germany · cottage"
+      ],
+      "cast": [
+        16,
+        17,
+        18
+      ],
+      "mentions": [
+        19,
+        20
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 17,
+      "title": "Safie learns her father’s plans",
+      "kind": "Anecdote",
+      "locations": [
+        "Leghorn"
+      ],
+      "cast": [
+        19,
+        20
+      ],
+      "mentions": [
+        17
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 19,
+      "title": "Safie chooses Felix",
+      "kind": "Anecdote",
+      "locations": [
+        "Leghorn"
+      ],
+      "cast": [
+        19
+      ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -2004,7 +2827,7 @@
             19,
             17
           ],
-          "target": 70,
+          "target": 115,
           "beats": [
             "The family has no new pupil to teach.",
             "The creature misses the lessons that prepare his appeal to De Lacey.",
@@ -2014,10 +2837,29 @@
       ]
     },
     {
+      "unit": 21,
+      "start": 20,
+      "title": "A travelling companion falls ill",
+      "kind": "Anecdote",
+      "locations": [
+        "Road to the cottage"
+      ],
+      "cast": [
+        19
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Anecdote"
+    },
+    {
       "unit": 22,
       "start": 0,
       "title": "The books and the blind man",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1
       ],
@@ -2029,6 +2871,9 @@
       "start": 6,
       "title": "The volume of Plutarch’s Lives, which I…",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1
       ],
@@ -2043,6 +2888,9 @@
       "start": 9,
       "title": "These were the reflections of my hours of…",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -2056,8 +2904,11 @@
     {
       "unit": 22,
       "start": 13,
-      "title": "The creature approaches De Lacey",
+      "title": "An opportunity in winter",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
       "cast": [
         1,
         16,
@@ -2065,13 +2916,23 @@
         18,
         19
       ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 15,
+      "title": "The creature steps forward",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · door"
+      ],
+      "cast": [
+        1
+      ],
       "mentions": [
         32
       ],
-      "attributions": {
-        "old man": 16,
-        "De Lacey": 16
-      },
       "type": "Anecdote",
       "paths": [
         {
@@ -2081,7 +2942,7 @@
             1,
             16
           ],
-          "target": 72,
+          "target": 120,
           "beats": [
             "De Lacey hears the appeal read aloud.",
             "Felix knows who has been helping before he sees the stranger.",
@@ -2092,9 +2953,49 @@
     },
     {
       "unit": 22,
-      "start": 26,
-      "title": "They are kind—they are the most excellent…",
+      "start": 16,
+      "title": "The blind man welcomes a stranger",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage"
+      ],
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [],
+      "attributions": {
+        "old man": 16,
+        "De Lacey": 16
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 26,
+      "title": "A plea for protection",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage"
+      ],
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [],
+      "attributions": {
+        "old man": 16
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 38,
+      "title": "Felix returns",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage"
+      ],
       "cast": [
         1,
         16,
@@ -2103,9 +3004,6 @@
         19
       ],
       "mentions": [],
-      "attributions": {
-        "old man": 16
-      },
       "type": "Anecdote",
       "paths": [
         {
@@ -2115,7 +3013,7 @@
             17,
             1
           ],
-          "target": 72,
+          "target": 120,
           "beats": [
             "Felix holds his blow.",
             "The cottage survives and the creature remains within reach of kindness.",
@@ -2127,14 +3025,83 @@
     {
       "unit": 23,
       "start": 0,
-      "title": "The fire and the murder",
+      "title": "Despair",
       "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 2,
+      "title": "Rage in the night",
+      "kind": "Anecdote",
+      "locations": [
+        "Nearby woods"
+      ],
       "cast": [
         1
       ],
       "mentions": [
         16,
         17
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 7,
+      "title": "A silent house",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage · hovel"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 8,
+      "title": "Felix gives up the cottage",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage"
+      ],
+      "cast": [
+        1,
+        17
+      ],
+      "mentions": [
+        6,
+        16
+      ],
+      "attributions": {
+        "Felix": 17
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 12,
+      "title": "The cottage burns",
+      "kind": "Anecdote",
+      "locations": [
+        "De Lacey cottage"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [
+        16,
+        18
       ],
       "type": "Anecdote",
       "paths": [
@@ -2145,7 +3112,7 @@
             1,
             17
           ],
-          "target": 77,
+          "target": 134,
           "beats": [
             "The creature leaves a note for the family.",
             "He can offer Victor a place to return to under supervision.",
@@ -2156,21 +3123,16 @@
     },
     {
       "unit": 23,
-      "start": 8,
-      "title": "Presently two countrymen passed by",
+      "start": 14,
+      "title": "Flight",
       "kind": "Anecdote",
+      "locations": [
+        "Woods"
+      ],
       "cast": [
-        1,
-        17
+        1
       ],
-      "mentions": [
-        6,
-        16,
-        18
-      ],
-      "attributions": {
-        "Felix": 17
-      },
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -2178,6 +3140,9 @@
       "start": 15,
       "title": "The road to Geneva",
       "kind": "Anecdote",
+      "locations": [
+        "Road to Geneva"
+      ],
       "cast": [
         1
       ],
@@ -2186,41 +3151,81 @@
         17,
         19
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 23,
       "start": 19,
-      "title": "I continued to wind among the paths of the…",
+      "title": "A rescue rewarded with a shot",
       "kind": "Anecdote",
+      "locations": [
+        "Forest · riverbank"
+      ],
       "cast": [
         1,
-        9,
         28,
         29
       ],
       "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 20,
+      "title": "Recovering from the wound",
+      "kind": "Anecdote",
       "locations": [
-        "Geneva"
+        "Forest"
       ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 23,
+      "title": "The city in sight",
+      "kind": "Anecdote",
+      "locations": [
+        "Outskirts of Geneva"
+      ],
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 25,
+      "title": "A child approaches",
+      "kind": "Anecdote",
+      "locations": [
+        "Plainpalais"
+      ],
+      "cast": [
+        1,
+        9
+      ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
       "unit": 23,
       "start": 26,
-      "title": "Urged by this impulse, I seized on the boy as…",
+      "title": "William gives his name",
       "kind": "Anecdote",
+      "locations": [
+        "Plainpalais"
+      ],
       "cast": [
-        0,
         1,
-        9,
-        11
+        9
       ],
       "mentions": [
-        17
+        0
       ],
       "objects": [
         "portrait"
@@ -2234,13 +3239,35 @@
             1,
             9
           ],
-          "target": 77,
+          "target": 134,
           "beats": [
             "William returns frightened but alive.",
             "Victor receives the demand for companionship without a murder between them.",
             "Justine lives to corroborate the child’s account."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 23,
+      "start": 35,
+      "title": "A portrait planted",
+      "kind": "Anecdote",
+      "locations": [
+        "Barn near Geneva"
+      ],
+      "cast": [
+        1,
+        11
+      ],
+      "mentions": [
+        17
+      ],
+      "objects": [
+        "portrait"
+      ],
+      "type": "Anecdote",
+      "paths": [
         {
           "original": "Plant the portrait on Justine",
           "alternate": "Keep the portrait",
@@ -2248,7 +3275,7 @@
             1,
             11
           ],
-          "target": 79,
+          "target": 136,
           "beats": [
             "The miniature remains with the killer.",
             "Victor sees evidence of William’s death during the bargain.",
@@ -2258,10 +3285,28 @@
       ]
     },
     {
+      "unit": 23,
+      "start": 37,
+      "title": "The creature’s demand",
+      "kind": "Anecdote",
+      "locations": [
+        "Montanvert · hut"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
       "unit": 24,
       "start": 0,
       "title": "The demand for a companion",
       "kind": "Scene",
+      "locations": [
+        "Montanvert · hut"
+      ],
       "cast": [
         0,
         1
@@ -2279,6 +3324,9 @@
       "start": 8,
       "title": "I was moved. I shuddered when I thought of the…",
       "kind": "Scene",
+      "locations": [
+        "Montanvert · hut"
+      ],
       "cast": [
         0,
         1
@@ -2289,17 +3337,17 @@
     {
       "unit": 24,
       "start": 15,
-      "title": "I paused some time to reflect on all he had…",
+      "title": "Victor gives his word",
       "kind": "Scene",
+      "locations": [
+        "Montanvert · hut"
+      ],
       "cast": [
         0,
         1
       ],
       "mentions": [
         30
-      ],
-      "locations": [
-        "Geneva"
       ],
       "type": "Chase",
       "paths": [
@@ -2310,7 +3358,7 @@
             0,
             1
           ],
-          "target": 89,
+          "target": 160,
           "beats": [
             "The creature demands proof that humans will protect him.",
             "Victor brings witnesses to a refuge instead of building a second body.",
@@ -2320,10 +3368,41 @@
       ]
     },
     {
+      "unit": 24,
+      "start": 19,
+      "title": "A solitary descent",
+      "kind": "Scene",
+      "locations": [
+        "Montanvert · descent"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 24,
+      "start": 21,
+      "title": "The return home",
+      "kind": "Scene",
+      "locations": [
+        "Chamonix to Geneva"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
       "unit": 25,
       "start": 0,
       "title": "A journey with Clerval",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         6
@@ -2332,9 +3411,6 @@
         1,
         30
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Journey"
     },
     {
@@ -2342,6 +3418,9 @@
       "start": 2,
       "title": "It was after my return from one of these…",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         6
@@ -2350,13 +3429,16 @@
         1,
         4
       ],
-      "type": "Journey"
+      "type": "Fight"
     },
     {
       "unit": 25,
       "start": 9,
       "title": "I remembered also the necessity imposed upon…",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         4,
@@ -2371,26 +3453,63 @@
     {
       "unit": 25,
       "start": 14,
-      "title": "It was in the latter end of September that I…",
+      "title": "The journey begins",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
-        0,
-        5
+        0
       ],
       "mentions": [
-        1,
-        4
-      ],
-      "objects": [
-        "journal"
+        4,
+        5
       ],
       "type": "Journey"
     },
     {
       "unit": 25,
-      "start": 18,
-      "title": "We travelled at the time of the vintage, and…",
+      "start": 16,
+      "title": "Henry joins Victor",
       "kind": "Scene",
+      "locations": [
+        "Strasbourg"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "journal"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 25,
+      "start": 17,
+      "title": "Downriver",
+      "kind": "Scene",
+      "locations": [
+        "Rhine"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 25,
+      "start": 18,
+      "title": "The river journey",
+      "kind": "Scene",
+      "locations": [
+        "Rhine"
+      ],
       "cast": [
         0,
         5
@@ -2399,10 +3518,43 @@
       "type": "Journey"
     },
     {
+      "unit": 25,
+      "start": 24,
+      "title": "Passage to England",
+      "kind": "Scene",
+      "locations": [
+        "Rotterdam · North Sea crossing"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 25,
+      "start": 25,
+      "title": "Steeples in view",
+      "kind": "Scene",
+      "locations": [
+        "London"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
       "unit": 26,
       "start": 0,
       "title": "An island workshop",
       "kind": "Scene",
+      "locations": [
+        "London"
+      ],
       "cast": [
         0,
         5
@@ -2411,32 +3563,16 @@
         9,
         11
       ],
-      "locations": [
-        "Geneva"
-      ],
-      "type": "Journey",
-      "paths": [
-        {
-          "original": "Separate from Henry",
-          "alternate": "Take Henry to the island",
-          "cast": [
-            0,
-            5
-          ],
-          "target": 95,
-          "beats": [
-            "Henry sees the unfinished body.",
-            "The creature cannot isolate him on the return journey.",
-            "Henry returns to Geneva bearing evidence of the threat."
-          ]
-        }
-      ]
+      "type": "Journey"
     },
     {
       "unit": 26,
       "start": 5,
-      "title": "We had arrived in England at the beginning of…",
+      "title": "Plans to travel",
       "kind": "Scene",
+      "locations": [
+        "London"
+      ],
       "cast": [
         0,
         5
@@ -2446,9 +3582,72 @@
     },
     {
       "unit": 26,
-      "start": 10,
-      "title": "We left Oxford with regret, and proceeded to…",
+      "start": 6,
+      "title": "The journey west",
       "kind": "Scene",
+      "locations": [
+        "Windsor"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 26,
+      "start": 7,
+      "title": "A city of memories",
+      "kind": "Scene",
+      "locations": [
+        "Oxford"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 26,
+      "start": 10,
+      "title": "North from Oxford",
+      "kind": "Scene",
+      "locations": [
+        "Derbyshire"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 26,
+      "start": 11,
+      "title": "Among the lakes",
+      "kind": "Scene",
+      "locations": [
+        "Lake District"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 26,
+      "start": 13,
+      "title": "Crossing the border",
+      "kind": "Scene",
+      "locations": [
+        "Scotland"
+      ],
       "cast": [
         0,
         5
@@ -2462,27 +3661,103 @@
     },
     {
       "unit": 26,
-      "start": 15,
-      "title": "We left Edinburgh in a week, passing through…",
+      "start": 14,
+      "title": "An uneasy visit",
       "kind": "Scene",
+      "locations": [
+        "Edinburgh"
+      ],
       "cast": [
         0,
-        5,
-        30
+        5
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 26,
+      "start": 15,
+      "title": "Victor parts from Henry",
+      "kind": "Scene",
+      "locations": [
+        "Scotland · Perth"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Separate from Henry",
+          "alternate": "Take Henry to the island",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 171,
+          "beats": [
+            "Henry sees the unfinished body.",
+            "The creature cannot isolate him on the return journey.",
+            "Henry returns to Geneva bearing evidence of the threat."
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 26,
+      "start": 17,
+      "title": "Seeking solitude",
+      "kind": "Scene",
+      "locations": [
+        "Scottish Highlands"
+      ],
+      "cast": [
+        0
       ],
       "mentions": [
         1
       ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 26,
+      "start": 18,
+      "title": "An isolated lodging",
+      "kind": "Scene",
       "locations": [
-        "Orkneys"
+        "Orkney island"
       ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
       "type": "Reveal"
+    },
+    {
+      "unit": 26,
+      "start": 20,
+      "title": "Work on a companion",
+      "kind": "Scene",
+      "locations": [
+        "Orkney island · workshop"
+      ],
+      "cast": [
+        0,
+        30
+      ],
+      "mentions": [],
+      "type": "Journey"
     },
     {
       "unit": 27,
       "start": 0,
       "title": "The unfinished companion",
       "kind": "Scene",
+      "locations": [
+        "Orkney island · workshop"
+      ],
       "cast": [
         0,
         1,
@@ -2494,18 +3769,18 @@
     {
       "unit": 27,
       "start": 4,
-      "title": "The creature at the window",
+      "title": "Victor destroys the companion",
       "kind": "Scene",
+      "locations": [
+        "Orkney island · workshop"
+      ],
       "cast": [
         0,
         1,
         30
       ],
-      "mentions": [
-        32,
-        33
-      ],
-      "type": "Romance",
+      "mentions": [],
+      "type": "Narration",
       "paths": [
         {
           "original": "Destroy the unfinished companion",
@@ -2515,7 +3790,7 @@
             1,
             30
           ],
-          "target": 106,
+          "target": 189,
           "beats": [
             "A second being wakes free to refuse the bargain.",
             "Victor must negotiate with two independent wills before marrying.",
@@ -2526,28 +3801,78 @@
     },
     {
       "unit": 27,
-      "start": 18,
-      "title": "All was again silent",
+      "start": 5,
+      "title": "A locked door",
       "kind": "Scene",
+      "locations": [
+        "Orkney island · lodgings"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 27,
+      "start": 7,
+      "title": "A threat on the wedding night",
+      "kind": "Scene",
+      "locations": [
+        "Orkney island · lodgings"
+      ],
       "cast": [
         0,
-        30
+        1
       ],
       "mentions": [
-        1,
-        4,
-        5
-      ],
-      "locations": [
-        "Geneva"
+        32,
+        33
       ],
       "type": "Romance"
     },
     {
       "unit": 27,
-      "start": 22,
-      "title": "Yet, before I departed, there was a task to…",
+      "start": 18,
+      "title": "Victor faces the threat",
       "kind": "Scene",
+      "locations": [
+        "Orkney island · lodgings"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 27,
+      "start": 20,
+      "title": "A fishing boat brings letters",
+      "kind": "Scene",
+      "locations": [
+        "Orkney island · beach"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        5
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 27,
+      "start": 22,
+      "title": "Packing up the remains",
+      "kind": "Scene",
+      "locations": [
+        "Orkney island · workshop"
+      ],
       "cast": [
         0,
         30
@@ -2556,6 +3881,21 @@
         1,
         33
       ],
+      "type": "Journey"
+    },
+    {
+      "unit": 27,
+      "start": 24,
+      "title": "A burial at sea",
+      "kind": "Scene",
+      "locations": [
+        "Sea off the Orkneys"
+      ],
+      "cast": [
+        0,
+        30
+      ],
+      "mentions": [],
       "type": "Journey",
       "paths": [
         {
@@ -2565,7 +3905,7 @@
             0,
             15
           ],
-          "target": 95,
+          "target": 171,
           "beats": [
             "Victor gives the authorities his laboratory records.",
             "Kirwin can compare the timeline with Henry’s death.",
@@ -2577,8 +3917,11 @@
     {
       "unit": 27,
       "start": 25,
-      "title": "I do not know how long I remained in this…",
+      "title": "Adrift",
       "kind": "Scene",
+      "locations": [
+        "Open sea"
+      ],
       "cast": [
         0
       ],
@@ -2592,9 +3935,26 @@
     },
     {
       "unit": 27,
+      "start": 29,
+      "title": "A hostile reception",
+      "kind": "Scene",
+      "locations": [
+        "Irish harbour"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 27,
       "start": 31,
       "title": "I was exceedingly surprised on receiving so…",
       "kind": "Scene",
+      "locations": [
+        "Irish harbour"
+      ],
       "cast": [
         0
       ],
@@ -2609,6 +3969,9 @@
       "start": 0,
       "title": "A body in Ireland",
       "kind": "Scene",
+      "locations": [
+        "Irish port · magistrate’s office"
+      ],
       "cast": [
         0,
         15,
@@ -2622,27 +3985,67 @@
     {
       "unit": 28,
       "start": 8,
-      "title": "Mr. Kirwin, on hearing this evidence, desired…",
+      "title": "A test of recognition",
       "kind": "Scene",
+      "locations": [
+        "Irish port · magistrate’s office"
+      ],
       "cast": [
         0,
-        5,
-        15,
-        26
+        15
       ],
       "mentions": [
-        1,
-        9,
-        11,
         24
       ],
       "type": "Fight"
     },
     {
       "unit": 28,
+      "start": 9,
+      "title": "Henry’s body",
+      "kind": "Scene",
+      "locations": [
+        "Irish port · room with the body"
+      ],
+      "cast": [
+        0,
+        5,
+        15
+      ],
+      "mentions": [
+        24
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 28,
+      "start": 11,
+      "title": "Fever and a nurse",
+      "kind": "Scene",
+      "locations": [
+        "Irish port · prison"
+      ],
+      "cast": [
+        0,
+        26
+      ],
+      "mentions": [
+        1,
+        5,
+        9,
+        11,
+        15
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 28,
       "start": 16,
       "title": "I replied in the same language, with a feeble…",
       "kind": "Scene",
+      "locations": [
+        "Irish port · prison"
+      ],
       "cast": [
         0,
         15,
@@ -2657,8 +4060,29 @@
     {
       "unit": 28,
       "start": 27,
-      "title": "As Mr. Kirwin said this, notwithstanding the…",
+      "title": "Kirwin announces a visitor",
       "kind": "Scene",
+      "locations": [
+        "Irish port · prison"
+      ],
+      "cast": [
+        0,
+        15
+      ],
+      "mentions": [
+        5,
+        6
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 28,
+      "start": 36,
+      "title": "Father and son reunited",
+      "kind": "Scene",
+      "locations": [
+        "Irish port · prison"
+      ],
       "cast": [
         0,
         6,
@@ -2671,16 +4095,16 @@
         24,
         26
       ],
-      "locations": [
-        "Geneva"
-      ],
-      "type": "Investigation"
+      "type": "Meeting"
     },
     {
       "unit": 28,
       "start": 43,
       "title": "As my sickness quitted me, I was absorbed by a…",
       "kind": "Scene",
+      "locations": [
+        "Irish port · prison"
+      ],
       "cast": [
         0,
         6
@@ -2692,17 +4116,16 @@
         10,
         15
       ],
-      "locations": [
-        "Geneva",
-        "Ingolstadt"
-      ],
       "type": "Action"
     },
     {
       "unit": 28,
       "start": 47,
-      "title": "Yet one duty remained to me, the recollection…",
+      "title": "Homeward plans",
       "kind": "Scene",
+      "locations": [
+        "Irish port"
+      ],
       "cast": [
         0,
         6
@@ -2712,18 +4135,48 @@
         5,
         7
       ],
-      "locations": [
-        "Geneva",
-        "Ingolstadt",
-        "Ireland"
-      ],
       "type": "Journey"
+    },
+    {
+      "unit": 28,
+      "start": 49,
+      "title": "A night at sea",
+      "kind": "Scene",
+      "locations": [
+        "Crossing to England"
+      ],
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Narration"
     },
     {
       "unit": 29,
       "start": 0,
-      "title": "The return to Geneva",
+      "title": "The voyage ends",
       "kind": "Scene",
+      "locations": [
+        "England"
+      ],
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 29,
+      "start": 2,
+      "title": "Alphonse tries to console his son",
+      "kind": "Scene",
+      "locations": [
+        "Paris"
+      ],
       "cast": [
         0,
         6
@@ -2735,49 +4188,60 @@
         9,
         11
       ],
-      "locations": [
-        "Ireland"
-      ],
-      "type": "Journey"
+      "type": "Investigation"
     },
     {
       "unit": 29,
       "start": 10,
       "title": "Elizabeth asks for the truth",
       "kind": "Letter",
+      "locations": [
+        "Paris"
+      ],
       "cast": [
-        0,
-        6
+        0
       ],
       "mentions": [
         1,
         4
-      ],
-      "locations": [
-        "Geneva",
-        "Ingolstadt"
       ],
       "type": "Letter"
     },
     {
       "unit": 29,
       "start": 19,
-      "title": "The marriage draws near",
+      "title": "Victor reads Elizabeth’s letter",
       "kind": "Scene",
+      "locations": [
+        "Paris"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        4,
+        5,
+        6,
+        33
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 29,
+      "start": 22,
+      "title": "Elizabeth welcomes him home",
+      "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         4,
         6
       ],
-      "mentions": [
-        1,
-        5,
-        33
-      ],
-      "locations": [
-        "Geneva"
-      ],
-      "type": "Romance",
+      "mentions": [],
+      "type": "Journey",
       "paths": [
         {
           "original": "Delay the truth until marriage",
@@ -2786,7 +4250,7 @@
             0,
             4
           ],
-          "target": 106,
+          "target": 189,
           "beats": [
             "Elizabeth reads the threat herself.",
             "She insists on guards and separate decoy rooms.",
@@ -2800,6 +4264,9 @@
       "start": 24,
       "title": "Elizabeth alone had the power to draw me from…",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         4,
@@ -2813,8 +4280,11 @@
     {
       "unit": 29,
       "start": 33,
-      "title": "In the meantime I took every precaution to…",
+      "title": "The wedding",
       "kind": "Scene",
+      "locations": [
+        "Geneva"
+      ],
       "cast": [
         0,
         4,
@@ -2824,24 +4294,73 @@
       "mentions": [
         1
       ],
-      "attributions": {
-        "Elizabeth": 4
-      },
       "type": "Romance"
     },
     {
-      "unit": 30,
-      "start": 0,
-      "title": "The wedding night",
+      "unit": 29,
+      "start": 35,
+      "title": "The newlyweds sail",
       "kind": "Scene",
+      "locations": [
+        "Lake Geneva"
+      ],
       "cast": [
         0,
         4
       ],
       "mentions": [
-        1
+        6
       ],
-      "type": "Romance",
+      "attributions": {
+        "Elizabeth": 4
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "The light fades",
+      "kind": "Scene",
+      "locations": [
+        "Évian · lakeshore"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 30,
+      "start": 2,
+      "title": "A storm rises",
+      "kind": "Scene",
+      "locations": [
+        "Évian · lakeside inn"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 30,
+      "start": 7,
+      "title": "Victor patrols alone",
+      "kind": "Scene",
+      "locations": [
+        "Évian · inn corridors"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Reveal",
       "paths": [
         {
           "original": "Hunt outside the bridal room",
@@ -2850,7 +4369,7 @@
             0,
             4
           ],
-          "target": 110,
+          "target": 202,
           "beats": [
             "Victor sees the window open.",
             "The creature must pass his maker to reach the bride.",
@@ -2861,52 +4380,167 @@
     },
     {
       "unit": 30,
-      "start": 9,
-      "title": "When I recovered, I found myself surrounded by…",
+      "start": 7,
+      "title": "Too late",
       "kind": "Scene",
+      "inline": 695,
+      "locations": [
+        "Évian · bridal room"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 30,
+      "start": 9,
+      "title": "Beside Elizabeth",
+      "kind": "Scene",
+      "locations": [
+        "Évian · bridal room"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 30,
+      "start": 10,
+      "title": "The creature points",
+      "kind": "Scene",
+      "locations": [
+        "Évian · window"
+      ],
       "cast": [
         0,
         1,
         4
       ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 30,
+      "start": 11,
+      "title": "An unsuccessful pursuit",
+      "kind": "Scene",
+      "locations": [
+        "Évian · lakeshore"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 30,
+      "start": 13,
+      "title": "One last visit",
+      "kind": "Scene",
+      "locations": [
+        "Évian · bridal room"
+      ],
+      "cast": [
+        0,
+        4
+      ],
       "mentions": [
+        1,
         5,
         6,
         9,
         10,
         11
       ],
-      "locations": [
-        "Geneva"
-      ],
-      "type": "Romance"
+      "type": "Meeting"
     },
     {
       "unit": 30,
       "start": 14,
-      "title": "There were no horses to be procured, and I…",
+      "title": "A difficult return",
       "kind": "Scene",
+      "locations": [
+        "Lake Geneva"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 30,
+      "start": 16,
+      "title": "Alphonse’s grief",
+      "kind": "Scene",
+      "locations": [
+        "Geneva · family home"
+      ],
       "cast": [
         0,
         6,
-        10,
-        24
+        10
       ],
       "mentions": [
         1,
         4,
         16
       ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 30,
+      "start": 17,
+      "title": "A gap in memory",
+      "kind": "Scene",
       "locations": [
-        "Geneva"
+        "Geneva · confinement"
       ],
-      "type": "Romance"
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 30,
+      "start": 19,
+      "title": "Victor seeks justice",
+      "kind": "Scene",
+      "locations": [
+        "Geneva · magistrate’s office"
+      ],
+      "cast": [
+        0,
+        24
+      ],
+      "mentions": [],
+      "type": "Suspense"
     },
     {
       "unit": 30,
       "start": 23,
       "title": "When I had concluded my narration, I said…",
       "kind": "Scene",
+      "locations": [
+        "Geneva · magistrate’s office"
+      ],
       "cast": [
         0,
         24
@@ -2915,13 +4549,16 @@
         1,
         26
       ],
-      "type": "Romance"
+      "type": "Chase"
     },
     {
       "unit": 31,
       "start": 0,
       "title": "The trail across the ice",
       "kind": "Scene",
+      "locations": [
+        "Geneva · cemetery"
+      ],
       "cast": [
         0,
         1
@@ -2932,9 +4569,6 @@
         7,
         9
       ],
-      "locations": [
-        "Geneva"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -2944,7 +4578,7 @@
             0,
             6
           ],
-          "target": 115,
+          "target": 210,
           "beats": [
             "Geneva learns the origin of the murders.",
             "Other communities can warn travellers along the creature’s path.",
@@ -2956,13 +4590,47 @@
     {
       "unit": 31,
       "start": 8,
-      "title": "I darted towards the spot from which the sound…",
+      "title": "A taunting laugh",
       "kind": "Scene",
+      "locations": [
+        "Geneva · cemetery"
+      ],
       "cast": [
         0,
         1
       ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 31,
+      "start": 9,
+      "title": "The pursuit begins",
+      "kind": "Scene",
+      "locations": [
+        "Rhône to the Mediterranean"
+      ],
+      "cast": [
+        0
+      ],
       "mentions": [
+        1
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 31,
+      "start": 10,
+      "title": "Across the wilds",
+      "kind": "Scene",
+      "locations": [
+        "Tartary and Russia"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
         4,
         5,
         6,
@@ -2975,6 +4643,9 @@
       "start": 13,
       "title": "What his feelings were whom I pursued I cannot…",
       "kind": "Scene",
+      "locations": [
+        "Pursuit to the Arctic"
+      ],
       "cast": [
         0
       ],
@@ -2993,6 +4664,9 @@
       "start": 19,
       "title": "On hearing this information, I suffered a…",
       "kind": "Scene",
+      "locations": [
+        "Pursuit to the Arctic"
+      ],
       "cast": [
         0,
         1
@@ -3006,8 +4680,25 @@
     {
       "unit": 31,
       "start": 24,
-      "title": "But now, when I appeared almost within grasp…",
+      "title": "The ice breaks",
       "kind": "Scene",
+      "locations": [
+        "Arctic ice floe"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 31,
+      "start": 25,
+      "title": "A ship in sight",
+      "kind": "Scene",
+      "locations": [
+        "Arctic Ocean · Walton’s ship"
+      ],
       "cast": [
         0,
         2,
@@ -3029,12 +4720,14 @@
     {
       "unit": 31,
       "start": 27,
-      "title": "Walton resumes his letters",
+      "title": "Walton resumes his journal",
       "kind": "Letter",
+      "locations": [
+        "Walton’s ship · cabin"
+      ],
       "cast": [
         0,
-        2,
-        23
+        2
       ],
       "mentions": [
         1,
@@ -3044,6 +4737,54 @@
         17,
         19
       ],
+      "type": "Letter"
+    },
+    {
+      "unit": 31,
+      "start": 38,
+      "title": "September 2 · surrounded",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship · ice pack"
+      ],
+      "cast": [
+        0,
+        2,
+        23
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 31,
+      "start": 43,
+      "title": "September 5 · the delegation",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship · cabin"
+      ],
+      "cast": [
+        0,
+        2,
+        23
+      ],
+      "mentions": [],
+      "type": "Letter"
+    },
+    {
+      "unit": 31,
+      "start": 52,
+      "title": "September 7 · Walton yields",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship"
+      ],
+      "cast": [
+        2
+      ],
+      "mentions": [],
       "type": "Letter",
       "paths": [
         {
@@ -3053,7 +4794,7 @@
             2,
             23
           ],
-          "target": 116,
+          "target": 217,
           "beats": [
             "The sailors refuse the helm.",
             "The ship fractures into rival commands as Victor dies.",
@@ -3063,10 +4804,63 @@
       ]
     },
     {
+      "unit": 31,
+      "start": 54,
+      "title": "The ice opens",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship"
+      ],
+      "cast": [
+        0,
+        2,
+        23
+      ],
+      "mentions": [],
+      "type": "Letter"
+    },
+    {
+      "unit": 31,
+      "start": 60,
+      "title": "Victor’s last words",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship · cabin"
+      ],
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1,
+        3
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 31,
+      "start": 66,
+      "title": "A sound interrupts",
+      "kind": "Letter",
+      "locations": [
+        "Walton’s ship"
+      ],
+      "cast": [
+        2
+      ],
+      "mentions": [
+        0
+      ],
+      "type": "Letter"
+    },
+    {
       "unit": 32,
       "start": 0,
       "title": "A visitor at the deathbed",
       "kind": "Scene",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
         0,
         1,
@@ -3086,6 +4880,9 @@
       "start": 7,
       "title": "I was at first touched by the expressions of…",
       "kind": "Scene",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
         0,
         1,
@@ -3104,7 +4901,7 @@
             1,
             2
           ],
-          "target": 118,
+          "target": 219,
           "beats": [
             "Walton offers a berth under guard.",
             "The crew must decide whether its promise to save lives includes this one.",
@@ -3118,13 +4915,16 @@
       "start": 11,
       "title": "Fear not that I shall be the instrument of…",
       "kind": "Scene",
+      "locations": [
+        "Walton’s ship · Arctic Ocean"
+      ],
       "cast": [
         0,
         1,
         2
       ],
       "mentions": [],
-      "type": "Aftermath"
+      "type": "Suspense"
     }
   ]
 }

@@ -2,7 +2,7 @@ import { upgradeCast } from "./castUpgrade";
 import { item, type Story, type Scene } from "./model";
 import catalog from "./editions.json";
 
-// One-based passage starts, in published order. A range shares a setting
+// Legacy copies only. One-based passage starts, in published order. A range shares a setting
 // until the next cut. Use the frame of a conversation for a reported event.
 // A dash denotes an essay, preface, cast list or other unplaced narration.
 export const stages: Record<string, string> = {
@@ -661,38 +661,40 @@ export function stageEdition(s: Story, fresh = false) {
   if (!key || !Object.hasOwn(stages, key) || (s.staged && s.castReviewed))
     return s;
   const cards = s.scenes.filter((c) => !c.alternative);
-  if (cards.length !== catalog[key].cards || cards.some((c) => !c.source))
+  if (
+    (!fresh && cards.length !== catalog[key].baseCards) ||
+    cards.some((c) => !c.source)
+  )
     return s;
   if (!fresh && !s.castReviewed) upgradeCast(s, cards, catalog[key].slug);
   s.castReviewed = true;
   if (s.staged) return s;
-  const cuts = new Map(
-    stages[key].split("\n").map((line) => {
-      const cut = line.indexOf(" ");
-      return [Number(line.slice(0, cut)), line.slice(cut + 1)];
-    }),
-  );
   const locations = s.items.filter((p) => p.kind === "Locations");
-  const names = new Map(locations.map((p) => [p.name, p.id]));
   const ids = new Set(locations.map((p) => p.id));
-  // Match the word boundaries used by editions/decompose.py (e.g. "Rome"
-  // inside another word was never an automatic location).
-  const mentions = new Map(
-    locations.map((p) => [
-      p.id,
-      new RegExp(
-        "(?:^|[^\\p{L}\\p{N}_])" +
-          p.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
-          "(?![\\p{L}\\p{N}_])",
-        "iu",
-      ),
-    ]),
-  );
-  const byId = new Map(cards.map((c) => [c.id, c]));
-  let place = "-";
-  cards.forEach((c, i) => {
-    place = cuts.get(i + 1) ?? place;
-    if (!fresh) {
+  if (!fresh) {
+    const cuts = new Map(
+      stages[key].split("\n").map((line) => {
+        const cut = line.indexOf(" ");
+        return [Number(line.slice(0, cut)), line.slice(cut + 1)];
+      }),
+    );
+    const names = new Map(locations.map((p) => [p.name, p.id]));
+    // Match the word boundaries used by editions/decompose.py (e.g. "Rome"
+    // inside another word was never an automatic location).
+    const mentions = new Map(
+      locations.map((p) => [
+        p.id,
+        new RegExp(
+          "(?:^|[^\\p{L}\\p{N}_])" +
+            p.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+            "(?![\\p{L}\\p{N}_])",
+          "iu",
+        ),
+      ]),
+    );
+    let place = "-";
+    cards.forEach((c, i) => {
+      place = cuts.get(i + 1) ?? place;
       if (
         c.narration ||
         locations.some((p) => {
@@ -705,22 +707,23 @@ export function stageEdition(s: Story, fresh = false) {
         })
       )
         return;
-    }
-    c.refs = c.refs.filter((id) => !ids.has(id));
-    if (place === "-") {
-      c.narration = true;
-      return;
-    }
-    let id = names.get(place);
-    if (!id) {
-      const p = item("Locations", place);
-      s.items.push(p);
-      names.set(place, p.id);
-      ids.add(p.id);
-      id = p.id;
-    }
-    c.refs.push(id);
-  });
+      c.refs = c.refs.filter((id) => !ids.has(id));
+      if (place === "-") {
+        c.narration = true;
+        return;
+      }
+      let id = names.get(place);
+      if (!id) {
+        const p = item("Locations", place);
+        s.items.push(p);
+        names.set(place, p.id);
+        ids.add(p.id);
+        id = p.id;
+      }
+      c.refs.push(id);
+    });
+  }
+  const byId = new Map(cards.map((c) => [c.id, c]));
   for (const c of s.scenes) {
     const a = c.alternative;
     if (!a || c.narration || c.refs.some((k) => ids.has(k))) continue;

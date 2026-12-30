@@ -75,8 +75,11 @@
     {
       "unit": 0,
       "start": 0,
-      "title": "Anna meets Pete",
+      "title": "Anna and Pete meet",
       "kind": "Scene",
+      "locations": [
+        "Washington, D.C. · Irving Street"
+      ],
       "cast": [
         0,
         1
@@ -86,10 +89,25 @@
         "Pete": 1,
         "Anna": 0
       },
+      "type": "Meeting"
+    },
+    {
+      "unit": 0,
+      "start": 4,
+      "title": "Learning Anna’s name",
+      "kind": "Scene",
       "locations": [
-        "Irving Street",
-        "apartment"
+        "Washington, D.C. · Irving Street"
       ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "speakers": {
+        "Anna": 0,
+        "Pete": 1
+      },
       "type": "Meeting",
       "paths": [
         {
@@ -99,7 +117,7 @@
             0,
             1
           ],
-          "target": 1,
+          "target": 2,
           "beats": [
             "The welcome card says Ana.",
             "Jonathan repeats the spelling.",
@@ -113,7 +131,7 @@
             1,
             0
           ],
-          "target": 1,
+          "target": 2,
           "beats": [
             "Pete helps with the bags.",
             "Jonathan meets them upstairs.",
@@ -125,8 +143,11 @@
     {
       "unit": 1,
       "start": 0,
-      "title": "Jonathan welcomes a neighbour",
+      "title": "Jonathan welcomes Anna",
       "kind": "Scene",
+      "locations": [
+        "Apartment building · lobby"
+      ],
       "cast": [
         0,
         1,
@@ -140,9 +161,6 @@
         "Pete": 1,
         "Anna": 0
       },
-      "locations": [
-        "apartment"
-      ],
       "type": "Meeting",
       "paths": [
         {
@@ -152,13 +170,38 @@
             2,
             0
           ],
-          "target": 2,
+          "target": 5,
           "beats": [
             "Anna sees the shops.",
             "She already knows where to buy food.",
             "She invites her guide to dinner."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 1,
+      "start": 9,
+      "title": "Pete reminds Anna to call",
+      "kind": "Scene",
+      "locations": [
+        "Apartment building · lobby"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Pete": 1,
+        "Anna": 0,
+        "Jonathan": 2
+      },
+      "type": "Meeting",
+      "paths": [
         {
           "original": "Ask Anna to call Marsha",
           "alternate": "Call Marsha together",
@@ -166,7 +209,7 @@
             1,
             0
           ],
-          "target": 4,
+          "target": 8,
           "beats": [
             "Pete makes the introduction.",
             "Anna has the right number stored.",
@@ -176,10 +219,30 @@
       ]
     },
     {
+      "unit": 1,
+      "start": 14,
+      "title": "On to C2",
+      "kind": "Scene",
+      "locations": [
+        "Apartment building · hallway"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "speakers": {
+        "Anna": 0
+      },
+      "type": "Meeting"
+    },
+    {
       "unit": 2,
       "start": 0,
-      "title": "Dinner in the new apartment",
+      "title": "Anna arrives home",
       "kind": "Scene",
+      "locations": [
+        "Apartment C2"
+      ],
       "cast": [
         0
       ],
@@ -189,8 +252,21 @@
       "speakers": {
         "Anna": 0
       },
+      "type": "Meeting"
+    },
+    {
+      "unit": 2,
+      "start": 2,
+      "title": "Where can Anna buy food?",
+      "kind": "Scene",
       "locations": [
-        "apartment"
+        "Apartment C2 · kitchen"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3
       ],
       "type": "Meeting",
       "paths": [
@@ -201,7 +277,7 @@
             0,
             3
           ],
-          "target": 4,
+          "target": 8,
           "beats": [
             "Anna knocks at B4.",
             "Jonathan walks her to the supermarket.",
@@ -215,6 +291,9 @@
       "start": 4,
       "title": "A wrong number",
       "kind": "Scene",
+      "locations": [
+        "Apartment C2 · phone call"
+      ],
       "cast": [
         0,
         4
@@ -235,7 +314,7 @@
             4,
             0
           ],
-          "target": 4,
+          "target": 8,
           "beats": [
             "Anna never hears the digits she dialled.",
             "She repeats the same mistake.",
@@ -247,21 +326,20 @@
     {
       "unit": 2,
       "start": 11,
-      "title": "Marsha gives directions",
+      "title": "Anna redials",
       "kind": "Scene",
+      "locations": [
+        "Apartment C2 · phone call"
+      ],
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
         3
       ],
-      "mentions": [],
       "speakers": {
-        "Anna": 0,
-        "Marsha": 3
+        "Anna": 0
       },
-      "locations": [
-        "Irving Street",
-        "apartment"
-      ],
       "type": "Meeting",
       "paths": [
         {
@@ -271,13 +349,34 @@
             0,
             3
           ],
-          "target": 5,
+          "target": 10,
           "beats": [
             "Anna waits before shopping.",
             "Marsha comes home to an empty kitchen.",
             "They plan a meal and shop together."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "start": 12,
+      "title": "Marsha gives directions",
+      "kind": "Scene",
+      "locations": [
+        "Apartment C2 · phone call"
+      ],
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "speakers": {
+        "Marsha": 3,
+        "Anna": 0
+      },
+      "type": "Meeting",
+      "paths": [
         {
           "original": "Give directions by phone",
           "alternate": "Offer to bring groceries",
@@ -285,7 +384,7 @@
             3,
             0
           ],
-          "target": 5,
+          "target": 10,
           "beats": [
             "Anna writes a shopping list.",
             "The roommates cook together.",
@@ -299,6 +398,9 @@
       "start": 21,
       "title": "Dinner is a success",
       "kind": "Scene",
+      "locations": [
+        "Apartment C2"
+      ],
       "cast": [
         0
       ],

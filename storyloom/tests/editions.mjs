@@ -1,4 +1,6 @@
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
+const macbeth = JSON.parse(readFileSync("src/editions.json", "utf8")).Macbeth;
 import assert from "node:assert/strict";
 const b = await chromium.launch({ channel: "chrome" });
 try {
@@ -21,7 +23,7 @@ try {
   await p.locator(".reader").waitFor();
   assert.equal(
     await p.getByLabel("Go to passage").locator("option").count(),
-    31,
+    macbeth.cards,
   );
   await click("Next →");
   assert.match(
@@ -31,12 +33,15 @@ try {
   await p.screenshot({ path: "/tmp/sl-reader.png" });
   await click("Show on canvas");
   await p.getByTitle("Fit all scenes (F)").click();
-  await p.locator(".node").nth(106).waitFor();
-  assert.equal(await p.locator(".node").count(), 107);
+  await p
+    .locator(".node")
+    .nth(macbeth.graphSize - 1)
+    .waitFor();
+  assert.equal(await p.locator(".node").count(), macbeth.graphSize);
   await click("Flow");
   assert.equal(
     await p.getByLabel("Jump to scene").locator("option").count(),
-    107,
+    macbeth.graphSize,
   );
   await click("Canvas");
   await click("New story");

@@ -817,6 +817,9 @@
       "start": 0,
       "title": "The witches arrange a meeting",
       "kind": "Scene",
+      "locations": [
+        "Open heath"
+      ],
       "cast": [
         38,
         44,
@@ -854,6 +857,9 @@
       "start": 0,
       "title": "The sergeant’s battle report",
       "kind": "Anecdote",
+      "locations": [
+        "Camp near Forres"
+      ],
       "cast": [
         0,
         1,
@@ -871,9 +877,6 @@
         "Malcolm": 1,
         "Sergeant": 18
       },
-      "locations": [
-        "Forres"
-      ],
       "type": "Anecdote"
     },
     {
@@ -881,6 +884,9 @@
       "start": 19,
       "title": "Ross brings news of Cawdor",
       "kind": "Scene",
+      "locations": [
+        "Camp near Forres"
+      ],
       "cast": [
         0,
         1,
@@ -921,6 +927,9 @@
       "start": 0,
       "title": "The sailor’s wife and the chestnuts",
       "kind": "Anecdote",
+      "locations": [
+        "Heath near Forres"
+      ],
       "cast": [
         38,
         44,
@@ -932,21 +941,19 @@
         "Second Witch": 44,
         "Third Witch": 48
       },
-      "locations": [
-        "Forres"
-      ],
       "type": "Anecdote"
     },
     {
       "unit": 3,
       "start": 23,
-      "title": "The witches greet Macbeth and Banquo",
+      "title": "The witches hail Macbeth and Banquo",
       "kind": "Scene",
+      "locations": [
+        "Heath near Forres"
+      ],
       "cast": [
         3,
         4,
-        7,
-        9,
         38,
         44,
         48
@@ -957,16 +964,8 @@
         "Macbeth": 3,
         "Banquo": 4,
         "First Witch": 38,
-        "Second Witch": 44,
-        "Ross": 7,
-        "Angus": 9
+        "Second Witch": 44
       },
-      "locations": [
-        "Forres"
-      ],
-      "objects": [
-        "crown"
-      ],
       "type": "Reveal",
       "paths": [
         {
@@ -976,13 +975,60 @@
             4,
             3
           ],
-          "target": 14,
+          "target": 34,
           "beats": [
             "Banquo receives no dynastic promise.",
             "Macbeth has no prophecy about Fleance to fear.",
             "A living Banquo can challenge the usurper."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "start": 58,
+      "title": "The witches disappear",
+      "kind": "Scene",
+      "locations": [
+        "Heath near Forres"
+      ],
+      "cast": [
+        3,
+        4
+      ],
+      "mentions": [],
+      "speakers": {
+        "Banquo": 4,
+        "Macbeth": 3
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 3,
+      "start": 72,
+      "title": "Ross brings the title of Cawdor",
+      "kind": "Scene",
+      "locations": [
+        "Heath near Forres"
+      ],
+      "cast": [
+        3,
+        4,
+        7,
+        9
+      ],
+      "mentions": [],
+      "speakers": {
+        "Ross": 7,
+        "Angus": 9,
+        "Banquo": 4,
+        "Macbeth": 3
+      },
+      "objects": [
+        "crown"
+      ],
+      "type": "Reveal",
+      "paths": [
         {
           "original": "Write home about the prophecy",
           "alternate": "Keep the prediction private",
@@ -990,7 +1036,7 @@
             3,
             21
           ],
-          "target": 7,
+          "target": 10,
           "beats": [
             "Lady Macbeth expects an ordinary royal visit.",
             "She has no plan ready when Duncan arrives.",
@@ -1002,8 +1048,33 @@
     {
       "unit": 4,
       "start": 0,
-      "title": "Duncan names his heir",
+      "title": "Duncan hears of Cawdor’s death",
       "kind": "Scene",
+      "locations": [
+        "Forres · royal palace"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        6,
+        32
+      ],
+      "mentions": [],
+      "speakers": {
+        "Duncan": 0,
+        "Malcolm": 1
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 4,
+      "start": 9,
+      "title": "Malcolm is named heir",
+      "kind": "Scene",
+      "locations": [
+        "Forres · royal palace"
+      ],
       "cast": [
         0,
         1,
@@ -1017,15 +1088,10 @@
       ],
       "mentions": [],
       "speakers": {
-        "Duncan": 0,
-        "Malcolm": 1,
         "Macbeth": 3,
+        "Duncan": 0,
         "Banquo": 4
       },
-      "locations": [
-        "Forres",
-        "Inverness"
-      ],
       "type": "Decision",
       "paths": [
         {
@@ -1036,7 +1102,7 @@
             1,
             3
           ],
-          "target": 9,
+          "target": 15,
           "beats": [
             "Macbeth still sees a lawful road to power.",
             "He can refuse the murder without abandoning ambition.",
@@ -1050,8 +1116,32 @@
       "start": 0,
       "title": "Lady Macbeth reads the letter",
       "kind": "Scene",
+      "locations": [
+        "Inverness · Macbeth’s castle"
+      ],
       "cast": [
-        3,
+        21
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Lady Macbeth": 21
+      },
+      "objects": [
+        "crown"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 5,
+      "start": 6,
+      "title": "News of Duncan’s arrival",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · Macbeth’s castle"
+      ],
+      "cast": [
         21,
         40
       ],
@@ -1059,16 +1149,33 @@
         0
       ],
       "speakers": {
-        "Lady Macbeth": 21,
         "Messenger": 40,
-        "Macbeth": 3
+        "Lady Macbeth": 21
       },
-      "locations": [
-        "Inverness"
-      ],
       "objects": [
         "crown"
       ],
+      "type": "Decision"
+    },
+    {
+      "unit": 5,
+      "start": 16,
+      "title": "The couple plot a welcome",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · Macbeth’s castle"
+      ],
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [
+        0
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "Lady Macbeth": 21
+      },
       "type": "Decision",
       "paths": [
         {
@@ -1078,7 +1185,7 @@
             21,
             0
           ],
-          "target": 9,
+          "target": 15,
           "beats": [
             "A messenger turns the royal party back.",
             "Macbeth discovers his wife has denied him the opportunity.",
@@ -1090,8 +1197,39 @@
     {
       "unit": 6,
       "start": 0,
-      "title": "Duncan arrives at Inverness",
+      "title": "Duncan admires the castle",
       "kind": "Scene",
+      "locations": [
+        "Inverness · castle gates"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        32
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Duncan": 0,
+        "Banquo": 4
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 6,
+      "start": 7,
+      "title": "Lady Macbeth greets her guests",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gates"
+      ],
       "cast": [
         0,
         1,
@@ -1104,12 +1242,9 @@
         21,
         32
       ],
-      "mentions": [
-        3
-      ],
+      "mentions": [],
       "speakers": {
         "Duncan": 0,
-        "Banquo": 4,
         "Lady Macbeth": 21
       },
       "type": "Meeting",
@@ -1121,7 +1256,7 @@
             0,
             4
           ],
-          "target": 11,
+          "target": 20,
           "beats": [
             "Banquo refuses the evening wine.",
             "The armed visitor must explain his daggers.",
@@ -1133,19 +1268,41 @@
     {
       "unit": 7,
       "start": 0,
-      "title": "The murder plan",
+      "title": "Macbeth weighs the murder",
       "kind": "Scene",
+      "locations": [
+        "Inverness · banquet hall"
+      ],
       "cast": [
         3,
-        21,
         45
       ],
       "mentions": [
         0
       ],
       "speakers": {
-        "Macbeth": 3,
-        "Lady Macbeth": 21
+        "Macbeth": 3
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 7,
+      "start": 5,
+      "title": "Lady Macbeth challenges his resolve",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · banquet hall"
+      ],
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [
+        0
+      ],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Macbeth": 3
       },
       "type": "Negotiation",
       "paths": [
@@ -1156,7 +1313,7 @@
             3,
             21
           ],
-          "target": 11,
+          "target": 20,
           "beats": [
             "Lady Macbeth is left with the drugged guards.",
             "She must act alone or abandon the scheme.",
@@ -1168,12 +1325,61 @@
     {
       "unit": 8,
       "start": 0,
-      "title": "The dagger in the air",
+      "title": "Banquo and Fleance keep watch",
       "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
+      "cast": [
+        4,
+        11
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Banquo": 4,
+        "Fleance": 11
+      },
+      "objects": [
+        "sword"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 8,
+      "start": 14,
+      "title": "Macbeth meets Banquo",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
       "cast": [
         3,
         4,
         11,
+        45
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Banquo": 4
+      },
+      "objects": [
+        "sword"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 8,
+      "start": 36,
+      "title": "The dagger vision",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
+      "cast": [
+        3,
         45
       ],
       "mentions": [
@@ -1181,13 +1387,10 @@
         24
       ],
       "speakers": {
-        "Banquo": 4,
-        "Fleance": 11,
         "Macbeth": 3
       },
       "objects": [
-        "dagger",
-        "sword"
+        "dagger"
       ],
       "type": "Suspense",
       "paths": [
@@ -1198,7 +1401,7 @@
             3,
             4
           ],
-          "target": 12,
+          "target": 24,
           "beats": [
             "Banquo finds Macbeth armed and terrified.",
             "The gate opens to a living King.",
@@ -1210,19 +1413,40 @@
     {
       "unit": 9,
       "start": 0,
-      "title": "Bloody hands",
+      "title": "A voice from the next room",
       "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Macbeth": 3
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 9,
+      "start": 9,
+      "title": "Blood on Macbeth’s hands",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
       "cast": [
         3,
         21
       ],
       "mentions": [
-        0,
         2
       ],
       "speakers": {
-        "Lady Macbeth": 21,
-        "Macbeth": 3
+        "Macbeth": 3,
+        "Lady Macbeth": 21
       },
       "type": "Aftermath",
       "paths": [
@@ -1233,7 +1457,7 @@
             21,
             3
           ],
-          "target": 12,
+          "target": 24,
           "beats": [
             "The guards wake without blood on their hands.",
             "Macduff sees the mismatch in Macbeth’s account.",
@@ -1243,10 +1467,175 @@
       ]
     },
     {
+      "unit": 9,
+      "start": 55,
+      "title": "Knocking at the gate",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
+      "cast": [
+        3
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 9,
+      "start": 57,
+      "title": "Lady Macbeth returns",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · courtyard"
+      ],
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [
+        0
+      ],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Macbeth": 3
+      },
+      "type": "Aftermath"
+    },
+    {
       "unit": 10,
       "start": 0,
-      "title": "The porter opens the gate",
+      "title": "The porter imagines hell’s gate",
       "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        19
+      ],
+      "mentions": [],
+      "speakers": {
+        "Porter": 19
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 10,
+      "start": 5,
+      "title": "Macduff wakes the porter",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        5,
+        6,
+        19
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macduff": 5,
+        "Porter": 19
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 10,
+      "start": 20,
+      "title": "Macduff goes to wake Duncan",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        3,
+        5,
+        6
+      ],
+      "mentions": [],
+      "speakers": {
+        "Lennox": 6,
+        "Macbeth": 3,
+        "Macduff": 5
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 10,
+      "start": 40,
+      "title": "A night of strange omens",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        3,
+        6
+      ],
+      "mentions": [],
+      "speakers": {
+        "Lennox": 6,
+        "Macbeth": 3
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 10,
+      "start": 50,
+      "title": "The murder discovered",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        3,
+        5,
+        6
+      ],
+      "mentions": [
+        1,
+        2,
+        4,
+        39
+      ],
+      "speakers": {
+        "Macduff": 5,
+        "Macbeth": 3,
+        "Lennox": 6
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 10,
+      "start": 63,
+      "title": "The alarm rouses the household",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        4,
+        5,
+        21
+      ],
+      "mentions": [],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Macduff": 5,
+        "Banquo": 4
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 10,
+      "start": 74,
+      "title": "Macbeth explains the guards’ deaths",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
       "cast": [
         1,
         2,
@@ -1255,22 +1644,19 @@
         5,
         6,
         7,
-        19,
         21
       ],
       "mentions": [
-        0,
-        39
+        0
       ],
       "speakers": {
-        "Porter": 19,
-        "Macduff": 5,
-        "Lennox": 6,
         "Macbeth": 3,
-        "Lady Macbeth": 21,
-        "Banquo": 4,
         "Donalbain": 2,
-        "Malcolm": 1
+        "Macduff": 5,
+        "Malcolm": 1,
+        "Lennox": 6,
+        "Lady Macbeth": 21,
+        "Banquo": 4
       },
       "type": "Investigation",
       "paths": [
@@ -1281,13 +1667,34 @@
             3,
             5
           ],
-          "target": 13,
+          "target": 32,
           "beats": [
             "The men describe who brought the wine.",
             "Suspicion moves from Duncan’s sons to their hosts.",
             "Malcolm inherits with evidence against the Macbeths."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "start": 114,
+      "title": "The princes plan separate escapes",
+      "kind": "Scene",
+      "locations": [
+        "Inverness · castle gate"
+      ],
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [],
+      "speakers": {
+        "Malcolm": 1,
+        "Donalbain": 2
+      },
+      "type": "Investigation",
+      "paths": [
         {
           "original": "Flee separately",
           "alternate": "Stay and claim the throne",
@@ -1295,7 +1702,7 @@
             1,
             2
           ],
-          "target": 13,
+          "target": 32,
           "beats": [
             "The brothers demand sanctuary from Macduff.",
             "Their presence blocks a hasty coronation.",
@@ -1307,8 +1714,33 @@
     {
       "unit": 11,
       "start": 0,
-      "title": "Omens and a coronation",
+      "title": "Unnatural omens",
       "kind": "Scene",
+      "locations": [
+        "Outside Inverness Castle"
+      ],
+      "cast": [
+        7,
+        41
+      ],
+      "mentions": [
+        3,
+        5
+      ],
+      "speakers": {
+        "Old Man": 41,
+        "Ross": 7
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 11,
+      "start": 15,
+      "title": "Macduff refuses to go to Scone",
+      "kind": "Scene",
+      "locations": [
+        "Outside Inverness Castle"
+      ],
       "cast": [
         5,
         7,
@@ -1320,9 +1752,9 @@
         3
       ],
       "speakers": {
-        "Old Man": 41,
+        "Macduff": 5,
         "Ross": 7,
-        "Macduff": 5
+        "Old Man": 41
       },
       "type": "Aftermath",
       "paths": [
@@ -1333,7 +1765,7 @@
             5,
             1
           ],
-          "target": 22,
+          "target": 61,
           "beats": [
             "Macduff gains access to the new court.",
             "He can organize defections before seeking English help.",
@@ -1345,8 +1777,30 @@
     {
       "unit": 12,
       "start": 0,
-      "title": "Banquo becomes a target",
+      "title": "Banquo fears foul play",
       "kind": "Scene",
+      "locations": [
+        "Forres · palace"
+      ],
+      "cast": [
+        4
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Banquo": 4
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 12,
+      "start": 6,
+      "title": "Banquo announces his ride",
+      "kind": "Scene",
+      "locations": [
+        "Forres · palace"
+      ],
       "cast": [
         3,
         4,
@@ -1354,30 +1808,17 @@
         7,
         21,
         27,
-        31,
-        32,
-        34,
-        37,
-        43
+        32
       ],
       "mentions": [
-        0,
-        11
+        11,
+        34
       ],
       "speakers": {
-        "Banquo": 4,
         "Macbeth": 3,
         "Lady Macbeth": 21,
-        "Attendant": 34,
-        "First Murderer": 37,
-        "Second Murderer": 43
+        "Banquo": 4
       },
-      "locations": [
-        "Forres"
-      ],
-      "objects": [
-        "crown"
-      ],
       "type": "Negotiation",
       "paths": [
         {
@@ -1387,13 +1828,66 @@
             4,
             11
           ],
-          "target": 16,
+          "target": 40,
           "beats": [
             "The ambush finds Banquo alone.",
             "The murderers cannot report where the heir escaped.",
             "Fleance becomes a credible claimant abroad."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "unit": 12,
+      "start": 33,
+      "title": "Macbeth fears Banquo’s heirs",
+      "kind": "Scene",
+      "locations": [
+        "Forres · palace"
+      ],
+      "cast": [
+        3,
+        34
+      ],
+      "mentions": [
+        0,
+        4
+      ],
+      "speakers": {
+        "Attendant": 34,
+        "Macbeth": 3
+      },
+      "objects": [
+        "crown"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 12,
+      "start": 37,
+      "title": "A commission for two murderers",
+      "kind": "Scene",
+      "locations": [
+        "Forres · palace"
+      ],
+      "cast": [
+        3,
+        31,
+        34,
+        37,
+        43
+      ],
+      "mentions": [
+        4,
+        11
+      ],
+      "speakers": {
+        "First Murderer": 37,
+        "Macbeth": 3,
+        "Second Murderer": 43
+      },
+      "type": "Negotiation",
+      "paths": [
         {
           "original": "Commission Banquo’s murder",
           "alternate": "Buy Banquo’s silence",
@@ -1401,7 +1895,7 @@
             3,
             4
           ],
-          "target": 17,
+          "target": 42,
           "beats": [
             "Banquo demands a seat on the council.",
             "The banquet passes without a bloody apparition.",
@@ -1413,12 +1907,35 @@
     {
       "unit": 13,
       "start": 0,
-      "title": "A secret between spouses",
+      "title": "Lady Macbeth sends for her husband",
       "kind": "Scene",
+      "locations": [
+        "Forres · private chamber"
+      ],
       "cast": [
-        3,
         21,
         45
+      ],
+      "mentions": [
+        4
+      ],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Servant": 45
+      },
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 13,
+      "start": 11,
+      "title": "Macbeth conceals his plans",
+      "kind": "Scene",
+      "locations": [
+        "Forres · private chamber"
+      ],
+      "cast": [
+        3,
+        21
       ],
       "mentions": [
         0,
@@ -1428,7 +1945,6 @@
       ],
       "speakers": {
         "Lady Macbeth": 21,
-        "Servant": 45,
         "Macbeth": 3
       },
       "type": "Indoor discussion"
@@ -1436,11 +1952,13 @@
     {
       "unit": 14,
       "start": 0,
-      "title": "Fleance escapes",
+      "title": "Banquo approaches the ambush",
       "kind": "Scene",
+      "locations": [
+        "Road to the palace"
+      ],
       "cast": [
         4,
-        11,
         31,
         37,
         43,
@@ -1455,6 +1973,31 @@
         "Second Murderer": 43,
         "Banquo": 4
       },
+      "type": "Fight"
+    },
+    {
+      "unit": 14,
+      "start": 23,
+      "title": "Banquo falls and Fleance escapes",
+      "kind": "Scene",
+      "locations": [
+        "Road to the palace"
+      ],
+      "cast": [
+        4,
+        11,
+        31,
+        37,
+        43,
+        47
+      ],
+      "mentions": [],
+      "speakers": {
+        "Third Murderer": 47,
+        "First Murderer": 37,
+        "Banquo": 4,
+        "Second Murderer": 43
+      },
       "type": "Fight",
       "paths": [
         {
@@ -1464,7 +2007,7 @@
             4,
             11
           ],
-          "target": 17,
+          "target": 42,
           "beats": [
             "Fleance wounds a hired killer.",
             "A prisoner can identify the man who paid him.",
@@ -1476,8 +2019,57 @@
     {
       "unit": 15,
       "start": 0,
-      "title": "A ghost at the banquet",
+      "title": "The king welcomes his guests",
       "kind": "Scene",
+      "locations": [
+        "Forres · banquet hall"
+      ],
+      "cast": [
+        3,
+        6,
+        7,
+        21,
+        27,
+        32
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Lords": 27,
+        "Lady Macbeth": 21
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 11,
+      "title": "The murderer reports",
+      "kind": "Scene",
+      "locations": [
+        "Forres · banquet hall doorway"
+      ],
+      "cast": [
+        3,
+        37
+      ],
+      "mentions": [
+        4,
+        11
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "First Murderer": 37
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 30,
+      "title": "Banquo’s ghost takes Macbeth’s seat",
+      "kind": "Scene",
+      "locations": [
+        "Forres · banquet hall"
+      ],
       "cast": [
         3,
         4,
@@ -1485,25 +2077,49 @@
         7,
         21,
         27,
-        32,
-        37
+        32
       ],
       "mentions": [
         0,
-        5,
-        11,
         28
       ],
       "speakers": {
-        "Macbeth": 3,
-        "Lords": 27,
         "Lady Macbeth": 21,
-        "First Murderer": 37,
+        "Macbeth": 3,
         "Lennox": 6,
-        "Ross": 7
+        "Ross": 7,
+        "Lords": 27
       },
       "objects": [
-        "dagger",
+        "dagger"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 78,
+      "title": "The ghost returns and the feast breaks up",
+      "kind": "Scene",
+      "locations": [
+        "Forres · banquet hall"
+      ],
+      "cast": [
+        3,
+        4,
+        6,
+        7,
+        21,
+        27,
+        32
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Lady Macbeth": 21,
+        "Ross": 7,
+        "Lennox": 6
+      },
+      "objects": [
         "sword"
       ],
       "type": "Reveal",
@@ -1515,7 +2131,7 @@
             21,
             3
           ],
-          "target": 23,
+          "target": 64,
           "beats": [
             "The nobles hear Banquo named.",
             "The physician receives witnesses to the couple’s guilt.",
@@ -1525,10 +2141,34 @@
       ]
     },
     {
+      "unit": 15,
+      "start": 97,
+      "title": "Macbeth resolves to see the witches",
+      "kind": "Scene",
+      "locations": [
+        "Forres · banquet hall"
+      ],
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "Lady Macbeth": 21
+      },
+      "type": "Reveal"
+    },
+    {
       "unit": 16,
       "start": 0,
       "title": "Hecate sets a trap",
       "kind": "Scene",
+      "locations": [
+        "Heath"
+      ],
       "cast": [
         24,
         38,
@@ -1551,7 +2191,7 @@
             24,
             38
           ],
-          "target": 20,
+          "target": 49,
           "beats": [
             "The witches name the danger from Fife.",
             "Macbeth understands the limits of the promises.",
@@ -1565,6 +2205,9 @@
       "start": 0,
       "title": "Lennox suspects the king",
       "kind": "Scene",
+      "locations": [
+        "Forres · palace"
+      ],
       "cast": [
         6,
         39
@@ -1583,47 +2226,196 @@
         "Lennox": 6,
         "Lord": 39
       },
-      "locations": [
-        "Forres"
-      ],
       "type": "Investigation"
     },
     {
       "unit": 18,
       "start": 0,
-      "title": "Three apparitions",
+      "title": "The cauldron",
       "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        38,
+        44,
+        48
+      ],
+      "mentions": [],
+      "speakers": {
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Third Witch": 48
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 24,
+      "title": "Hecate inspects the spell",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        24,
+        38,
+        44,
+        48
+      ],
+      "mentions": [],
+      "speakers": {
+        "Hecate": 24,
+        "Second Witch": 44
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 30,
+      "title": "Macbeth demands answers",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
       "cast": [
         3,
-        4,
-        6,
-        24,
+        38,
+        44,
+        48
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Third Witch": 48
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 51,
+      "title": "The armed head warns of Macduff",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        3,
         36,
         38,
+        44,
+        48
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "First Witch": 38,
+        "First Apparition": 36
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 62,
+      "title": "A bloody child offers reassurance",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        3,
+        38,
         42,
+        44,
+        48
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Second Apparition": 42,
+        "Macbeth": 3
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 71,
+      "title": "The crowned child and Birnam Wood",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        3,
+        38,
         44,
         46,
         48
       ],
       "mentions": [
-        5,
+        4
+      ],
+      "speakers": {
+        "Third Apparition": 46,
+        "Macbeth": 3,
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Third Witch": 48
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 91,
+      "title": "A procession of kings",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        3,
+        4,
+        24,
+        38,
+        44,
+        48
+      ],
+      "mentions": [
         26
       ],
       "speakers": {
-        "First Witch": 38,
-        "Second Witch": 44,
-        "Third Witch": 48,
-        "Hecate": 24,
         "Macbeth": 3,
-        "First Apparition": 36,
-        "Second Apparition": 42,
-        "Third Apparition": 46,
-        "Lennox": 6
+        "First Witch": 38
       },
-      "locations": [
-        "Dunsinane",
-        "Birnam"
+      "objects": [
+        "crown"
       ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 98,
+      "title": "News of Macduff’s flight",
+      "kind": "Scene",
+      "locations": [
+        "Witches’ cavern"
+      ],
+      "cast": [
+        3,
+        6
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Lennox": 6,
+        "Macbeth": 3
+      },
       "objects": [
         "crown",
         "sword"
@@ -1637,7 +2429,7 @@
             3,
             22
           ],
-          "target": 22,
+          "target": 61,
           "beats": [
             "The family is held at Dunsinane.",
             "Macduff must bargain while Malcolm mobilizes.",
@@ -1649,25 +2441,61 @@
     {
       "unit": 19,
       "start": 0,
-      "title": "The attack at Fife",
+      "title": "Ross brings news",
       "kind": "Scene",
+      "locations": [
+        "Fife · Macduff’s castle"
+      ],
       "cast": [
         7,
         15,
-        22,
-        31,
-        37,
-        40
+        22
       ],
       "mentions": [
         5
       ],
       "speakers": {
         "Lady Macduff": 22,
-        "Ross": 7,
-        "Son": 15,
+        "Ross": 7
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 19,
+      "start": 19,
+      "title": "Mother and son discuss treason",
+      "kind": "Scene",
+      "locations": [
+        "Fife · Macduff’s castle"
+      ],
+      "cast": [
+        15,
+        22
+      ],
+      "mentions": [],
+      "speakers": {
+        "Lady Macduff": 22,
+        "Son": 15
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 19,
+      "start": 69,
+      "title": "An urgent warning",
+      "kind": "Scene",
+      "locations": [
+        "Fife · Macduff’s castle"
+      ],
+      "cast": [
+        15,
+        22,
+        40
+      ],
+      "mentions": [],
+      "speakers": {
         "Messenger": 40,
-        "First Murderer": 37
+        "Lady Macduff": 22
       },
       "type": "Fight",
       "paths": [
@@ -1678,7 +2506,7 @@
             22,
             15
           ],
-          "target": 22,
+          "target": 61,
           "beats": [
             "The messenger leads them out.",
             "Ross can bring Macduff news of survivors.",
@@ -1688,15 +2516,38 @@
       ]
     },
     {
+      "unit": 19,
+      "start": 74,
+      "title": "The murderers attack",
+      "kind": "Scene",
+      "locations": [
+        "Fife · Macduff’s castle"
+      ],
+      "cast": [
+        15,
+        22,
+        31,
+        37
+      ],
+      "mentions": [],
+      "speakers": {
+        "First Murderer": 37,
+        "Lady Macduff": 22,
+        "Son": 15
+      },
+      "type": "Fight"
+    },
+    {
       "unit": 20,
       "start": 0,
       "title": "Malcolm tests Macduff",
       "kind": "Scene",
+      "locations": [
+        "England · royal court"
+      ],
       "cast": [
         1,
-        5,
-        7,
-        16
+        5
       ],
       "mentions": [
         3,
@@ -1704,9 +2555,7 @@
       ],
       "speakers": {
         "Malcolm": 1,
-        "Macduff": 5,
-        "Doctor": 16,
-        "Ross": 7
+        "Macduff": 5
       },
       "objects": [
         "sword"
@@ -1720,7 +2569,7 @@
             1,
             5
           ],
-          "target": 26,
+          "target": 69,
           "beats": [
             "Macduff gains command sooner.",
             "The allies reach Birnam before all the thanes assemble.",
@@ -1730,10 +2579,80 @@
       ]
     },
     {
+      "unit": 20,
+      "start": 47,
+      "title": "The king’s healing touch",
+      "kind": "Scene",
+      "locations": [
+        "England · royal court"
+      ],
+      "cast": [
+        1,
+        5,
+        16
+      ],
+      "mentions": [],
+      "speakers": {
+        "Malcolm": 1,
+        "Doctor": 16,
+        "Macduff": 5
+      },
+      "type": "Confrontation"
+    },
+    {
+      "unit": 20,
+      "start": 58,
+      "title": "Ross tells Macduff of his family",
+      "kind": "Scene",
+      "locations": [
+        "England · royal court"
+      ],
+      "cast": [
+        1,
+        5,
+        7
+      ],
+      "mentions": [
+        3,
+        12
+      ],
+      "speakers": {
+        "Macduff": 5,
+        "Malcolm": 1,
+        "Ross": 7
+      },
+      "objects": [
+        "sword"
+      ],
+      "type": "Confrontation"
+    },
+    {
       "unit": 21,
       "start": 0,
-      "title": "The sleepwalker",
+      "title": "The doctor questions the gentlewoman",
       "kind": "Scene",
+      "locations": [
+        "Dunsinane · castle chamber"
+      ],
+      "cast": [
+        17,
+        23
+      ],
+      "mentions": [],
+      "speakers": {
+        "Doctor": 17,
+        "Gentlewoman": 23
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 21,
+      "start": 16,
+      "title": "Lady Macbeth walks in her sleep",
+      "kind": "Scene",
+      "locations": [
+        "Dunsinane · castle chamber"
+      ],
       "cast": [
         17,
         21,
@@ -1747,9 +2666,6 @@
         "Gentlewoman": 23,
         "Lady Macbeth": 21
       },
-      "locations": [
-        "Dunsinane"
-      ],
       "type": "Reveal",
       "paths": [
         {
@@ -1759,7 +2675,7 @@
             35,
             21
           ],
-          "target": 25,
+          "target": 67,
           "beats": [
             "The doctor sends the gentlewoman’s account outside.",
             "The garrison learns what its queen has confessed.",
@@ -1773,6 +2689,9 @@
       "start": 0,
       "title": "The thanes assemble",
       "kind": "Scene",
+      "locations": [
+        "Countryside near Dunsinane"
+      ],
       "cast": [
         6,
         8,
@@ -1792,38 +2711,54 @@
         "Caithness": 10,
         "Lennox": 6
       },
-      "locations": [
-        "Dunsinane",
-        "Birnam"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 23,
       "start": 0,
-      "title": "Macbeth demands his armour",
+      "title": "A servant reports the English advance",
       "kind": "Scene",
+      "locations": [
+        "Dunsinane · castle"
+      ],
       "cast": [
         3,
-        14,
         17,
         32,
         45
       ],
       "mentions": [
         1,
-        30
+        14,
+        30,
+        35
       ],
       "speakers": {
         "Macbeth": 3,
-        "Servant": 45,
+        "Servant": 45
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 23,
+      "start": 19,
+      "title": "Macbeth demands his armour",
+      "kind": "Scene",
+      "locations": [
+        "Dunsinane · castle"
+      ],
+      "cast": [
+        3,
+        14,
+        17,
+        32
+      ],
+      "mentions": [],
+      "speakers": {
         "Seyton": 14,
+        "Macbeth": 3,
         "Doctor": 17
       },
-      "locations": [
-        "Dunsinane",
-        "Birnam"
-      ],
       "type": "Action"
     },
     {
@@ -1831,6 +2766,9 @@
       "start": 0,
       "title": "Branches from Birnam Wood",
       "kind": "Scene",
+      "locations": [
+        "Birnam Wood"
+      ],
       "cast": [
         1,
         5,
@@ -1853,10 +2791,6 @@
         "Soldiers": 30,
         "Macduff": 5
       },
-      "locations": [
-        "Dunsinane",
-        "Birnam"
-      ],
       "type": "Decision",
       "paths": [
         {
@@ -1866,7 +2800,7 @@
             1,
             3
           ],
-          "target": 27,
+          "target": 70,
           "beats": [
             "The scouts count the soldiers accurately.",
             "Macbeth sees a forest standing still and trusts the prophecy.",
@@ -1878,8 +2812,31 @@
     {
       "unit": 25,
       "start": 0,
-      "title": "Tomorrow and tomorrow",
+      "title": "The queen is dead",
       "kind": "Scene",
+      "locations": [
+        "Dunsinane · ramparts"
+      ],
+      "cast": [
+        3,
+        14,
+        30
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Seyton": 14
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 25,
+      "start": 15,
+      "title": "A messenger sees the wood move",
+      "kind": "Scene",
+      "locations": [
+        "Dunsinane · ramparts"
+      ],
       "cast": [
         3,
         14,
@@ -1888,14 +2845,9 @@
       ],
       "mentions": [],
       "speakers": {
-        "Macbeth": 3,
-        "Seyton": 14,
-        "Messenger": 40
+        "Messenger": 40,
+        "Macbeth": 3
       },
-      "locations": [
-        "Dunsinane",
-        "Birnam"
-      ],
       "type": "Reveal",
       "paths": [
         {
@@ -1905,7 +2857,7 @@
             3,
             5
           ],
-          "target": 30,
+          "target": 76,
           "beats": [
             "Macbeth sends his sword to Malcolm.",
             "Macduff must choose between vengeance and obedience.",
@@ -1919,6 +2871,9 @@
       "start": 0,
       "title": "The siege begins",
       "kind": "Scene",
+      "locations": [
+        "Plain before Dunsinane"
+      ],
       "cast": [
         1,
         5,
@@ -1931,30 +2886,24 @@
         "Siward": 12,
         "Macduff": 5
       },
-      "locations": [
-        "Dunsinane"
-      ],
       "type": "Action"
     },
     {
       "unit": 27,
       "start": 0,
-      "title": "Young Siward falls",
+      "title": "Young Siward challenges Macbeth",
       "kind": "Scene",
+      "locations": [
+        "Dunsinane · battlefield"
+      ],
       "cast": [
-        1,
         3,
-        5,
-        12,
         13
       ],
       "mentions": [],
       "speakers": {
         "Macbeth": 3,
-        "Young Siward": 13,
-        "Macduff": 5,
-        "Siward": 12,
-        "Malcolm": 1
+        "Young Siward": 13
       },
       "objects": [
         "sword"
@@ -1962,36 +2911,66 @@
       "type": "Fight"
     },
     {
-      "unit": 28,
-      "start": 0,
-      "title": "Macduff confronts Macbeth",
+      "unit": 27,
+      "start": 22,
+      "title": "Macduff hunts for Macbeth",
       "kind": "Scene",
+      "locations": [
+        "Dunsinane · battlefield"
+      ],
+      "cast": [
+        5
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Macduff": 5
+      },
+      "objects": [
+        "sword"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 27,
+      "start": 25,
+      "title": "Malcolm enters the castle",
+      "kind": "Scene",
+      "locations": [
+        "Dunsinane · battlefield"
+      ],
       "cast": [
         1,
-        3,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        12,
-        30
+        12
       ],
       "mentions": [],
       "speakers": {
-        "Macbeth": 3,
-        "Macduff": 5,
-        "Malcolm": 1,
         "Siward": 12,
-        "Ross": 7
+        "Malcolm": 1
       },
+      "type": "Fight"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "Macbeth’s last fight",
+      "kind": "Scene",
       "locations": [
-        "Dunsinane",
-        "Birnam"
+        "Dunsinane · battlefield"
       ],
+      "cast": [
+        3,
+        5
+      ],
+      "mentions": [
+        1
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "Macduff": 5
+      },
       "objects": [
-        "crown",
         "sword"
       ],
       "type": "Fight",
@@ -2003,7 +2982,7 @@
             5,
             3
           ],
-          "target": 30,
+          "target": 76,
           "beats": [
             "Macbeth is led before the surviving thanes.",
             "His testimony implicates those who served him.",
@@ -2011,6 +2990,65 @@
           ]
         }
       ]
+    },
+    {
+      "unit": 28,
+      "start": 22,
+      "title": "The victors count their losses",
+      "kind": "Scene",
+      "locations": [
+        "Dunsinane · castle courtyard"
+      ],
+      "cast": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        30
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Malcolm": 1,
+        "Siward": 12,
+        "Ross": 7
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 28,
+      "start": 45,
+      "title": "Macduff hails King Malcolm",
+      "kind": "Scene",
+      "locations": [
+        "Dunsinane · castle courtyard"
+      ],
+      "cast": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        30
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Macduff": 5,
+        "Malcolm": 1
+      },
+      "objects": [
+        "crown"
+      ],
+      "type": "Fight"
     }
   ]
 }

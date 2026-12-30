@@ -1,0 +1,79 @@
+1:93d806b1|-|-
+2:f5654697|38,44,48|Open heath
+3:0f6b0a3c|0,1,2,6,18,32|Camp near Forres
+4:e3ee08b3|0,1,2,6,7,32|Camp near Forres
+5:9b56ffc4|38,44,48|Heath near Forres
+6:3d87a5e1|3,4,38,44,48|Heath near Forres|The witches hail Macbeth and Banquo|1
+6+2124|3,4|Heath near Forres|The witches disappear
+6+2622|3,4,7,9|Heath near Forres|Ross brings the title of Cawdor|2
+7:f53280ca|0,1,2,6,32|Forres · royal palace|Duncan hears of Cawdor’s death
+7+691|0,1,2,3,4,6,7,9,32|Forres · royal palace|Malcolm is named heir|1
+8:e2286635|21|Inverness · Macbeth’s castle|Lady Macbeth reads the letter
+8+1510|21,40|Inverness · Macbeth’s castle|News of Duncan’s arrival
+8+2683|3,21|Inverness · Macbeth’s castle|The couple plot a welcome|1
+9:0e8810cb|0,1,2,4,5,6,7,9,32|Inverness · castle gates|Duncan admires the castle
+9+587|0,1,2,4,5,6,7,9,21,32|Inverness · castle gates|Lady Macbeth greets her guests
+10:366b91f5|3,45|Inverness · banquet hall|Macbeth weighs the murder
+10+1412|3,21|Inverness · banquet hall|Lady Macbeth challenges his resolve
+11:63a13c1b|4,11|Inverness · courtyard|Banquo and Fleance keep watch
+11+526|3,4,11,45|Inverness · courtyard|Macbeth meets Banquo
+11+1581|3,45|Inverness · courtyard|The dagger vision
+12:140b21fc|3,21|Inverness · courtyard|A voice from the next room
+12+717|3,21|Inverness · courtyard|Blood on Macbeth’s hands|1
+12+2982|3|Inverness · courtyard|Knocking at the gate
+12+3275|3,21|Inverness · courtyard|Lady Macbeth returns
+13:17a19d5d|19|Inverness · castle gate|The porter imagines hell’s gate
+13+1133|5,6,19|Inverness · castle gate|Macduff wakes the porter
+13+2147|3,5,6|Inverness · castle gate|Macduff goes to wake Duncan
+13+2658|3,6|Inverness · castle gate|A night of strange omens
+13+3183|3,5,6|Inverness · castle gate|The murder discovered
+13+4040|4,5,21|Inverness · castle gate|The alarm rouses the household
+13+4512|1,2,3,4,5,6,7,21|Inverness · castle gate|Macbeth explains the guards’ deaths|1
+13+6829|1,2|Inverness · castle gate|The princes plan separate escapes|2
+14:cb167241|7,41|Outside Inverness Castle|Unnatural omens
+14+1080|5,7,41|Outside Inverness Castle|Macduff refuses to go to Scone
+15:7fb6c970|4|Forres · palace|Banquo fears foul play
+15+494|3,4,6,7,21,27,32|Forres · palace|Banquo announces his ride|1
+15+2164|3,34|Forres · palace|Macbeth fears Banquo’s heirs
+15+3316|3,31,34,37,43|Forres · palace|A commission for two murderers|2
+16:cebb90da|21,45|Forres · private chamber|Lady Macbeth sends for her husband
+16+256|3,21|Forres · private chamber|Macbeth conceals his plans
+17:d5321949|4,31,37,43,47|Road to the palace|Banquo approaches the ambush
+17+831|4,11,31,37,43,47|Road to the palace|Banquo falls and Fleance escapes
+18:0d804d33|3,6,7,21,27,32|Forres · banquet hall|The king welcomes his guests
+18+489|3,37|Forres · banquet hall doorway|The murderer reports
+18+1694|3,4,6,7,21,27,32|Forres · banquet hall|Banquo’s ghost takes Macbeth’s seat
+18+4687|3,4,6,7,21,27,32|Forres · banquet hall|The ghost returns and the feast breaks up|1
+18+6133|3,21|Forres · banquet hall|Macbeth resolves to see the witches
+19:69650239|24,38,44,48|Heath
+20:f39cbd8b|6,39|Forres · palace
+21:7e786a44|38,44,48|Witches’ cavern|The cauldron
+21+1429|24,38,44,48|Witches’ cavern|Hecate inspects the spell
+21+1818|3,38,44,48|Witches’ cavern|Macbeth demands answers
+21+2834|3,36,38,44,48|Witches’ cavern|The armed head warns of Macduff
+21+3305|3,38,42,44,48|Witches’ cavern|A bloody child offers reassurance
+21+3795|3,38,44,46,48|Witches’ cavern|The crowned child and Birnam Wood
+21+4959|3,4,24,38,44,48|Witches’ cavern|A procession of kings
+21+6133|3,6|Witches’ cavern|News of Macduff’s flight
+22:6aaf876b|7,15,22|Fife · Macduff’s castle|Ross brings news
+22+1465|15,22|Fife · Macduff’s castle|Mother and son discuss treason
+22+2929|15,22,40|Fife · Macduff’s castle|An urgent warning|1
+22+3619|15,22,31,37|Fife · Macduff’s castle|The murderers attack
+23:50037081|1,5|England · royal court|Malcolm tests Macduff|1
+23+6310|1,5,16|England · royal court|The king’s healing touch
+23+7256|1,5,7|England · royal court|Ross tells Macduff of his family
+24:479ac9dc|17,23|Dunsinane · castle chamber|The doctor questions the gentlewoman
+24+928|17,21,23|Dunsinane · castle chamber|Lady Macbeth walks in her sleep
+25:3609b0d9|6,8,9,10,30|Countryside near Dunsinane
+26:4120c2a2|3,17,32,45|Dunsinane · castle|A servant reports the English advance
+26+1464|3,14,17,32|Dunsinane · castle|Macbeth demands his armour
+27:a65a34ca|1,5,6,7,8,9,10,12,13,30|Birnam Wood
+28:cdb764fa|3,14,30|Dunsinane · ramparts|The queen is dead
+28+1394|3,14,30,40|Dunsinane · ramparts|A messenger sees the wood move
+29:15a01556|1,5,12,30|Plain before Dunsinane
+30:49c01bb1|3,13|Dunsinane · battlefield|Young Siward challenges Macbeth
+30+814|5|Dunsinane · battlefield|Macduff hunts for Macbeth
+30+1305|1,12|Dunsinane · battlefield|Malcolm enters the castle
+31:96ac7726|3,5|Dunsinane · battlefield|Macbeth’s last fight|1
+31+1655|1,6,7,8,9,10,12,30|Dunsinane · castle courtyard|The victors count their losses
+31+2708|1,5,6,7,8,9,10,12,30|Dunsinane · castle courtyard|Macduff hails King Malcolm

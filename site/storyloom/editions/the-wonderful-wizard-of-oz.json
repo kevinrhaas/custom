@@ -780,6 +780,9 @@
       "start": 0,
       "title": "The Cyclone",
       "kind": "Scene",
+      "locations": [
+        "Kansas prairie"
+      ],
       "cast": [
         0,
         1,
@@ -789,16 +792,16 @@
       "mentions": [
         39
       ],
-      "locations": [
-        "Kansas"
-      ],
       "type": "Action"
     },
     {
       "unit": 1,
       "start": 4,
-      "title": "When Aunt Em came there to live she was a…",
+      "title": "The cyclone approaches",
       "kind": "Scene",
+      "locations": [
+        "Kansas farmhouse"
+      ],
       "cast": [
         0,
         1,
@@ -815,7 +818,7 @@
             0,
             1
           ],
-          "target": 3,
+          "target": 4,
           "beats": [
             "Dorothy reaches shelter.",
             "The house carries Toto alone to Oz.",
@@ -825,10 +828,45 @@
       ]
     },
     {
+      "unit": 1,
+      "start": 14,
+      "title": "The house rises",
+      "kind": "Scene",
+      "locations": [
+        "Farmhouse in the cyclone"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
       "unit": 2,
       "start": 0,
-      "title": "The Council with the Munchkins",
+      "title": "The house lands",
       "kind": "Scene",
+      "locations": [
+        "Dorothy’s farmhouse"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        13
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 2,
+      "start": 5,
+      "title": "The Munchkins approach",
+      "kind": "Scene",
+      "locations": [
+        "Munchkin Country"
+      ],
       "cast": [
         0,
         1,
@@ -838,13 +876,16 @@
       "mentions": [
         7
       ],
-      "type": "Action"
+      "type": "Journey"
     },
     {
       "unit": 2,
       "start": 7,
       "title": "When these people drew near the house where…",
       "kind": "Scene",
+      "locations": [
+        "Munchkin Country"
+      ],
       "cast": [
         0,
         1,
@@ -861,9 +902,6 @@
         "little old woman": 9,
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas"
-      ],
       "objects": [
         "silver shoes"
       ],
@@ -876,7 +914,7 @@
             9,
             0
           ],
-          "target": 33,
+          "target": 58,
           "beats": [
             "Dorothy takes the southern road.",
             "The Wizard never sets a price for her passage.",
@@ -890,6 +928,9 @@
       "start": 34,
       "title": "The silver shoes and the yellow road",
       "kind": "Scene",
+      "locations": [
+        "Munchkin Country"
+      ],
       "cast": [
         0,
         1,
@@ -919,7 +960,7 @@
             0,
             9
           ],
-          "target": 46,
+          "target": 92,
           "beats": [
             "Dorothy travels barefoot.",
             "The Witch has less reason to keep her captive.",
@@ -931,8 +972,54 @@
     {
       "unit": 3,
       "start": 0,
-      "title": "How Dorothy Saved the Scarecrow",
+      "title": "Preparing for the road",
       "kind": "Scene",
+      "locations": [
+        "Dorothy’s farmhouse"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2,
+        5,
+        8
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 3,
+      "start": 11,
+      "title": "A welcome in the fields",
+      "kind": "Scene",
+      "locations": [
+        "Yellow brick road"
+      ],
+      "cast": [
+        0,
+        1,
+        13
+      ],
+      "mentions": [
+        10
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 3,
+      "start": 14,
+      "title": "A feast for Dorothy",
+      "kind": "Scene",
+      "locations": [
+        "Boq’s house"
+      ],
       "cast": [
         0,
         1,
@@ -940,25 +1027,18 @@
         13
       ],
       "mentions": [
-        2,
-        5,
-        8,
         10
       ],
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
-      "objects": [
-        "silver shoes"
-      ],
-      "type": "Action"
+      "type": "Meeting"
     },
     {
       "unit": 3,
       "start": 17,
       "title": "When Boq saw her silver shoes he said, “You…",
       "kind": "Scene",
+      "locations": [
+        "Boq’s house"
+      ],
       "cast": [
         0,
         1,
@@ -973,10 +1053,6 @@
         "Dorothy": 0,
         "Boq": 12
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "objects": [
         "silver shoes"
       ],
@@ -985,27 +1061,43 @@
     {
       "unit": 3,
       "start": 28,
-      "title": "A voice from a pole",
+      "title": "Goodbye to the Munchkins",
       "kind": "Scene",
+      "locations": [
+        "Boq’s house"
+      ],
       "cast": [
         0,
         1,
-        2,
         13
       ],
       "mentions": [
+        2
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 3,
+      "start": 29,
+      "title": "The talking Scarecrow",
+      "kind": "Scene",
+      "locations": [
+        "Yellow brick road · cornfield"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
         5,
-        39
+        13
       ],
       "attributions": {
         "Scarecrow": 2,
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
-      "type": "Journey",
+      "type": "Reveal",
       "paths": [
         {
           "original": "Free the Scarecrow",
@@ -1014,7 +1106,7 @@
             0,
             2
           ],
-          "target": 21,
+          "target": 30,
           "beats": [
             "The pole remains occupied.",
             "Nobody proposes cutting the tree bridge.",
@@ -1024,10 +1116,36 @@
       ]
     },
     {
+      "unit": 3,
+      "start": 52,
+      "title": "Toto meets a new friend",
+      "kind": "Scene",
+      "locations": [
+        "Yellow brick road"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        13,
+        39
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2
+      },
+      "type": "Reveal"
+    },
+    {
       "unit": 4,
       "start": 0,
       "title": "The Road Through the Forest",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1037,9 +1155,6 @@
       "attributions": {
         "Scarecrow": 2
       },
-      "locations": [
-        "Kansas"
-      ],
       "type": "Journey"
     },
     {
@@ -1047,6 +1162,9 @@
       "start": 14,
       "title": "The Scarecrow’s first days",
       "kind": "Anecdote",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1061,9 +1179,6 @@
       "attributions": {
         "Dorothy": 0
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Anecdote"
     },
     {
@@ -1071,6 +1186,9 @@
       "start": 27,
       "title": "Night in the forest",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1081,16 +1199,72 @@
         "Scarecrow": 2,
         "Dorothy": 0
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Journey"
+    },
+    {
+      "unit": 4,
+      "start": 35,
+      "title": "Shelter for the night",
+      "kind": "Scene",
+      "locations": [
+        "Forest cottage"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Meeting"
     },
     {
       "unit": 5,
       "start": 0,
-      "title": "The Rescue of the Tin Woodman",
+      "title": "The search for water",
       "kind": "Scene",
+      "locations": [
+        "Forest cottage"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        3
+      ],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 5,
+      "start": 7,
+      "title": "A groan among the trees",
+      "kind": "Scene",
+      "locations": [
+        "Forest spring"
+      ],
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 11,
+      "title": "The rusted Woodman",
+      "kind": "Scene",
+      "locations": [
+        "Tin Woodman’s clearing"
+      ],
       "cast": [
         0,
         1,
@@ -1101,16 +1275,12 @@
         5
       ],
       "attributions": {
-        "Scarecrow": 2,
         "Dorothy": 0,
         "tin man": 3,
-        "Tin Woodman": 3
+        "Tin Woodman": 3,
+        "Scarecrow": 2
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
-      "type": "Chase",
+      "type": "Reveal",
       "paths": [
         {
           "original": "Oil the rusted Woodman",
@@ -1119,7 +1289,7 @@
             0,
             3
           ],
-          "target": 25,
+          "target": 42,
           "beats": [
             "The Woodman remains still.",
             "The mouse queen faces the wildcat alone.",
@@ -1133,6 +1303,9 @@
       "start": 34,
       "title": "It was a bit of good luck to have their new…",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1152,6 +1325,9 @@
       "start": 42,
       "title": "How the Woodman lost his heart",
       "kind": "Anecdote",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1173,6 +1349,9 @@
       "start": 50,
       "title": "The road ahead",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1186,9 +1365,6 @@
         "Scarecrow": 2,
         "Tin Woodman": 3
       },
-      "locations": [
-        "Kansas"
-      ],
       "type": "Journey"
     },
     {
@@ -1196,6 +1372,9 @@
       "start": 0,
       "title": "The Cowardly Lion",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1208,9 +1387,6 @@
       "attributions": {
         "Tin Woodman": 3
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Romance"
     },
     {
@@ -1218,6 +1394,9 @@
       "start": 8,
       "title": "A roar on the road",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1236,9 +1415,6 @@
         "Woodman": 3,
         "Cowardly Lion": 4
       },
-      "locations": [
-        "Kansas"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -1248,7 +1424,7 @@
             0,
             4
           ],
-          "target": 20,
+          "target": 29,
           "beats": [
             "The Lion never admits his fear.",
             "The party cannot jump the ditch.",
@@ -1262,6 +1438,9 @@
       "start": 44,
       "title": "So once more the little company set off upon…",
       "kind": "Scene",
+      "locations": [
+        "Forest road"
+      ],
       "cast": [
         0,
         1,
@@ -1277,6 +1456,9 @@
       "start": 0,
       "title": "The Journey to the Great Oz",
       "kind": "Scene",
+      "locations": [
+        "Forest camp"
+      ],
       "cast": [
         0,
         1,
@@ -1290,9 +1472,6 @@
       "attributions": {
         "Lion": 4
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Journey"
     },
     {
@@ -1300,6 +1479,9 @@
       "start": 7,
       "title": "The Lion leaps the ditch",
       "kind": "Scene",
+      "locations": [
+        "First ravine"
+      ],
       "cast": [
         0,
         1,
@@ -1324,7 +1506,7 @@
             4,
             0
           ],
-          "target": 21,
+          "target": 30,
           "beats": [
             "The company stays together on foot.",
             "The Kalidahs catch up on open ground.",
@@ -1336,8 +1518,35 @@
     {
       "unit": 7,
       "start": 20,
-      "title": "The Kalidahs give chase",
+      "title": "A makeshift bridge",
       "kind": "Scene",
+      "locations": [
+        "Second ravine"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        26
+      ],
+      "attributions": {
+        "Lion": 4,
+        "Dorothy": 0
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 7,
+      "start": 29,
+      "title": "The Kalidahs charge",
+      "kind": "Scene",
+      "locations": [
+        "Second ravine"
+      ],
       "cast": [
         0,
         1,
@@ -1346,21 +1555,14 @@
         4,
         26
       ],
-      "mentions": [
-        5
-      ],
+      "mentions": [],
       "attributions": {
-        "Lion": 4,
-        "Dorothy": 0,
         "Cowardly Lion": 4,
         "Scarecrow": 2,
         "Woodman": 3,
         "Tin Woodman": 3
       },
-      "locations": [
-        "Emerald City"
-      ],
-      "type": "Chase",
+      "type": "Reveal",
       "paths": [
         {
           "original": "Drop the bridge behind them",
@@ -1369,7 +1571,7 @@
             2,
             3
           ],
-          "target": 24,
+          "target": 39,
           "beats": [
             "The Kalidahs cross in pursuit.",
             "The poppies put hunters and prey to sleep.",
@@ -1379,10 +1581,37 @@
       ]
     },
     {
+      "unit": 7,
+      "start": 38,
+      "title": "Building a raft",
+      "kind": "Scene",
+      "locations": [
+        "Riverbank"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2
+      },
+      "type": "Journey"
+    },
+    {
       "unit": 8,
       "start": 0,
-      "title": "The Deadly Poppy Field",
+      "title": "The current takes hold",
       "kind": "Scene",
+      "locations": [
+        "River raft"
+      ],
       "cast": [
         0,
         1,
@@ -1397,36 +1626,94 @@
         "Tin Woodman": 3,
         "Scarecrow": 2,
         "Cowardly Lion": 4,
-        "Dorothy": 0,
-        "Lion": 4
+        "Dorothy": 0
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "type": "Journey"
     },
     {
       "unit": 8,
-      "start": 21,
-      "title": "So, when they were rested, Dorothy picked up…",
+      "start": 14,
+      "title": "The Scarecrow is stranded",
       "kind": "Scene",
+      "locations": [
+        "River crossing"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
-        4,
-        20
+        4
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 8,
+      "start": 17,
+      "title": "A difficult landing",
+      "kind": "Scene",
+      "locations": [
+        "Far bank"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        4
       ],
       "mentions": [],
       "attributions": {
+        "Tin Woodman": 3,
         "Dorothy": 0,
-        "Stork": 20
+        "Lion": 4
       },
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 21,
+      "title": "Back upstream",
+      "kind": "Scene",
       "locations": [
-        "Emerald City"
+        "Riverbank"
       ],
+      "cast": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 25,
+      "title": "The Stork offers help",
+      "kind": "Scene",
+      "locations": [
+        "Riverbank"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        4,
+        20
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Stork": 20,
+        "Dorothy": 0
+      },
       "type": "Journey",
       "paths": [
         {
@@ -1436,7 +1723,7 @@
             20,
             2
           ],
-          "target": 40,
+          "target": 76,
           "beats": [
             "The raft drifts out of reach.",
             "The crows face no straw defender.",
@@ -1447,9 +1734,35 @@
     },
     {
       "unit": 8,
-      "start": 40,
-      "title": "A field of poppies",
+      "start": 35,
+      "title": "The Scarecrow is rescued",
       "kind": "Scene",
+      "locations": [
+        "River crossing"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        20
+      ],
+      "mentions": [],
+      "attributions": {
+        "Stork": 20,
+        "Dorothy": 0
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 40,
+      "title": "A bright road ahead",
+      "kind": "Scene",
+      "locations": [
+        "Flower meadow"
+      ],
       "cast": [
         0,
         1,
@@ -1463,13 +1776,56 @@
         "Tin Woodman": 3,
         "Lion": 4
       },
-      "type": "Romance"
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 45,
+      "title": "The poppies take effect",
+      "kind": "Scene",
+      "locations": [
+        "Poppy field"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tin Woodman": 3,
+        "Lion": 4,
+        "Scarecrow": 2
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 57,
+      "title": "Safe in the grass",
+      "kind": "Scene",
+      "locations": [
+        "Meadow beside the poppies"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Narration"
     },
     {
       "unit": 9,
       "start": 0,
       "title": "The Queen of the Field Mice",
       "kind": "Scene",
+      "locations": [
+        "Meadow beside the poppies"
+      ],
       "cast": [
         0,
         1,
@@ -1494,7 +1850,7 @@
             3,
             18
           ],
-          "target": 27,
+          "target": 44,
           "beats": [
             "The queen cannot summon her subjects.",
             "The Lion remains asleep.",
@@ -1508,6 +1864,9 @@
       "start": 11,
       "title": "At that moment several mice were seen running…",
       "kind": "Scene",
+      "locations": [
+        "Meadow beside the poppies"
+      ],
       "cast": [
         0,
         1,
@@ -1525,22 +1884,21 @@
         "little Queen": 18,
         "Scarecrow": 2
       },
-      "locations": [
-        "Kansas"
-      ],
-      "type": "Escape"
+      "type": "Action"
     },
     {
       "unit": 9,
       "start": 32,
-      "title": "They came from all directions, and there were…",
+      "title": "Harnessing the mice",
       "kind": "Scene",
+      "locations": [
+        "Meadow beside the poppies"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
-        4,
         18,
         19
       ],
@@ -1554,7 +1912,7 @@
             18,
             4
           ],
-          "target": 36,
+          "target": 66,
           "beats": [
             "The cart stands empty.",
             "Oz receives three petitions instead of four.",
@@ -1564,10 +1922,75 @@
       ]
     },
     {
+      "unit": 9,
+      "start": 35,
+      "title": "The Lion on the truck",
+      "kind": "Scene",
+      "locations": [
+        "Poppy field"
+      ],
+      "cast": [
+        2,
+        3,
+        4,
+        18,
+        19
+      ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 9,
+      "start": 38,
+      "title": "Dorothy thanks the mice",
+      "kind": "Scene",
+      "locations": [
+        "Meadow beside the poppies"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        18,
+        19
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
       "unit": 10,
       "start": 0,
-      "title": "The Guardian of the Gate",
+      "title": "The Lion wakes",
       "kind": "Scene",
+      "locations": [
+        "Meadow beside the poppies"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        15,
+        19
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 10,
+      "start": 7,
+      "title": "Green farm country",
+      "kind": "Scene",
+      "locations": [
+        "Yellow brick road"
+      ],
       "cast": [
         0,
         1,
@@ -1578,24 +2001,43 @@
       "mentions": [
         5,
         13,
-        15,
-        19,
         39
       ],
       "attributions": {
         "Dorothy": 0,
         "Scarecrow": 2
       },
+      "type": "Journey"
+    },
+    {
+      "unit": 10,
+      "start": 12,
+      "title": "A request for supper",
+      "kind": "Scene",
       "locations": [
-        "Emerald City"
+        "Farmhouse · doorway"
       ],
-      "type": "Action"
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Journey"
     },
     {
       "unit": 10,
       "start": 18,
       "title": "So they all entered the house, where there…",
       "kind": "Scene",
+      "locations": [
+        "Farmhouse near the Emerald City"
+      ],
       "cast": [
         0,
         1,
@@ -1613,17 +2055,37 @@
         "Tin Woodman": 3,
         "Cowardly Lion": 4
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "type": "Meeting"
     },
     {
       "unit": 10,
       "start": 42,
-      "title": "The next morning, as soon as the sun was up…",
+      "title": "A green glow",
       "kind": "Scene",
+      "locations": [
+        "Yellow brick road"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 10,
+      "start": 45,
+      "title": "The Guardian’s spectacles",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · gate"
+      ],
       "cast": [
         0,
         1,
@@ -1640,9 +2102,6 @@
         "Dorothy": 0,
         "Scarecrow": 2
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Journey",
       "paths": [
         {
@@ -1652,7 +2111,7 @@
             15,
             0
           ],
-          "target": 54,
+          "target": 109,
           "beats": [
             "Dorothy spots the trick at the gate.",
             "The visitors question the illusion before entering the throne room.",
@@ -1664,8 +2123,30 @@
     {
       "unit": 11,
       "start": 0,
-      "title": "The Wonderful City of Oz",
+      "title": "The green city",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · streets"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        15
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
+      "start": 5,
+      "title": "Asking to see Oz",
+      "kind": "Scene",
+      "locations": [
+        "Palace gate"
+      ],
       "cast": [
         0,
         1,
@@ -1673,25 +2154,50 @@
         3,
         4,
         15,
+        16
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Guardian of the Gates": 15,
+        "soldier": 16
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
+      "start": 14,
+      "title": "Rooms for the night",
+      "kind": "Scene",
+      "locations": [
+        "Palace · guest rooms"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
         16,
         17
       ],
       "mentions": [
-        5,
         38
       ],
       "attributions": {
-        "Guardian of the Gates": 15,
-        "soldier": 16,
         "green girl": 17
       },
-      "type": "Journey"
+      "type": "Meeting"
     },
     {
       "unit": 11,
       "start": 19,
       "title": "The next morning, after breakfast, the green…",
       "kind": "Scene",
+      "locations": [
+        "Palace · antechamber"
+      ],
       "cast": [
         0,
         1,
@@ -1711,17 +2217,31 @@
     },
     {
       "unit": 11,
+      "start": 25,
+      "title": "Dorothy enters alone",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
       "start": 26,
       "title": "Dorothy faces the Head",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         0,
         5
       ],
       "mentions": [
-        2,
-        3,
-        4,
         6,
         7,
         8,
@@ -1731,9 +2251,6 @@
       "attributions": {
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas"
-      ],
       "objects": [
         "silver shoes"
       ],
@@ -1746,7 +2263,7 @@
             5,
             0
           ],
-          "target": 46,
+          "target": 92,
           "beats": [
             "Dorothy carries a treaty west.",
             "The Witch must choose between the shoes and her independence.",
@@ -1757,18 +2274,53 @@
     },
     {
       "unit": 11,
+      "start": 51,
+      "title": "Dorothy reports the price",
+      "kind": "Scene",
+      "locations": [
+        "Palace · antechamber"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        10
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 11,
       "start": 53,
+      "title": "A summons for the Scarecrow",
+      "kind": "Scene",
+      "locations": [
+        "Palace · corridor"
+      ],
+      "cast": [
+        2,
+        16
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 11,
+      "start": 55,
       "title": "The Scarecrow and the Lady",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         2,
         5
       ],
       "mentions": [
         0,
-        3,
-        10,
-        16
+        10
       ],
       "attributions": {
         "Scarecrow": 2
@@ -1777,18 +2329,56 @@
     },
     {
       "unit": 11,
+      "start": 65,
+      "title": "Two different visions",
+      "kind": "Scene",
+      "locations": [
+        "Palace · antechamber"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 11,
       "start": 67,
+      "title": "The soldier summons the Woodman",
+      "kind": "Scene",
+      "locations": [
+        "Palace · corridor"
+      ],
+      "cast": [
+        3,
+        16
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 11,
+      "start": 69,
       "title": "The Woodman and the Beast",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         3,
         5
       ],
       "mentions": [
         0,
-        4,
-        10,
-        16
+        10
       ],
       "attributions": {
         "Woodman": 3
@@ -1797,18 +2387,52 @@
     },
     {
       "unit": 11,
+      "start": 78,
+      "title": "The Lion rehearses his roar",
+      "kind": "Scene",
+      "locations": [
+        "Palace · antechamber"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 11,
       "start": 80,
+      "title": "The Lion is led to Oz",
+      "kind": "Scene",
+      "locations": [
+        "Palace · corridor"
+      ],
+      "cast": [
+        4,
+        16
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 11,
+      "start": 81,
       "title": "The Lion and the Ball of Fire",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         4,
         5
       ],
       "mentions": [
-        0,
-        10,
-        16,
-        27
+        10
       ],
       "attributions": {
         "Lion": 4
@@ -1817,9 +2441,38 @@
     },
     {
       "unit": 11,
+      "start": 88,
+      "title": "One demand for all four",
+      "kind": "Scene",
+      "inline": 195,
+      "locations": [
+        "Palace · antechamber"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5,
+        10,
+        27
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Lion": 4
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
       "start": 91,
       "title": "The friends make a plan",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · palace"
+      ],
       "cast": [
         0,
         1,
@@ -1848,7 +2501,7 @@
             0,
             2
           ],
-          "target": 54,
+          "target": 109,
           "beats": [
             "All four demand one audience.",
             "They discover the screen before leaving town.",
@@ -1860,19 +2513,22 @@
     {
       "unit": 12,
       "start": 0,
-      "title": "The Search for the Wicked Witch",
+      "title": "Directions to the west",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · western gate"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        10,
         15,
         16
       ],
       "mentions": [
+        10,
         27
       ],
       "attributions": {
@@ -1880,44 +2536,129 @@
         "Guardian of the Gates": 15,
         "Scarecrow": 2
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Journey"
     },
     {
       "unit": 12,
-      "start": 13,
-      "title": "A pack of wolves",
+      "start": 9,
+      "title": "Across the fields",
       "kind": "Scene",
+      "locations": [
+        "Road through Winkie Country"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 12,
+      "start": 12,
+      "title": "The Witch spies the party",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10
+      ],
+      "mentions": [
+        0
+      ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 12,
+      "start": 13,
+      "title": "The wolves receive orders",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10,
+        30
+      ],
+      "mentions": [
+        4
+      ],
+      "attributions": {
+        "wolf": 30
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 18,
+      "title": "The Woodman stands guard",
+      "kind": "Scene",
+      "locations": [
+        "Road through Winkie Country"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        10,
         30
       ],
       "mentions": [],
       "attributions": {
-        "wolf": 30,
         "Woodman": 3
       },
       "type": "Fight"
     },
     {
       "unit": 12,
-      "start": 24,
-      "title": "The wild crows",
+      "start": 23,
+      "title": "A second whistle",
       "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10
+      ],
+      "mentions": [
+        30
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 12,
+      "start": 24,
+      "title": "Orders for the crows",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10,
+        29
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 12,
+      "start": 26,
+      "title": "The Scarecrow fights the crows",
+      "kind": "Scene",
+      "locations": [
+        "Road through Winkie Country"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        10,
         29
       ],
       "mentions": [],
@@ -1925,17 +2666,53 @@
     },
     {
       "unit": 12,
-      "start": 32,
-      "title": "A swarm of bees",
+      "start": 31,
+      "title": "The Witch calls for bees",
       "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10
+      ],
+      "mentions": [],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 12,
+      "start": 32,
+      "title": "A swarm gathers",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10,
+        31
+      ],
+      "mentions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 12,
+      "start": 35,
+      "title": "The Woodman shields the others",
+      "kind": "Scene",
+      "locations": [
+        "Road through Winkie Country"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        10,
-        27,
         31
       ],
       "mentions": [],
@@ -1943,20 +2720,71 @@
     },
     {
       "unit": 12,
-      "start": 40,
-      "title": "The Golden Cap",
+      "start": 37,
+      "title": "The Winkies are sent out",
       "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10,
+        27
+      ],
+      "mentions": [
+        31
+      ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 12,
+      "start": 38,
+      "title": "The Lion roars",
+      "kind": "Scene",
+      "locations": [
+        "Road through Winkie Country"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
+        27
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 39,
+      "title": "The Winkies return",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        10,
+        27
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 12,
+      "start": 40,
+      "title": "The last command",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
         10,
         21,
         22
       ],
       "mentions": [
+        0,
+        4,
         5,
         27,
         30,
@@ -1977,7 +2805,7 @@
             10,
             22
           ],
-          "target": 50,
+          "target": 102,
           "beats": [
             "The friends approach on foot.",
             "Dorothy cannot command the Monkeys for the return trip.",
@@ -1988,22 +2816,42 @@
     },
     {
       "unit": 12,
-      "start": 52,
-      "title": "The Winged Monkeys attack",
+      "start": 51,
+      "title": "The monkeys seize the Woodman",
       "kind": "Scene",
+      "locations": [
+        "Road through Winkie Country"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        10,
         21,
         22
       ],
       "mentions": [],
-      "objects": [
-        "silver shoes"
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 52,
+      "title": "The mark of protection",
+      "kind": "Scene",
+      "locations": [
+        "Winkie Country · open field"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        21,
+        22
+      ],
+      "mentions": [
+        10
       ],
       "type": "Escape",
       "paths": [
@@ -2014,7 +2862,7 @@
             21,
             0
           ],
-          "target": 45,
+          "target": 91,
           "beats": [
             "Dorothy escapes captivity.",
             "The Witch never steals a shoe.",
@@ -2025,9 +2873,70 @@
     },
     {
       "unit": 12,
+      "start": 56,
+      "title": "Prisoners delivered",
+      "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        0,
+        1,
+        4,
+        10,
+        21,
+        22
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 12,
+      "start": 61,
+      "title": "Dorothy put to work",
+      "kind": "Scene",
+      "locations": [
+        "Castle kitchen"
+      ],
+      "cast": [
+        0,
+        1,
+        10
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 63,
+      "title": "The Lion refuses",
+      "kind": "Scene",
+      "locations": [
+        "Castle courtyard"
+      ],
+      "cast": [
+        4,
+        10
+      ],
+      "mentions": [
+        0
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 12,
       "start": 65,
       "title": "So after that she took no food to the…",
       "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
       "cast": [
         0,
         1,
@@ -2038,9 +2947,6 @@
       "mentions": [
         6
       ],
-      "locations": [
-        "Kansas"
-      ],
       "type": "Escape"
     },
     {
@@ -2048,6 +2954,9 @@
       "start": 70,
       "title": "The stolen shoe",
       "kind": "Scene",
+      "locations": [
+        "Castle kitchen"
+      ],
       "cast": [
         0,
         10
@@ -2072,7 +2981,7 @@
             10,
             0
           ],
-          "target": 46,
+          "target": 92,
           "beats": [
             "Dorothy must weigh home against friendship.",
             "No water is thrown in anger.",
@@ -2084,12 +2993,13 @@
     {
       "unit": 12,
       "start": 77,
-      "title": "A bucket of water",
+      "title": "The Witch melts",
       "kind": "Scene",
+      "locations": [
+        "Castle kitchen"
+      ],
       "cast": [
         0,
-        1,
-        4,
         10
       ],
       "mentions": [
@@ -2107,7 +3017,7 @@
             0,
             10
           ],
-          "target": 47,
+          "target": 94,
           "beats": [
             "The Witch recoils and reveals her fear.",
             "The Winkies take charge of the water supply.",
@@ -2117,10 +3027,96 @@
       ]
     },
     {
+      "unit": 12,
+      "start": 84,
+      "title": "Dorothy frees the Lion",
+      "kind": "Scene",
+      "inline": 438,
+      "locations": [
+        "Castle courtyard"
+      ],
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        10
+      ],
+      "type": "Action"
+    },
+    {
       "unit": 13,
       "start": 0,
-      "title": "The Rescue",
+      "title": "The Winkies celebrate",
       "kind": "Scene",
+      "locations": [
+        "Witch’s castle"
+      ],
+      "cast": [
+        0,
+        1,
+        4,
+        27
+      ],
+      "mentions": [
+        2,
+        3,
+        10
+      ],
+      "attributions": {
+        "Lion": 4
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 13,
+      "start": 7,
+      "title": "Recovering the Woodman",
+      "kind": "Scene",
+      "locations": [
+        "Winkie Country · rocks"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        4,
+        27
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 13,
+      "start": 8,
+      "title": "The tinsmiths begin",
+      "kind": "Scene",
+      "locations": [
+        "Castle workshop"
+      ],
+      "cast": [
+        0,
+        1,
+        3,
+        4,
+        27
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Tin Woodman": 3
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 13,
+      "start": 16,
+      "title": "A search for the Scarecrow",
+      "kind": "Scene",
+      "locations": [
+        "Winkie Country · tree"
+      ],
       "cast": [
         0,
         1,
@@ -2130,20 +3126,18 @@
         27
       ],
       "mentions": [
-        10,
         22
       ],
-      "attributions": {
-        "Lion": 4,
-        "Tin Woodman": 3
-      },
       "type": "Journey"
     },
     {
       "unit": 13,
       "start": 17,
-      "title": "It was a very tall tree, and the trunk was so…",
+      "title": "Stuffing the Scarecrow",
       "kind": "Scene",
+      "locations": [
+        "Castle courtyard"
+      ],
       "cast": [
         0,
         1,
@@ -2161,20 +3155,88 @@
         "Lion": 4,
         "Dorothy": 0
       },
+      "type": "Action"
+    },
+    {
+      "unit": 13,
+      "start": 27,
+      "title": "Gifts before departure",
+      "kind": "Scene",
       "locations": [
-        "Kansas",
-        "Emerald City"
+        "Witch’s castle"
       ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        27
+      ],
+      "mentions": [],
       "objects": [
         "Golden Cap"
       ],
-      "type": "Action"
+      "type": "Journey"
     },
     {
       "unit": 14,
       "start": 0,
-      "title": "The Winged Monkeys",
+      "title": "Lost on the way back",
       "kind": "Scene",
+      "locations": [
+        "Road to the Emerald City"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        10,
+        19,
+        22
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Cowardly Lion": 4,
+        "Scarecrow": 2
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 12,
+      "title": "Dorothy calls the mice",
+      "kind": "Scene",
+      "locations": [
+        "Road to the Emerald City"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        18,
+        19
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 14,
+      "start": 15,
+      "title": "The Queen’s suggestion",
+      "kind": "Scene",
+      "locations": [
+        "Road to the Emerald City"
+      ],
       "cast": [
         0,
         1,
@@ -2185,49 +3247,44 @@
         19
       ],
       "mentions": [
-        10,
         22
       ],
       "attributions": {
         "Dorothy": 0,
-        "Cowardly Lion": 4,
-        "Scarecrow": 2
+        "Queen of the Mice": 18
       },
-      "locations": [
-        "Emerald City"
+      "objects": [
+        "Golden Cap"
       ],
-      "type": "Journey"
+      "type": "Escape"
     },
     {
       "unit": 14,
-      "start": 15,
-      "title": "Dorothy tries the Golden Cap",
+      "start": 20,
+      "title": "The Cap summons the monkeys",
       "kind": "Scene",
+      "locations": [
+        "Road to the Emerald City"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        18,
-        19,
         21,
         22
       ],
       "mentions": [],
       "attributions": {
-        "Dorothy": 0,
-        "Queen of the Mice": 18,
         "Scarecrow": 2,
-        "Tin Woodman": 3
+        "Tin Woodman": 3,
+        "Dorothy": 0
       },
-      "locations": [
-        "Emerald City"
-      ],
       "objects": [
         "Golden Cap"
       ],
-      "type": "Escape",
+      "type": "Journey",
       "paths": [
         {
           "original": "Use the Cap to reach Oz",
@@ -2236,7 +3293,7 @@
             0,
             21
           ],
-          "target": 68,
+          "target": 139,
           "beats": [
             "The friends walk back.",
             "An extra flight remains after the Hammer-Heads.",
@@ -2250,6 +3307,9 @@
       "start": 34,
       "title": "The Monkey King’s grandfather",
       "kind": "Anecdote",
+      "locations": [
+        "Above Winkie Country"
+      ],
       "cast": [
         0,
         1,
@@ -2278,6 +3338,9 @@
       "start": 42,
       "title": "The flight ends",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · outskirts"
+      ],
       "cast": [
         0,
         1,
@@ -2291,23 +3354,47 @@
       "attributions": {
         "Lion": 4
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Escape"
     },
     {
       "unit": 15,
       "start": 0,
-      "title": "The Discovery of Oz, the Terrible",
+      "title": "The travellers return",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · gate"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        15,
+        15
+      ],
+      "mentions": [
+        10
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Lion": 4
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 13,
+      "title": "Delays at the palace",
+      "kind": "Scene",
+      "locations": [
+        "Palace · waiting room"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
         16,
         17
       ],
@@ -2318,24 +3405,46 @@
         22
       ],
       "attributions": {
+        "green girl": 17
+      },
+      "type": "Suspense"
+    },
+    {
+      "unit": 15,
+      "start": 16,
+      "title": "The unseen voice",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        16
+      ],
+      "mentions": [
+        10
+      ],
+      "attributions": {
         "Scarecrow": 2,
-        "Lion": 4,
-        "green girl": 17,
         "Tin Woodman": 3,
         "Cowardly Lion": 4,
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
-      "type": "Reveal"
+      "type": "Journey"
     },
     {
       "unit": 15,
       "start": 34,
       "title": "Behind the screen",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         0,
         1,
@@ -2361,7 +3470,7 @@
             5,
             0
           ],
-          "target": 58,
+          "target": 119,
           "beats": [
             "The friends are detained.",
             "The balloon is built in secret.",
@@ -2375,6 +3484,9 @@
       "start": 62,
       "title": "How a balloon brought Oz",
       "kind": "Anecdote",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         0,
         1,
@@ -2389,10 +3501,6 @@
       "attributions": {
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "type": "Anecdote"
     },
     {
@@ -2400,6 +3508,9 @@
       "start": 76,
       "title": "Promises from a humbug",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
       "cast": [
         0,
         1,
@@ -2416,9 +3527,6 @@
         "Dorothy": 0,
         "little man": 5
       },
-      "locations": [
-        "Kansas"
-      ],
       "type": "Negotiation",
       "paths": [
         {
@@ -2428,7 +3536,7 @@
             2,
             5
           ],
-          "target": 57,
+          "target": 112,
           "beats": [
             "The Scarecrow solves a civic dispute.",
             "The others ask to demonstrate their own gifts.",
@@ -2440,61 +3548,205 @@
     {
       "unit": 16,
       "start": 0,
-      "title": "The Magic Art of the Great Humbug",
+      "title": "The Scarecrow anticipates his gift",
       "kind": "Scene",
+      "locations": [
+        "Palace · waiting room"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 16,
+      "start": 6,
+      "title": "Brains for the Scarecrow",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
+      "cast": [
+        2,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 14,
+      "title": "The Scarecrow shows his brains",
+      "kind": "Scene",
+      "locations": [
+        "Palace · waiting room"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tin Woodman": 3,
+        "Lion": 4,
+        "Woodman": 3
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 16,
+      "start": 20,
+      "title": "A heart for the Woodman",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
+      "cast": [
+        3,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "little man": 5,
+        "Woodman": 3
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 30,
+      "title": "The Woodman returns",
+      "kind": "Scene",
+      "locations": [
+        "Palace · waiting room"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Narration"
+    },
+    {
+      "unit": 16,
+      "start": 31,
+      "title": "The Lion drinks courage",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
+      "cast": [
         4,
         5
       ],
       "mentions": [],
       "attributions": {
-        "Dorothy": 0,
-        "Scarecrow": 2,
-        "Tin Woodman": 3,
-        "Lion": 4,
-        "Woodman": 3,
-        "little man": 5
+        "little man": 5,
+        "Lion": 4
       },
-      "locations": [
-        "Kansas"
-      ],
       "type": "Journey"
+    },
+    {
+      "unit": 16,
+      "start": 42,
+      "title": "Oz considers Dorothy’s wish",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · throne room"
+      ],
+      "cast": [
+        5
+      ],
+      "mentions": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "type": "Conversation"
     },
     {
       "unit": 17,
       "start": 0,
-      "title": "How the Balloon Was Launched",
+      "title": "Three days of waiting",
       "kind": "Scene",
+      "locations": [
+        "Palace · guest rooms"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
-        4,
-        5,
-        16
+        4
       ],
       "mentions": [
         26
       ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 17,
+      "start": 4,
+      "title": "A plan for Kansas",
+      "kind": "Scene",
+      "locations": [
+        "Palace · workshop"
+      ],
+      "cast": [
+        0,
+        5,
+        16
+      ],
+      "mentions": [],
       "attributions": {
         "little man": 5,
         "Dorothy": 0
       },
+      "type": "Meeting"
+    },
+    {
+      "unit": 17,
+      "start": 18,
+      "title": "Sewing the balloon",
+      "kind": "Scene",
       "locations": [
-        "Kansas"
+        "Palace · workshop"
       ],
-      "type": "Reveal"
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Conversation"
     },
     {
       "unit": 17,
       "start": 21,
       "title": "When it was all ready, Oz sent word to his…",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · palace square"
+      ],
       "cast": [
         0,
         1,
@@ -2508,9 +3760,6 @@
         "Wizard": 5,
         "Dorothy": 0
       },
-      "locations": [
-        "Emerald City"
-      ],
       "type": "Meeting",
       "paths": [
         {
@@ -2520,7 +3769,7 @@
             0,
             1
           ],
-          "target": 69,
+          "target": 143,
           "beats": [
             "Dorothy catches the balloon.",
             "Glinda never explains the shoes.",
@@ -2530,10 +3779,33 @@
       ]
     },
     {
+      "unit": 17,
+      "start": 32,
+      "title": "The balloon vanishes",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · palace square"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Aftermath"
+    },
+    {
       "unit": 18,
       "start": 0,
       "title": "Away to the South",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · palace"
+      ],
       "cast": [
         0,
         1,
@@ -2554,10 +3826,6 @@
         "Scarecrow": 2,
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "objects": [
         "Golden Cap"
       ],
@@ -2566,52 +3834,114 @@
     {
       "unit": 18,
       "start": 17,
-      "title": "When she brought it into the Throne Room she…",
+      "title": "The monkeys cannot cross",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · palace"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        16,
         21,
         22
       ],
+      "mentions": [],
+      "attributions": {
+        "Monkey King": 21,
+        "Dorothy": 0
+      },
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 18,
+      "start": 23,
+      "title": "Advice from the soldier",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · palace"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        16
+      ],
       "mentions": [
         11,
+        22,
         28
       ],
       "attributions": {
-        "Monkey King": 21,
-        "Dorothy": 0,
         "Scarecrow": 2,
         "soldier": 16,
+        "Dorothy": 0,
         "Tin Woodman": 3
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "objects": [
         "Golden Cap"
       ],
-      "type": "Negotiation"
+      "type": "Meeting"
     },
     {
       "unit": 19,
       "start": 0,
-      "title": "Attacked by the Fighting Trees",
+      "title": "The friends depart",
       "kind": "Scene",
+      "locations": [
+        "Emerald City · palace"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
         4,
-        15,
         16,
         17
+      ],
+      "mentions": [
+        15
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 19,
+      "start": 5,
+      "title": "Goodbye to the Guardian",
+      "kind": "Scene",
+      "locations": [
+        "Emerald City · gate"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        15
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 19,
+      "start": 8,
+      "title": "Turning south",
+      "kind": "Scene",
+      "locations": [
+        "Southern road"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
       ],
       "mentions": [
         5
@@ -2621,17 +3951,16 @@
         "Tin Woodman": 3,
         "Scarecrow": 2
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
-      "type": "Fight"
+      "type": "Journey"
     },
     {
       "unit": 19,
       "start": 16,
       "title": "In the morning they traveled on until they…",
       "kind": "Scene",
+      "locations": [
+        "Forest of fighting trees"
+      ],
       "cast": [
         0,
         1,
@@ -2644,16 +3973,40 @@
         "Scarecrow": 2,
         "Dorothy": 0,
         "Lion": 4,
-        "Woodman": 3,
+        "Woodman": 3
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 19,
+      "start": 26,
+      "title": "A wall of porcelain",
+      "kind": "Scene",
+      "locations": [
+        "China Country · outer wall"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0,
         "Tin Woodman": 3
       },
-      "type": "Fight"
+      "type": "Reveal"
     },
     {
       "unit": 20,
       "start": 0,
       "title": "The Dainty China Country",
       "kind": "Scene",
+      "locations": [
+        "China Country · outer wall"
+      ],
       "cast": [
         0,
         1,
@@ -2673,6 +4026,9 @@
       "start": 11,
       "title": "Before them was a great stretch of country…",
       "kind": "Scene",
+      "locations": [
+        "China Country"
+      ],
       "cast": [
         0,
         1,
@@ -2695,6 +4051,9 @@
       "start": 27,
       "title": "She had such a frightened little voice that…",
       "kind": "Scene",
+      "locations": [
+        "China Country"
+      ],
       "cast": [
         0,
         1,
@@ -2706,16 +4065,11 @@
       ],
       "mentions": [
         6,
-        34,
         36
       ],
       "attributions": {
-        "Dorothy": 0,
-        "Scarecrow": 2
+        "Dorothy": 0
       },
-      "locations": [
-        "Kansas"
-      ],
       "type": "Romance",
       "paths": [
         {
@@ -2725,7 +4079,7 @@
             0,
             32
           ],
-          "target": 71,
+          "target": 147,
           "beats": [
             "The princess turns rigid outside her country.",
             "Dorothy must turn back to restore her.",
@@ -2735,30 +4089,69 @@
       ]
     },
     {
-      "unit": 21,
-      "start": 0,
-      "title": "The Lion Becomes the King of Beasts",
+      "unit": 20,
+      "start": 43,
+      "title": "Leaving the china town",
       "kind": "Scene",
+      "locations": [
+        "China Country"
+      ],
       "cast": [
         0,
         1,
         2,
         3,
-        4,
-        38
+        4
       ],
       "mentions": [
-        30
+        34
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "The animals ask for help",
+      "kind": "Scene",
+      "locations": [
+        "Forest of beasts"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        30,
+        38
       ],
       "attributions": {
         "Scarecrow": 2,
         "Lion": 4,
         "Dorothy": 0
       },
+      "type": "Meeting"
+    },
+    {
+      "unit": 21,
+      "start": 22,
+      "title": "The Lion hunts alone",
+      "kind": "Scene",
       "locations": [
-        "Kansas"
+        "Spider’s lair"
       ],
-      "type": "Meeting",
+      "cast": [
+        4,
+        38
+      ],
+      "mentions": [],
+      "type": "Fight",
       "paths": [
         {
           "original": "Defeat the spider",
@@ -2767,7 +4160,7 @@
             4,
             38
           ],
-          "target": 70,
+          "target": 144,
           "beats": [
             "The beasts see the Lion use cunning.",
             "They ask him to guard the border.",
@@ -2777,10 +4170,55 @@
       ]
     },
     {
+      "unit": 21,
+      "start": 24,
+      "title": "A new king",
+      "kind": "Scene",
+      "locations": [
+        "Forest of beasts"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
       "unit": 22,
       "start": 0,
-      "title": "The Country of the Quadlings",
+      "title": "The path is blocked",
       "kind": "Scene",
+      "locations": [
+        "Hammer-Heads’ hill"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        25
+      ],
+      "mentions": [
+        28
+      ],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 22,
+      "start": 14,
+      "title": "The final flight",
+      "kind": "Scene",
+      "locations": [
+        "Hammer-Heads’ hill"
+      ],
       "cast": [
         0,
         1,
@@ -2788,30 +4226,72 @@
         3,
         4,
         21,
-        22,
+        22
+      ],
+      "mentions": [
         25,
+        28
+      ],
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 22,
+      "start": 23,
+      "title": "The red farm country",
+      "kind": "Scene",
+      "locations": [
+        "Quadling Country"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
         28
       ],
       "mentions": [
         11,
         13,
-        16,
+        22,
         27,
         39
       ],
-      "attributions": {
-        "Scarecrow": 2
-      },
-      "objects": [
-        "Golden Cap"
+      "type": "Journey"
+    },
+    {
+      "unit": 22,
+      "start": 27,
+      "title": "A guard admits the travellers",
+      "kind": "Scene",
+      "locations": [
+        "Glinda’s palace · gate"
       ],
-      "type": "Fight"
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        28
+      ],
+      "mentions": [
+        11,
+        16
+      ],
+      "type": "Journey"
     },
     {
       "unit": 23,
       "start": 0,
       "title": "Glinda the Good Witch Grants Dorothy’s Wish",
       "kind": "Scene",
+      "locations": [
+        "Glinda’s palace"
+      ],
       "cast": [
         0,
         1,
@@ -2835,10 +4315,6 @@
         "Glinda": 11,
         "Scarecrow": 2
       },
-      "locations": [
-        "Kansas",
-        "Emerald City"
-      ],
       "objects": [
         "Golden Cap"
       ],
@@ -2851,7 +4327,7 @@
             11,
             21
           ],
-          "target": 71,
+          "target": 147,
           "beats": [
             "Glinda retains power over the Monkeys.",
             "The companions owe their journeys to a continuing debt.",
@@ -2865,6 +4341,9 @@
       "start": 23,
       "title": "The Scarecrow and the Tin Woodman and the Lion…",
       "kind": "Scene",
+      "locations": [
+        "Glinda’s palace"
+      ],
       "cast": [
         0,
         1,
@@ -2875,7 +4354,6 @@
       ],
       "mentions": [
         6,
-        7,
         39
       ],
       "attributions": {
@@ -2884,13 +4362,10 @@
         "Tin Woodman": 3,
         "Dorothy": 0
       },
-      "locations": [
-        "Kansas"
-      ],
       "objects": [
         "silver shoes"
       ],
-      "type": "Escape",
+      "type": "Romance",
       "paths": [
         {
           "original": "Return to Kansas",
@@ -2899,7 +4374,7 @@
             0,
             1
           ],
-          "target": 71,
+          "target": 147,
           "beats": [
             "Aunt Em waits longer.",
             "Dorothy sees what each friend does with power.",
@@ -2909,10 +4384,51 @@
       ]
     },
     {
+      "unit": 23,
+      "start": 36,
+      "title": "The silver shoes carry Dorothy",
+      "kind": "Scene",
+      "locations": [
+        "Above the desert"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 23,
+      "start": 38,
+      "title": "Back on the prairie",
+      "kind": "Scene",
+      "locations": [
+        "Kansas prairie"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        7
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Escape"
+    },
+    {
       "unit": 24,
       "start": 0,
       "title": "Home Again",
       "kind": "Scene",
+      "locations": [
+        "Kansas farmhouse"
+      ],
       "cast": [
         0,
         1,

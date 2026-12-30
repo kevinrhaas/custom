@@ -1,7 +1,7 @@
 3 3,4 9|Plead for Ulysses|Seek protection for Penelope first|Pallas brings a guarantee to Ithaca.|The assembly has divine authority to clear the hall.|Ulysses returns to a house ruled by his wife.
 7 2,3 16|Take the stranger’s counsel|Wait for news at home|Telemachus stays beside his mother.|Nestor never tells him about his father’s peers.|He must learn kingship without a voyage.
 10 1,15 164|Prolong the weaving ruse|Call a public trial of the suitors|The loom becomes evidence of coercion.|The bow contest takes place before Ulysses returns.|Penelope claims a right to rule without a husband.
-13 2,14 35|Hide the voyage from Penelope|Tell her the route|She arranges a discreet escort.|The ambush is discovered before the return.|Mother and son share intelligence against the suitors.
+14 2,14 35|Hide the voyage from Penelope|Tell her the route|She arranges a discreet escort.|The ambush is discovered before the return.|Mother and son share intelligence against the suitors.
 33 15,2 125|Plot an ambush|Offer terms to the heir|Telemachus receives a truce proposal.|His father finds him negotiating with enemies.|The suitors split between settlers and fighters.
 40 7,0 45|Release Ulysses|Defy the messenger|Calypso withholds the tools.|Nausicaä finds an empty shore.|Jove must enforce the order himself.
 40 0,7 179|Choose mortality and home|Accept immortality|The raft stays unfinished.|Penelope stops waiting when a divine messenger arrives.|Telemachus inherits while his father lives forever.

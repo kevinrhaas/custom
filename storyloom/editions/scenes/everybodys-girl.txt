@@ -1,0 +1,166 @@
+1:13960b12|-|-
+2:25e5003b|0|Hat shop
+3:0c1a5ef6|0,2|Boarding house steps
+4:3523e739|2|Street near boarding house
+5:daa2e142|0,2|Boarding house steps
+6:108508ba|0,2,6|Boarding house steps
+7:43c8ba7a|0,2|Street corner
+8:9151d09c|0|Street corner
+9:8e6512b3|0,2|Street corner
+10:2f407cc5|0,2|Brickdust Row · entrance
+11:989df216|0,2|Brickdust Row · entrance
+12:6a5751aa|0,2|Brickdust Row · hall
+13:b6d62845|-|Brickdust Row · hall
+14:f6f32681|0,2|Brickdust Row · hall
+15:49b3dabf|0,2|Ella’s room
+15+286|-|-|Introducing Blinker
+16:ca22529f|1,5|Oldport’s law office
+17:358bc5b1|1,5|Oldport’s law office
+18:4c162483|5|Oldport’s law office
+19:5c127d66|1|Oldport’s law office
+20:52ad77e0|0,2|Ella’s room
+21:7dec3699|1,5|Oldport’s law office
+22:83eaadec|1,5|Oldport’s law office
+23:a2eebc60|0,4|Hat shop entrance
+24:90e14ebe|1|Golf club
+25:e4bf5076|0,4|Tenement street
+26:fbf51ea4|0|Brickdust Row · entrance
+27:507d36af|1|Golf course
+28:fb09f945|0,2|Ella’s room
+29:a29cf600|2|Street corner
+30:bf09164f|1|Golf course
+31:d17d3db6|0,2|Ella’s room||1
+31+807|-|-|Florence changes her routine
+32:5e4f062c|0|Park entrance
+33:40472fcb|0|Movie theatre entrance
+34:08b811fd|0|Lakeside bench
+35:c02487aa|0|Brickdust Row · entrance
+36:d614ed4d|0|Street corner
+36+223|-|-|The troubles of Blinker
+37:500a0d20|1,5|Oldport’s law office
+38:ba89857d|0,2|Ella’s room
+39:dd2a1f98|1|Blinker’s apartment
+40:57e54395|0,2|Ella’s room
+41:c2939574|1|Blinker’s apartment
+41+360|-|-|A day among the crowds
+42:886139ee|1|Steamer dock
+43:ff745a65|0|Steamer deck
+44:574d7a33|1|Steamer deck
+45:c2738bc3|0,1|Steamer deck
+46:69d68eb0|0|Steamer deck
+47:f5ce6c2b|1|Steamer deck
+48:20fca567|0|Steamer deck
+49:5bd796ca|0,1|Steamer deck
+50:d86d6444|0,1|Steamer deck
+51:b4488020|0,1|Steamer deck
+51+444|-|-|Arrival at Coney Island
+52:349f8bd5|0,1,8|Coney Island · Steeplechase Park
+53:5b482c44|0,1|Coney Island · Steeplechase Park
+54:9b06635b|0,1|Coney Island · Steeplechase Park
+55:2a6fef65|0,1|Coney Island · Steeplechase Park
+56:187a7435|0,1|Inside the show
+57:f83ea6b8|0,1|Inside the show
+58:cd71260d|0,1|Steeplechase ride
+59:fc42d3fb|0|Steeplechase ride
+60:f5bc50b7|1|Steeplechase ride
+61:3dfa3f31|0,1|Steeplechase ride
+62:b654c634|0,1|Imagined racecourse
+63:5b16af86|0,1|Steeplechase ride
+64:5b089fac|0,1|Coney Island · midway
+65:2571c894|0,1|Imagined fairy castle
+66:45e7bef4|0,1,8|Coney Island · midway
+67:ddc91845|0,1|Park slide
+68:ee7ddcf9|0,1|Park slide
+68+133|-|-|The parting
+69:14e3c281|0,1|Park entrance
+70:399098d2|0|Ella’s room
+71:3c671501|1|Blinker’s apartment
+72:5f52f075|0|Florence’s room
+72+127|-|-|Two gangs
+73:065b33a5|3,9|Brickdust Row · entrance
+74:cc925d65|7|Street corner
+75:8f54d705|3|Brickdust Row · entrance
+76:03f8251d|7|Street corner
+77:6649a224|9|Brickdust Row · entrance
+78:37116f6d|7|Street corner
+79:2168b838|3|Brickdust Row · hall
+80:c8db5496|7,8,9|Brickdust Row · entrance
+81:0fe87d0a|0,3|Ella’s room
+82:3437c497|7,9|Brickdust Row · entrance
+83:54c52cbe|0,3|Ella’s room
+84:d524d11a|7|Brickdust Row · hall
+85:0734dac7|0,3|Ella’s room
+86:ff48fa35|7|Hall outside Ella’s room
+87:953bfbce|0,3,7|Ella’s room
+88:54536e9c|7,8,9|Brickdust Row · entrance
+89:3f162679|0,3,7|Ella’s room
+90:8bd2dead|7|Brickdust Row · roof
+91:a2e58627|0,3|Ella’s room
+92:8c18bbe6|0,7,8,9|Brickdust Row · entrance
+93:9626b84e|0,3|Ella’s room
+94:813ae56c|-|Ella’s room
+95:b5ae57c5|0,3|Ella’s room
+96:2e3213e7|7|Brickdust Row · roof
+97:589b45b2|0,3,7|Ella’s room
+98:9eeb58d2|0,3,7|Ella’s room
+99:4903b057|0,3|Ella’s room
+99+466|-|-|A new protector
+100:e5bf9357|0,1,3|Coney Island · park entrance
+101:492c6334|3|Coney Island · park entrance
+102:d0e4759a|0,1,3|Coney Island · park entrance
+103:46696353|0,1,3,8|Steeplechase Pier
+104:d0b3fc04|0,1,3|Coney Island · midway
+104+152|-|-|On the homeward steamer
+105:b7d9ee97|0,1,3,8|Steamer · walking beam
+106:22d4fc57|0,1|Steamer · walking beam
+107:f7745e20|0|Steamer · walking beam
+108:e4bab333|1|Steamer · walking beam
+109:7b6f1699|0|Steamer · walking beam
+110:1a8a160c|1|Steamer · walking beam
+111:0d0c222b|0|Steamer · walking beam
+112:0ca12da5|1|Steamer · walking beam
+113:627d185f|0|Steamer · walking beam
+114:6cd0f6f7|0,1|Steamer · walking beam
+115:172fbd23|1|Steamer · walking beam
+116:2e294270|0|Steamer · walking beam
+117:dc2c92b7|1|Steamer · walking beam
+118:9ca82b3d|0|Steamer · walking beam
+119:05d31435|1|Steamer · walking beam
+120:47390960|8|Steamer deck
+121:2e09f65d|8|Steamer deck
+122:d60b02f7|0,1,3,8|Steamer · walking beam
+123:2cbd293a|8|Steamer deck
+124:bed066a8|0,1,3,8|Steamer · walking beam
+125:3f294f94|0,1,10,11|Steamer · davits
+126:ce32fa8a|0,1,8|Steamer · second lifeboat
+127:97f2a543|10,11|Steamer · davits
+128:b98c7e62|10|Steamer · burning deck
+129:a6d045e6|0,1,10,11|Steamer · second lifeboat
+130:8c9a898e|0,1,10|Lifeboat
+131:ea30858a|0,1,3,10|Lifeboat
+132:685c4023|0,1,3,10|Lifeboat
+133:4b6e0f05|0|Steamer rail
+134:6eddd63d|0|Steamer · boat davits
+135:69b7076a|1,3,10|Lifeboat
+136:c4518186|0|Steamer rail
+137:e8846b2e|1,5|Blinker’s apartment
+138:1429d4ee|3|Hospital entrance
+139:0f24708c|0,2,3|Ella’s room
+140:87b961c8|1,5|Blinker’s apartment
+141:a8b3111c|0,2,3|Ella’s room
+142:a6b13ca4|1,5|Blinker’s apartment
+143:b9ad8e27|0,2,3|Ella’s room
+144:0b37eaa2|3|Ella’s room
+145:6517cb68|0,2,3|Ella’s room
+146:bddc326a|1,3|Blinker’s apartment
+147:10a1d968|0,2|Ella’s room
+148:e013c9d8|1,3|Blinker’s apartment
+149:9ed2af97|0,2|Ella’s room
+150:f2e6c4fe|1,3|Blinker’s apartment
+151:f977a485|0,2|Ella’s room
+152:1bad8f2e|1,3|Hall outside Ella’s room
+153:a8cb4093|0,1,2|Ella’s room
+154:945a5c18|2,3|Ella’s room
+155:76b9b3c9|0,1,2|Ella’s room
+156:954f1738|2,3|Hall outside Ella’s room
+157:44566288|0,1|Ella’s room
