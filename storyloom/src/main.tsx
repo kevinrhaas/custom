@@ -490,7 +490,8 @@ function Studio({ user }: { user: User | null }) {
     toggleDrawer(false);
     show("Flow");
     if (fit) hide([]);
-    const sceneTarget = s.scenes.some((c) => c.id === id);
+    const sceneTarget =
+      id && ![...s.items, ...s.acts, ...s.arcs].some((v) => v.id === id);
     if (sceneTarget) passage.current = id;
     light(sceneTarget ? "" : id);
     jump({ id, fit });

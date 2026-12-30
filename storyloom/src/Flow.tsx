@@ -525,8 +525,20 @@ export function Flow({
   function fitAll() {
     anchor.current = null;
     pending.current = "";
+    // Wait for scroll bounds at the new scale. Update the virtualized
+    // viewport synchronously even if the browser coalesces scroll events.
+    if (fit === z) {
+      pane.current?.scrollTo((worldW * fit) / 2, (worldH * fit) / 2);
+      read();
+    } else
+      anchor.current = {
+        x: worldW / 2,
+        y: worldH / 2,
+        px: ox,
+        py: oy,
+        scale: fit,
+      };
     setZoom(fit);
-    pane.current?.scrollTo((worldW * fit) / 2, (worldH * fit) / 2);
   }
   useLayoutEffect(() => {
     const a = anchor.current,
