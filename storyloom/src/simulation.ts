@@ -5,7 +5,7 @@ import type { Story, Scene } from "./model";
 
 export interface Simulation {
   picks: { key: string; strength: number }[];
-  edits: { id: string; text?: string; context?: string }[];
+  edits: { id: string; text?: string; context?: string; writer?: boolean }[];
 }
 export const emptyPlan = (): Simulation => ({ picks: [], edits: [] });
 export interface Option {
@@ -342,14 +342,16 @@ export function simulate(
   return { graph, base, route, active, picked, impacts, live, rank };
 }
 export type Result = ReturnType<typeof simulate>;
-export function combined(s: Story, result: Result) {
+export function combined(s: Story, result: Result, reviewedOnly = false) {
   const { active, impacts, base } = result;
   if (!active.length) throw Error("Choose an available decision first");
   const rows = base.scenes
     .filter((c) => !c.alternative)
     .map(
       (source, i) =>
-        impacts.get(source.id) ?? {
+        (reviewedOnly && impacts.get(source.id)?.status !== "Resolved"
+          ? undefined
+          : impacts.get(source.id)) ?? {
           source,
           number: i + 1,
           anchor: false,

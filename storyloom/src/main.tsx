@@ -1,4 +1,5 @@
 import { stageEdition, setting } from "./places";
+import { ContinuityWriter } from "./ContinuityWriter";
 import { Meter } from "./Meter";
 import { ReflowPanel, type WriterOptions } from "./ReflowPanel";
 import { Mixer } from "./StoryMixer";
@@ -428,6 +429,7 @@ function Studio({ user }: { user: User | null }) {
     versions: "Drafts & versions",
     decision: "Explore a decision",
     scenarios: "What if?",
+    repair: "Resolve continuity",
     delete: "Delete story?",
     sections: "Story sections",
     length: "Length & pacing",
@@ -934,6 +936,7 @@ function Studio({ user }: { user: User | null }) {
                 "mixer",
                 "play",
                 "scenarios",
+                "repair",
                 "decision",
               ].includes(type)
                 ? "large"
@@ -1210,6 +1213,26 @@ function Studio({ user }: { user: User | null }) {
                     Done
                   </button>
                 </>
+              )}
+              {type === "repair" && s.simulation && (
+                <ContinuityWriter
+                  s={s}
+                  current={id}
+                  engine={{ provider, model, token }}
+                  signedIn={!!user}
+                  {...{ chooseEngine, setToken, setModel }}
+                  apply={(plan, n, sceneId) => {
+                    change((d) => {
+                      d.simulation = plan;
+                    });
+                    close();
+                    passage.current = sceneId;
+                    refreshPassage((v) => v + 1);
+                    toast(
+                      "Plan updated · " + n + (n === 1 ? " scene" : " scenes"),
+                    );
+                  }}
+                />
               )}
               {type === "scenarios" && (
                 <ScenarioBrowser

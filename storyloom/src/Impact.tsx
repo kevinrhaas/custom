@@ -18,6 +18,7 @@ export function PlanBar({
   r,
   update,
   visit,
+  repair,
   save,
 }: {
   s: Story;
@@ -25,9 +26,12 @@ export function PlanBar({
   r: Result;
   update: (v: Simulation) => void;
   visit: (id: string) => void;
+  repair: () => void;
   save: (draft: Story) => void;
 }) {
   const plan = s.simulation ?? emptyPlan();
+  const [reviewedOnly, restrict] = useState(plan.edits.some((e) => e.writer));
+  const hasReview = plan.edits.some((e) => e.writer);
   const [q, search] = useState("");
   const [key, pick] = useState("");
   const [strength, adjust] = useState(65);
@@ -119,11 +123,31 @@ export function PlanBar({
                 : "Add choice"}
         </button>
         {r.active.length > 0 && (
-          <button onClick={() => save(combined(s, r))}>
+          <button className="whatIf" onClick={repair}>
+            Resolve continuity
+          </button>
+        )}
+        {r.active.length > 0 && (
+          <button
+            onClick={() => save(combined(s, r, hasReview && reviewedOnly))}
+          >
             Save combined draft
           </button>
         )}
       </div>
+      {hasReview && (
+        <label className="saveScope">
+          <input
+            type="checkbox"
+            checked={reviewedOnly}
+            onChange={(e) => restrict(e.target.checked)}
+          />
+          Save only reviewed changes ·{" "}
+          {reviewedOnly
+            ? "Keep source text elsewhere on this route"
+            : "Include automatic outlines too"}
+        </label>
+      )}
       {!!plan.picks.length ? (
         <>
           <div className="planChips">

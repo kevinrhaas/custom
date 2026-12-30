@@ -20,6 +20,16 @@ The source map and minimap show the combined result. Use the colored menus to ju
 
 The plan saves with its source project and JSON. **Save combined draft** writes a separate editable version. **Resume plan** returns to the latest plan on the source while it remains in your library. This offline preview uses short outlines, graph reachability and editorial clues. Review any unresolved warnings before saving. It cannot infer every contradiction. The optional writer and manual edits in a single What if preview are separate.
 
+### Resolve continuity with an optional writer
+
+In **Flow → Multi-reflow**, add choices and open **Resolve continuity**. Choose **Conflicts** for flagged scenes, **Affected scenes** for the whole unresolved set, or **Current scene**. Adjust the checkboxes to send up to ten scenes in one run. The local estimate shows input, output and total tokens before you run. It uses prompt byte length and expected scene length, allowing for earlier results in the batch. Actual tokens and charges vary. The usage meter shows reported counts. No model request runs when you preview the estimate.
+
+Choose **Anthropic** or **OpenAI**, check the model and optionally give writing direction. On the hosted site sign in with the configured owner account. **Run** sends one request per selected scene, in story order. Each includes the active choices, their intended consequences, scene text, cast, setting and excerpts from connected scenes and earlier revisions. Off-route choices and scenes are excluded. **Stop writing** stops the queue. A request already sent may still be billed.
+
+Expand a result to compare the original and proposed text. Edit suggestions or deselect them. A writer can keep compatible text or flag choices that need your decision. Later suggestions may depend on earlier ones. **Apply to plan** saves your selections as reviewed changes. Closing before applying discards the suggestions. Use **Automatic** on a reviewed card to unlock it for another pass. Open the writer again for the next batch.
+
+After applying suggestions, **Save only reviewed changes** is on by default. **Save combined draft** then preserves source text in other scenes on the resulting route. Turn the checkbox off to include automatic outlines. Off-route scenes remain excluded in either case. The source stays available through **Resume plan**.
+
 ## Combine stories
 
 Open **My stories → Combine stories** or pick templates and choose **Open story mixer**. Mix two to four projects, versions or templates. Inspect each contribution, edit its ingredients and adjust its share of scenes. Saved stories contribute selected story elements and plot cues. Templates contribute their library summaries. Choose the plot pattern, ending, tone, structure, cast, writing style, format and pacing. **Preview mix** shows a short offline draft. **Create combined story** opens an independent copy in Flow. The target sets a pacing budget. **Branching quest** adds separate routes that converge again. Other structures include choices with different consequences on the same route.

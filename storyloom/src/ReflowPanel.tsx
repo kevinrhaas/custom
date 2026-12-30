@@ -1,3 +1,4 @@
+import { estimateRequest, estimateTokens, sourceText } from "./repair";
 import { acceptContinuity, continuityRequest } from "./continuity";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { ChevronLeft, ChevronRight, GitBranch } from "lucide-react";
@@ -219,6 +220,21 @@ export function ReflowPanel({
       pending.current = null;
     }
   }
+  function writingEstimate(list: Review[]) {
+    try {
+      return list
+        .reduce(
+          (total, r) =>
+            total +
+            estimateRequest(prompt(s, t, rows, r, edits), sourceText(r.source))
+              .total,
+          0,
+        )
+        .toLocaleString();
+    } catch {
+      return "over input limit";
+    }
+  }
   const canSave = !disabled && !busy && revised.every((r) => r.proposal.trim());
   return (
     <div className="reflowPanel">
@@ -391,6 +407,24 @@ export function ReflowPanel({
       {online && (
         <>
           <Meter provider={engine.provider} model={engine.model} />
+          <small>
+            Local token estimates · Check continuity ≈{" "}
+            {groups
+              .slice(0, 10)
+              .reduce(
+                (total, group) =>
+                  total +
+                  estimateTokens(
+                    continuityRequest(s, t, rows, group, edits, strength),
+                  ) +
+                  20 +
+                  Math.min(4096, group.length * 100),
+                0,
+              )
+              .toLocaleString()}{" "}
+            · This scene ≈ {writingEstimate(current.change ? [current] : [])} ·
+            Next {batch.length} ≈ {writingEstimate(batch)}. Actual usage varies.
+          </small>
           <small>
             Check continuity sends downstream scene excerpts and your decision
             to {engine.provider} in groups of 24. It revises outlines and

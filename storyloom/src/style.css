@@ -2252,3 +2252,122 @@ button.whatIf,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.repairIntro,
+.repairConfig,
+.repairReview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.repairIntro summary,
+.repairConfig summary,
+.repairReview summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #cbb6ff;
+}
+.repairConfig label,
+.repairReview p,
+.repairReview .reflowCompare {
+  margin: 10px 0;
+}
+.repairIntro p,
+.repairConfig p,
+.repairReview p {
+  font-size: 13px;
+}
+.repairList {
+  max-height: 205px;
+  overflow: auto;
+  flex: none;
+  border: 1px solid #353752;
+  border-radius: 12px;
+}
+.repairList label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  background: #1b1c2c;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.repairList label + label {
+  border-top: 1px solid #30314a;
+}
+.repairList label:has(:checked) {
+  background: #292340;
+}
+.repairList span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.repairList input,
+.repairReview input {
+  width: 16px;
+  height: 16px;
+  accent-color: #ab87fc;
+}
+.repairList small,
+.repairReview small,
+.repairEstimate small,
+.repairActions small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #bdbed5;
+  font-size: 12px;
+}
+.repairReview details {
+  padding: 12px;
+  background: #1f2031;
+  border-radius: 10px;
+}
+.repairReview label:has(input) {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 6px;
+}
+.repairEstimate {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #152b2e;
+  border: 1px solid #345558;
+  font-variant-numeric: tabular-nums;
+}
+.repairEstimate b {
+  display: block;
+  color: #98edd8;
+  font-size: 19px;
+}
+.repairEstimate > small {
+  grid-column: 1/-1;
+  line-height: 1.5;
+}
+.repairActions {
+  flex-wrap: wrap;
+}
+@media (max-width: 530px) {
+  .repairEstimate {
+    grid-template-columns: 1fr 1fr;
+  }
+  .repairEstimate div:first-child {
+    grid-column: 1/-1;
+  }
+  .repairActions button {
+    flex: 1;
+  }
+  .repairList label {
+    padding: 9px;
+  }
+}

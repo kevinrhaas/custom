@@ -751,6 +751,7 @@ export function Flow({
               r={result}
               update={updatePlan}
               visit={goTo}
+              repair={() => open("repair", c.id)}
               save={savePlan}
             />
           )}

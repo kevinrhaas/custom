@@ -27,7 +27,12 @@ const schema = z.object({
     .object({
       picks: z.array(z.object({ key: id, strength: num.min(1).max(100) })),
       edits: z.array(
-        z.object({ id, text: str.optional(), context: str.optional() }),
+        z.object({
+          id,
+          text: str.optional(),
+          context: str.optional(),
+          writer: z.boolean().optional(),
+        }),
       ),
     })
     .optional(),
