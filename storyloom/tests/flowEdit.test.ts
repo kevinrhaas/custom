@@ -86,3 +86,48 @@ test("all scene types inform narration, dialogue, outline and optional model req
     );
   }
 });
+
+test("a meeting can split into character choices and only the selected path informs its drafts", () => {
+  const s = example(),
+    c = s.scenes.at(-1)!;
+  c.sceneType = "Meeting";
+  const [mira, elias, vera] = s.items;
+  const ids = branch(
+    s,
+    c.id,
+    [mira, elias, vera].map((v, i) => ({
+      characterId: v.id,
+      label: ["Send the message", "Hide the map", "Wait for rescue"][i],
+      next: "",
+      title: "Option " + i,
+      outcome: "Consequence " + i,
+      follow: i !== 1,
+    })),
+    false,
+  );
+  assert.equal(c.sceneType, "Meeting");
+  const copy = readJSON(output(s, "json"));
+  const decision = copy.scenes.find((v) => v.id === c.id)!;
+  assert.equal(decision.choices?.length, 3);
+  const path = graph(copy, { [c.id]: ids[1] }, true).route;
+  assert.ok(!path.at(-1)!.refs.includes(elias.id));
+  assert.ok(copy.scenes.find((v) => v.id === ids[2])!.refs.includes(vera.id));
+  assert.match(
+    localDraft(copy, decision, "Dialogue", ""),
+    /VERA OKAFOR\nWait for rescue/,
+  );
+  assert.match(
+    localDraft(copy, decision, "Narrative", "", path),
+    /Elias Chen made a choice/,
+  );
+  const prompt = sceneRequest(copy, decision, "Mixed", "", path);
+  assert.match(prompt, /"decidedBy":"Elias Chen"/);
+  assert.doesNotMatch(prompt, /Wait for rescue/);
+  assert.match(
+    sceneRequest(copy, path.at(-1)!, "Mixed", "", path),
+    /"decidedBy":"Elias Chen"/,
+  );
+  assign(copy, decision.id, elias.id, false);
+  assert.ok(!decision.choices?.[1].characterId);
+  assert.equal(decision.choices?.[1].next, ids[1]);
+});

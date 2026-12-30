@@ -1,3 +1,4 @@
+import { choiceLabel } from "./decisions";
 import { useState, useEffect, useRef } from "react";
 import { Num, Field, Choice } from "./Create";
 import { modes, words, type Story } from "./model";
@@ -245,7 +246,10 @@ export function Generate({
                       {out.map((e) => (
                         <option key={e.to} value={e.to}>
                           {[
-                            c.choices?.find((v) => v.next === e.to)?.label,
+                            c.choices
+                              ?.filter((v) => v.next === e.to)
+                              .map((v) => choiceLabel(s, v))
+                              .join(" / "),
                             s.scenes.find((v) => v.id === e.to)?.title,
                           ]
                             .filter(Boolean)

@@ -1,5 +1,6 @@
+import { DecisionMaker } from "./DecisionMaker";
 import { SceneType } from "./sceneTypes";
-import { cleanThreads } from "./flowEdit";
+import { cleanFlow } from "./flowEdit";
 import { Flow } from "./Flow";
 import { Generate, BlankScenes } from "./Plan";
 import { localDraft, sceneRequest } from "./drafting";
@@ -16,7 +17,7 @@ import { type Pack } from "./motifs";
 import { Canvas, Avatar } from "./Canvas";
 import { Field, Num, Choice, Create, Specs } from "./Create";
 import { heading, download, importText, readJSON } from "./files";
-import { trace, fork, type Decision } from "./decisions";
+import { trace, fork, choiceLabel, type Decision } from "./decisions";
 import {
   example,
   blank,
@@ -274,7 +275,7 @@ function Studio({ user }: { user: User | null }) {
   function change(fn: (d: Story) => void, typing = false) {
     const d = structuredClone(s);
     fn(d);
-    cleanThreads(d);
+    cleanFlow(d);
     d.updated = Date.now();
     if (!typing || d.updated - lastWrite.current > 750) {
       past.current.push(s);
@@ -1522,10 +1523,15 @@ function Decisions({
   const { affected, off } = trace(s, c.id, cur.next, strength);
   const patch = (p: Partial<Decision>) =>
     set(list.map((v, j) => (i === j ? { ...v, ...p } : v)));
+  function applyDecisions(d: Story) {
+    const scene = d.scenes.find((x) => x.id === c.id)!;
+    scene.choices = structuredClone(list);
+    for (const choice of list)
+      if (choice.characterId && !scene.refs.includes(choice.characterId))
+        scene.refs.push(choice.characterId);
+  }
   function saveChoices() {
-    change((d) => {
-      d.scenes.find((x) => x.id === c.id)!.choices = list;
-    });
+    change(applyDecisions);
     open("scene", c.id);
   }
   return (
@@ -1551,6 +1557,12 @@ function Decisions({
           Alternative
         </button>
       </div>
+      <DecisionMaker
+        s={s}
+        c={c}
+        value={cur.characterId}
+        set={(characterId) => patch({ characterId })}
+      />
       <Field
         label="Decision"
         value={cur.label}
@@ -1616,10 +1628,8 @@ function Decisions({
           disabled={!cur.label.trim() || !cur.outcome.trim()}
           onClick={() => {
             const base = structuredClone(s);
-            base.scenes.find((x) => x.id === c.id)!.choices = list;
-            change((d) => {
-              d.scenes.find((x) => x.id === c.id)!.choices = list;
-            });
+            applyDecisions(base);
+            change(applyDecisions);
             version(fork(base, c.id, cur, strength), cur.label);
           }}
         >
@@ -2550,7 +2560,7 @@ function PlayStory({
           onClick={() => step(d.next, d.outcome)}
         >
           <GitBranch />
-          {d.label}
+          {choiceLabel(s, d)}
         </button>
       ))}
       {next

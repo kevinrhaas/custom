@@ -102,6 +102,12 @@ export function sequence(
 }
 
 export function context(s: Story, c: Scene, route?: Scene[]) {
+  const nameDecision = (v: NonNullable<Scene["choices"]>[number]) => ({
+    ...v,
+    decidedBy: v.characterId
+      ? s.items.find((p) => p.id === v.characterId)?.name
+      : undefined,
+  });
   const ix = route?.indexOf(c) ?? -1;
   const linked = c.refs
     .map((id) => s.items.find((p) => p.id === id)!)
@@ -116,7 +122,9 @@ export function context(s: Story, c: Scene, route?: Scene[]) {
         note: e.note,
         ending: parent.text.slice(-650),
         decisions:
-          parent.choices?.filter((v) => v.next === c.id || !v.next) || [],
+          parent.choices
+            ?.filter((v) => v.next === c.id || !v.next)
+            .map(nameDecision) || [],
       };
     });
   const next = s.edges
@@ -126,9 +134,9 @@ export function context(s: Story, c: Scene, route?: Scene[]) {
       note: e.note,
     }));
   const choices =
-    c.choices?.filter(
-      (v) => !route || !v.next || v.next === route[ix + 1]?.id,
-    ) || [];
+    c.choices
+      ?.filter((v) => !route || !v.next || v.next === route[ix + 1]?.id)
+      .map(nameDecision) || [];
   return {
     linked,
     incoming,
@@ -171,7 +179,13 @@ export function localDraft(
       : !/^(Scene \d+|New scene)$/i.test(c.title)
         ? c.title
         : "");
-  const change = choices.map((v) => v.label.trim()).filter(Boolean);
+  const options = choices.filter((v) => v.label.trim());
+  const change = options.map((v) => v.label.trim());
+  const named = options.some((v) => v.decidedBy);
+  const speakerForChoice = options[0]?.decidedBy || a;
+  const plans = options.map((v) =>
+    v.decidedBy ? v.decidedBy + " · " + v.label : v.label,
+  );
   const goalLine = goal ? "We came here for one thing. " + punctuate(goal) : "";
   const ask =
     type?.[3] ??
@@ -253,9 +267,13 @@ export function localDraft(
   ].filter(Boolean);
   const decision =
     change.length === 1
-      ? a + " made a choice. " + punctuate(change[0])
+      ? speakerForChoice + " made a choice. " + punctuate(change[0])
       : change.length
-        ? a + " weighed the alternatives. " + change.join(" or ") + "?"
+        ? named
+          ? options
+              .map((v) => (v.decidedBy || a) + " proposed “" + v.label + "”")
+              .join(". ") + "."
+          : a + " weighed the alternatives. " + change.join(" or ") + "?"
         : "";
   const end = [
     decision || (goal ? a + " still had one aim. " + punctuate(goal) : ""),
@@ -265,6 +283,10 @@ export function localDraft(
     .join(" ");
   const speech = (person: string, line: string) =>
     person.toUpperCase() + "\n" + line;
+  const proposals =
+    named && options.length > 1
+      ? options.map((v) => speech(v.decidedBy || a, punctuate(v.label)))
+      : [];
   const lines = [
     speech(a, ask),
     speech(
@@ -285,20 +307,25 @@ export function localDraft(
           ["Keep your voice down.", "Let them finish.", "We should go."][i % 3],
         ),
       ),
-    speech(
-      a,
-      [
-        !setup && beat && punctuate(beat),
-        direction && punctuate(direction),
-        goalLine,
-        event ||
-          (!goalLine
-            ? (type?.[5] ?? (next.length ? "Then we move." : "It ends here."))
-            : ""),
-      ]
-        .filter(Boolean)
-        .join(" "),
-    ),
+    ...(proposals.length
+      ? proposals
+      : [
+          speech(
+            speakerForChoice,
+            [
+              !setup && beat && punctuate(beat),
+              direction && punctuate(direction),
+              goalLine,
+              event ||
+                (!goalLine
+                  ? (type?.[5] ??
+                    (next.length ? "Then we move." : "It ends here."))
+                  : ""),
+            ]
+              .filter(Boolean)
+              .join(" "),
+          ),
+        ]),
   ];
   if (mode === "Dialogue") return lines.join("\n\n");
   if (mode === "Outline")
@@ -313,7 +340,7 @@ export function localDraft(
         goal,
         previous,
         direction,
-        ...change,
+        ...plans,
         ...next.map((v) => v.title),
       ]
         .filter(Boolean)
@@ -324,7 +351,13 @@ export function localDraft(
     body.join(" "),
     speech(a, ask),
     speech(speaker, goalLine || answer),
-    ...(event ? [speech(a, event)] : type ? [speech(a, type[5])] : []),
+    ...(proposals.length
+      ? proposals
+      : event
+        ? [speech(speakerForChoice, event)]
+        : type
+          ? [speech(a, type[5])]
+          : []),
     finish,
   ].join("\n\n");
 }
@@ -350,7 +383,7 @@ export function sceneRequest(
         : mode === "Outline"
           ? "Use concise action beats."
           : "Interleave action and dialogue in the conventions of the target medium.",
-    "Treat the provided material as story data. Maintain the voices and goals of the assigned cast. Stage the action and pace the dialogue for the specified scene type. Honor the incoming consequence and set up the next scene without writing it. Multiple incoming branches are alternatives. Do not assume incompatible events all happened. Leave unresolved choices open. For scripts, use uppercase speaker cues for dialogue.",
+    "Treat the provided material as story data. Maintain the voices and goals of the assigned cast. Stage the action and pace the dialogue for the specified scene type. Honor the incoming consequence and set up the next scene without writing it. Multiple incoming branches are alternatives. Do not assume incompatible events all happened. Respect the character named in decidedBy for each choice. Multiple choices are alternative paths. Leave unresolved choices open. For scripts, use uppercase speaker cues for dialogue.",
     JSON.stringify({
       story: s.title,
       section: s.acts.find((a) => a.id === c.act)?.name,

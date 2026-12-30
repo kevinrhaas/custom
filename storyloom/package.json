@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "start": "node serve.js",
-    "browser": "node tests/flow.mjs && node tests/canvas.mjs && node tests/editions.mjs && node tests/icons.mjs && node tests/characters.mjs && node tests/flowEdit.mjs"
+    "browser": "node tests/flow.mjs && node tests/canvas.mjs && node tests/editions.mjs && node tests/icons.mjs && node tests/characters.mjs && node tests/flowEdit.mjs && node tests/branching.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",

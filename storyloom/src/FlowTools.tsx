@@ -1,7 +1,14 @@
+import { DecisionMaker } from "./DecisionMaker";
 import { SceneType } from "./sceneTypes";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Check, GitBranch, Plus, Unlink, X } from "lucide-react";
-import { assign, branch, connect, insert, type RouteInput } from "./flowEdit";
+import {
+  assign,
+  saveBranches,
+  connect,
+  insert,
+  type RouteInput,
+} from "./flowEdit";
 import { item, type Story } from "./model";
 import type { Graph, FlowNode } from "./flowGraph";
 
@@ -31,6 +38,8 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
     links = n?.links ?? [];
   const [next, target] = useState(g.next.get(from) || links[0]?.id || "");
   const [kind, classify] = useState(preset);
+  const [decision, decide] = useState(preset === "Decision");
+  const branching = tool === "branch" || (tool === "scene" && decision);
   const [title, name] = useState(""),
     [keep, carry] = useState(false);
   const options = (exclude: string[]) =>
@@ -42,19 +51,54 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
       ),
     );
   const route = (id: string): RouteInput => {
-    const d = c?.choices?.find((v) => v.next === id);
+    const d =
+      tool === "branch" && id
+        ? c?.choices?.find((v) => v.next === id)
+        : undefined;
     return {
       next: id,
+      characterId: d?.characterId,
       title: "",
       label: d?.label || s.scenes.find((v) => v.id === id)?.title || "",
       outcome: d?.outcome || "",
     };
   };
-  const [routes, setRoutes] = useState(() => [
-    ...links.map((v) => route(v.id)),
-    route(""),
-    ...(!links.length ? [route("")] : []),
-  ]);
+  const [routes, setRoutes] = useState(() => {
+    const initial =
+      tool === "branch"
+        ? links.map((v) => route(v.id))
+        : next
+          ? [route(next)]
+          : [];
+    while (initial.length < 2) initial.push(route(""));
+    return initial;
+  });
+  const removed =
+    tool === "branch"
+      ? links.filter((v) => !routes.some((r) => r.next === v.id))
+      : [];
+  const linear = removed.length > 0 && routes.length === 1;
+  const addedRoutes = routes.some((r) => !links.some((v) => v.id === r.next));
+  const validRoutes =
+    routes.every(
+      (v) => (linear || v.label.trim()) && (v.next || v.title.trim()),
+    ) &&
+    new Set(routes.filter((v) => v.next).map((v) => v.next)).size ===
+      routes.filter((v) => v.next).length;
+  function setNext(id: string) {
+    target(id);
+    setRoutes((rs) =>
+      rs.map((r, i) =>
+        i
+          ? r
+          : {
+              ...r,
+              next: id,
+              label: r.label === route(next).label ? route(id).label : r.label,
+            },
+      ),
+    );
+  }
   const [query, search] = useState(""),
     [cast, select] = useState(
       () => new Set(g.casts.get(from)?.map((p) => p.id)),
@@ -68,15 +112,19 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
   );
   const enabled =
     tool === "scene"
-      ? !!(title.trim() || kind)
+      ? !!(title.trim() || kind) && (!branching || validRoutes)
       : tool === "cast"
         ? !!who === !!to
-        : routes.every((v) => v.label.trim() && (v.next || v.title.trim()));
+        : validRoutes;
   const text =
     tool === "scene"
       ? "Add scene"
       : tool === "branch"
-        ? "Create branch"
+        ? linear
+          ? "Keep one route"
+          : addedRoutes
+            ? "Create branch"
+            : "Save choices"
         : "Save cast";
   return (
     <dialog
@@ -107,14 +155,36 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
           if (!enabled) return;
           if (tool === "scene")
             commit(
-              (d) => insert(d, from, next, title.trim() || kind, keep, kind),
-              "Scene added",
+              (d) => {
+                const id = insert(
+                  d,
+                  from,
+                  next,
+                  title.trim() || kind,
+                  keep,
+                  kind,
+                );
+                if (branching) saveBranches(d, id, routes, keep, []);
+                return id;
+              },
+              branching ? "Scene and choices saved" : "Scene added",
             );
           else if (tool === "branch")
-            commit((d) => {
-              branch(d, from, routes, keep);
-              return from;
-            }, "Choices saved · Select a route to preview");
+            commit(
+              (d) => {
+                saveBranches(
+                  d,
+                  from,
+                  routes,
+                  keep,
+                  removed.map((v) => v.id),
+                );
+                return from;
+              },
+              linear
+                ? "One route kept · Scenes preserved"
+                : "Choices saved · Select a route to preview",
+            );
           else
             commit(
               (d) => {
@@ -151,29 +221,67 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
                 placeholder={kind || "What happens next?"}
               />
             </label>
-            <SceneType value={kind} set={classify} />
+            <SceneType
+              value={kind}
+              set={(value) => {
+                classify(value);
+                if (value === "Decision") decide(true);
+              }}
+            />
             {!!links.length && (
               <label>
                 Insert before
-                <select value={next} onChange={(e) => target(e.target.value)}>
+                <select value={next} onChange={(e) => setNext(e.target.value)}>
                   {links.map((v) => (
-                    <option key={v.id} value={v.id}>
+                    <option
+                      key={v.id}
+                      value={v.id}
+                      disabled={
+                        decision && routes.slice(1).some((r) => r.next === v.id)
+                      }
+                    >
                       {v.title}
                     </option>
                   ))}
                 </select>
               </label>
             )}
+            <label className="flowCarry flowDecision">
+              <input
+                type="checkbox"
+                checked={decision}
+                onChange={(e) => decide(e.target.checked)}
+              />
+              <GitBranch />
+              Include a decision
+            </label>
           </>
         )}
-        {tool === "branch" && (
+        {branching && (
           <>
             <p>
-              Give each choice a name. Send it to a new scene or reconnect to
-              one already on the canvas.
+              Each choice opens a separate path. Choosing a character adds them
+              to the scene.
             </p>
+            {removed.length > 0 && (
+              <p className="flowWarning">
+                Saving will disconnect {removed.map((v) => v.title).join(", ")}.
+                The scenes and their text will stay in the story.{" "}
+                {linear &&
+                  "The remaining path will continue without a decision."}
+              </p>
+            )}
             {routes.map((r, i) => {
-              const fixed = i < links.length;
+              const fixed =
+                tool === "scene"
+                  ? i === 0 && !!next
+                  : links.some((v) => v.id === r.next);
+              const canRemove =
+                routes.length > 2 ||
+                (tool === "branch" &&
+                  links.length > 1 &&
+                  routes.length === 2 &&
+                  routes.every((v) => links.some((l) => l.id === v.next)));
               function patch(v: Partial<RouteInput>) {
                 setRoutes(routes.map((d, j) => (i === j ? { ...d, ...v } : d)));
               }
@@ -182,18 +290,42 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
                   <legend>
                     <GitBranch />
                     Choice {i + 1}
-                    {fixed ? " · " + links[i].title : ""}
+                    {fixed
+                      ? " · " + links.find((v) => v.id === r.next)?.title
+                      : ""}
                   </legend>
-                  <label>
-                    Choice label
-                    <input
-                      autoFocus={i === links.length}
-                      aria-label={"Choice " + (i + 1)}
-                      placeholder="Take the back road"
-                      value={r.label}
-                      onChange={(e) => patch({ label: e.target.value })}
-                    />
-                  </label>
+                  {canRemove && !(tool === "scene" && fixed) && (
+                    <button
+                      className="flowRemove"
+                      type="button"
+                      aria-label={"Remove choice " + (i + 1)}
+                      onClick={() => setRoutes(routes.filter((v) => v !== r))}
+                    >
+                      <X />
+                      Remove
+                    </button>
+                  )}
+                  {!linear && (
+                    <>
+                      <DecisionMaker
+                        s={s}
+                        c={tool === "branch" || keep ? c : undefined}
+                        index={i + 1}
+                        value={r.characterId}
+                        set={(characterId) => patch({ characterId })}
+                      />
+                      <label>
+                        Choice label
+                        <input
+                          autoFocus={tool === "branch" && i === links.length}
+                          aria-label={"Choice " + (i + 1)}
+                          placeholder="Take the back road"
+                          value={r.label}
+                          onChange={(e) => patch({ label: e.target.value })}
+                        />
+                      </label>
+                    </>
+                  )}
                   {!fixed && (
                     <label>
                       Leads to
@@ -227,17 +359,47 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
                       set={(sceneType) => patch({ sceneType })}
                     />
                   )}
-                  <label>
-                    Consequence (optional)
-                    <input
-                      aria-label={"Consequence " + (i + 1)}
-                      value={r.outcome}
-                      onChange={(e) => patch({ outcome: e.target.value })}
-                    />
-                  </label>
+                  {!r.next && r.characterId && !keep && (
+                    <label className="flowCarry">
+                      <input
+                        type="checkbox"
+                        checked={r.follow !== false}
+                        onChange={(e) => patch({ follow: e.target.checked })}
+                      />
+                      Include {g.person.get(r.characterId)?.name} in the new
+                      scene
+                    </label>
+                  )}
+                  {!linear && (
+                    <label>
+                      Consequence (optional)
+                      <input
+                        aria-label={"Consequence " + (i + 1)}
+                        value={r.outcome}
+                        onChange={(e) => patch({ outcome: e.target.value })}
+                      />
+                    </label>
+                  )}
                 </fieldset>
               );
             })}
+            <button
+              type="button"
+              className="flowAddChoice"
+              onClick={() => {
+                setRoutes([...routes, route("")]);
+                requestAnimationFrame(() =>
+                  el.current
+                    ?.querySelector<HTMLInputElement>(
+                      '[aria-label="Choice ' + (routes.length + 1) + '"]',
+                    )
+                    ?.focus(),
+                );
+              }}
+            >
+              <Plus />
+              Add choice
+            </button>
           </>
         )}
         {tool !== "cast" && !!g.casts.get(from)?.length && (

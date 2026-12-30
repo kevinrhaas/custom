@@ -929,3 +929,60 @@
     display: none;
   }
 }
+.flowFork {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #ffd28c;
+  font-size: 11px;
+  font-style: normal;
+}
+.mini .flowFork {
+  display: none;
+}
+.flowTools .flowDecision {
+  color: #e1d4ff;
+  gap: 9px;
+  border-radius: 10px;
+  padding: 12px;
+  background: #28243f;
+}
+.flowDecision svg {
+  height: 16px;
+  width: 16px;
+}
+.flowTools fieldset {
+  position: relative;
+  scroll-margin: 64px;
+}
+.flowTools .body button.flowRemove {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  background: none;
+  border: none;
+  color: #efabb9;
+  font-size: 11px;
+  gap: 3px;
+  min-height: 0;
+  padding: 5px;
+}
+.flowTools .flowRemove svg {
+  height: 12px;
+  width: 12px;
+}
+.flowTools .body button.flowAddChoice {
+  border: 1px dashed #ac96e9;
+  color: #dbccff;
+}
+.flowTools p.flowWarning {
+  color: #ffd28c;
+}
+.flowTools input,
+.flowTools select {
+  scroll-margin-block: 100px;
+}
+.flowConnections button b {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}

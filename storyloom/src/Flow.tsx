@@ -47,9 +47,6 @@ const code = (n: number) => String(n).padStart(2, "0");
 function Dot({ p }: { p: Person }) {
   return <i style={{ background: p.color }} />;
 }
-function routeName(c: Scene, d: Scene) {
-  return c.choices?.find((v) => v.next === d.id)?.label || d.title;
-}
 const clamp = (v: number, min: number, max: number) =>
   Math.min(max, Math.max(min, v));
 export function Flow({
@@ -238,11 +235,14 @@ export function Flow({
   const hits = (name: string) =>
     name.toLowerCase().includes(q.toLowerCase().trim());
   function commit(fn: (d: Story) => string, message: string, person?: string) {
-    let id = "";
+    let id = "",
+      hasChoices = false;
     change((d) => {
       id = fn(d);
+      hasChoices =
+        tool === "scene" && d.edges.filter((e) => e.from === id).length > 1;
     });
-    if (tool === "branch" || !c) only(false);
+    if (tool === "branch" || hasChoices || !c) only(false);
     if (
       c &&
       (tool === "scene" || tile) &&
@@ -274,6 +274,10 @@ export function Flow({
       e.preventDefault();
       e.stopPropagation();
       finish();
+      if (!id && tile === "Decision") {
+        addType(tile);
+        return;
+      }
       commit(
         (d) => {
           if (id) {
@@ -736,6 +740,10 @@ export function Flow({
                   }
                   const members = visible.get(a.c.id)!,
                     dest = visible.get(b.c.id)!;
+                  const owner = a.c.choices?.find(
+                    (v) => v.next === b.c.id,
+                  )?.characterId;
+                  const marker = owner ? g.person.get(owner)?.color : undefined;
                   return (
                     <g key={a.c.id + b.c.id}>
                       <path
@@ -746,7 +754,7 @@ export function Flow({
                       />
                       <path
                         d={`M${end - 8} ${y(b) + 13} l8 5 -8 5z`}
-                        fill={primary ? "#c4a7ff" : "#9aa3be"}
+                        fill={marker ?? (primary ? "#c4a7ff" : "#9aa3be")}
                       />
                       {members.map((p, i) => {
                         const j = dest.indexOf(p);
@@ -902,7 +910,10 @@ export function Flow({
                           s.acts.find((a) => a.id === v.c.act)?.name}
                       </span>
                       {v.links.length > 1 ? (
-                        <GitBranch />
+                        <em className="flowFork">
+                          <GitBranch />
+                          {v.links.length}
+                        </em>
                       ) : !v.links.length ? (
                         <span>End</span>
                       ) : null}
@@ -1100,16 +1111,25 @@ export function Flow({
                 <small>
                   <GitBranch /> Route preview
                 </small>
-                {n.links.map((d) => (
-                  <button
-                    key={d.id}
-                    aria-pressed={g.next.get(c.id) === d.id}
-                    onClick={() => setPath(d)}
-                  >
-                    <ArrowRight />
-                    {routeName(c, d)}
-                  </button>
-                ))}
+                {n.links.map((d) => {
+                  const choice = c.choices?.find((v) => v.next === d.id);
+                  const actor = choice?.characterId
+                    ? g.person.get(choice.characterId)
+                    : undefined;
+                  return (
+                    <button
+                      key={d.id}
+                      aria-pressed={g.next.get(c.id) === d.id}
+                      onClick={() => setPath(d)}
+                    >
+                      <ArrowRight />
+                      {actor && (
+                        <b style={{ color: actor.color }}>{actor.name}</b>
+                      )}
+                      {choice?.label || d.title}
+                    </button>
+                  );
+                })}
               </>
             )}
             {clip ? (

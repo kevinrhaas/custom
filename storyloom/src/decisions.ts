@@ -1,8 +1,15 @@
 import { uid, arrange, type Story, removeScenes } from "./model";
 export interface Decision {
+  characterId?: string;
   label: string;
   next: string;
   outcome: string;
+}
+export function choiceLabel(s: Story, d: Decision) {
+  const person =
+    d.characterId &&
+    s.items.find((p) => p.id === d.characterId && p.kind === "Characters");
+  return person ? person.name + " · " + d.label : d.label;
 }
 export function trace(s: Story, from: string, next: string, strength: number) {
   const links = new Map<string, string[]>();
@@ -52,8 +59,8 @@ export function fork(
   d.id = uid();
   d.title += " · " + choice.label;
   d.updated = Date.now();
-  c.result = choice.label;
-  c.summary += "\nDecision — " + choice.label + ". " + choice.outcome;
+  c.result = choiceLabel(s, choice);
+  c.summary += "\nDecision — " + c.result + ". " + choice.outcome;
   if (c.text) c.text += "\n\n" + choice.outcome;
   if (choice.next)
     d.edges = d.edges.filter((e) => e.from !== from || e.to === choice.next);

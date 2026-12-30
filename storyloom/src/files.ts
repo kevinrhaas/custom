@@ -1,4 +1,4 @@
-import { cleanThreads } from "./flowEdit";
+import { cleanFlow } from "./flowEdit";
 import { packs, subjects } from "./motifs";
 import { z } from "zod";
 import {
@@ -63,7 +63,14 @@ const schema = z.object({
       symbol: str.refine((name) => subjects.includes(name)).optional(),
       showFrame: z.boolean().optional(),
       choices: z
-        .array(z.object({ label: str, next: str, outcome: str }))
+        .array(
+          z.object({
+            label: str,
+            next: str,
+            outcome: str,
+            characterId: id.optional(),
+          }),
+        )
         .optional(),
       result: str.optional(),
       ripple: pos.optional(),
@@ -104,7 +111,7 @@ export function readJSON(raw: string): Story {
     )
   )
     throw Error("Invalid references");
-  cleanThreads(s);
+  cleanFlow(s);
   return { ...s, id: uid(), updated: Date.now() };
 }
 function placeHeading(text: string) {

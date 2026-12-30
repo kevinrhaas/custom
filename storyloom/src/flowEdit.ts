@@ -2,12 +2,21 @@ import { edge, scene, type Scene, type Story } from "./model";
 import type { Decision } from "./decisions";
 
 export type Thread = { person: string; from: string; to: string };
-export function cleanThreads(s: Story) {
-  if (!s.threads?.length) return;
-  const scenes = new Map(s.scenes.map((c) => [c.id, c]));
+export function cleanFlow(s: Story) {
   const people = new Set(
     s.items.filter((i) => i.kind === "Characters").map((p) => p.id),
   );
+  for (const c of s.scenes)
+    for (const choice of c.choices ?? []) {
+      if (
+        choice.characterId &&
+        (!people.has(choice.characterId) ||
+          !c.refs.includes(choice.characterId))
+      )
+        delete choice.characterId;
+    }
+  if (!s.threads?.length) return;
+  const scenes = new Map(s.scenes.map((c) => [c.id, c]));
   s.threads = s.threads.filter(
     (t) =>
       t.from !== t.to &&
@@ -24,7 +33,7 @@ export function assign(s: Story, id: string, person: string, on: boolean) {
     if (!c.refs.includes(person)) c.refs.push(person);
   } else {
     c.refs = c.refs.filter((k) => k !== person);
-    cleanThreads(s);
+    cleanFlow(s);
   }
 }
 export function connect(s: Story, t: Thread) {
@@ -109,7 +118,11 @@ export function insert(
   }
   return c.id;
 }
-export type RouteInput = Decision & { title: string; sceneType?: string };
+export type RouteInput = Decision & {
+  title: string;
+  sceneType?: string;
+  follow?: boolean;
+};
 export function branch(
   s: Story,
   from: string,
@@ -118,6 +131,8 @@ export function branch(
 ) {
   keepOutline(s);
   const source = s.scenes.find((c) => c.id === from)!;
+  for (const r of routes)
+    if (r.characterId) assign(s, from, r.characterId, true);
   let position = s.scenes.indexOf(source) + 1;
   const targets: string[] = [];
   for (const r of routes) {
@@ -125,16 +140,49 @@ export function branch(
     if (!next) {
       const c = place(s, source, r.title, keepCast);
       if (r.sceneType) c.sceneType = r.sceneType;
+      if (
+        r.characterId &&
+        r.follow !== false &&
+        source.refs.includes(r.characterId) &&
+        !c.refs.includes(r.characterId)
+      )
+        c.refs.push(r.characterId);
       s.scenes.splice(position++, 0, c);
       next = c.id;
     }
     if (!s.edges.some((e) => e.from === from && e.to === next))
       s.edges.push(edge(from, next, source.arc));
-    const choice = { next, label: r.label.trim(), outcome: r.outcome.trim() };
+    const choice: Decision = {
+      next,
+      label: r.label.trim(),
+      outcome: r.outcome.trim(),
+    };
+    if (r.characterId) choice.characterId = r.characterId;
     const prev = source.choices?.find((d) => d.next === next);
-    if (prev) Object.assign(prev, choice);
-    else (source.choices ??= []).push(choice);
+    if (prev) {
+      delete prev.characterId;
+      Object.assign(prev, choice);
+    } else (source.choices ??= []).push(choice);
     targets.push(next);
   }
   return targets;
+}
+
+// Removing a path detaches its link only. Scenes can be shared by other paths.
+export function saveBranches(
+  s: Story,
+  from: string,
+  routes: RouteInput[],
+  keepCast: boolean,
+  removed: string[],
+) {
+  const source = s.scenes.find((c) => c.id === from)!;
+  branch(s, from, routes, keepCast);
+  if (!removed.length) return;
+  s.edges = s.edges.filter((e) => e.from !== from || !removed.includes(e.to));
+  source.choices = source.choices?.filter(
+    (d) =>
+      !removed.includes(d.next) &&
+      !(routes.length === 1 && d.next === routes[0].next),
+  );
 }
