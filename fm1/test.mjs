@@ -313,3 +313,29 @@ for (let seed = 0; seed < 40; seed++) {
 console.log(
   'Editable arrangements, generated hooks, transposition, samples and all 108 Chicago note grids passed.',
 )
+
+import { phoneSong } from '../site/fm1/phone.mjs'
+const phonePerformance = {
+  date: 804000000,
+  style: 'Weightless',
+  bpm: 93,
+  key: 5,
+  bars: Array.from({ length: 5 }, (_, i) => ({
+    section: 'Exposition',
+    theme: 'Gold',
+    hook: true,
+    answer: i % 2 ? 'Coral' : null,
+    notes: [{ at: 0.5, length: 1.6, track: 4, velocity: 87, pitch: 65 + i }],
+  })),
+}
+const linked = phoneSong(phonePerformance)
+assert.deepEqual(linked.camera.labels, ['Gold', 'Coral'])
+assert.equal(linked.key, 5)
+assert.equal(linked.bars, 5)
+assert.equal(linked.savedAt, 1782307200000)
+for (let i = 0; i < linked.bars; i++)
+  assert.deepEqual(phrase(linked, i), [{ at: 0.5, beats: 1.6, track: 4, vel: 87, note: 65 + i }])
+assert.ok(midi(linked, 2, 1, linked.duration).length > 250)
+assert.throws(() => phoneSong({ ...phonePerformance, style: 'other' }))
+assert.throws(() => phoneSong({ ...phonePerformance, bars: [{ notes: [{ pitch: 200 }] }] }))
+console.log('Phone import, partial takes, color themes, pitch, velocity, timing and MIDI passed.')

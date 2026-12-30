@@ -1,5 +1,9 @@
 export const $ = (id) => document.getElementById(id)
 const paths = {
+  home: 'M3 10 12 3l9 7v11h-7v-7h-4v7H3z',
+  cloud: 'M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8H6',
+  arrow: 'M5 12h14m-6-6 6 6-6 6',
+  mobile: 'M6 3q0-1 2-1h8q2 0 2 1v18q0 1-2 1H8q-2 0-2-1zM11 18h2',
   undo: 'M9 5L3 11 9 17M3 11h12a6 6 0 0 1 0 12',
   redo: 'M15 5l6 6-6 6M21 11H9a6 6 0 0 0 0 12',
   spark: 'M10 3l2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3ZM19 2v6m-3-3h6',

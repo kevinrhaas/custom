@@ -20,7 +20,16 @@ Use the camera to compose directly on an M-VAVE FM-1. This is a standalone iPhon
 
 Colored outlines represent recurring musical phrases. The camera looks for regions of interest and people. It tracks continuity by position and color, which can occasionally swap themes when subjects cross. It does not identify anyone by name. If no subject stands out, scene colors provide a starting theme. A new subject can wait for the next phrase, and an earlier theme may return after its subject leaves.
 
-The beat runs continuously across 16-bar scores. Each score saves automatically in the app, including the current phrase when you stop. Tap **Saved** to replay one through the connected FM-1 or swipe to delete. Saved scores contain notes, timing and theme information. The sound follows the current hardware settings. No video, microphone recording or network service is used. Leaving the app stops live performance. Plugging in the device alone cannot open a closed app.
+The beat runs continuously across 16-bar scores. Each score saves automatically in the app, including the current phrase when you stop. Tap **Saved** to replay one through the connected FM-1 or swipe to delete. Saved scores contain notes, timing and theme information. The sound follows the current hardware settings. No video or microphone recording is saved. Cloud sync is optional. Leaving the app stops live performance. Plugging in the device alone cannot open a closed app.
+
+## Send a take to your Mac
+
+1. Open [Studio home](https://custom.polecat.live/fm1/) on the Mac. Choose **Set up cloud sync**, sign in with Google and open **Cloud → Link iPhone**.
+2. In the app choose **Saved → Link this iPhone → Scan code**. Only use a code from your own signed-in account. Choose **Link & sync scores**. The private upload key stays in the iOS Keychain. The first sync includes older takes. Older files without a key signature open with D as the reference key and preserve the played notes.
+3. Use **Record camera score** for silent capture without hardware or **Start live** with the FM-1 attached. **Stop & save** keeps even an incomplete take. A complete sixteen-bar score saves automatically. Pending transfers retry while the app is open.
+4. In **Recent songs** or **Library → Camera** on your Mac, open the piece, edit it and press **Save**. Notes, dynamics, timing and theme colors travel with it. The FM-1’s current sound and camera frames stay out of the score.
+
+Use **All songs & hooks in Safari** to open the full editor on iPhone and sign in with the same Google account. The native recorder keeps local takes for playback and sends each one to the account once. Removing a local take does not remove an uploaded copy. Revoke the upload link in the web app to invalidate it, then unlink on iPhone.
 
 ## Connection issues
 

@@ -1,0 +1,7 @@
+{
+  "name":"fm1-sync",
+  "private":true,
+  "scripts":{"build":"esbuild vendor.mjs --bundle --minify --format=esm --outfile=../../site/fm1/cloud-sdk.mjs --legal-comments=eof"},
+  "dependencies":{"firebase":"13.5.1","qrcode":"1.5.4"},
+  "devDependencies":{"esbuild":"0.28.2"}
+}

@@ -1,3 +1,5 @@
+import * as cloud from './sync.mjs'
+import { homePage, cloudPanel } from './home.mjs'
 import { sketch } from './patterns.mjs?v=canvas1'
 import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=canvas1'
 import { Hardware, delay, programFor } from './hardware.mjs?v=canvas1'
@@ -16,11 +18,10 @@ import {
   text,
   time,
   pad,
-} from './ui.mjs?v=canvas1'
+} from './ui.mjs?v=home1'
 import { Samples, timbres, voiceIndex, renderMix } from './sample.mjs?v=canvas1'
 import { fresh, board, notes, rowsFrom, meter } from './clips.mjs?v=canvas1'
-import { canvasEditor } from './canvas.mjs?v=canvas1'
-import { coloredSave } from './melody.mjs'
+import { canvasEditor } from './canvas.mjs?v=home1'
 import { chicago } from './chicago.mjs?v=canvas1'
 import { openCamera } from './camera.mjs?v=canvas1'
 icons()
@@ -31,8 +32,7 @@ const hw = new Hardware(),
 const dialog = $('dialog'),
   body = $('content'),
   workspace = $('workspace')
-const savedKey = 'fm1.studio.collections.1',
-  draftKey = 'fm1.desk.2'
+const draftKey = cloud.scoped('fm1.desk.2')
 let scene = fresh(scenes[2]),
   route = 1,
   live = false,
@@ -158,7 +158,9 @@ function state() {
       ? 'Draft · unsaved'
       : 'Draft · autosaved'
     : scene.savedAt
-      ? 'Saved in Library'
+      ? cloud.account
+        ? 'Cloud · ' + cloud.summary()
+        : 'Saved in Library'
       : scene.arr
         ? 'Workspace'
         : 'Example copy'
@@ -1086,22 +1088,18 @@ let libraryTab = 'mine',
   review = new Audio(),
   reviewPlayer
 let matchTime = true
-const favKey = 'fm1.favorites.1'
+const favKey = cloud.scoped('fm1.favorites.1')
 const favorites = () => JSON.parse(localStorage.getItem(favKey) || '[]')
-function storeSongs(items) {
-  localStorage.setItem(savedKey, JSON.stringify(items))
-}
-function list() {
-  try {
-    return JSON.parse(localStorage.getItem(savedKey) || '[]').map(coloredSave)
-  } catch {
-    return []
-  }
+const storeSongs = (items) => cloud.saveGroup(0, items)
+const list = cloud.songs
+function sameSong(x, y) {
+  return x.syncId && y.syncId ? x.syncId === y.syncId : x.savedAt === y.savedAt
 }
 function storeCopy(song, name, replace = false) {
   const items = list()
   const data = { ...song, name, savedAt: Math.max(Date.now(), (items[0]?.savedAt || 0) + 1) }
-  const i = items.findIndex((x) => x.savedAt === song.savedAt)
+  delete data.syncId
+  const i = items.findIndex((x) => sameSong(x, song))
   if (replace && i >= 0) {
     items.splice(i, 1)
     const stars = favorites().map((id) => (id === 'p' + song.savedAt ? 'p' + data.savedAt : id))
@@ -1117,10 +1115,10 @@ function archive() {
   return copy
 }
 $('save').onclick = () => {
-  const exists = scene.savedAt && list().some((x) => x.savedAt === scene.savedAt)
+  const exists = scene.savedAt && list().some((x) => sameSong(x, scene))
   modal(
     'Save song',
-    `<p>Keep the arrangement, hooks, mix, sound settings and routing in this browser.</p>
+    `<p>Keep the arrangement, hooks, mix, sound settings and routing ${cloud.account ? 'in your cloud library.' : 'on this device. Turn on sync from Home to share across devices.'}</p>
  <input class="filled" type="text" maxlength="55" id="saveName" aria-label="Song name" value="${text(scene.name)}">
  <div class="dialogActions"><button class="primary" id="commit">${exists ? 'Save changes' : 'Save to library'}</button>${exists ? '<button class="outline" id="copySong">Save a copy</button>' : ''}</div>`,
   )
@@ -1129,7 +1127,7 @@ $('save').onclick = () => {
       const name = $('saveName').value.trim()
       if (!name) return notice('Enter a name.')
       const data = storeCopy({ ...scene, route }, name, replace)
-      Object.assign(scene, { name, savedAt: data.savedAt })
+      Object.assign(scene, { name, savedAt: data.savedAt, syncId: data.syncId })
       $('sceneTitle').value = name
       baseSong = structuredClone(data)
       dirty = false
@@ -1218,7 +1216,7 @@ function leave() {
   document
     .querySelectorAll('nav button')
     .forEach((b) => b.classList.toggle('current', b.id === 'studio'))
-  history.replaceState(null, '', location.pathname + location.search)
+  history.replaceState(null, '', '#studio')
   window.scrollTo(0, 0)
 }
 function showPage(id, title, intro, html) {
@@ -1237,7 +1235,8 @@ function library() {
   showPage(
     'saved',
     'Library',
-    'Your songs live in this browser. Opening an example creates an editable copy.',
+    (cloud.account ? 'Cloud library · ' + cloud.summary() : 'Device library · Turn on sync from Home') +
+      '. Examples open as editable copies.',
     `
  <div id="shelves"><div class="switch"><button data-shelf="mine">My songs · ${list().length}</button><button data-shelf="camera">Camera</button><button data-shelf="stars">Favorites</button><button data-shelf="examples">Examples · ${scenes.length}</button></div>
  <input type="search" id="filterLibrary" aria-label="Search library" placeholder="Search by song or key" value="${text(filter)}"><select id="orderLibrary" aria-label="Sort library"><option value="recent">Recent first</option><option value="name">Name</option><option value="tempo">Tempo</option></select></div>
@@ -1328,7 +1327,7 @@ function cards() {
     .map(
       (s) => `<article class="songcard">
  <div class="sleeve">${art(s.id)}<button class="star" aria-label="Favorite ${text(s.name)}" aria-pressed="${stars.includes(key(s))}">${icon('star')}</button><button class="listen" aria-label="Listen to ${text(s.name)}">${icon(auditionId === key(s) ? 'stop' : 'play')}</button></div>
- <div class="cardinfo"><small>${s.savedAt ? (s.camera ? 'Camera · ' : 'Song · ') + new Date(s.savedAt).toLocaleDateString() : 'Example · Recording'}</small><h2>${text(s.name)}</h2><p>${keys[s.key]} · ${s.bpm} BPM · ${s.bars ? s.bars + ' bars' : time(s.duration || 60)}</p>
+ <div class="cardinfo"><small>${s.savedAt ? (s.fromPhone ? 'iPhone · ' : s.camera ? 'Camera · ' : 'Song · ') + new Date(s.savedAt).toLocaleDateString() : 'Example · Recording'}</small><h2>${text(s.name)}</h2><p>${keys[s.key]} · ${s.bpm} BPM · ${s.bars ? s.bars + ' bars' : time(s.duration || 60)}</p>
  <div class="actions"><button class="open outline">${s.savedAt ? 'Open' : 'Edit copy'}</button>${s.savedAt ? '<button title="Duplicate" aria-label="Duplicate" class="dup">' + icon('copy') + '</button><button title="Delete" aria-label="Delete" class="del">' + icon('trash') + '</button>' : '<button class="originalWav" title="Download original recording as WAV" aria-label="Download original recording as WAV">' + icon('download') + ' WAV</button>'}</div></div></article>`,
     )
     .join('')
@@ -1382,8 +1381,9 @@ function cards() {
       el.querySelector('.del').onclick = () => {
         if (!confirm('Delete “' + s.name + '” from this browser?')) return
         if (auditionId === id) stopReview()
-        storeSongs(mine.filter((x) => x.savedAt !== s.savedAt))
-        if (scene.savedAt === s.savedAt) {
+        storeSongs(list().filter((x) => !sameSong(x, s)))
+        if (sameSong(scene, s)) {
+          delete scene.syncId
           delete scene.savedAt
           dirty = true
           persist()
@@ -1405,11 +1405,13 @@ function navigate(id) {
     if (usb.recording) return notice('Finish the USB take first.')
     if ($('beatRail') && !$('beatRail').hidden) return notice('Finish or cancel your camera take first.')
     if (page === 'studio') await stop()
+    stopHear()
     leave()
     if (id === 'studio') {
       state()
       return
     }
+    if (id === 'home') return home()
     if (id === 'saved') return library()
     if (id === 'chicago')
       return chicago(
@@ -1455,7 +1457,7 @@ function navigate(id) {
     )
   })
 }
-for (const id of ['studio', 'saved', 'chicago', 'camera']) $(id).onclick = () => navigate(id)
+for (const id of ['home', 'studio', 'saved', 'chicago', 'camera']) $(id).onclick = () => navigate(id)
 
 async function finishRecording() {
   clearTimeout(recordTimer)
@@ -1731,4 +1733,51 @@ baseSong ??= structuredClone(scene)
 resetHistory()
 render()
 requestAnimationFrame(paint)
-if (['chicago', 'camera', 'saved'].includes(location.hash.slice(1))) navigate(location.hash.slice(1))
+
+function home() {
+  showPage('home', 'Home', '', '<div id="landing"></div>')
+  renderHome()
+}
+function renderHome() {
+  homePage({
+    scene,
+    dirty,
+    hasDraft: !!localStorage.getItem(draftKey),
+    hw: hw.ready,
+    open: (s) =>
+      guard(async () => {
+        archive()
+        await choose(s)
+      }),
+    library: (tab) => {
+      libraryTab = tab
+      filter = ''
+      navigate('saved')
+    },
+    hook: async (h) => {
+      await navigate('studio')
+      grid.pick(h)
+      notice('Select a slot to place ' + h.name)
+    },
+    panel: () => cloudPanel({ modal, close, notice }),
+  })
+}
+cloud.watch((changed) => {
+  if (page === 'home' && $('landing')) renderHome()
+  if (changed) grid.palette()
+  if (page === 'studio') state()
+  if (page === 'saved' && $('shelf')) {
+    workspace.querySelector('.workTitle p').textContent =
+      (cloud.account ? 'Cloud library · ' + cloud.summary() : 'Device library') +
+      '. Examples open as editable copies.'
+    if (changed) {
+      workspace.querySelector('[data-shelf=mine]').textContent = 'My songs · ' + list().length
+      cards()
+    }
+  }
+})
+const start = location.hash.slice(1)
+if (start === 'hooks') {
+  $('myHooks').click()
+  $('palette').classList.add('expanded')
+} else if (start !== 'studio') navigate(['chicago', 'camera', 'saved'].includes(start) ? start : 'home')

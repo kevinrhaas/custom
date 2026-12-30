@@ -4,6 +4,14 @@
 
 Create an arrangement with eight tracks and play it through recorded FM-1 samples in the browser or send it by USB to an M-VAVE FM-1 running official V16. The source selector in Compose tells you which one you are hearing.
 
+## Home and cloud sync
+
+**Home** opens the current device’s draft, recent songs, saved hooks, camera, Chicago 4D and hardware setup. Choose **Set up cloud sync** and sign in with Google. Use the same account in other browsers, including Safari on your phone. If you have existing device items, open **Cloud sync** and choose **Move device items** on each device that has local work. This moves the saved songs and hooks into the signed-in library after the server accepts them.
+
+**Save** commits an arrangement. Hooks sync when generated or saved. An active editor keeps its own changes if another device saves a version. Saving an older version creates a separate song. Removing an item from the signed-in web library removes it across devices. Unsaved drafts, favorites, USB recordings and Chicago scene mixes stay local. While disconnected, keep the app open until Home says **Synced**. Use a trusted browser profile because the browser caches cloud data.
+
+Choose **Home → Cloud → Link iPhone** to create a private QR code. In the native app open **Saved → Link this iPhone**, scan or paste the link and confirm **Link & sync scores**. Only pair with a code from your own account. Existing phone scores and new takes appear in **Recent songs** and **Library → Camera**. To stop uploads, revoke that link on Home and unlink the phone. Use **Sync now** in the iPhone app to retry. The phone connection sends score data only. It grants no download, edit or delete access to cloud songs.
+
 ## Make a song
 
 - Open **Compose** and press Space to hear First light. Choose **New** to start blank or generate a sixteen-bar song with your own key, mood, tempo and chord progression.
@@ -21,7 +29,7 @@ Create an arrangement with eight tracks and play it through recorded FM-1 sample
 5. Click **Live FM-1** and **Play**. The infinity button runs a continuous performance. Keep the computer awake and the tab open. A worker drives the scheduler, but browser suspension, sleeping, unplugging USB and closing the page can interrupt playback. Press **Stop** before leaving the page. To release stuck notes on V16, hold the instrument's PLAY/STOP button.
 6. To see and record the live stereo waveform, enable USB audio from the connection panel. Grant the browser audio input access. The browser briefly opens and closes the default input if necessary to discover labels, then accepts only FM-1 Audio. There is no monitoring loop. The record button captures up to ten minutes to WAV. Stop and save takes before changing scenes.
 
-The current draft is restored on reload. **Save** keeps named songs, notes, synthesis settings, mix, routing and effects in this browser profile. Songs, hooks and city mixes stay on this device. Clearing site data removes them. Export your music to keep independent copies.
+The current draft is restored on reload. Without sign-in, **Save** uses this browser profile. Clearing site data removes local work. Export your music to keep independent copies.
 
 ## Voices and level controls
 
@@ -77,7 +85,7 @@ Choose **Camera** to audition [Coral and Aqua](coral-and-aqua.mp3), a 16-bar per
 1. Choose Weightless, Nocturne, Glass pulse or Film score and a key, tempo and length. On touch devices select Front or Rear before turning on the camera.
 2. Select **Turn on camera** and allow camera access. Each colored box has a matching four-note figure below the picture. These notes show its starting shape in the home key. The actual phrase adapts to the chord.
 3. **Compose from scene** turns recent changes into a repeatable score. **Record live & save** follows movement as you play. Select samples or connect the instrument in Compose before opening Camera. Watch the phrase indicator, let the song finish or choose **Stop & save now** to keep a shorter take.
-4. Reopen the finished piece under **Library → Camera** in the same browser. Replay with the camera off, change the notes or mix and export MIDI or WAV. Choose **Export → Two-bar hook** to save the opening melody as an eight-beat MIDI clip.
+4. Reopen the finished piece under **Library → Camera**. Replay with the camera off, change the notes or mix and export MIDI or WAV. Choose **Export → Two-bar hook** to save the opening melody as an eight-beat MIDI clip.
 
 The opening two-bar hook repeats immediately. A steady quarter-note pulse and a shared eighth-note grid keep the answers in time. New colors can take the next two-bar phrase, answer in a lower register or wait. The 16- and 32-bar forms bring the hook back after the contrasting section. The eight-bar sketch brings back its head before the final resolution.
 

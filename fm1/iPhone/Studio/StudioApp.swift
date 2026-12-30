@@ -39,16 +39,19 @@ struct StudioView: View {
   @State private var settings = false
   @AppStorage("startOnConnect") private var automatic = true
   private var buttonTitle: String {
-    if !studio.busy { return "Start live" }
+    if !studio.busy { return studio.connected ? "Start live" : "Record camera score" }
     return studio.sounding && !studio.replay ? "Stop & save" : "Stop"
   }
   private var message: String {
     if let problem = studio.problem { return problem }
     if studio.replay { return "Playing saved score" }
-    if studio.sounding { return "Live on FM-1 · " + studio.currentTitle }
-    if !studio.connected { return "Connect the FM-1 with a USB data cable." }
+    if studio.sounding {
+      return (studio.connected ? "Live on FM-1 · " : "Recording silently · ") + studio.currentTitle
+    }
+
     if studio.armed { return "Finding the opening theme…" }
     if !studio.saveNotice.isEmpty { return studio.saveNotice }
+    if !studio.connected { return "Record notes silently or connect the FM-1 to hear them live." }
     return "Listen on the FM-1 speaker or headphones."
   }
   var body: some View {
@@ -66,6 +69,17 @@ struct StudioView: View {
               Image(systemName: "slider.horizontal.3").frame(width: 39, height: 39).background(
                 plate, in: Circle())
             }.accessibilityLabel("Performance settings").disabled(studio.busy)
+          }
+          if !studio.busy {
+            Button {
+              library = true
+            } label: {
+              Label(
+                studio.linked ? studio.syncMessage : "Link iPhone to your Mac library",
+                systemImage: "icloud"
+              )
+              .font(.subheadline.weight(.medium))
+            }
           }
           viewfinder
           if !studio.motifs.isEmpty { themes }
@@ -93,11 +107,15 @@ struct StudioView: View {
     .sheet(isPresented: $library) { scores }
     .onChange(of: phase, initial: true) { _, new in
       if new == .active {
+        studio.sync()
         studio.scan()
         startIfReady()
       } else if new == .background || (new == .inactive && studio.sounding) {
         studio.stop()
       }
+    }
+    .onReceive(Timer.publish(every: 45, on: .main, in: .common).autoconnect()) { _ in
+      if phase == .active && studio.linked && !studio.sending { studio.sync() }
     }
     .onChange(of: studio.connected) { _, ready in if ready { startIfReady() } }
   }
@@ -299,27 +317,30 @@ struct StudioView: View {
   private var scores: some View {
     NavigationStack {
       List {
-        if studio.saved.isEmpty {
-          Text("Start playing to save your first score.").foregroundStyle(.secondary)
-        }
-        if !studio.connected {
-          Text("Connect your FM-1 to play a saved score.").foregroundStyle(orange)
-        }
-        ForEach(studio.saved) { score in
-          Button {
-            library = false
-            studio.play(score)
-          } label: {
-            HStack {
-              Image(systemName: "play.fill")
-              VStack(alignment: .leading) {
-                Text(score.style + " · \(score.bpm) BPM").foregroundStyle(.primary)
-                Text(score.date.formatted() + " · \(score.bars.count) bars").font(.caption)
-                  .foregroundStyle(.secondary)
+        PhoneSettings(studio: studio)
+        Section("On this iPhone") {
+          if studio.saved.isEmpty {
+            Text("Start playing to save your first score.").foregroundStyle(.secondary)
+          }
+          if !studio.connected {
+            Text("Connect your FM-1 to play a saved score.").foregroundStyle(orange)
+          }
+          ForEach(studio.saved) { score in
+            Button {
+              library = false
+              studio.play(score)
+            } label: {
+              HStack {
+                Image(systemName: "play.fill")
+                VStack(alignment: .leading) {
+                  Text(score.style + " · \(score.bpm) BPM").foregroundStyle(.primary)
+                  Text(score.date.formatted() + " · \(score.bars.count) bars").font(.caption)
+                    .foregroundStyle(.secondary)
+                }
               }
+            }.disabled(!studio.connected).swipeActions {
+              Button("Remove from iPhone", role: .destructive) { studio.remove(score.id) }
             }
-          }.disabled(!studio.connected).swipeActions {
-            Button("Delete", role: .destructive) { studio.remove(score.id) }
           }
         }
       }.navigationTitle("Saved scores").toolbar { Button("Done") { library = false } }

@@ -1,0 +1,4 @@
+{
+ "firestore":[{"database":"fm1-studio","rules":"firestore.rules"}],
+ "emulators":{"firestore":{"port":8189},"auth":{"port":9198},"ui":{"enabled":false}}
+}

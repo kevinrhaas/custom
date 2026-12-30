@@ -22,6 +22,7 @@ struct Performance: Codable, Identifiable {
   var date = Date()
   var bpm: Int
   var style: String
+  var key: Int? = nil
   var bars: [Measure] = []
 }
 

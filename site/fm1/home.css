@@ -1,0 +1,336 @@
+#workspace.home {
+  max-width: 1310px;
+  padding: 36px clamp(20px, 4vw, 65px) 60px;
+}
+.home .workTitle {
+  display: none;
+}
+.welcome,
+.sectionHead,
+.homeFoot,
+.libraryLine,
+.quickStart button,
+.homeFoot button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.welcome {
+  margin-bottom: 24px;
+}
+.welcome h1 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -1px;
+}
+#cloudStatus {
+  color: var(--mint);
+  background: #162322;
+  border-color: #29443e;
+}
+.startGrid,
+.homeLists,
+.homeFoot {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+.resume,
+.quickStart button,
+.homeFoot button,
+.homeLists section {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+  min-width: 0;
+}
+.resume {
+  display: flex;
+  align-items: center;
+  min-height: 288px;
+  background:
+    radial-gradient(ellipse at 12% 130%, #5c3034, transparent 75%),
+    linear-gradient(130deg, #291d24, #222335);
+  border-color: #47363f;
+  position: relative;
+  overflow: hidden;
+}
+.homeInfo {
+  padding: 30px;
+  max-width: 76%;
+  position: relative;
+}
+.homeInfo strong {
+  font-size: 11px;
+  color: #ffb090;
+  letter-spacing: 1.7px;
+}
+.homeInfo h2 {
+  display: block;
+  font-size: clamp(32px, 3.4vw, 50px);
+  overflow: hidden;
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-top: 16px;
+  text-shadow: 0 1px 12px #261922;
+}
+.homeInfo button {
+  margin-top: 34px;
+  min-height: 44px;
+}
+.homeNotes {
+  position: absolute;
+  left: 37%;
+  width: 100%;
+  transform: rotate(-12deg);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  opacity: 0.94;
+}
+.homeNotes svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.quickStart {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.quickStart button,
+.homeFoot button {
+  padding: 17px 20px;
+  text-align: left;
+  width: 100%;
+}
+.quickStart button > svg:first-child,
+.homeFoot button > svg:first-child,
+.libraryLine > svg:first-child {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  padding: 11px;
+  color: var(--orange);
+  background: #392922;
+}
+#cameraSong > svg:first-child,
+#linkPhone > svg:first-child {
+  color: #7bddcc;
+  background: #1c3733;
+}
+#citySong > svg:first-child {
+  color: #bfb3ff;
+  background: #302a49;
+}
+#landing button > span {
+  flex: 1;
+  min-width: 0;
+}
+#landing button > b,
+#landing button span > b {
+  display: block;
+  font-size: 16px;
+  font-weight: 580;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#landing button small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.quickStart button > svg:last-child,
+.homeFoot button > svg:last-child,
+.libraryLine > svg:last-child {
+  color: #9293a5;
+  width: 17px;
+}
+.homeLists {
+  margin: 20px 0;
+}
+.homeLists section {
+  padding: 6px 22px 12px;
+  align-self: stretch;
+}
+.sectionHead {
+  height: 59px;
+}
+.sectionHead h2 {
+  font-size: 19px;
+}
+.sectionHead button {
+  color: var(--orange);
+  font-size: 13px;
+  padding: 5px 0;
+}
+.libraryLine {
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 0;
+  min-height: 70px;
+}
+.libraryLine .thumb {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+#landing .libraryLine > svg:first-child {
+  width: 58px;
+  color: var(--t);
+  padding: 4px;
+  background: color-mix(in srgb, var(--t) 10%, transparent);
+}
+#landing .libraryLine span > b {
+  font-size: 15px;
+}
+#landing button:is(.libraryLine, .quickStart button, .homeFoot button):hover {
+  background: #252630;
+}
+.noRecent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 322px;
+  text-align: center;
+  border: 1px dashed #393a46;
+  border-radius: 12px;
+  margin: 5px 0 10px;
+  padding: 20px;
+}
+.noRecent > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--quiet);
+  margin-bottom: 16px;
+}
+.noRecent p {
+  max-width: 315px;
+  margin-bottom: 18px;
+}
+.moveLocal {
+  margin-top: 18px;
+  background: #233a35;
+  color: var(--mint);
+  width: 100%;
+  padding: 14px;
+}
+.privateQR {
+  display: block;
+  margin: 16px auto;
+  width: min(100%, 264px);
+  border-radius: 8px;
+}
+#deviceList {
+  margin: 14px 0;
+}
+#deviceList button {
+  color: #ffab9e;
+  font-size: 13px;
+}
+@media (max-width: 1190px) {
+  header nav {
+    gap: 3px;
+  }
+  header nav button {
+    padding-inline: 7px;
+  }
+  header nav svg {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .startGrid,
+  .homeLists,
+  .homeFoot {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .homeLists section {
+    padding-inline: 13px;
+  }
+  .sectionHead h2 {
+    font-size: 16px;
+  }
+  .quickStart button,
+  .homeFoot button {
+    padding: 14px;
+  }
+  header .brand img {
+    width: 24px;
+    margin-right: 2px;
+  }
+}
+@media (max-width: 760px) {
+  #workspace.home {
+    padding: 22px 14px 60px;
+  }
+  .startGrid,
+  .homeLists,
+  .homeFoot {
+    grid-template-columns: 100%;
+  }
+  .welcome {
+    margin-bottom: 16px;
+  }
+  .welcome h1 {
+    font-size: 23px;
+  }
+  .welcome button {
+    padding-inline: 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .resume {
+    min-height: 211px;
+  }
+  .homeInfo {
+    padding: 22px;
+  }
+  .homeInfo h2 {
+    font-size: 32px;
+  }
+  .homeInfo button {
+    margin-top: 20px;
+  }
+  .quickStart button,
+  .homeFoot button {
+    padding: 10px 12px;
+  }
+  .homeLists {
+    margin: 12px 0;
+  }
+  .noRecent {
+    min-height: 180px;
+  }
+  .noRecent > svg {
+    display: none;
+  }
+  .libraryLine {
+    gap: 10px;
+  }
+  #landing button small {
+    font-size: 12px;
+  }
+  .homeNotes {
+    width: 140%;
+  }
+  header nav button {
+    font-size: clamp(11px, 3.25vw, 13px);
+    padding-inline: 2px;
+  }
+}
+
+#cloudStatus {
+  max-width: 55%;
+  white-space: normal;
+  height: auto;
+  min-height: 38px;
+}

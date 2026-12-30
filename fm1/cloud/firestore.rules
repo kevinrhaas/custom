@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return database == 'fm1-studio' && request.auth != null &&
+        request.auth.uid == uid && request.auth.token.email_verified == true;
+    }
+    match /users/{uid}/devices/{key} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && key.matches('[a-f0-9]{64}') &&
+        request.resource.data.keys().hasOnly(['created']) && request.resource.data.created is int;
+    }
+    match /users/{uid}/items/{id} {
+      function record(d) {
+        return d.keys().hasOnly(['body']) && d.body is string && d.body.size() <= 900000 &&
+          id.matches('[sh][a-z0-9-]{8,80}');
+      }
+      // Upload-only capability. The paired phone may retry the identical score.
+      // No list, read, delete, or overwrite permission is granted by the key.
+      function upload(d) {
+        return database == 'fm1-studio' && request.auth == null &&
+          id.matches('p[a-f0-9]{32}') && d.keys().hasOnly(['body','key']) &&
+          d.body is string && d.body.size() <= 180000 && d.key is string &&
+          d.key.matches('[a-f0-9]{64}') &&
+          exists(/databases/$(database)/documents/users/$(uid)/devices/$(d.key));
+      }
+      allow read, delete: if owner(uid);
+      allow create: if (owner(uid) && record(request.resource.data)) || upload(request.resource.data);
+      allow update: if request.resource.data == resource.data &&
+        (owner(uid) || upload(request.resource.data));
+    }
+  }
+}

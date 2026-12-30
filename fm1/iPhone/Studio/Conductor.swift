@@ -33,6 +33,10 @@ final class Conductor: ObservableObject {
   @Published var current: Measure?
   @Published var saved = [Performance]()
   @Published var saveNotice = ""
+  @Published var linked = PhoneLink.current() != nil
+  @Published var sending = false
+  @Published var syncMessage = ""
+  var syncTask: Task<Void, Never>?
   var connected: Bool { midi.endpoint != 0 }
   var busy: Bool { armed || sounding }
   private var timer: Timer?
@@ -121,7 +125,7 @@ final class Conductor: ObservableObject {
       problem = fault
       return
     }
-    if !sounding && connected && !motifs.isEmpty { startClock() }
+    if !sounding && !motifs.isEmpty { startClock() }
   }
   func play(_ score: Performance) {
     guard !busy, connected, !score.bars.isEmpty else { return }
@@ -132,8 +136,8 @@ final class Conductor: ObservableObject {
     startClock()
   }
   private func startClock() {
-    guard connected, !sounding else { return }
-    if !replay { take = Performance(bpm: bpm, style: Self.styles[style]) }
+    guard !sounding else { return }
+    if !replay { take = Performance(bpm: bpm, style: Self.styles[style], key: key) }
     sounding = true
     UIApplication.shared.isIdleTimerDisabled = true
     beat = 0
@@ -165,7 +169,7 @@ final class Conductor: ObservableObject {
       } else {
         if !replay && position == 16 {
           store()
-          take = Performance(bpm: bpm, style: Self.styles[style])
+          take = Performance(bpm: bpm, style: Self.styles[style], key: key)
           brain.begin(key)
           position = 0
         }
@@ -191,7 +195,9 @@ final class Conductor: ObservableObject {
       }
     }
     while let event = pending.first, event.time <= now + 0.085 {
-      if !midi.play(event.pitch, velocity: event.velocity, channel: event.channel, at: event.time) {
+      if connected
+        && !midi.play(event.pitch, velocity: event.velocity, channel: event.channel, at: event.time)
+      {
         stop()
         scan()
         problem = "Check the USB cable and reconnect the FM-1."
@@ -213,6 +219,7 @@ final class Conductor: ObservableObject {
       try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
       try JSONEncoder().encode(t).write(to: scoreFile(t.id), options: .atomic)
       saveNotice = "Saved on this iPhone"
+      sync()
     } catch { problem = "Unable to save this score. Check available storage." }
   }
   private func scoreFile(_ id: UUID) -> URL { library.appending(path: id.uuidString + ".json") }

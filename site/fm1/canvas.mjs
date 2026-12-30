@@ -13,8 +13,7 @@ import {
 } from './clips.mjs?v=canvas1'
 import { phrase } from './engine.mjs?v=canvas1'
 const clone = structuredClone
-const storeKey = 'fm1.myhooks.1'
-const list = () => JSON.parse(localStorage.getItem(storeKey) || '[]')
+import { hooks as list, saveGroup } from './sync.mjs'
 function miniature(events) {
   const n = events.map((e) => e.note),
     lo = Math.min(...n),
@@ -44,8 +43,10 @@ export function canvasEditor({ song, change, refresh, hear, seek, notify, preset
   const btn = (action, label, symbol) =>
     `<button data-edit="${action}" title="${label}" aria-label="${label}">${symbol ? icon(symbol) : label}</button>`
   function retain(h) {
-    const data = [h, ...list()].slice(0, 200)
-    localStorage.setItem(storeKey, JSON.stringify(data))
+    delete h.syncId
+    delete h.created
+    const data = [h, ...list()]
+    saveGroup(1, data)
     personal = true
     chosen = h
     $('hookQuery').value = ''
@@ -94,7 +95,7 @@ export function canvasEditor({ song, change, refresh, hear, seek, notify, preset
           if (!confirm('Remove “' + h.name + '” from your hooks? Placed clips stay in your songs.'))
             return
           mine.splice(idx, 1)
-          localStorage.setItem(storeKey, JSON.stringify(mine))
+          saveGroup(1, mine)
           chosen = null
           palette()
           inspector()
@@ -403,5 +404,19 @@ export function canvasEditor({ song, change, refresh, hear, seek, notify, preset
       .querySelectorAll('[data-ms]')
       .forEach((b) => b.setAttribute('aria-pressed', $(b.dataset.ms).getAttribute('aria-pressed')))
   }
-  return { draw, tick, sync, action }
+  return {
+    draw,
+    tick,
+    sync,
+    action,
+    palette,
+    pick(h) {
+      personal = true
+      chosen = h
+      $('hookKind').value = -1
+      $('hookQuery').value = ''
+      palette()
+      inspector()
+    },
+  }
 }
