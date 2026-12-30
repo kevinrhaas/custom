@@ -99,12 +99,16 @@ export function readJSON(raw: string): Story {
     throw Error("Invalid references");
   return { ...s, id: uid(), updated: Date.now() };
 }
+function placeHeading(text: string) {
+  return /^(INT\.?\/EXT\.|INT\.|EXT\.|I\/E\.|EST\.)\s/i.test(text);
+}
 export function heading(s: Story, c: Scene) {
   if (/^(INT\.?\/EXT\.|INT\.|EXT\.|I\/E\.|EST\.)/i.test(c.title))
     return c.title.toUpperCase();
   const place = s.items.find(
     (p) => p.kind === "Locations" && c.refs.includes(p.id),
   );
+  if (place && placeHeading(place.name)) return place.name.toUpperCase();
   return "INT. " + (place?.name || c.title).toUpperCase() + " - DAY";
 }
 export function output(s: Story, format: string) {

@@ -4,7 +4,7 @@ import { availability, writeScene } from "./writing";
 import { Reader } from "./Reader";
 import { editions } from "./edition";
 import { library } from "./library";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { auth, login, load, save, local, retry, redirectResult } from "./store";
 import { type User } from "firebase/auth";
@@ -213,19 +213,41 @@ function Studio({ user }: { user: User | null }) {
     load(user)
       .then(({ stories: list, synced, recovered }) => {
         if (!live) return;
+        // A private link can select only a draft already in this account's library.
+        const params = new URLSearchParams(location.hash.slice(1));
+        const target = params.get("story");
+        const linked = list.find((v) => v.id === target);
         if (!list.length) {
           const s = example();
           create(s);
         } else {
           store(list);
           switchTo(
-            list.find((v) => v.id === localStorage.getItem(key)) || list[0],
+            linked ||
+              list.find((v) => v.id === localStorage.getItem(key)) ||
+              list[0],
           );
           if (user) saved(synced ? "Synced" : "Device only");
           if (recovered)
             toast(
               "Two devices edited this story. Both versions are in My stories.",
             );
+        }
+        if (target && !linked) {
+          open("account");
+          error(
+            user
+              ? "This story is unavailable in this library. Check your account and connection."
+              : "Sign in with the Google account that owns this story to open it.",
+          );
+        } else if (linked) {
+          window.history.replaceState(
+            window.history.state,
+            "",
+            location.pathname + location.search,
+          );
+          if (params.get("view") === "play" && linked.scenes.length)
+            open("play");
         }
       })
       .catch(() => {
@@ -818,7 +840,9 @@ function Studio({ user }: { user: User | null }) {
         >
           <dialog
             open
-            className={["create", "templates"].includes(type) ? "large" : ""}
+            className={
+              ["create", "templates", "play"].includes(type) ? "large" : ""
+            }
             key={type + id}
           >
             <div className="modalhead">
@@ -2387,9 +2411,16 @@ function PlayStory({ s, open }: { s: Story; open: Open }) {
     }
   };
   const cost = totals(s, path);
+  const location = s.items.find(
+    (p) => p.kind === "Locations" && c.refs.includes(p.id),
+  );
+  const top = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    top.current?.closest("dialog")?.scrollTo(0, 0);
+  }, [path]);
   return (
     <>
-      <div className="row">
+      <div className="row wrap" ref={top}>
         <small>
           {path.length} visited · {duration(cost.plan, isBook(s))}
         </small>
@@ -2417,10 +2448,23 @@ function PlayStory({ s, open }: { s: Story; open: Open }) {
         <Art n={c.art} />
       </div>
       <h2>{c.title}</h2>
+      {location && <small>{location.name}</small>}
       {result && <em>{result}</em>}
-      <p style={{ whiteSpace: "pre-wrap" }}>
-        {c.text || c.summary || "No draft yet."}
-      </p>
+      <div className="readingText">
+        {(c.text || c.summary || "No draft yet.")
+          .split(/\n{2,}/)
+          .map((para, i) => {
+            const [cue, ...lines] = para.split("\n");
+            return lines.length && /^[A-Z][A-Z0-9 .’'()_-]{0,40}$/.test(cue) ? (
+              <div key={i} className="spoken">
+                <b>{cue}</b>
+                {lines.join("\n")}
+              </div>
+            ) : (
+              <div key={i}>{para}</div>
+            );
+          })}
+      </div>
       {choices.map((d, i) => (
         <button
           key={i}
@@ -2439,7 +2483,27 @@ function PlayStory({ s, open }: { s: Story; open: Open }) {
             {v.title}
           </button>
         ))}
-      {!next.length && <b>End of route</b>}
+      {!next.length && (
+        <>
+          <b>End of route</b>
+          <button
+            onClick={() =>
+              download(
+                {
+                  ...s,
+                  scenes: path.map((v) => ({ ...v, act: "route" })),
+                  acts: [{ id: "route", name: "Selected route" }],
+                  title: s.title + " · " + c.title,
+                },
+                "fountain",
+              )
+            }
+          >
+            {" "}
+            <Download /> Download this route
+          </button>
+        </>
+      )}
       <button onClick={() => open("decision", c.id)}>
         <Split />
         Explore alternate decisions

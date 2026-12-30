@@ -87,3 +87,12 @@ test("prompt parsing and blend", () => {
   assert.equal(s.arcs.length, 2);
   assert.ok(s.scenes.some((c) => c.summary.includes("Daisy")));
 });
+test("location slugs are preserved in route screenplay exports", () => {
+  const s = example();
+  const c = s.scenes[0];
+  const place = s.items.find(
+    (p) => p.kind === "Locations" && c.refs.includes(p.id),
+  )!;
+  place.name = "EXT. FOOTHILLS - SUNSET";
+  assert.match(output(s, "fountain"), /^EXT\. FOOTHILLS - SUNSET$/m);
+});

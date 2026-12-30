@@ -1560,3 +1560,24 @@ article footer {
     display: none;
   }
 }
+.readingText {
+  font-size: 16px;
+  line-height: 1.65;
+  display: grid;
+  gap: 1em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 0 20px;
+}
+.readingText .spoken {
+  margin: 0 auto;
+  width: min(88%, 375px);
+  color: #f6f4fd;
+}
+.readingText .spoken b {
+  display: block;
+  color: var(--purple);
+  font-size: 12px;
+  letter-spacing: 0.095em;
+  margin-bottom: 2px;
+}
