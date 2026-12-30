@@ -780,7 +780,23 @@
       "mentions": [
         6
       ],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Seek a passage through the ice",
+          "alternate": "Survey the coast first",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 115,
+          "beats": [
+            "Walton keeps the ship near settlements.",
+            "His crew has an escape route before the pack closes.",
+            "Margaret gets a chart of safe harbours and no account of Victor."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -830,7 +846,23 @@
         "journal",
         "sledge"
       ],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Take the stranger aboard",
+          "alternate": "Send a sledge after the first traveller",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 116,
+          "beats": [
+            "The crew reaches the creature before Victor can speak.",
+            "Walton hears a different account of the pursuit.",
+            "Victor must answer his creation before a living audience."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -874,7 +906,24 @@
       "locations": [
         "Geneva"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Raise Elizabeth with Victor",
+          "alternate": "Arrange an independent home",
+          "cast": [
+            7,
+            4,
+            0
+          ],
+          "target": 106,
+          "beats": [
+            "Elizabeth grows up with prospects of her own.",
+            "Marriage becomes a choice she can postpone when Victor falls ill.",
+            "The creature loses the wedding date he planned to exploit."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -988,7 +1037,23 @@
         "Geneva",
         "Ingolstadt"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Pursue life in secret",
+          "alternate": "Invite Waldman to supervise",
+          "cast": [
+            0,
+            14
+          ],
+          "target": 24,
+          "beats": [
+            "The professor inventories the instruments.",
+            "The experiment acquires a witness and a plan for the first hours of life.",
+            "Victor must defend shared responsibility before the university."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -1088,15 +1153,27 @@
       "start": 7,
       "title": "When I found so astonishing a power placed…",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Attempt to create life"
-      ],
       "cast": [
         0
       ],
       "mentions": [],
-      "type": "Decision"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Animate a human body",
+          "alternate": "Stop before animation",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 53,
+          "beats": [
+            "Victor dismantles the apparatus.",
+            "No abandoned being has to learn fire and hunger alone.",
+            "Walton inherits a warning about temptation from a living scientist."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1125,7 +1202,37 @@
       "locations": [
         "Ingolstadt"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Flee the awakened creature",
+          "alternate": "Stay through the first night",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 72,
+          "beats": [
+            "Victor teaches the creature a gesture for hunger.",
+            "The creature can ask its maker for shelter after rejection.",
+            "William survives and the family faces the public cost of acknowledging a new member."
+          ]
+        },
+        {
+          "original": "Conceal the experiment from Clerval",
+          "alternate": "Confide in Henry",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 95,
+          "beats": [
+            "Henry documents what Victor has made.",
+            "He recognizes the danger of travelling alone near the workshop.",
+            "Two witnesses bring the creature’s demands before a magistrate."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1319,7 +1426,23 @@
       "locations": [
         "Geneva"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Keep the sighting to himself",
+          "alternate": "Report the figure near Geneva",
+          "cast": [
+            0,
+            11
+          ],
+          "target": 40,
+          "beats": [
+            "Victor leads searchers up the mountain.",
+            "Justine’s defence has a second suspect to investigate.",
+            "The family’s grief turns into a public inquiry into Victor’s work."
+          ]
+        }
+      ]
     },
     {
       "unit": 14,
@@ -1410,7 +1533,23 @@
         11
       ],
       "mentions": [],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Let the verdict stand unchallenged",
+          "alternate": "Testify about the creature",
+          "cast": [
+            0,
+            11
+          ],
+          "target": 49,
+          "beats": [
+            "Victor risks being certified insane.",
+            "The glacier meeting takes place under pursuit by the authorities.",
+            "The creature demands a hearing instead of a private bargain."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -1429,7 +1568,23 @@
       "attributions": {
         "Elizabeth": 4
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Confess under pressure",
+          "alternate": "Maintain innocence",
+          "cast": [
+            11,
+            4
+          ],
+          "target": 45,
+          "beats": [
+            "Justine rejects the confessor’s bargain.",
+            "Elizabeth can challenge the circumstances of the confession.",
+            "Even if convicted, Justine leaves a record Victor cannot quietly bury."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -1546,7 +1701,23 @@
       "locations": [
         "Montanvert"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Hear the creature’s account",
+          "alternate": "Refuse him a hearing",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 77,
+          "beats": [
+            "The creature follows Victor down the mountain.",
+            "There is no negotiation for a companion.",
+            "The people of Geneva hear the creature’s history at their own doors."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -1648,7 +1819,23 @@
         16
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Help the family anonymously",
+          "alternate": "Leave a signed token",
+          "cast": [
+            1,
+            17
+          ],
+          "target": 70,
+          "beats": [
+            "Felix realizes someone supplies the firewood.",
+            "The family can agree on a meeting before the blind father is approached.",
+            "The cottage becomes a possible home rather than a target."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -1762,7 +1949,23 @@
       "mentions": [
         30
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Help Safie’s father escape",
+          "alternate": "Demand a public appeal",
+          "cast": [
+            17,
+            19
+          ],
+          "target": 67,
+          "beats": [
+            "Felix gathers testimony against the sentence.",
+            "The De Laceys keep their position in Paris while Safie fights for passage.",
+            "The creature finds an empty cottage and learns language among strangers."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
@@ -1778,7 +1981,23 @@
       "mentions": [
         16
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Seek Felix in exile",
+          "alternate": "Stay with her father",
+          "cast": [
+            19,
+            17
+          ],
+          "target": 70,
+          "beats": [
+            "The family has no new pupil to teach.",
+            "The creature misses the lessons that prepare his appeal to De Lacey.",
+            "A silent offering of wood must carry his case."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -1825,10 +2044,6 @@
       "start": 13,
       "title": "The creature approaches De Lacey",
       "kind": "Anecdote",
-      "decision": [
-        1,
-        "Speak to the blind father alone"
-      ],
       "cast": [
         1,
         16
@@ -1843,7 +2058,23 @@
         "old man": 16,
         "De Lacey": 16
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Approach the blind father alone",
+          "alternate": "Ask for introductions by letter",
+          "cast": [
+            1,
+            16
+          ],
+          "target": 72,
+          "beats": [
+            "De Lacey hears the appeal read aloud.",
+            "Felix knows who has been helping before he sees the stranger.",
+            "The family offers a trial stay and the demand for a mate loses its urgency."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -1861,7 +2092,23 @@
       "attributions": {
         "old man": 16
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Drive the stranger away",
+          "alternate": "Ask his father what happened",
+          "cast": [
+            17,
+            1
+          ],
+          "target": 72,
+          "beats": [
+            "Felix holds his blow.",
+            "The cottage survives and the creature remains within reach of kindness.",
+            "Victor is summoned to meet the family that raised his creation."
+          ]
+        }
+      ]
     },
     {
       "unit": 23,
@@ -1875,7 +2122,23 @@
       "mentions": [
         17
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Burn the deserted cottage",
+          "alternate": "Preserve the cottage",
+          "cast": [
+            1,
+            17
+          ],
+          "target": 77,
+          "beats": [
+            "The creature leaves a note for the family.",
+            "He can offer Victor a place to return to under supervision.",
+            "A conditional refuge replaces exile in South America."
+          ]
+        }
+      ]
     },
     {
       "unit": 23,
@@ -1946,7 +2209,37 @@
       "objects": [
         "portrait"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Kill William after hearing his name",
+          "alternate": "Release William with a message",
+          "cast": [
+            1,
+            9
+          ],
+          "target": 77,
+          "beats": [
+            "William returns frightened but alive.",
+            "Victor receives the demand for companionship without a murder between them.",
+            "Justine lives to corroborate the child’s account."
+          ]
+        },
+        {
+          "original": "Plant the portrait on Justine",
+          "alternate": "Keep the portrait",
+          "cast": [
+            1,
+            11
+          ],
+          "target": 79,
+          "beats": [
+            "The miniature remains with the killer.",
+            "Victor sees evidence of William’s death during the bargain.",
+            "Justine escapes execution and becomes Elizabeth’s confidante."
+          ]
+        }
+      ]
     },
     {
       "unit": 24,
@@ -1982,10 +2275,6 @@
       "start": 15,
       "title": "I paused some time to reflect on all he had…",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Agree to make a companion"
-      ],
       "cast": [
         0,
         1
@@ -1996,7 +2285,23 @@
       "locations": [
         "Geneva"
       ],
-      "type": "Decision"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Promise a companion",
+          "alternate": "Offer supervised sanctuary",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 89,
+          "beats": [
+            "The creature demands proof that humans will protect him.",
+            "Victor brings witnesses to a refuge instead of building a second body.",
+            "A fragile settlement replaces the Orkney ultimatum."
+          ]
+        }
+      ]
     },
     {
       "unit": 25,
@@ -2092,7 +2397,23 @@
       "locations": [
         "Geneva"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Separate from Henry",
+          "alternate": "Take Henry to the island",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 95,
+          "beats": [
+            "Henry sees the unfinished body.",
+            "The creature cannot isolate him on the return journey.",
+            "Henry returns to Geneva bearing evidence of the threat."
+          ]
+        }
+      ]
     },
     {
       "unit": 26,
@@ -2157,10 +2478,6 @@
       "start": 4,
       "title": "The creature at the window",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Destroy the unfinished companion"
-      ],
       "cast": [
         0,
         1
@@ -2169,7 +2486,24 @@
         32,
         33
       ],
-      "type": "Decision"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Destroy the unfinished companion",
+          "alternate": "Complete her and let her choose",
+          "cast": [
+            0,
+            1,
+            30
+          ],
+          "target": 106,
+          "beats": [
+            "A second being wakes free to refuse the bargain.",
+            "Victor must negotiate with two independent wills before marrying.",
+            "The new companion leaves both men to decide whether to continue their feud."
+          ]
+        }
+      ]
     },
     {
       "unit": 27,
@@ -2201,7 +2535,23 @@
       "mentions": [
         33
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Dispose of the remains at sea",
+          "alternate": "Turn the remains over to officials",
+          "cast": [
+            0,
+            15
+          ],
+          "target": 95,
+          "beats": [
+            "Victor gives the authorities his laboratory records.",
+            "Kirwin can compare the timeline with Henry’s death.",
+            "The inquiry shifts from a solitary suspect to the ethics of the experiment."
+          ]
+        }
+      ]
     },
     {
       "unit": 27,
@@ -2401,7 +2751,23 @@
       "locations": [
         "Geneva"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Delay the truth until marriage",
+          "alternate": "Tell Elizabeth before the wedding",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 106,
+          "beats": [
+            "Elizabeth reads the threat herself.",
+            "She insists on guards and separate decoy rooms.",
+            "The creature confronts Victor while Elizabeth escapes."
+          ]
+        }
+      ]
     },
     {
       "unit": 29,
@@ -2447,7 +2813,23 @@
       "mentions": [
         1
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Hunt outside the bridal room",
+          "alternate": "Stay beside Elizabeth",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 110,
+          "beats": [
+            "Victor sees the window open.",
+            "The creature must pass his maker to reach the bride.",
+            "Two survivors can testify without a solitary chase north."
+          ]
+        }
+      ]
     },
     {
       "unit": 30,
@@ -2524,7 +2906,23 @@
       "locations": [
         "Geneva"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Swear to pursue the creature",
+          "alternate": "Publish the laboratory journals",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 115,
+          "beats": [
+            "Geneva learns the origin of the murders.",
+            "Other communities can warn travellers along the creature’s path.",
+            "Victor dies at home and Walton hears a cautionary tale in print."
+          ]
+        }
+      ]
     },
     {
       "unit": 31,
@@ -2603,10 +3001,6 @@
       "start": 27,
       "title": "Walton resumes his letters",
       "kind": "Letter",
-      "decision": [
-        2,
-        "Turn the ship homeward"
-      ],
       "cast": [
         1,
         2,
@@ -2620,7 +3014,23 @@
         17,
         19
       ],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Turn back for the crew",
+          "alternate": "Press farther north",
+          "cast": [
+            2,
+            23
+          ],
+          "target": 116,
+          "beats": [
+            "The sailors refuse the helm.",
+            "The ship fractures into rival commands as Victor dies.",
+            "The creature finds men reenacting his maker’s obsession."
+          ]
+        }
+      ]
     },
     {
       "unit": 32,
@@ -2655,7 +3065,23 @@
         17,
         29
       ],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Resolve to die on the ice",
+          "alternate": "Ask Walton for passage",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 118,
+          "beats": [
+            "Walton offers a berth under guard.",
+            "The crew must decide whether its promise to save lives includes this one.",
+            "Margaret receives a second narrator able to challenge Victor’s account."
+          ]
+        }
+      ]
     },
     {
       "unit": 32,

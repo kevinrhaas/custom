@@ -1990,7 +1990,23 @@
         "Pylos",
         "Sparta"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Plead for Ulysses",
+          "alternate": "Seek protection for Penelope first",
+          "cast": [
+            3,
+            4
+          ],
+          "target": 8,
+          "beats": [
+            "Pallas brings a guarantee to Ithaca.",
+            "The assembly has divine authority to clear the hall.",
+            "Ulysses returns to a house ruled by his wife."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -2092,7 +2108,23 @@
       "objects": [
         "loom"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Take the stranger’s counsel",
+          "alternate": "Wait for news at home",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 15,
+          "beats": [
+            "Telemachus stays beside his mother.",
+            "Nestor never tells him about his father’s peers.",
+            "He must learn kingship without a voyage."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -2173,7 +2205,23 @@
       "objects": [
         "loom"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Prolong the weaving ruse",
+          "alternate": "Call a public trial of the suitors",
+          "cast": [
+            1,
+            15
+          ],
+          "target": 163,
+          "beats": [
+            "The loom becomes evidence of coercion.",
+            "The bow contest takes place before Ulysses returns.",
+            "Penelope claims a right to rule without a husband."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -2250,7 +2298,23 @@
         "Ithaca",
         "Pylos"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Hide the voyage from Penelope",
+          "alternate": "Tell her the route",
+          "cast": [
+            2,
+            14
+          ],
+          "target": 34,
+          "beats": [
+            "She arranges a discreet escort.",
+            "The ambush is discovered before the return.",
+            "Mother and son share intelligence against the suitors."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -2732,7 +2796,23 @@
         "Ithaca",
         "Pylos"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Plot an ambush",
+          "alternate": "Offer terms to the heir",
+          "cast": [
+            15,
+            2
+          ],
+          "target": 124,
+          "beats": [
+            "Telemachus receives a truce proposal.",
+            "His father finds him negotiating with enemies.",
+            "The suitors split between settlers and fighters."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -2883,7 +2963,37 @@
         85,
         124
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Release Ulysses",
+          "alternate": "Defy the messenger",
+          "cast": [
+            7,
+            0
+          ],
+          "target": 44,
+          "beats": [
+            "Calypso withholds the tools.",
+            "Nausicaä finds an empty shore.",
+            "Jove must enforce the order himself."
+          ]
+        },
+        {
+          "original": "Choose mortality and home",
+          "alternate": "Accept immortality",
+          "cast": [
+            0,
+            7
+          ],
+          "target": 178,
+          "beats": [
+            "The raft stays unfinished.",
+            "Penelope stops waiting when a divine messenger arrives.",
+            "Telemachus inherits while his father lives forever."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -2930,7 +3040,23 @@
       "objects": [
         "raft"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Wreck the raft",
+          "alternate": "Let the mortal pass",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 44,
+          "beats": [
+            "Ulysses lands with provisions.",
+            "He reaches the palace without depending on Nausicaä.",
+            "The Phaeacians meet a captain instead of a castaway."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -3015,7 +3141,23 @@
         61,
         124
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Help the stranger",
+          "alternate": "Send guards to question him",
+          "cast": [
+            11,
+            0
+          ],
+          "target": 49,
+          "beats": [
+            "Ulysses enters under escort.",
+            "The queen sees a prisoner in borrowed clothes.",
+            "A hearing replaces the hospitality feast."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -3158,7 +3300,23 @@
       "attributions": {
         "maidens": 124
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Promise safe passage",
+          "alternate": "Demand a season of service",
+          "cast": [
+            9,
+            0
+          ],
+          "target": 101,
+          "beats": [
+            "Ulysses must earn his ship.",
+            "The suitors have time to entrench themselves.",
+            "The return becomes a campaign against an established court."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -3373,7 +3531,23 @@
       "locations": [
         "Troy"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Reveal his identity",
+          "alternate": "Keep his name private",
+          "cast": [
+            0,
+            38
+          ],
+          "target": 64,
+          "beats": [
+            "The bard’s audience hears no confession.",
+            "The islanders never learn why Neptune pursues him.",
+            "An anonymous passenger endangers his hosts without warning."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3396,7 +3570,23 @@
         "Ithaca",
         "Troy"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Raid the Ciconians",
+          "alternate": "Sail past the settlement",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 65,
+          "beats": [
+            "No plunder delays departure.",
+            "The fleet reaches the lotus coast with more hands.",
+            "Survivors can crew a reserve ship."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3413,7 +3603,23 @@
         56,
         76
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Drag the lotus eaters aboard",
+          "alternate": "Honour their wish to stay",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 66,
+          "beats": [
+            "Three benches stand empty.",
+            "The crew debates whether home is compulsory.",
+            "The captain returns accountable for men left behind."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3429,7 +3635,23 @@
         76,
         77
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Wait in the cave for gifts",
+          "alternate": "Take the cheese and leave",
+          "cast": [
+            0,
+            27
+          ],
+          "target": 73,
+          "beats": [
+            "The raiders reach the ships unseen.",
+            "The Cyclops never invokes his father.",
+            "The fleet approaches Ithaca without Neptune’s vendetta."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3466,7 +3688,23 @@
         3,
         4
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Delay killing the Cyclops",
+          "alternate": "Strike while he sleeps",
+          "cast": [
+            0,
+            27
+          ],
+          "target": 71,
+          "beats": [
+            "The giant falls beside the stone.",
+            "The sheep cannot open the blocked entrance.",
+            "The crew must bargain with the other Cyclopes for release."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3480,7 +3718,23 @@
       "mentions": [
         4
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Give a false name",
+          "alternate": "Claim royal protection",
+          "cast": [
+            0,
+            27
+          ],
+          "target": 70,
+          "beats": [
+            "The giant learns his prisoner’s identity.",
+            "Neighbours understand his cry for help.",
+            "A ring of giants blocks the shore."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3496,7 +3750,23 @@
         4,
         5
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Blind Polyphemus",
+          "alternate": "Trade more wine for release",
+          "cast": [
+            0,
+            27
+          ],
+          "target": 72,
+          "beats": [
+            "The giant opens the cave for a promised cask.",
+            "The crew races to load the ship before he sobers.",
+            "Neptune hears of a theft instead of a blinding."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3518,10 +3788,6 @@
       "start": 40,
       "title": "Ulysses gives his name",
       "kind": "Anecdote",
-      "decision": [
-        0,
-        "Reveal his name to the Cyclops"
-      ],
       "cast": [
         0,
         5,
@@ -3533,7 +3799,23 @@
       "locations": [
         "Ithaca"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Shout his name back",
+          "alternate": "Leave in silence",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 100,
+          "beats": [
+            "The giant has no name for the curse.",
+            "The crew faces danger without a personal enemy at sea.",
+            "A shorter return may save the household from occupation."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -3583,7 +3865,23 @@
       "locations": [
         "Troy"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Keep the bag’s contents secret",
+          "alternate": "Explain the gift to the crew",
+          "cast": [
+            0,
+            26
+          ],
+          "target": 76,
+          "beats": [
+            "The men guard the winds while Ulysses sleeps.",
+            "The fleet misses the cannibals’ harbour.",
+            "Twelve ships reach Ithaca together."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -3598,7 +3896,23 @@
         8,
         57
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Moor outside the harbour",
+          "alternate": "Follow the other ships inside",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 77,
+          "beats": [
+            "Boulders seal the last escape.",
+            "No ship reaches Circè.",
+            "Telemachus inherits a mystery with no survivors."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -3635,7 +3949,23 @@
       "objects": [
         "bow"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Stay outside the hall",
+          "alternate": "Enter with the men",
+          "cast": [
+            36,
+            0
+          ],
+          "target": 79,
+          "beats": [
+            "No scout escapes the spell.",
+            "Ulysses has no warning when he approaches.",
+            "Hermes becomes the crew’s only hope of rescue."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -3652,7 +3982,23 @@
       "locations": [
         "Troy"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Demand an oath from Circè",
+          "alternate": "Trust the invitation",
+          "cast": [
+            0,
+            8
+          ],
+          "target": 81,
+          "beats": [
+            "Ulysses lowers his sword too soon.",
+            "The crew remain animals as hostages.",
+            "The homeward voyage depends on Circè’s mercy."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -3692,7 +4038,23 @@
       "locations": [
         "Ithaca"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Stay a year",
+          "alternate": "Ask for sailing orders immediately",
+          "cast": [
+            0,
+            8
+          ],
+          "target": 84,
+          "beats": [
+            "The crew puts to sea before winter.",
+            "The visit to the dead comes months earlier.",
+            "Ulysses reaches home before his son leaves."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -3780,7 +4142,23 @@
         "Ithaca",
         "Troy"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Hear the seer first",
+          "alternate": "Let his mother speak first",
+          "cast": [
+            0,
+            30
+          ],
+          "target": 87,
+          "beats": [
+            "Anticleia tells him about Penelope.",
+            "Grief distracts him from the warning about the cattle.",
+            "His men must preserve the prophecy for him."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -4052,10 +4430,6 @@
       "start": 15,
       "title": "The song of the Sirens",
       "kind": "Anecdote",
-      "decision": [
-        0,
-        "Have the crew bind him to the mast"
-      ],
       "cast": [
         0,
         58,
@@ -4070,7 +4444,23 @@
       "locations": [
         "Troy"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Listen while bound",
+          "alternate": "Stop his own ears too",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 97,
+          "beats": [
+            "The crew sees no struggle at the mast.",
+            "More hands are free to steer past the rocks.",
+            "The survivors cannot recount the Sirens’ song."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -4090,7 +4480,23 @@
         30,
         57
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Pass Scylla without warning the crew",
+          "alternate": "Tell the men the cost",
+          "cast": [
+            0,
+            28
+          ],
+          "target": 98,
+          "beats": [
+            "The rowers demand a say.",
+            "Some refuse the dangerous passage.",
+            "The voyage stalls with trust intact and food dwindling."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -4117,7 +4523,23 @@
       "locations": [
         "Ithaca"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Allow a landing",
+          "alternate": "Keep sailing past the cattle",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 99,
+          "beats": [
+            "The hungry crew stays aboard.",
+            "Eurylochus has no sacred herd to slaughter.",
+            "A battered crew reaches the next coast together."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -4137,7 +4559,23 @@
       "attributions": {
         "Eurylochus": 36
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Slaughter the cattle",
+          "alternate": "Ration the remaining stores",
+          "cast": [
+            36,
+            0
+          ],
+          "target": 100,
+          "beats": [
+            "The herd stays untouched.",
+            "Jove has no sacrifice to avenge.",
+            "Ulysses comes home with witnesses to his command."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -4315,7 +4753,23 @@
       "locations": [
         "Sparta"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Accept the disguise",
+          "alternate": "Announce his return",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 124,
+          "beats": [
+            "The town sees its king.",
+            "The suitors organize before father and son meet.",
+            "A public contest for allegiance replaces the ambush."
+          ]
+        }
+      ]
     },
     {
       "unit": 14,
@@ -4337,7 +4791,23 @@
       "locations": [
         "Troy"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Shelter the stranger",
+          "alternate": "Send him to the palace",
+          "cast": [
+            13,
+            0
+          ],
+          "target": 124,
+          "beats": [
+            "Ulysses enters enemy territory alone.",
+            "Telemachus misses the private reunion.",
+            "The king must test loyalty in public."
+          ]
+        }
+      ]
     },
     {
       "unit": 14,
@@ -4769,7 +5239,23 @@
       "objects": [
         "loom"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Reveal himself to his son",
+          "alternate": "Continue testing him",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 148,
+          "beats": [
+            "Telemachus treats him as a guest.",
+            "No ally helps remove the weapons.",
+            "The beggar faces an armed hall."
+          ]
+        }
+      ]
     },
     {
       "unit": 16,
@@ -5045,7 +5531,23 @@
       "objects": [
         "bow"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Strike the beggar",
+          "alternate": "Offer him hospitality",
+          "cast": [
+            15,
+            0
+          ],
+          "target": 170,
+          "beats": [
+            "The hall sees an unexpected kindness.",
+            "Ulysses hesitates before choosing the first target.",
+            "Antinoüs can argue for exile."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -5298,7 +5800,23 @@
         "Ulysses": 0,
         "Eurynomè": 40
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Tell Penelope a traveller’s tale",
+          "alternate": "Reveal himself privately",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 163,
+          "beats": [
+            "Penelope learns who sits before her.",
+            "The bow contest becomes their joint signal.",
+            "She can arrange safe passage for loyal servants."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -5417,7 +5935,23 @@
         124
       ],
       "mentions": [],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Keep the scar secret",
+          "alternate": "Tell Penelope immediately",
+          "cast": [
+            14,
+            0
+          ],
+          "target": 163,
+          "beats": [
+            "The queen summons the nurse in private.",
+            "She questions the stranger before offering the bow.",
+            "The bed test happens before blood is shed."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -5607,13 +6141,8 @@
       "start": 4,
       "title": "Now when the glorious lady reached the room…",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Set the trial of the bow"
-      ],
       "cast": [
         0,
-        1,
         2,
         15,
         74
@@ -5633,7 +6162,23 @@
         "bow",
         "arrows"
       ],
-      "type": "Decision"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Offer the bow contest",
+          "alternate": "Ask Telemachus to rule",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 170,
+          "beats": [
+            "The bow stays locked away.",
+            "The suitors challenge the heir openly.",
+            "Father and son must win the assembly."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
@@ -5762,7 +6307,23 @@
       "objects": [
         "bow"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Put the bow in the beggar’s hands",
+          "alternate": "Yield to the suitors",
+          "cast": [
+            13,
+            0
+          ],
+          "target": 170,
+          "beats": [
+            "The bow goes back into storage.",
+            "Ulysses loses his first unopposed shot.",
+            "The loyal herdsmen must engineer an escape."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -5807,7 +6368,23 @@
         "bow",
         "arrows"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Reject compensation",
+          "alternate": "Accept surrender and restitution",
+          "cast": [
+            0,
+            16
+          ],
+          "target": 184,
+          "beats": [
+            "The remaining suitors lay down their arms.",
+            "Fewer families call for revenge.",
+            "The king rebuilds his estate under an uneasy pact."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -5999,7 +6576,23 @@
       "locations": [
         "Ithaca"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Test him with the bed",
+          "alternate": "Accept the nurse’s word",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 182,
+          "beats": [
+            "The reunion comes sooner.",
+            "Penelope has no private proof against an impostor.",
+            "She asks for the buried history of their home before sharing power."
+          ]
+        }
+      ]
     },
     {
       "unit": 23,
@@ -6273,7 +6866,23 @@
       "locations": [
         "Ithaca"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Stop the blood feud",
+          "alternate": "Let victory decide",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 191,
+          "beats": [
+            "The families renew the fighting.",
+            "Laertes must fight beside his son again.",
+            "Ulysses wins an island emptied of neighbours."
+          ]
+        }
+      ]
     }
   ]
 }

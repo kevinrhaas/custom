@@ -801,7 +801,24 @@
       "locations": [
         "Verona"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Threaten death for another brawl",
+          "alternate": "Demand hostages",
+          "cast": [
+            0,
+            3,
+            2
+          ],
+          "target": 16,
+          "beats": [
+            "Both houses surrender heirs.",
+            "Tybalt risks his kin by drawing steel.",
+            "The Prince can broker a marriage under guard."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -833,7 +850,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Take Romeo to the feast",
+          "alternate": "Leave Verona for the night",
+          "cast": [
+            7,
+            5
+          ],
+          "target": 8,
+          "beats": [
+            "Romeo avoids the masks.",
+            "Juliet dances with Paris.",
+            "Tybalt has no insult to avenge."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -860,7 +893,23 @@
         "Verona",
         "Mantua"
       ],
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Agree to look at Paris",
+          "alternate": "Reject the match now",
+          "cast": [
+            23,
+            22
+          ],
+          "target": 19,
+          "beats": [
+            "Lady Capulet reports a refusal.",
+            "Paris asks for Juliet’s consent himself.",
+            "The father faces resistance before the secret wedding."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -913,7 +962,23 @@
         "Mercutio": 6,
         "Benvolio": 7
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Ignore the dream",
+          "alternate": "Turn back",
+          "cast": [
+            5,
+            7
+          ],
+          "target": 8,
+          "beats": [
+            "Benvolio enters alone.",
+            "Tybalt sees no Romeo.",
+            "Mercutio survives the summer."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -951,7 +1016,23 @@
       "locations": [
         "Verona"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Restrain Tybalt",
+          "alternate": "Expel Romeo publicly",
+          "cast": [
+            3,
+            8
+          ],
+          "target": 16,
+          "beats": [
+            "The masks come off.",
+            "The Prince hears a trespass complaint.",
+            "A fine settles the dispute before blood is drawn."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -988,7 +1069,23 @@
         "Benvolio": 7,
         "Mercutio": 6
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Climb the wall",
+          "alternate": "Send the Nurse",
+          "cast": [
+            5,
+            23
+          ],
+          "target": 11,
+          "beats": [
+            "Juliet chooses a meeting place.",
+            "The lovers speak before a witness.",
+            "The Nurse can bring evidence to both families."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1009,17 +1106,29 @@
         "Juliet": 23,
         "Nurse": 24
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Ask for marriage tomorrow",
+          "alternate": "Demand public courtship",
+          "cast": [
+            23,
+            5
+          ],
+          "target": 15,
+          "beats": [
+            "Romeo approaches Capulet.",
+            "The friar mediates between fathers.",
+            "A rejected proposal sends both lovers into exile."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
       "start": 0,
       "title": "The friar agrees to help",
       "kind": "Scene",
-      "decision": [
-        9,
-        "Consent to the marriage"
-      ],
       "cast": [
         5,
         9
@@ -1035,7 +1144,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Consent to marry them secretly",
+          "alternate": "Ask the Prince for protection",
+          "cast": [
+            9,
+            5
+          ],
+          "target": 16,
+          "beats": [
+            "Escalus learns of the match.",
+            "He understands Romeo’s refusal to fight.",
+            "Marriage becomes a public peace treaty."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1065,7 +1190,23 @@
       "objects": [
         "letter"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Carry the wedding plan",
+          "alternate": "Tell Lady Capulet",
+          "cast": [
+            24,
+            23
+          ],
+          "target": 15,
+          "beats": [
+            "Juliet loses her messenger.",
+            "Relatives fill the chapel.",
+            "The friar must justify the union."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1104,17 +1245,29 @@
         "Romeo": 5,
         "Juliet": 23
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Keep the ceremony private",
+          "alternate": "Publish the marriage record",
+          "cast": [
+            9,
+            23
+          ],
+          "target": 19,
+          "beats": [
+            "Both houses receive copies.",
+            "Capulet cannot promise Juliet to Paris.",
+            "A recognized wife can follow her banished husband."
+          ]
+        }
+      ]
     },
     {
       "unit": 14,
       "start": 0,
       "title": "Tybalt and Mercutio",
       "kind": "Scene",
-      "decision": [
-        5,
-        "Avenge Mercutio"
-      ],
       "cast": [
         0,
         2,
@@ -1143,7 +1296,79 @@
       "locations": [
         "Verona"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Challenge Romeo",
+          "alternate": "Accept an apology",
+          "cast": [
+            8,
+            5
+          ],
+          "target": 18,
+          "beats": [
+            "Romeo offers peace without explanation.",
+            "Mercutio sheathes his sword.",
+            "Tybalt lives to discover his new cousin."
+          ]
+        },
+        {
+          "original": "Fight for Romeo",
+          "alternate": "Let the insult pass",
+          "cast": [
+            6,
+            8
+          ],
+          "target": 18,
+          "beats": [
+            "Benvolio leads Mercutio away.",
+            "Romeo has no death to avenge.",
+            "The couple have time to announce their marriage."
+          ]
+        },
+        {
+          "original": "Step between the swords",
+          "alternate": "Call the watch",
+          "cast": [
+            5,
+            6
+          ],
+          "target": 17,
+          "beats": [
+            "Mercutio sees the thrust coming.",
+            "The Nurse brings news of arrests.",
+            "The friends stand trial together."
+          ]
+        },
+        {
+          "original": "Kill Tybalt",
+          "alternate": "Hand Tybalt to the watch",
+          "cast": [
+            5,
+            8
+          ],
+          "target": 18,
+          "beats": [
+            "Benvolio testifies.",
+            "Romeo remains in Verona.",
+            "Juliet must decide whether to testify against her cousin."
+          ]
+        },
+        {
+          "original": "Banish Romeo",
+          "alternate": "Hold him for a hearing",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 20,
+          "beats": [
+            "Romeo remains within reach.",
+            "Juliet visits him under guard.",
+            "Their marriage comes out in court."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -1215,7 +1440,23 @@
         "Paris": 1,
         "Lady Capulet": 22
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Promise Juliet to Paris",
+          "alternate": "Let Juliet set the date",
+          "cast": [
+            3,
+            23
+          ],
+          "target": 21,
+          "beats": [
+            "Juliet invokes mourning.",
+            "The friar gains time to recall Romeo.",
+            "No staged funeral is needed."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
@@ -1247,7 +1488,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Recommend Paris",
+          "alternate": "Stand by Romeo",
+          "cast": [
+            24,
+            23
+          ],
+          "target": 23,
+          "beats": [
+            "Juliet shares the potion plan.",
+            "A witness guards the sleeping girl.",
+            "Romeo learns the truth at the tomb."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -1275,7 +1532,23 @@
       "objects": [
         "vial"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Offer a potion",
+          "alternate": "Escort Juliet to Mantua",
+          "cast": [
+            9,
+            23
+          ],
+          "target": 25,
+          "beats": [
+            "The friar smuggles Juliet out.",
+            "Her empty bed reveals flight.",
+            "The couple negotiate from safety."
+          ]
+        }
+      ]
     },
     {
       "unit": 20,
@@ -1301,17 +1574,29 @@
         "Juliet": 23,
         "Lady Capulet": 22
       },
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Advance the wedding",
+          "alternate": "Keep the original date",
+          "cast": [
+            3,
+            23
+          ],
+          "target": 27,
+          "beats": [
+            "Juliet gains a day.",
+            "The messenger can report his delay.",
+            "The friar stops her before she drinks."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
       "start": 0,
       "title": "Juliet drinks",
       "kind": "Scene",
-      "decision": [
-        23,
-        "Drink the potion"
-      ],
       "cast": [
         22,
         23,
@@ -1330,7 +1615,23 @@
         "vial",
         "dagger"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Drink alone",
+          "alternate": "Demand proof Romeo knows",
+          "cast": [
+            23,
+            9
+          ],
+          "target": 25,
+          "beats": [
+            "The vial stays sealed.",
+            "Paris meets a conscious bride refusing him.",
+            "Laurence explains her first marriage."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -1398,10 +1699,6 @@
       "start": 0,
       "title": "Romeo buys poison",
       "kind": "Scene",
-      "decision": [
-        5,
-        "Buy poison"
-      ],
       "cast": [
         5,
         11,
@@ -1422,7 +1719,37 @@
       "objects": [
         "poison"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Report Juliet’s burial",
+          "alternate": "Consult Laurence first",
+          "cast": [
+            11,
+            5
+          ],
+          "target": 28,
+          "beats": [
+            "Balthasar learns the plan.",
+            "Romeo brings blankets to the tomb.",
+            "Juliet wakes to a rescue."
+          ]
+        },
+        {
+          "original": "Sell poison",
+          "alternate": "Refuse the gold",
+          "cast": [
+            16,
+            5
+          ],
+          "target": 28,
+          "beats": [
+            "Romeo leaves empty-handed.",
+            "Finding another poison takes precious minutes.",
+            "Juliet wakes before his return."
+          ]
+        }
+      ]
     },
     {
       "unit": 25,
@@ -1447,7 +1774,23 @@
       "objects": [
         "letter"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Hurry to the tomb alone",
+          "alternate": "Alert the watch",
+          "cast": [
+            9,
+            10
+          ],
+          "target": 28,
+          "beats": [
+            "Guards seal the churchyard.",
+            "Paris meets Romeo before witnesses.",
+            "The Prince opens the vault in time."
+          ]
+        }
+      ]
     },
     {
       "unit": 26,
@@ -1499,7 +1842,51 @@
         "letter",
         "dagger"
       ],
-      "type": "Resolution"
+      "type": "Resolution",
+      "paths": [
+        {
+          "original": "Arrest Romeo",
+          "alternate": "Help open the vault",
+          "cast": [
+            1,
+            5
+          ],
+          "target": 28,
+          "beats": [
+            "Romeo lowers his weapon.",
+            "Paris notices colour in Juliet’s face.",
+            "Both suitors hear her choose."
+          ]
+        },
+        {
+          "original": "Drink beside Juliet",
+          "alternate": "Wait for the friar",
+          "cast": [
+            5,
+            23
+          ],
+          "target": 28,
+          "beats": [
+            "Romeo hears footsteps.",
+            "Laurence explains the potion.",
+            "The lovers leave Verona alive but disinherited."
+          ]
+        },
+        {
+          "original": "Flee the watch",
+          "alternate": "Stay with Juliet",
+          "cast": [
+            9,
+            23
+          ],
+          "target": 28,
+          "beats": [
+            "Laurence takes her dagger.",
+            "Juliet testifies before the Prince.",
+            "A surviving daughter sets the terms of peace."
+          ]
+        }
+      ]
     }
   ]
 }

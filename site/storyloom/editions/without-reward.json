@@ -430,7 +430,23 @@
       "locations": [
         "office"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Offer a reward",
+          "alternate": "Offer a hearing for surrender",
+          "cast": [
+            5,
+            3
+          ],
+          "target": 21,
+          "beats": [
+            "The cowboys lose their financial incentive.",
+            "Steve reaches the doctor without a bounty chase.",
+            "A public hearing replaces the secret escape."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -485,7 +501,23 @@
         "ice",
         "medicine"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Send Freeman for ice",
+          "alternate": "Ask neighbours for help",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 10,
+          "beats": [
+            "A rider searches the hills.",
+            "Steve finds a search party at the ranch.",
+            "His rescue has independent witnesses."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -500,7 +532,23 @@
       "locations": [
         "ranch"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Leave Jess in charge",
+          "alternate": "Send a hired rider",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 8,
+          "beats": [
+            "Freeman answers the stranger himself.",
+            "Steve has to earn a father’s trust.",
+            "The family can vouch for him together."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -529,17 +577,29 @@
       "locations": [
         "ranch"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Offer the stranger water",
+          "alternate": "Send him on",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 10,
+          "beats": [
+            "Steve rides past the kitchen.",
+            "Nobody remembers the ice cave.",
+            "Norma must wait for her father."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
       "start": 0,
       "title": "8 · Kitchen of ranch house",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Give Steve food and shelter"
-      ],
       "cast": [
         1,
         3
@@ -551,7 +611,37 @@
       "objects": [
         "ice"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Invite Steve to eat",
+          "alternate": "Ask his name first",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 9,
+          "beats": [
+            "Steve recognizes the danger.",
+            "Jess has to choose whether to admit an outlaw.",
+            "Her appeal to the sheriff becomes a conscious defence."
+          ]
+        },
+        {
+          "original": "Explain Norma’s illness",
+          "alternate": "Hide the family’s vulnerability",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 10,
+          "beats": [
+            "Steve finishes his meal unaware.",
+            "The second horse stays in the stable.",
+            "Freeman returns to a crisis he thought he had time to solve."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -571,10 +661,6 @@
       "start": 0,
       "title": "10 · Kitchen, same as 8",
       "kind": "Scene",
-      "decision": [
-        3,
-        "Fetch ice for Norma"
-      ],
       "cast": [
         1,
         3
@@ -583,7 +669,23 @@
       "objects": [
         "ice"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Ride for the cave",
+          "alternate": "Draw Jess a map",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 16,
+          "beats": [
+            "Jess sends for a neighbour.",
+            "Steve disappears before the ice arrives.",
+            "A map replaces the photograph as their only connection."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -637,7 +739,23 @@
       "objects": [
         "ice"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Return with the ice",
+          "alternate": "Wait until dark",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 17,
+          "beats": [
+            "Steve avoids the road patrol.",
+            "Norma’s condition worsens during the delay.",
+            "The family must decide how much his late help counts."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -686,7 +804,23 @@
         "ice",
         "medicine"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Ride for replacement medicine",
+          "alternate": "Ask Jess to ride",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 21,
+          "beats": [
+            "Steve stays beside Norma.",
+            "Jess sees the reward notice in town.",
+            "She returns with both medicine and a difficult question."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
@@ -709,7 +843,23 @@
         7
       ],
       "mentions": [],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Pursue Steve",
+          "alternate": "Follow at a distance",
+          "cast": [
+            7,
+            3
+          ],
+          "target": 21,
+          "beats": [
+            "Steve reaches the doctor unwounded by the chase.",
+            "The cowboys hear why he came.",
+            "A witness steps between the crowd and the prisoner."
+          ]
+        }
+      ]
     },
     {
       "unit": 20,
@@ -727,10 +877,6 @@
       "start": 0,
       "title": "21 · Exterior of doctor's house, with sign, \"Dr. Turner\"",
       "kind": "Scene",
-      "decision": [
-        3,
-        "Seek help from the doctor"
-      ],
       "cast": [
         3,
         4,
@@ -745,7 +891,23 @@
       "objects": [
         "medicine"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Risk capture at the doctor’s door",
+          "alternate": "Leave a message outside",
+          "cast": [
+            3,
+            4
+          ],
+          "target": 24,
+          "beats": [
+            "The doctor prepares another bottle.",
+            "The sheriff has no prisoner to release.",
+            "Steve must decide whether to return voluntarily."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -767,7 +929,23 @@
       "objects": [
         "medicine"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Go to plead for Steve",
+          "alternate": "Stay with Norma",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 24,
+          "beats": [
+            "The doctor faces the sheriff alone.",
+            "The sheriff lacks the father’s word.",
+            "Jess has to take her testimony to town."
+          ]
+        }
+      ]
     },
     {
       "unit": 23,
@@ -808,7 +986,37 @@
       "objects": [
         "handcuffs"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Open the rear door",
+          "alternate": "Insist on a lawful hearing",
+          "cast": [
+            5,
+            3
+          ],
+          "target": 26,
+          "beats": [
+            "Steve stays in custody.",
+            "Freeman and Turner face the crowd publicly.",
+            "A conditional release gives Steve a lawful route back."
+          ]
+        },
+        {
+          "original": "Slip out the back",
+          "alternate": "Refuse to compromise the sheriff",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 27,
+          "beats": [
+            "Steve asks for the front door.",
+            "The crowd hears his request for a trial.",
+            "Jess’s faith becomes evidence for clemency."
+          ]
+        }
+      ]
     },
     {
       "unit": 25,
@@ -855,7 +1063,23 @@
       "locations": [
         "ranch"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Return to the ranch",
+          "alternate": "Ride directly out of the county",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 30,
+          "beats": [
+            "Jess finds an empty yard.",
+            "Steve never receives the photograph.",
+            "His reform must survive without a promise of reunion."
+          ]
+        }
+      ]
     },
     {
       "unit": 28,
@@ -892,7 +1116,23 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Ask for word in a year",
+          "alternate": "Ask Steve to surrender",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 32,
+          "beats": [
+            "Steve turns back toward town.",
+            "The family waits for a court decision.",
+            "A release order replaces the anniversary letter."
+          ]
+        }
+      ]
     },
     {
       "unit": 31,

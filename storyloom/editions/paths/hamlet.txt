@@ -1,0 +1,25 @@
+2 3,1 5|Tell Hamlet about the ghost|Inform the council first|The watch is questioned separately.|Guards bar Hamlet from the battlements.|The murder inquiry starts as a dispute over who commands the watch.
+3 0,1 10|Keep Hamlet at court|Let Hamlet return to Wittenberg|Hamlet sails under guard.|The players find no prince to commission a test.|Horatio must carry the accusation abroad.
+3 21,1 16|Urge Hamlet to stay|Travel with her son|Gertrude leaves Claudius alone on the throne.|Mother and son can speak without a hidden listener.|Their return becomes a challenge to the king’s legitimacy.
+4 22,2 13|Obey the ban on Hamlet|Tell Hamlet about the order|The lovers agree on a private signal.|Hamlet recognizes the arranged encounter as surveillance.|Ophelia becomes a witness against the spies.
+5 1,3 7|Follow the ghost alone|Insist Horatio accompany him|The ghost faces a second listener.|Horatio hears the accusation or sees the spirit refuse him.|Hamlet must weigh testimony against the danger of deception.
+7 30,1 16|Demand revenge|Ask for public proof|Hamlet promises an inquiry.|He needs Polonius alive to establish access to the orchard.|A council hearing replaces the duel.
+8 1,3 13|Adopt an antic disposition|Announce a period of mourning|The court sees grief without madness.|Polonius loses his excuse for testing Ophelia.|Claudius must justify sending a sane heir away.
+9 2,22 13|Use Ophelia’s revelations|Keep her confidence|Polonius withholds the letters.|Claudius cannot stage the nunnery encounter.|Ophelia remains free to verify Hamlet’s intentions.
+10 7,8,1 19|Report to the King|Warn Hamlet who sent them|The schoolfellows reveal their commission.|Hamlet asks them to open the sealed orders together.|All three return alive to expose the plot.
+12 1,3 14|Test Claudius with a play|Confront him privately|Claudius learns what the ghost disclosed.|Horatio loses the chance to observe an unguarded reaction.|The King offers the succession in exchange for silence.
+13 22,1 16|Say her father is at home|Point out the watchers|Hamlet breaks off the performance.|Polonius is too discredited to hide in Gertrude’s room.|Laertes comes home to a disgraced but living father.
+14 0,3 15|Stop the play|Sit through the poisoning|Horatio sees no confession in the audience.|Hamlet hesitates even when the King is alone.|The accusation depends on finding the poison.
+15 0,21 23|Keep the fruits of murder|Surrender the crown|Claudius summons Gertrude to hear his confession.|Laertes has no royal patron for a rigged match.|Fortinbras arrives during a contested abdication.
+15 1,0 16|Spare Claudius at prayer|Strike in the chapel|The king dies apparently penitent.|Polonius arrests Hamlet before the closet meeting.|Denmark tries its heir for regicide.
+16 1,2 21|Stab through the arras|Pull the curtain aside|Polonius is exposed alive.|Ophelia keeps her father and Laertes has no blood debt.|The poisoned match never recruits a challenger.
+17 21,0 19|Describe Hamlet as mad|Reveal the murder accusation|Gertrude demands an answer from her husband.|She refuses to seal the order for England.|The court splits over which king she believes.
+19 0,1 22|Order Hamlet’s execution|Order permanent exile|The English warrant carries no death sentence.|Hamlet has no reason to condemn his escorts.|He returns with diplomatic allies.
+21 4,0 23|Hear Claudius in private|Demand an open inquest|The crowd stays in the hall.|The King cannot propose poison before witnesses.|Laertes wins a trial instead of a funeral.
+22 3,1 25|Go to meet Hamlet|Summon loyal guards|The sailors disclose the landing place.|An escort inspects the wager and its weapons.|Horatio can disarm the plot before the first touch.
+23 4,0 25|Poison the blade|Insist on blunted foils|The duel retains only one lethal device.|The King must get Hamlet to drink.|Laertes survives to identify the cup.
+23 0,21 25|Prepare a poisoned cup|Trust the weapon alone|The wine remains safe.|Gertrude lives to see the exchanged blades.|She can name the conspirator before Fortinbras enters.
+24 1,4 25|Challenge Laertes at the grave|Let Laertes mourn|Hamlet admits the harm he caused.|The men meet without a public insult between them.|Laertes reveals the sharpened foil during their reconciliation.
+25 1,3 25|Accept the wager|Heed Horatio’s warning|Hamlet asks for a delay.|Horatio has time to question Osric about the foils.|The royal trap becomes evidence in a succession hearing.
+25 21,1 25|Drink to Hamlet|Offer the cup to Claudius|The King refuses his own wine.|Hamlet halts the bout and demands a taster.|His mother lives to preside over the reckoning.
+25 3,18 25|Live to tell Hamlet’s story|Drink the last poison|The last independent witness dies.|Fortinbras hears only the ambassadors’ account.|Denmark remembers a palace massacre without the prince’s defence.

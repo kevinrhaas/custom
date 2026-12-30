@@ -2197,10 +2197,6 @@
       "start": 0,
       "title": "Loomings",
       "kind": "Reflection",
-      "decision": [
-        0,
-        "Go to sea"
-      ],
       "cast": [
         0
       ],
@@ -2208,7 +2204,23 @@
       "objects": [
         "coffin"
       ],
-      "type": "Reflection"
+      "type": "Reflection",
+      "paths": [
+        {
+          "original": "Ship as a whaleman",
+          "alternate": "Take a merchant berth",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 43,
+          "beats": [
+            "Ishmael signs on for freight.",
+            "Queequeg chooses a whaler alone.",
+            "A dockside witness must reconstruct the Pequod’s loss."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -2297,7 +2309,23 @@
       "objects": [
         "harpoon"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Share the harpooner’s bed",
+          "alternate": "Sleep downstairs",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 33,
+          "beats": [
+            "Ishmael never makes peace with his stranger.",
+            "The men travel separately.",
+            "No oath binds them at the monkey-rope."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -2628,7 +2656,23 @@
       "locations": [
         "Spouter-Inn"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Trust Ishmael as a friend",
+          "alternate": "Insist on separate voyages",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 43,
+          "beats": [
+            "The men part at Nantucket.",
+            "Ishmael has to vet captains unaided.",
+            "The final coffin belongs to a stranger."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -2796,7 +2840,23 @@
       "locations": [
         "Pequod"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Choose the Pequod",
+          "alternate": "Demand to see Ahab first",
+          "cast": [
+            0,
+            13
+          ],
+          "target": 76,
+          "beats": [
+            "Peleg has to explain the captain’s absence.",
+            "Ishmael glimpses the cost of the lost leg before signing.",
+            "He warns another crew about the Pequod’s true voyage."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
@@ -3059,7 +3119,23 @@
       "objects": [
         "harpoon"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Hire Queequeg after his demonstration",
+          "alternate": "Refuse the harpooner",
+          "cast": [
+            13,
+            3
+          ],
+          "target": 214,
+          "beats": [
+            "Queequeg takes another berth.",
+            "Tashtego lacks his rescuer inside the whale’s head.",
+            "No coffin rises to save Ishmael."
+          ]
+        }
+      ]
     },
     {
       "unit": 20,
@@ -3104,7 +3180,23 @@
         "Nantucket",
         "Pequod"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Dismiss Elijah’s warning",
+          "alternate": "Search below decks",
+          "cast": [
+            0,
+            16
+          ],
+          "target": 64,
+          "beats": [
+            "Ishmael finds the concealed crew.",
+            "The owners demand an explanation before departure.",
+            "Ahab loses his private boat."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
@@ -3227,7 +3319,23 @@
         "Nantucket",
         "Pequod"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Let Ahab sail unseen",
+          "alternate": "Inspect the captain’s orders",
+          "cast": [
+            13,
+            1
+          ],
+          "target": 101,
+          "beats": [
+            "Peleg finds an unusual route.",
+            "The men know the quarry before the doubloon appears.",
+            "Ahab has to win consent ashore."
+          ]
+        }
+      ]
     },
     {
       "unit": 24,
@@ -3533,7 +3641,23 @@
         5
       ],
       "mentions": [],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Throw the pipe overboard",
+          "alternate": "Keep the evening ritual",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 105,
+          "beats": [
+            "Ahab stays on deck with Starbuck.",
+            "The mate hears the captain’s private fears.",
+            "A small friendship survives the oath."
+          ]
+        }
+      ]
     },
     {
       "unit": 33,
@@ -3850,10 +3974,6 @@
       "start": 20,
       "title": "The doubloon on the mast",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Offer gold for the white whale"
-      ],
       "cast": [
         0,
         1,
@@ -3879,7 +3999,23 @@
       "locations": [
         "Nantucket"
       ],
-      "type": "Decision"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Offer gold for the white whale",
+          "alternate": "Reward the first full hold",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 123,
+          "beats": [
+            "Lookouts search for oil.",
+            "The chart follows ordinary grounds.",
+            "The Pequod returns profitable and Ahab returns unsatisfied."
+          ]
+        }
+      ]
     },
     {
       "unit": 39,
@@ -3903,7 +4039,23 @@
       "locations": [
         "Nantucket"
       ],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Protest and remain aboard",
+          "alternate": "Demand a vote",
+          "cast": [
+            4,
+            1
+          ],
+          "target": 295,
+          "beats": [
+            "The crew divides over the real contract.",
+            "Starbuck gains authority to stop for repairs.",
+            "Ahab takes his private hunt away in one boat."
+          ]
+        }
+      ]
     },
     {
       "unit": 39,
@@ -3927,7 +4079,23 @@
       "objects": [
         "harpoon"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Join the oath",
+          "alternate": "Stand beside Starbuck",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 318,
+          "beats": [
+            "A second dissenter speaks.",
+            "Starbuck has a witness when he considers removing Ahab.",
+            "A lawful change of command becomes possible."
+          ]
+        }
+      ]
     },
     {
       "unit": 40,
@@ -4389,7 +4557,23 @@
         "Ahab": 1,
         "Archy": 26
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Launch with a secret crew",
+          "alternate": "Introduce Fedallah openly",
+          "cast": [
+            1,
+            9
+          ],
+          "target": 143,
+          "beats": [
+            "The mates inspect the extra boat.",
+            "Fedallah’s influence becomes a subject of debate.",
+            "His predictions lose their power to isolate Ahab."
+          ]
+        }
+      ]
     },
     {
       "unit": 52,
@@ -5508,7 +5692,23 @@
       "locations": [
         "Pequod"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Disregard Gabriel’s warning",
+          "alternate": "Ask for a full account",
+          "cast": [
+            1,
+            36
+          ],
+          "target": 333,
+          "beats": [
+            "The captain records the first fatal encounter.",
+            "The Delight’s wreckage confirms a pattern.",
+            "The boats approach in pairs and break off at dusk."
+          ]
+        }
+      ]
     },
     {
       "unit": 78,
@@ -5523,7 +5723,23 @@
       "mentions": [
         52
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Accept the shared rope",
+          "alternate": "Demand a second safety line",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 214,
+          "beats": [
+            "A spare line is rigged.",
+            "The crew uses it in the rescue from the whale’s head.",
+            "The men insist on similar precautions during the chase."
+          ]
+        }
+      ]
     },
     {
       "unit": 78,
@@ -5754,7 +5970,23 @@
         "Stubb": 5,
         "Daggoo": 8
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Dive after Tashtego",
+          "alternate": "Cut the head loose first",
+          "cast": [
+            3,
+            7
+          ],
+          "target": 296,
+          "beats": [
+            "The head sinks with Tashtego trapped.",
+            "Queequeg takes the lost man’s watches.",
+            "A weakened crew cannot launch every boat."
+          ]
+        }
+      ]
     },
     {
       "unit": 84,
@@ -6348,7 +6580,23 @@
       "locations": [
         "Pequod"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Trick the Rose-Bud out of its catch",
+          "alternate": "Offer to share the salvage",
+          "cast": [
+            5,
+            42
+          ],
+          "target": 254,
+          "beats": [
+            "The French crew stays alongside.",
+            "Both captains learn the value of ambergris.",
+            "A friendly ship remains close enough to hear distress guns."
+          ]
+        }
+      ]
     },
     {
       "unit": 97,
@@ -6453,7 +6701,23 @@
       "mentions": [
         52
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Leave Pip after he jumps",
+          "alternate": "Turn back immediately",
+          "cast": [
+            5,
+            10
+          ],
+          "target": 329,
+          "beats": [
+            "Pip is pulled aboard conscious.",
+            "Ahab never finds a mirror for his own isolation in the boy.",
+            "Pip can sound the alarm during the final lowering."
+          ]
+        }
+      ]
     },
     {
       "unit": 99,
@@ -6525,7 +6789,23 @@
       "locations": [
         "Pequod"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Trust a disoriented watch",
+          "alternate": "Call for relief at the tiller",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 311,
+          "beats": [
+            "The helmsman admits the danger of the fires.",
+            "The crew doubles the storm watch.",
+            "The boats are secured before lightning strikes."
+          ]
+        }
+      ]
     },
     {
       "unit": 103,
@@ -6689,7 +6969,23 @@
         "Nantucket",
         "Pequod"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Dismiss Boomer’s example",
+          "alternate": "Accept the surgeon’s advice",
+          "cast": [
+            1,
+            32
+          ],
+          "target": 337,
+          "beats": [
+            "Ahab listens to another maimed captain.",
+            "He lets the whale pass without lowering.",
+            "He returns home to learn how to live with injury."
+          ]
+        }
+      ]
     },
     {
       "unit": 107,
@@ -7040,7 +7336,23 @@
         "Nantucket",
         "Pequod"
       ],
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Stop to fix the leak",
+          "alternate": "Ignore Starbuck’s demand",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 310,
+          "beats": [
+            "Oil drains into the hold.",
+            "The owners’ losses give the mate grounds to intervene.",
+            "A forced return ends the hunt."
+          ]
+        }
+      ]
     },
     {
       "unit": 117,
@@ -7078,7 +7390,23 @@
       "objects": [
         "coffin"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Order a coffin",
+          "alternate": "Ask for a sea burial",
+          "cast": [
+            3,
+            24
+          ],
+          "target": 324,
+          "beats": [
+            "The carpenter prepares canvas.",
+            "There is no spare coffin to replace the lost buoy.",
+            "Ishmael has nothing to cling to."
+          ]
+        }
+      ]
     },
     {
       "unit": 117,
@@ -7180,7 +7508,23 @@
       "objects": [
         "harpoon"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Forge a special harpoon",
+          "alternate": "Refuse the blood ritual",
+          "cast": [
+            23,
+            1
+          ],
+          "target": 348,
+          "beats": [
+            "Perth lays down his hammer.",
+            "Ahab must hunt with ordinary gear.",
+            "The crew starts to question the promises attached to the weapon."
+          ]
+        }
+      ]
     },
     {
       "unit": 120,
@@ -7335,7 +7679,23 @@
         "doubloon",
         "quadrant"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Smash the quadrant",
+          "alternate": "Keep both means of navigation",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 320,
+          "beats": [
+            "Starbuck preserves a check on their position.",
+            "The damaged compass can be challenged.",
+            "The mate plots a course home."
+          ]
+        }
+      ]
     },
     {
       "unit": 126,
@@ -7491,7 +7851,23 @@
       "locations": [
         "Pequod"
       ],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Lower the musket",
+          "alternate": "Wake the mates and relieve Ahab",
+          "cast": [
+            4,
+            1
+          ],
+          "target": 327,
+          "beats": [
+            "The officers take the cabin key.",
+            "The Rachel meets a ship under new command.",
+            "The crew searches for survivors before returning home."
+          ]
+        }
+      ]
     },
     {
       "unit": 130,
@@ -7644,7 +8020,23 @@
       "objects": [
         "coffin"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Convert the coffin into a buoy",
+          "alternate": "Build a wooden raft",
+          "cast": [
+            24,
+            3
+          ],
+          "target": 356,
+          "beats": [
+            "The coffin stays below.",
+            "Several sailors have a common float when the hull breaks.",
+            "The Rachel finds more than one witness."
+          ]
+        }
+      ]
     },
     {
       "unit": 134,
@@ -7710,7 +8102,23 @@
         "Nantucket",
         "Pequod"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Refuse the Rachel’s plea",
+          "alternate": "Search for Gardiner’s son",
+          "cast": [
+            1,
+            34
+          ],
+          "target": 356,
+          "beats": [
+            "The Pequod turns across the current.",
+            "The white whale passes beyond the search grid.",
+            "Two fathers have to account for the lives they risked."
+          ]
+        }
+      ]
     },
     {
       "unit": 136,
@@ -7724,7 +8132,23 @@
         10
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Send Pip below",
+          "alternate": "Keep Pip on deck",
+          "cast": [
+            1,
+            10
+          ],
+          "target": 334,
+          "beats": [
+            "Pip holds the captain’s hand.",
+            "Starbuck’s appeal reaches Ahab in the boy’s presence.",
+            "Ahab orders the ship home for the child’s sake."
+          ]
+        }
+      ]
     },
     {
       "unit": 137,
@@ -7844,7 +8268,23 @@
       "locations": [
         "Nantucket"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Reject Starbuck’s appeal",
+          "alternate": "Turn for Nantucket",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 337,
+          "beats": [
+            "The helm swings west.",
+            "The first sighting falls astern.",
+            "Ahab sees his son again without settling his score."
+          ]
+        }
+      ]
     },
     {
       "unit": 139,
@@ -8011,7 +8451,23 @@
       "locations": [
         "Nantucket"
       ],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Continue the hunt after losses",
+          "alternate": "Recover the missing men",
+          "cast": [
+            1,
+            9
+          ],
+          "target": 348,
+          "beats": [
+            "The boats search the wreckage.",
+            "Fedallah’s fate becomes a warning rather than a prophecy fulfilled.",
+            "The ship survives with an empty place at the rail."
+          ]
+        }
+      ]
     },
     {
       "unit": 141,
@@ -8247,7 +8703,23 @@
       "attributions": {
         "Ahab": 1
       },
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Make the final strike",
+          "alternate": "Cut the line and retreat",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 356,
+          "beats": [
+            "The harpoon rope drops clear.",
+            "The crew abandons the boats and prepares for collision.",
+            "Ahab shares the survivors’ raft and must face their judgment."
+          ]
+        }
+      ]
     },
     {
       "unit": 142,

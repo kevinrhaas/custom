@@ -1,0 +1,22 @@
+4 2,0 12|Offer a shared room|Organize a tenants’ petition|Florence meets the other women first.|The lack of a parlour becomes a shared grievance.|Oldport has signatures to take to the owner.
+12 0,2 31|Move into Brickdust Row|Look for a room with a parlour|Ella loses a roommate.|Florence can receive callers indoors.|Blinker meets a stranger with no debt to his building.
+22 1,5 50|Rush to golf|Read the lease proposal|Blinker reserves a room for tenants.|Florence has somewhere to invite a caller.|The outing becomes an ordinary date without a secret address.
+31 0,2 50|Adopt Ella’s street etiquette|Organize a shop girls’ club|The women meet after work.|Florence visits the island with friends.|Blinker has to make an introduction before an audience.
+37 1,5 47|Spend Sunday at Coney Island|Inspect the tenements|Blinker arrives at his own property.|Florence meets him as a landlord.|He hears the complaint before falling in love.
+48 0,1 50|Encourage a conversation|Change seats|Blinker loses sight of Florence.|He must choose whether to approach her ashore.|He returns to the city curious about a missed encounter.
+50 1,0 106|Accept Florence’s invitation to talk|Introduce himself formally|Florence hears the owner’s surname.|She asks about Brickdust Row before he declares himself.|His courtship starts with a promise of repairs.
+70 0,1 101|Go home alone|Show Blinker her building|He recognizes the address.|Bill sees the landlord arrive in person.|Blinker learns what his leases do before the fire.
+73 3,9 87|Fight the rival|Walk away|The rival leaves unhurt.|No fugitive bursts into Florence’s room.|Bill has no debt to repay on the boat.
+79 3,0 89|Hide upstairs|Surrender at the entrance|The police take Bill outside.|Florence never plays his sister.|She faces the boat fire without a protector.
+87 0,3 95|Pretend Bill is her brother|Tell the officer he is a stranger|Bill is searched.|The spent cartridge becomes police evidence.|His loyalty to Florence never develops.
+89 3,0 93|Go along with the deception|Admit the shooting|Florence learns the truth directly.|She checks the injured man before promising help.|Bill’s gratitude rests on forgiveness rather than concealment.
+95 0,3 98|Protect Bill after seeing the cartridge|Hand the cartridge to police|The officer returns for Bill.|Her embrace cannot serve as an alibi.|Blinker faces the sailors alone.
+98 7,3 101|Leave the room|Question the pair separately|The false family story unravels.|Bill is detained instead of following the couple.|Florence must explain herself to Ella.
+101 3,0 132|Watch over Florence|Respect her privacy|Bill stays ashore.|Blinker lacks a partner in the fight.|The rivals never learn to trust each other.
+106 1,0 119|Confess love on the boat|Ask about her home first|Florence describes the rented parlours.|Blinker recognizes the harm before judging her.|He can apologize without a rescue forcing the issue.
+111 0,1 119|Explain her other escorts|Let Blinker believe he is the first|He promises a future on a false assumption.|The fire interrupts an apparently happy courtship.|A later visit to the Row tests his double standard.
+119 1,0 141|Recoil from Florence’s story|Admit he owns the Row|Florence learns who made the rule.|The rescue cannot erase her anger.|He must earn a second meeting by changing the lease.
+122 1,0 134|Force a path to a boat|Stay with the orderly crowd|Florence keeps her place in line.|She boards before the davits are overrun.|Blinker has to win her back without a heroic fight.
+132 3,1 141|Fight beside Blinker|Take Florence to safety first|The two men separate.|Bill reaches the survivors without knowing Blinker’s intentions.|He refuses to arrange their reunion.
+150 1,5 157|Go back with Bill|Sign new leases first|Oldport gets written instructions.|Florence receives a key to a common room.|The tenants benefit regardless of her answer.
+156 2,0 157|Give the couple privacy|Stay as Florence’s witness|Blinker has to state his intentions.|Ella asks what becomes of the other tenants.|The embrace follows a promise made before a neighbour.

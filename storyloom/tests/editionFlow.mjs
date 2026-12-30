@@ -26,7 +26,7 @@ try {
     await click("Open in Flow");
     const jump = p.getByLabel("Jump to scene");
     await jump.waitFor();
-    assert.equal(await jump.locator("option").count(), m.cards, title);
+    assert.equal(await jump.locator("option").count(), m.graphSize, title);
     assert.equal(
       await p.locator(".flowRoster button").count(),
       m.characters,
@@ -41,7 +41,7 @@ try {
     const ix =
       m.slug === "macbeth"
         ? 1
-        : map.findLastIndex((c) => c.kind === "Anecdote" || c.decision);
+        : map.findLastIndex((c) => c.kind === "Anecdote" || c.paths);
     const index = ix < 0 ? m.cards - 1 : ix;
     await jump.selectOption({ index });
     if (title === "Macbeth") {
@@ -68,7 +68,7 @@ try {
       if (!count) await shot("reader5");
     }
     await p.getByLabel("Filter passages").selectOption("Decisions");
-    assert.equal(await go.locator("option").count(), m.decisions, title);
+    assert.equal(await go.locator("option").count(), m.pivots, title);
     const pos = +(await go.inputValue());
     await click("Show in Flow");
     await jump.waitFor();
@@ -78,6 +78,32 @@ try {
       .filter({ hasText: map[pos].title })
       .first()
       .waitFor();
+    await p.locator(".flowGuide .whatIf").click();
+    const decisions = p.getByLabel("Compare a decision");
+    await decisions.waitFor();
+    assert.equal(await decisions.locator("option").count(), m.decisions);
+    await decisions.selectOption({ index: m.decisions - 1 });
+    assert.equal(await p.locator(".pathSteps p").count(), 3);
+    const name = await p.locator(".pathSplit h3").last().innerText();
+    if (title === "Hamlet") await shot("compare6");
+    await click("Preview in Flow");
+    await p.locator(".flowTitle b").filter({ hasText: name }).waitFor();
+    await click("Main route");
+    await p.getByTitle("Play from this scene").click();
+    await p.locator("dialog h2").filter({ hasText: name }).waitFor();
+    await p.keyboard.press("Escape");
+    if (title === "Macbeth") {
+      await p.locator(".flowGuide .whatIf").click();
+      await p.getByLabel("Search decisions").fill("musket");
+      await click("Clear filters");
+      await p.getByLabel("Search decisions").fill("buy banquo");
+      await click("Save alternate draft");
+      await p.getByText(/Version saved · Buy Banquo/).waitFor();
+      await p
+        .locator(".flowTitle b")
+        .filter({ hasText: "Buy Banquo" })
+        .waitFor();
+    }
     await click("Canvas");
     console.log(title, m.cards, "cards");
     count++;

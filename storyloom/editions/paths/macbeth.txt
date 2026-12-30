@@ -1,0 +1,25 @@
+2 38,44,48 6|Arrange to meet Macbeth|Seek Banquo alone|Only Banquo hears the promises.|He must decide whether to tell Macbeth about the crown.|The prophecy becomes a test of friendship before ambition.
+4 0,3 6|Grant Macbeth Cawdor|Leave the title vacant|Ross carries praise without a promotion.|The witches lose their first apparent proof.|Macbeth dismisses the crown as another empty title.
+6 4,3 15|Question the witches about his heirs|Walk away without asking|Banquo receives no dynastic promise.|Macbeth has no prophecy about Fleance to fear.|A living Banquo can challenge the usurper.
+6 3,21 8|Write home about the prophecy|Keep the prediction private|Lady Macbeth expects an ordinary royal visit.|She has no plan ready when Duncan arrives.|Duncan leaves Inverness alive.
+7 0,1,3 10|Make Malcolm heir|Delay the succession|Macbeth still sees a lawful road to power.|He can refuse the murder without abandoning ambition.|A contest for royal favour replaces regicide.
+8 21,0 10|Plan Duncan’s murder|Warn Duncan away|A messenger turns the royal party back.|Macbeth discovers his wife has denied him the opportunity.|Their marriage becomes a struggle over loyalty.
+9 0,4 12|Trust the castle’s hospitality|Post Banquo outside the chamber|Banquo refuses the evening wine.|The armed visitor must explain his daggers.|Duncan hears the plot from his own guard.
+10 3,21 12|Agree to kill Duncan|Hold to his refusal|Lady Macbeth is left with the drugged guards.|She must act alone or abandon the scheme.|The couple survive with a secret each can use against the other.
+11 3,4 13|Follow the imagined dagger|Wake Banquo for help|Banquo finds Macbeth armed and terrified.|The gate opens to a living King.|Macbeth loses his command but keeps his life.
+12 21,3 13|Plant the daggers|Leave the weapons with Macbeth|The guards wake without blood on their hands.|Macduff sees the mismatch in Macbeth’s account.|The thanes arrest the killer before his coronation.
+13 3,5 14|Kill the chamber guards|Let the guards testify|The men describe who brought the wine.|Suspicion moves from Duncan’s sons to their hosts.|Malcolm inherits with evidence against the Macbeths.
+13 1,2 14|Flee separately|Stay and claim the throne|The brothers demand sanctuary from Macduff.|Their presence blocks a hasty coronation.|Scotland faces two armed camps at Scone.
+14 5,1 23|Withdraw to Fife|Attend the coronation|Macduff gains access to the new court.|He can organize defections before seeking English help.|The rebellion starts inside the palace.
+15 4,11 17|Ride out with Fleance|Send Fleance away secretly|The ambush finds Banquo alone.|The murderers cannot report where the heir escaped.|Fleance becomes a credible claimant abroad.
+15 3,4 18|Commission Banquo’s murder|Buy Banquo’s silence|Banquo demands a seat on the council.|The banquet passes without a bloody apparition.|Macbeth keeps the crown at the price of sharing power.
+17 4,11 18|Order Fleance to flee|Stand together against the attackers|Fleance wounds a hired killer.|A prisoner can identify the man who paid him.|The banquet becomes a public accusation.
+18 21,3 24|Dismiss the guests|Let the thanes hear Macbeth|The nobles hear Banquo named.|The physician receives witnesses to the couple’s guilt.|Lady Macbeth loses control of the account long before she sleeps.
+19 24,38 21|Deceive Macbeth with assurances|Give an unambiguous warning|The witches name the danger from Fife.|Macbeth understands the limits of the promises.|He seeks terms before the army reaches Dunsinane.
+21 3,22 23|Attack Macduff’s household|Take hostages alive|The family is held at Dunsinane.|Macduff must bargain while Malcolm mobilizes.|A rescue mission complicates the siege.
+22 22,15 23|Remain after the warning|Flee with her son|The messenger leads them out.|Ross can bring Macduff news of survivors.|Macduff fights for their return without a private vow of vengeance.
+23 1,5 27|Test Macduff with false confessions|Trust him immediately|Macduff gains command sooner.|The allies reach Birnam before all the thanes assemble.|Malcolm wins speed at the risk of desertion.
+24 35,21 26|Keep the sleepwalker under observation|Report her words to the army|The doctor sends the gentlewoman’s account outside.|The garrison learns what its queen has confessed.|The castle opens its gates from within.
+27 1,3 28|Mask the army with branches|March under banners|The scouts count the soldiers accurately.|Macbeth sees a forest standing still and trusts the prophecy.|He waits inside until hunger defeats the garrison.
+28 3,5 31|Fight despite the moving wood|Offer surrender|Macbeth sends his sword to Malcolm.|Macduff must choose between vengeance and obedience.|Scotland sees a public trial instead of a severed head.
+31 5,3 31|Kill Macbeth|Take him alive|Macbeth is led before the surviving thanes.|His testimony implicates those who served him.|Malcolm’s first task is to decide how far the reckoning goes.

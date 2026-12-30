@@ -689,10 +689,6 @@
       "start": 4,
       "title": "Down the rabbit-hole",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Follow the White Rabbit"
-      ],
       "cast": [
         0,
         2
@@ -703,7 +699,23 @@
       "locations": [
         "rabbit-hole"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Follow the Rabbit underground",
+          "alternate": "Call him back",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 14,
+          "beats": [
+            "The Rabbit drops his summons on the bank.",
+            "Alice learns why he needs his gloves before he can mistake her for Mary Ann.",
+            "She takes the summons to her sister and they invent a trial together."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -727,10 +739,6 @@
       "start": 16,
       "title": "Drink me",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Try the bottle"
-      ],
       "cast": [
         0
       ],
@@ -744,17 +752,28 @@
       "objects": [
         "golden key"
       ],
-      "type": "Decision"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Drink before retrieving the key",
+          "alternate": "Pocket the key first",
+          "cast": [
+            0
+          ],
+          "target": 8,
+          "beats": [
+            "Alice shrinks with the key in her hand.",
+            "She enters the garden dry, leaving the Mouse and his companions in the pool.",
+            "Alone before the Queen, she has to find allies among the cards."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
       "start": 23,
       "title": "Eat me",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Eat the cake"
-      ],
       "cast": [
         0
       ],
@@ -765,7 +784,22 @@
       "locations": [
         "garden"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Eat the cake",
+          "alternate": "Save a crumb for later",
+          "cast": [
+            0
+          ],
+          "target": 15,
+          "beats": [
+            "Alice tests the cake a grain at a time.",
+            "At the Rabbit’s house she can reverse her growth before Bill climbs the chimney.",
+            "She arrives in court with a way to change the size of every juror."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -848,7 +882,23 @@
         "Alice": 0,
         "Mouse": 4
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Talk about Dinah",
+          "alternate": "Ask about the Mouse’s enemies",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 13,
+          "beats": [
+            "The Mouse stays beside Alice on the bank.",
+            "He finishes his complaint against Fury without a quarrel.",
+            "Alice brings his account of a one-sided trial to the Knave’s defence."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -892,7 +942,23 @@
         "Alice": 0,
         "Mouse": 4
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Declare everybody a winner",
+          "alternate": "Appoint a single judge",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 44,
+          "beats": [
+            "The animals demand a rule for deciding the race.",
+            "The Dodo has to explain his rule when the royal court calls him as a witness.",
+            "Alice uses the precedent to demand rules before a verdict."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -954,7 +1020,23 @@
         "fan",
         "gloves"
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Fetch the gloves as ordered",
+          "alternate": "Admit the mistaken identity",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 16,
+          "beats": [
+            "The Rabbit goes inside himself.",
+            "Bill stays on the ground and Alice follows the procession without growing.",
+            "The Rabbit must explain in court why he tried to order a stranger about."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1001,7 +1083,23 @@
       "locations": [
         "garden"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Kick Bill up the chimney",
+          "alternate": "Send Bill a written plea",
+          "cast": [
+            0,
+            13
+          ],
+          "target": 48,
+          "beats": [
+            "Bill takes a message to the crowd.",
+            "He recognizes Alice when she upsets the jury box.",
+            "A grateful juror asks her to speak before the King invents another rule."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1035,7 +1133,23 @@
         "Caterpillar": 17,
         "Alice": 0
       },
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Make Alice explain herself",
+          "alternate": "Demonstrate the mushroom first",
+          "cast": [
+            17,
+            0
+          ],
+          "target": 21,
+          "beats": [
+            "Alice learns the two doses by watching.",
+            "She passes below the nest without frightening the Pigeon.",
+            "Her control of her own height makes the King’s size rule useless."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1070,7 +1184,23 @@
       "objects": [
         "mushroom"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Keep pieces from both sides",
+          "alternate": "Give away the shrinking piece",
+          "cast": [
+            0,
+            17
+          ],
+          "target": 48,
+          "beats": [
+            "Alice can grow but cannot shrink at will.",
+            "The court objects to her size before she reaches the witness box.",
+            "She has to argue her case from outside the courtroom."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1133,7 +1263,24 @@
       "locations": [
         "kitchen"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Throw the baby to Alice",
+          "alternate": "Send the cook away",
+          "cast": [
+            21,
+            0,
+            24
+          ],
+          "target": 24,
+          "beats": [
+            "The Duchess quiets the kitchen herself.",
+            "Alice sees the change into a pig happen in its mother’s arms.",
+            "The Duchess follows Alice to court asking who gets to decide what a child is."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1153,7 +1300,23 @@
       "attributions": {
         "Alice": 0
       },
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Release the pig",
+          "alternate": "Bring the pig to croquet",
+          "cast": [
+            0,
+            24
+          ],
+          "target": 32,
+          "beats": [
+            "The pig follows Alice through the garden gate.",
+            "It roots up the hoops and sends the hedgehogs running.",
+            "The Queen puts the game itself on trial."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1177,7 +1340,23 @@
       "objects": [
         "mushroom"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Visit the March Hare",
+          "alternate": "Seek the Queen directly",
+          "cast": [
+            0,
+            23
+          ],
+          "target": 37,
+          "beats": [
+            "The Cat points Alice to a shortcut.",
+            "She meets the Gryphon without hearing the Hatter’s quarrel with Time.",
+            "At trial she cannot explain why the Hatter is still having tea."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1218,7 +1397,23 @@
         "Alice": 0,
         "March Hare": 25
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Stay trapped at tea",
+          "alternate": "Apologize to Time",
+          "cast": [
+            26,
+            44
+          ],
+          "target": 45,
+          "beats": [
+            "The clock moves past six.",
+            "The Hatter can give the court an exact time for the theft.",
+            "The prosecution loses its chronology and the Knave walks free."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1248,10 +1443,6 @@
       "start": 103,
       "title": "A door in a tree",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Leave the tea party"
-      ],
       "cast": [
         0,
         27
@@ -1267,7 +1458,23 @@
         "golden key",
         "mushroom"
       ],
-      "type": "Decision"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Leave the tea party",
+          "alternate": "Stay for the end of the tale",
+          "cast": [
+            0,
+            27
+          ],
+          "target": 44,
+          "beats": [
+            "The Dormouse reveals a tunnel beneath the well.",
+            "Alice reaches the courtroom through the pantry.",
+            "She can testify to who actually carried the tarts."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1293,7 +1500,23 @@
       "locations": [
         "garden"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Paint the roses red",
+          "alternate": "Show the Queen the mistake",
+          "cast": [
+            34,
+            28
+          ],
+          "target": 31,
+          "beats": [
+            "The gardeners lay down their brushes.",
+            "The Queen must confront the person who ordered white roses.",
+            "A written order exonerates the gardeners and inspires the Knave to demand evidence."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1317,7 +1540,23 @@
         "Alice": 0,
         "Two": 31
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Hide the gardeners",
+          "alternate": "Petition for a pardon",
+          "cast": [
+            0,
+            34
+          ],
+          "target": 44,
+          "beats": [
+            "Alice interrupts the procession in public.",
+            "The Queen calls the gardeners as defendants beside the Knave.",
+            "Their joint refusal to plead forces the King to hear witnesses."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1379,7 +1618,23 @@
       "locations": [
         "garden"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Question how to behead a head",
+          "alternate": "Declare the sentence complete",
+          "cast": [
+            35,
+            23
+          ],
+          "target": 35,
+          "beats": [
+            "The executioner presents the vanishing grin as proof.",
+            "The Duchess stays in prison because nobody needs to consult her.",
+            "The Cat returns as a living objection to the court’s authority."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1441,7 +1696,23 @@
         "Alice": 0,
         "Mock Turtle": 37
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Follow the Gryphon",
+          "alternate": "Stay with the royal party",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 44,
+          "beats": [
+            "Alice watches the King quietly pardon condemned players.",
+            "She knows the executions are a bluff before the trial starts.",
+            "The Knave calls the King’s bluff by asking for his sentence at once."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1617,7 +1888,23 @@
       "locations": [
         "court"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Flee the witness stand",
+          "alternate": "Ask to see the evidence",
+          "cast": [
+            26,
+            28
+          ],
+          "target": 49,
+          "beats": [
+            "The Hatter refuses to finish his tea until the letter is read.",
+            "He spots that the verses bear no signature.",
+            "The jury strikes the letter before Alice has to challenge the Queen."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1730,10 +2017,6 @@
       "start": 57,
       "title": "The pack of cards",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Defy the Queen"
-      ],
       "cast": [
         0,
         28,
@@ -1747,7 +2030,23 @@
         "Queen": 28,
         "Alice": 0
       },
-      "type": "Decision"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Dismiss the court as cards",
+          "alternate": "Accept the Queen’s authority",
+          "cast": [
+            0,
+            28
+          ],
+          "target": 51,
+          "beats": [
+            "Alice kneels and the cards settle around her.",
+            "Her sister hears her arguing in her sleep and intervenes.",
+            "Alice wakes unsure whether she ever had to obey."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,

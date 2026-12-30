@@ -21,15 +21,16 @@ export function Reader({
         s.scenes.findIndex((c) => c.id === start),
       ),
     ),
-    [group, filter] = useState(""),
+    [group, filter] = useState(() =>
+      s.scenes.find((v) => v.id === start)?.alternative ? "What if" : "",
+    ),
     box = useRef<HTMLDivElement>(null);
   const meta = editions.get(s.edition || "")!;
   const groups = new Map<string, number[]>();
   s.scenes.forEach((v, j) => {
     for (const k of [
-      "",
-      v.source?.kind || "Scene",
-      ...(v.choices?.length ? ["Decisions"] : []),
+      ...(v.alternative ? ["What if"] : ["", v.source?.kind || "Scene"]),
+      ...(v.choices?.length && !v.alternative ? ["Decisions"] : []),
     ]) {
       const list = groups.get(k) || [];
       list.push(j);
@@ -42,13 +43,15 @@ export function Reader({
     const appearances: number[] = [],
       mentions: number[] = [];
     s.scenes.forEach((v, j) => {
+      if (v.alternative) return;
       if (v.refs.includes(person.id)) appearances.push(j);
       else if (v.source?.mentions.includes(person.id)) mentions.push(j);
     });
     if (appearances.length) groups.set("actor-" + person.id, appearances);
     if (mentions.length) groups.set("mention-" + person.id, mentions);
   }
-  const list = groups.get(group) ?? groups.get("") ?? [];
+  const list =
+    groups.get(group) ?? groups.get("") ?? groups.get("What if") ?? [];
   const i = list.includes(index) ? index : list[0],
     at = list.indexOf(i),
     c = s.scenes[i];
@@ -103,12 +106,21 @@ export function Reader({
           {meta.author} · {meta.extent}
         </p>
         <small>
-          {c.source
-            ? "Scene breaks, types and cast links are editorial estimates."
-            : "This copy uses the earlier passage index. Open a new copy from Templates for the scene map."}{" "}
+          {c.alternative
+            ? c.alternative.step < 0
+              ? "End of published route."
+              : "Editorial what-if outline · Separate from the source text."
+            : c.source
+              ? "Scene breaks, types and cast links are editorial estimates."
+              : "This copy uses the earlier passage index. Open a new copy from Templates for the scene map."}{" "}
           {meta.slug === "the-intercept" &&
             "Ink source. Links show possible jumps. Play does not evaluate Ink conditions."}
         </small>
+        {groups.has("What if") && (
+          <button className="whatIf" onClick={() => open("scenarios", c.id)}>
+            What if · Compare decisions
+          </button>
+        )}
         <div className="editionNav">
           <select
             aria-label="Filter passages"
@@ -122,7 +134,7 @@ export function Reader({
           >
             {byKind.map(([k, entries]) => (
               <option key={k} value={k}>
-                {k || "All passages"} · {entries.length}
+                {k || "Published passages"} · {entries.length}
               </option>
             ))}
             {["actor-", "mention-"].map((prefix) => (
@@ -164,6 +176,12 @@ export function Reader({
           </select>
         </div>
         {nav}
+        {c.alternative && (
+          <div>
+            <small>{c.beat}</small>
+            <h2>{c.title}</h2>
+          </div>
+        )}
         {c.source && (
           <div>
             <small>
@@ -215,7 +233,7 @@ export function Reader({
                 onClick={() => {
                   const j = s.scenes.findIndex((v) => v.id === d.next);
                   if (j >= 0) {
-                    filter("");
+                    filter(s.scenes[j].alternative ? "What if" : "");
                     go(j);
                   }
                 }}

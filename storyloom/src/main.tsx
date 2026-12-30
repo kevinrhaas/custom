@@ -1,3 +1,5 @@
+import { alternatives } from "./alternatives";
+import { ScenarioBrowser } from "./Scenarios";
 import { DecisionMaker } from "./DecisionMaker";
 import { SceneType } from "./sceneTypes";
 import { cleanFlow } from "./flowEdit";
@@ -124,6 +126,7 @@ function Studio({ user }: { user: User | null }) {
     [token, setToken] = useState(""),
     [model, setModel] = useState("");
   const passage = useRef("");
+  const [passageKey, refreshPassage] = useState(0);
   const flowPaths = useRef<Record<string, string>>({});
   const upload = useRef<HTMLInputElement>(null),
     past = useRef<Story[]>([]),
@@ -189,22 +192,25 @@ function Studio({ user }: { user: User | null }) {
     if (innerWidth <= 940) sidebar(false);
   }
   const writeId = useRef(0);
-  async function persist(s: Story) {
+  async function persist(s: Story, confirmation?: string) {
     const seq = ++writeId.current;
     store((old) => [s, ...old.filter((v) => v.id !== s.id)]);
     saved("Saving…");
     try {
       const state = await save(user, s);
-      if (seq === writeId.current) saved(state);
+      if (seq === writeId.current) {
+        saved(state);
+        if (confirmation) toast(confirmation);
+      }
     } catch {
       saved("Save failed");
       toast("Storage unavailable. Export JSON to keep your work.");
     }
   }
-  function create(s: Story) {
+  function create(s: Story, confirmation?: string) {
     switchTo(s);
     if (s.edition) show("Script");
-    persist(s);
+    persist(s, confirmation);
   }
   useEffect(() => {
     let live = true;
@@ -372,14 +378,16 @@ function Studio({ user }: { user: User | null }) {
     open("scene", c.id);
   }
   function version(v: Story, name: string) {
-    create({
-      ...v,
-      id: uid(),
-      updated: Date.now(),
-      parent: s.parent || s.id,
-      version: name,
-    });
-    toast("Version saved · " + name);
+    create(
+      {
+        ...v,
+        id: uid(),
+        updated: Date.now(),
+        parent: s.parent || s.id,
+        version: name,
+      },
+      "Version saved · " + name,
+    );
   }
   const cast = s.items.filter((p) => p.kind === "Characters");
   const versions = stories.filter(
@@ -412,6 +420,7 @@ function Studio({ user }: { user: User | null }) {
     search: "Find in story",
     versions: "Drafts & versions",
     decision: "Explore a decision",
+    scenarios: "What if?",
     delete: "Delete story?",
     sections: "Story sections",
     length: "Length & pacing",
@@ -826,7 +835,7 @@ function Studio({ user }: { user: User | null }) {
               }}
               change={change}
               toast={toast}
-              key={s.id}
+              key={s.id + passageKey}
               s={s}
               open={open}
               reveal={reveal}
@@ -851,7 +860,7 @@ function Studio({ user }: { user: User | null }) {
             />
           ) : view === "Script" && editions.has(s.edition || "") ? (
             <Reader
-              key={s.id}
+              key={s.id + passageKey}
               start={passage.current}
               flow={(id) => {
                 passage.current = id;
@@ -899,7 +908,9 @@ function Studio({ user }: { user: User | null }) {
           <dialog
             open
             className={
-              ["create", "templates", "play"].includes(type) ? "large" : ""
+              ["create", "templates", "play", "scenarios"].includes(type)
+                ? "large"
+                : ""
             }
             key={type + id}
           >
@@ -1150,6 +1161,28 @@ function Studio({ user }: { user: User | null }) {
                     Done
                   </button>
                 </>
+              )}
+              {type === "scenarios" && (
+                <ScenarioBrowser
+                  s={s}
+                  start={id}
+                  visit={(v, read) => {
+                    close();
+                    light("");
+                    passage.current = v;
+                    if (read) {
+                      show("Script");
+                    } else {
+                      show("Flow");
+                    }
+                    refreshPassage((n) => n + 1);
+                  }}
+                  save={(story, root, label) => {
+                    version(story, label);
+                    passage.current = root;
+                    show("Flow");
+                  }}
+                />
               )}
               {type === "help" && (
                 <p>
@@ -1550,6 +1583,9 @@ function Decisions({
     [strength, impact] = useState(65),
     cur = list[i];
   const { affected, off } = trace(s, c.id, cur.next, strength);
+  const outline = alternatives(s).find(
+    (p) => p.from.id === c.id && p.root === cur.next,
+  );
   const patch = (p: Partial<Decision>) =>
     set(list.map((v, j) => (i === j ? { ...v, ...p } : v)));
   function applyDecisions(d: Story) {
@@ -1638,9 +1674,19 @@ function Decisions({
         />
       </label>
       <p>
-        {affected.size} scenes gain consequence notes. Strong effects also add
-        draft text. {off.size} scenes on other routes will be omitted from this
-        version.
+        {outline ? (
+          <>
+            {Math.ceil((3 * strength) / 100)} of 3 alternate beats will follow
+            the lead-in in a separate draft. At 100% the draft includes the
+            alternate ending.
+          </>
+        ) : (
+          <>
+            {affected.size} scenes gain consequence notes. Strong effects also
+            add draft text. {off.size} scenes on other routes will be omitted
+            from this version.
+          </>
+        )}
       </p>
       <div className="waterfall">
         {[...affected].map(([k, n]) => (
@@ -2612,7 +2658,11 @@ function PlayStory({
               download(
                 {
                   ...s,
-                  scenes: path.map((v) => ({ ...v, act: "route" })),
+                  scenes: path.map((v) => ({
+                    ...v,
+                    alternative: undefined,
+                    act: "route",
+                  })),
                   acts: [{ id: "route", name: "Selected route" }],
                   title: s.title + " · " + c.title,
                 },

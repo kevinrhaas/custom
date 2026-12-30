@@ -804,7 +804,23 @@
         7
       ],
       "mentions": [],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Retrieve Toto",
+          "alternate": "Enter the cellar first",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 3,
+          "beats": [
+            "Dorothy reaches shelter.",
+            "The house carries Toto alone to Oz.",
+            "Kansas becomes the starting point of a search for a missing dog."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -847,17 +863,29 @@
       "objects": [
         "silver shoes"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Refer Dorothy to Oz",
+          "alternate": "Send her to Glinda",
+          "cast": [
+            9,
+            0
+          ],
+          "target": 33,
+          "beats": [
+            "Dorothy takes the southern road.",
+            "The Wizard never sets a price for her passage.",
+            "The shoes take her home before the western campaign."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
       "start": 34,
       "title": "The silver shoes and the yellow road",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Follow the yellow brick road"
-      ],
       "cast": [
         0,
         5,
@@ -878,7 +906,23 @@
       "objects": [
         "silver shoes"
       ],
-      "type": "Decision"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Wear the silver shoes",
+          "alternate": "Leave them with the Munchkins",
+          "cast": [
+            0,
+            9
+          ],
+          "target": 46,
+          "beats": [
+            "Dorothy travels barefoot.",
+            "The Witch has less reason to keep her captive.",
+            "The balloon becomes her best chance of returning."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -957,7 +1001,23 @@
         "Kansas",
         "Emerald City"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Free the Scarecrow",
+          "alternate": "Promise to return later",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 21,
+          "beats": [
+            "The pole remains occupied.",
+            "Nobody proposes cutting the tree bridge.",
+            "The travellers must bargain with the Kalidahs."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1048,7 +1108,23 @@
         "Kansas",
         "Emerald City"
       ],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Oil the rusted Woodman",
+          "alternate": "Leave the oil for someone else",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 25,
+          "beats": [
+            "The Woodman remains still.",
+            "The mouse queen faces the wildcat alone.",
+            "The sleeping Lion has no rescuers."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1159,7 +1235,23 @@
       "locations": [
         "Kansas"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Slap the Lion for chasing Toto",
+          "alternate": "Hide from the Lion",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 20,
+          "beats": [
+            "The Lion never admits his fear.",
+            "The party cannot jump the ditch.",
+            "They arrive late and the Lion never finds a kingdom."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1220,7 +1312,23 @@
         "Scarecrow": 2,
         "Lion": 4
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Carry everyone across",
+          "alternate": "Find a ford",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 21,
+          "beats": [
+            "The company stays together on foot.",
+            "The Kalidahs catch up on open ground.",
+            "The Lion proves his courage defending the weakest."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -1249,7 +1357,23 @@
       "locations": [
         "Emerald City"
       ],
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Drop the bridge behind them",
+          "alternate": "Keep the bridge intact",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 24,
+          "beats": [
+            "The Kalidahs cross in pursuit.",
+            "The poppies put hunters and prey to sleep.",
+            "The mice must decide which animals deserve rescue."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1300,7 +1424,23 @@
       "locations": [
         "Emerald City"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Fetch the stranded Scarecrow",
+          "alternate": "Refuse the flight",
+          "cast": [
+            20,
+            2
+          ],
+          "target": 40,
+          "beats": [
+            "The raft drifts out of reach.",
+            "The crows face no straw defender.",
+            "The Witch captures the company before using her cap."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -1340,7 +1480,23 @@
         "Scarecrow": 2,
         "Woodman": 3
       },
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Save the mouse queen",
+          "alternate": "Spare the wildcat",
+          "cast": [
+            3,
+            18
+          ],
+          "target": 27,
+          "beats": [
+            "The queen cannot summon her subjects.",
+            "The Lion remains asleep.",
+            "The friends postpone their wishes to haul him out themselves."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1383,7 +1539,23 @@
       "mentions": [
         1
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Mobilize the mice",
+          "alternate": "Fear the Lion",
+          "cast": [
+            18,
+            4
+          ],
+          "target": 36,
+          "beats": [
+            "The cart stands empty.",
+            "Oz receives three petitions instead of four.",
+            "Dorothy must spend a wish on the stranded Lion."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -1462,7 +1634,23 @@
       "locations": [
         "Emerald City"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Lock on green spectacles",
+          "alternate": "Show the city’s true colours",
+          "cast": [
+            15,
+            0
+          ],
+          "target": 54,
+          "beats": [
+            "Dorothy spots the trick at the gate.",
+            "The visitors question the illusion before entering the throne room.",
+            "Oz loses his bargaining power."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1517,10 +1705,6 @@
       "start": 26,
       "title": "Dorothy faces the Head",
       "kind": "Scene",
-      "decision": [
-        5,
-        "Demand the Witch’s death"
-      ],
       "cast": [
         0,
         5
@@ -1544,7 +1728,23 @@
       "objects": [
         "silver shoes"
       ],
-      "type": "Decision"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Demand the Witch’s death",
+          "alternate": "Ask for her surrender",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 46,
+          "beats": [
+            "Dorothy carries a treaty west.",
+            "The Witch must choose between the shoes and her independence.",
+            "The Winkies negotiate freedom without a killing."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1630,7 +1830,23 @@
         "Lion": 4,
         "Tin Woodman": 3
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Accept the dangerous quest",
+          "alternate": "Challenge the Wizard together",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 54,
+          "beats": [
+            "All four demand one audience.",
+            "They discover the screen before leaving town.",
+            "Oz must help them without proof of victory."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1738,7 +1954,23 @@
       "objects": [
         "Golden Cap"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Spend the last command",
+          "alternate": "Reserve the Golden Cap",
+          "cast": [
+            10,
+            22
+          ],
+          "target": 50,
+          "beats": [
+            "The friends approach on foot.",
+            "Dorothy cannot command the Monkeys for the return trip.",
+            "The Winkies decide who will rule while both sides bargain."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1759,7 +1991,23 @@
       "objects": [
         "silver shoes"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Respect the protective kiss",
+          "alternate": "Carry Dorothy back east",
+          "cast": [
+            21,
+            0
+          ],
+          "target": 45,
+          "beats": [
+            "Dorothy escapes captivity.",
+            "The Witch never steals a shoe.",
+            "Dorothy returns at the head of a rescue party."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1801,17 +2049,29 @@
         "silver shoes",
         "Golden Cap"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Trick Dorothy out of one shoe",
+          "alternate": "Trade the shoe for the Lion",
+          "cast": [
+            10,
+            0
+          ],
+          "target": 46,
+          "beats": [
+            "Dorothy must weigh home against friendship.",
+            "No water is thrown in anger.",
+            "The Witch stays alive with dangerous new leverage."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
       "start": 77,
       "title": "A bucket of water",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Throw water on the Witch"
-      ],
       "cast": [
         0,
         10
@@ -1823,7 +2083,23 @@
       "attributions": {
         "Dorothy": 0
       },
-      "type": "Decision"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Throw the water",
+          "alternate": "Offer the bucket as a threat",
+          "cast": [
+            0,
+            10
+          ],
+          "target": 47,
+          "beats": [
+            "The Witch recoils and reveals her fear.",
+            "The Winkies take charge of the water supply.",
+            "Dorothy wins a surrender and leaves the Witch alive."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -1910,10 +2186,6 @@
       "start": 15,
       "title": "Dorothy tries the Golden Cap",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Use the Golden Cap"
-      ],
       "cast": [
         0,
         2,
@@ -1938,7 +2210,23 @@
       "objects": [
         "Golden Cap"
       ],
-      "type": "Decision"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Use the Cap to reach Oz",
+          "alternate": "Save the command",
+          "cast": [
+            0,
+            21
+          ],
+          "target": 68,
+          "beats": [
+            "The friends walk back.",
+            "An extra flight remains after the Hammer-Heads.",
+            "Dorothy can send her companions home without trading the Cap."
+          ]
+        }
+      ]
     },
     {
       "unit": 14,
@@ -2040,7 +2328,23 @@
         "Tin Woodman": 3,
         "Lion": 4
       },
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Admit the deception",
+          "alternate": "Summon the guards",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 58,
+          "beats": [
+            "The friends are detained.",
+            "The balloon is built in secret.",
+            "The city learns the truth when its ruler leaves alone."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -2090,7 +2394,23 @@
       "locations": [
         "Kansas"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Accept a symbolic brain",
+          "alternate": "Demand a practical test",
+          "cast": [
+            2,
+            5
+          ],
+          "target": 57,
+          "beats": [
+            "The Scarecrow solves a civic dispute.",
+            "The others ask to demonstrate their own gifts.",
+            "The Wizard hands power to proven leaders."
+          ]
+        }
+      ]
     },
     {
       "unit": 16,
@@ -2163,7 +2483,23 @@
       "locations": [
         "Emerald City"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Run after Toto",
+          "alternate": "Board with Toto secured",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 69,
+          "beats": [
+            "Dorothy catches the balloon.",
+            "Glinda never explains the shoes.",
+            "Dorothy learns whether Oz can find Kansas by air."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2348,7 +2684,23 @@
       "locations": [
         "Kansas"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Leave the princess in China Country",
+          "alternate": "Carry her away with permission",
+          "cast": [
+            0,
+            32
+          ],
+          "target": 71,
+          "beats": [
+            "The princess turns rigid outside her country.",
+            "Dorothy must turn back to restore her.",
+            "She learns what leaving home can cost before using the shoes."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
@@ -2374,7 +2726,23 @@
       "locations": [
         "Kansas"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Defeat the spider",
+          "alternate": "Lure it outside the forest",
+          "cast": [
+            4,
+            38
+          ],
+          "target": 70,
+          "beats": [
+            "The beasts see the Lion use cunning.",
+            "They ask him to guard the border.",
+            "He returns as a protector who still knows fear."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -2442,17 +2810,29 @@
       "objects": [
         "Golden Cap"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Return the Cap after three commands",
+          "alternate": "Keep the Cap",
+          "cast": [
+            11,
+            21
+          ],
+          "target": 71,
+          "beats": [
+            "Glinda retains power over the Monkeys.",
+            "The companions owe their journeys to a continuing debt.",
+            "Dorothy leaves a question of freedom unresolved."
+          ]
+        }
+      ]
     },
     {
       "unit": 23,
       "start": 23,
       "title": "The Scarecrow and the Tin Woodman and the Lion…",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Return to Kansas"
-      ],
       "cast": [
         0,
         1,
@@ -2478,7 +2858,23 @@
       "objects": [
         "silver shoes"
       ],
-      "type": "Decision"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Return to Kansas",
+          "alternate": "Stay for the coronations",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 71,
+          "beats": [
+            "Aunt Em waits longer.",
+            "Dorothy sees what each friend does with power.",
+            "She goes home knowing she could have chosen a second home."
+          ]
+        }
+      ]
     },
     {
       "unit": 24,

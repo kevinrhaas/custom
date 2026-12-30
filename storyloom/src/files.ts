@@ -60,6 +60,15 @@ const schema = z.object({
   scenes: z.array(
     z.object({
       sceneType: str.optional(),
+      alternative: z
+        .object({
+          from: id,
+          target: id,
+          original: str,
+          root: id,
+          step: num.int().min(-1).max(2),
+        })
+        .optional(),
       source: z
         .object({
           unit: num.int().nonnegative(),
@@ -141,6 +150,7 @@ export function output(s: Story, format: string) {
   if (format === "json") return JSON.stringify(s, null, 2);
   if (s.edition && format === "txt")
     return s.scenes
+      .filter((c) => !c.alternative)
       .map(
         (c, i) =>
           (i === 0 || s.edition === "The Intercept"

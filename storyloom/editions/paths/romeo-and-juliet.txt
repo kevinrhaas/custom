@@ -1,0 +1,26 @@
+3 0,3,2 17|Threaten death for another brawl|Demand hostages|Both houses surrender heirs.|Tybalt risks his kin by drawing steel.|The Prince can broker a marriage under guard.
+4 7,5 9|Take Romeo to the feast|Leave Verona for the night|Romeo avoids the masks.|Juliet dances with Paris.|Tybalt has no insult to avenge.
+5 23,22 20|Agree to look at Paris|Reject the match now|Lady Capulet reports a refusal.|Paris asks for Juliet’s consent himself.|The father faces resistance before the secret wedding.
+8 5,7 9|Ignore the dream|Turn back|Benvolio enters alone.|Tybalt sees no Romeo.|Mercutio survives the summer.
+9 3,8 17|Restrain Tybalt|Expel Romeo publicly|The masks come off.|The Prince hears a trespass complaint.|A fine settles the dispute before blood is drawn.
+11 5,23 12|Climb the wall|Send the Nurse|Juliet chooses a meeting place.|The lovers speak before a witness.|The Nurse can bring evidence to both families.
+12 23,5 16|Ask for marriage tomorrow|Demand public courtship|Romeo approaches Capulet.|The friar mediates between fathers.|A rejected proposal sends both lovers into exile.
+13 9,5 17|Consent to marry them secretly|Ask the Prince for protection|Escalus learns of the match.|He understands Romeo’s refusal to fight.|Marriage becomes a public peace treaty.
+14 24,23 16|Carry the wedding plan|Tell Lady Capulet|Juliet loses her messenger.|Relatives fill the chapel.|The friar must justify the union.
+16 9,23 20|Keep the ceremony private|Publish the marriage record|Both houses receive copies.|Capulet cannot promise Juliet to Paris.|A recognized wife can follow her banished husband.
+17 8,5 19|Challenge Romeo|Accept an apology|Romeo offers peace without explanation.|Mercutio sheathes his sword.|Tybalt lives to discover his new cousin.
+17 6,8 19|Fight for Romeo|Let the insult pass|Benvolio leads Mercutio away.|Romeo has no death to avenge.|The couple have time to announce their marriage.
+17 5,6 18|Step between the swords|Call the watch|Mercutio sees the thrust coming.|The Nurse brings news of arrests.|The friends stand trial together.
+17 5,8 19|Kill Tybalt|Hand Tybalt to the watch|Benvolio testifies.|Romeo remains in Verona.|Juliet must decide whether to testify against her cousin.
+17 0,5 21|Banish Romeo|Hold him for a hearing|Romeo remains within reach.|Juliet visits him under guard.|Their marriage comes out in court.
+20 3,23 22|Promise Juliet to Paris|Let Juliet set the date|Juliet invokes mourning.|The friar gains time to recall Romeo.|No staged funeral is needed.
+21 24,23 24|Recommend Paris|Stand by Romeo|Juliet shares the potion plan.|A witness guards the sleeping girl.|Romeo learns the truth at the tomb.
+22 9,23 26|Offer a potion|Escort Juliet to Mantua|The friar smuggles Juliet out.|Her empty bed reveals flight.|The couple negotiate from safety.
+23 3,23 28|Advance the wedding|Keep the original date|Juliet gains a day.|The messenger can report his delay.|The friar stops her before she drinks.
+24 23,9 26|Drink alone|Demand proof Romeo knows|The vial stays sealed.|Paris meets a conscious bride refusing him.|Laurence explains her first marriage.
+27 11,5 29|Report Juliet’s burial|Consult Laurence first|Balthasar learns the plan.|Romeo brings blankets to the tomb.|Juliet wakes to a rescue.
+27 16,5 29|Sell poison|Refuse the gold|Romeo leaves empty-handed.|Finding another poison takes precious minutes.|Juliet wakes before his return.
+28 9,10 29|Hurry to the tomb alone|Alert the watch|Guards seal the churchyard.|Paris meets Romeo before witnesses.|The Prince opens the vault in time.
+29 1,5 29|Arrest Romeo|Help open the vault|Romeo lowers his weapon.|Paris notices colour in Juliet’s face.|Both suitors hear her choose.
+29 5,23 29|Drink beside Juliet|Wait for the friar|Romeo hears footsteps.|Laurence explains the potion.|The lovers leave Verona alive but disinherited.
+29 9,23 29|Flee the watch|Stay with Juliet|Laurence takes her dagger.|Juliet testifies before the Prince.|A surviving daughter sets the terms of peace.

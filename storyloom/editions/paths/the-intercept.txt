@@ -1,0 +1,17 @@
+2 0,1 5|Face Harris alone|Request a second interviewer|A second officer sits down.|Harris must repeat his accusation on the record.|A witness can challenge a coerced confession.
+5 1,0 8|Demand the component|Ask for a timeline first|Manning reconstructs the shift.|The theory is checked against duty records.|The inquiry turns on an impossible time.
+7 0,1 12|Answer the admission probe|Write a sealed statement|Harris cannot interrupt the account.|Hooper’s name appears only in a dated statement.|Later changes to the story become visible.
+8 1,0 10|Demand a theory|Offer limited immunity|Manning asks what the offer covers.|The confession names a second witness.|The Captain must decide whether to honour the bargain.
+10 0,1 26|Respond under pressure|Insist on a formal charge|Harris has to leave the room.|The threat of unofficial punishment reaches a superior.|A tribunal takes over the interrogation.
+11 0,5 12|Describe the young man|Ask for an independent identification|A witness is brought from town.|Hooper can dispute the encounter.|The account stands or falls on recognition.
+12 0,2 14|Accuse Hooper|Ask to face Hooper together|Harris calls the two men in.|Their accounts collide before either can search the hut.|One man must retract an accusation in person.
+13 1,2 15|Escort Manning to the hut|Bring Hooper’s belongings to the interview|The room remains sealed.|Manning loses the opportunity to escape through the window.|The guards can account for the evidence.
+15 0,6 16|Look for a way out|Summon a guard as witness|The guard sees the room before anything moves.|The window remains intact.|Manning trades an escape route for a credible account.
+16 0,6 20|Climb through the broken window|Call for help after the break|The guards return immediately.|The night is spent under observation.|The captain must judge an abandoned escape.
+17 0,2 19|Approach Hooper’s sleeping quarters|Wake Hooper openly|Hooper sees Manning before anything is planted.|They return to the guards together.|The inquiry gains a reluctant witness.
+20 0,1 22|Answer Harris after the night|Demand a medical examination|The interview pauses.|A doctor records Manning’s condition.|The tribunal questions the reliability of the night’s statements.
+21 0,6 23|Wait through the night|Send a note to the Captain|The guard carries an appeal.|A superior arrives before release.|Harris loses sole control of the case.
+23 0,4 25|Consider retrieving the component|Take Russell along as witness|Manning no longer walks alone.|Russell sees the hiding place first.|Both men must account for the discovery.
+26 1,0 30|Threaten mob justice|Guarantee a protected hearing|Manning asks for written terms.|A signed confession reaches a superior.|The final wait is for judgment under an explicit promise.
+27 0,1 30|Reveal the hiding place|Offer a supervised recovery|Harris summons an escort.|The party verifies the account together.|Manning’s cooperation is recorded before sentence.
+28 0,1 31|Keep silent|Ask to send a final letter|Harris allows a page under supervision.|The letter gives a motive without naming an accomplice.|A private record survives the official verdict.

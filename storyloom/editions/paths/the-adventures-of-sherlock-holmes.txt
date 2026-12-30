@@ -1,0 +1,15 @@
+2 1,0 12|Visit Baker Street|Walk past the door|Holmes lacks a trusted assistant.|A hired hand must throw the rocket.|Adler spots a paid accomplice and calls the police.
+4 3,1 7|Let Watson stay|Demand absolute privacy|Watson leaves the room.|The King cannot use him as a witness later.|Holmes must choose between his word and his client’s.
+5 3,2 19|Seek the photograph secretly|Negotiate through counsel|Adler names her conditions.|The King receives a written pledge at Briony Lodge.|She keeps her protection without leaving England.
+6 3,5 21|Hide the affair from his fiancée|Tell her first|The princess reads the correspondence.|Adler loses the threat of a surprise disclosure.|The engagement survives only on the princess’s terms.
+7 0,3 20|Accept the commission|Refuse the intrusion|The King sends another burglar.|Adler catches him with a royal warrant.|The scandal becomes an abuse of power.
+9 0,10 11|Pose as a groom|Interview Norton openly|Norton recognizes a professional inquiry.|The wedding takes place without Holmes as witness.|The newlyweds arrange a meeting on neutral ground.
+11 0,2,4 17|Witness the marriage|Give his real name first|Norton recognizes the detective.|Adler anticipates a second disguise.|She plants a decoy photograph before the alarm.
+12 1,0 15|Agree to the signal|Refuse to frighten the household|Holmes loses his false fire.|The hiding place remains unknown.|Watson brokers a settlement through the groom.
+14 2,0 15|Admit the injured clergyman|Send for a doctor outside|Holmes stays on the pavement.|The rocket cannot expose the hiding place.|Adler leaves at dawn with no reason to write.
+15 1,2 16|Throw the rocket|Delay until the street clears|The crowd disperses.|Adler sees the thrower instead of fearing a fire.|Watson has to explain himself under oath.
+15 2,0 19|Reach for the photograph|Open a false panel|Holmes memorizes the wrong location.|The King retrieves an empty case.|Adler keeps the original as insurance.
+16 0,2 19|Wait until morning|Take the photograph at once|Adler sees the theft.|Norton secures an order to recover the picture.|Holmes must testify about his own deception.
+17 2,0 19|Follow Holmes in disguise|Confront him on the doorstep|Holmes recognizes his opponent.|He hears her terms before the King arrives.|The two negotiate custody of the evidence.
+20 2,3 22|Keep the portrait as protection|Return it under seal|The King regains the original.|Norton files a witnessed copy of the agreement.|Adler’s safety depends on law and publicity.
+21 0,3 22|Ask for Adler’s photograph|Demand immunity for Adler|The King signs a guarantee.|Watson records the promise.|Holmes keeps a political debt instead of a souvenir.

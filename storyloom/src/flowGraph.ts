@@ -85,7 +85,17 @@ export function graph(s: Story, choices: RouteMap, mainOnly: boolean) {
   const occupied = new Map<number, Set<number>>(),
     inherited = new Map<string, number>();
   let lanes = 1;
+  // Reserve one row across all three effects before placing the next fork.
+  // Otherwise an unrelated fork can slip between the middle and final beats.
+  const branches = new Map<string, typeof nodes>();
   for (const n of nodes) {
+    if (!n.main && n.c.alternative && n.c.alternative.step >= 0) {
+      const key = n.c.alternative.root;
+      const group = branches.get(key) ?? [];
+      group.push(n);
+      branches.set(key, group);
+      continue;
+    }
     const taken = occupied.get(n.col) ?? new Set<number>();
     if (!n.main) {
       const preferred = inherited.get(n.c.id) ?? 1;
@@ -97,6 +107,18 @@ export function graph(s: Story, choices: RouteMap, mainOnly: boolean) {
     lanes = Math.max(lanes, n.lane + 1);
     for (const v of n.links)
       if (n.lane && !inherited.has(v.id)) inherited.set(v.id, n.lane);
+  }
+  for (const group of branches.values()) {
+    let row = 1;
+    while (group.some((n) => occupied.get(n.col)?.has(row))) row++;
+    for (const n of group) {
+      const taken = occupied.get(n.col) ?? new Set<number>();
+      n.lane = row;
+      while (taken.has(n.lane)) n.lane++;
+      taken.add(n.lane);
+      occupied.set(n.col, taken);
+      lanes = Math.max(lanes, n.lane + 1);
+    }
   }
   const people = s.items
     .filter((p) => p.kind === "Characters")

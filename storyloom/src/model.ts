@@ -52,6 +52,7 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  alternative?: import("./alternatives").Alternative;
   source?: {
     unit: number;
     heading: string;
@@ -142,7 +143,10 @@ export function duration(n: number, book = false) {
       .join(" ") || "0 min"
   );
 }
-export function totals(s: Story, scenes = s.scenes) {
+export function totals(
+  s: Story,
+  scenes = s.edition ? s.scenes.filter((c) => !c.alternative) : s.scenes,
+) {
   let count = 0,
     plan = 0,
     play = 0,

@@ -1,3 +1,4 @@
+import { alternatives, scenarioDraft } from "../src/alternatives";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,7 +19,7 @@ test("Full editions survive loading, export and reopening", () => {
     );
     const s = readJSON(output(buildEdition(key, data), "json"));
     assert.equal(s.edition, key);
-    assert.equal(s.scenes.length, meta.cards);
+    assert.equal(s.scenes.length, meta.graphSize);
     assert.equal(
       s.items.filter((p) => p.kind === "Characters").length,
       meta.characters,
@@ -33,7 +34,9 @@ test("Full editions survive loading, export and reopening", () => {
       s.items.filter((p) => p.kind === "Characters").map((p) => p.id),
     );
     const linked = new Set<string>();
-    for (const c of s.scenes) {
+    const original = s.scenes.filter((c) => !c.alternative);
+    assert.equal(original.length, meta.cards);
+    for (const c of original) {
       assert.ok(c.title && c.sceneType && c.source?.heading, key);
       const present = c.refs.filter((id) => people.has(id));
       if (!["Front matter", "Insert"].includes(c.source.kind))
@@ -52,7 +55,7 @@ test("Full editions survive loading, export and reopening", () => {
       for (const choice of c.choices || []) {
         assert.ok(s.edges.some((e) => e.from === c.id && e.to === choice.next));
         assert.ok(
-          choice.characterId && present.includes(choice.characterId),
+          !choice.characterId || present.includes(choice.characterId),
           key + " · " + c.title,
         );
       }
@@ -62,13 +65,62 @@ test("Full editions survive loading, export and reopening", () => {
       s.scenes.filter((c) => c.source?.kind === "Anecdote").length,
       meta.anecdotes,
     );
-    assert.equal(
-      s.scenes.filter((c) => c.choices?.length).length,
-      meta.decisions,
-    );
-    assert.equal(new Set(s.scenes.map((c) => c.source?.unit)).size, meta.count);
+    assert.equal(s.scenes.filter((c) => c.choices?.length).length, meta.pivots);
+    assert.equal(new Set(original.map((c) => c.source?.unit)).size, meta.count);
     const flow = graph(s, {}, false);
-    assert.equal(flow.nodes.length, meta.cards);
+    assert.equal(flow.nodes.length, meta.graphSize);
+    const paths = alternatives(s);
+    assert.equal(paths.length, meta.decisions, key);
+    assert.ok(
+      flow.route.every((c) => !c.alternative || c.alternative.step === -1),
+    );
+    if (key !== "The Intercept")
+      assert.deepEqual(
+        flow.route.filter((c) => !c.alternative).map((c) => c.id),
+        original.map((c) => c.id),
+      );
+    for (const path of paths) {
+      const { from, root, target, actor, beats } = path;
+      assert.ok(
+        from.source &&
+          target?.source &&
+          actor &&
+          path.original &&
+          path.label &&
+          path.label !== path.original,
+      );
+      assert.ok(s.scenes.indexOf(target) >= s.scenes.indexOf(from));
+      assert.equal(beats.length, 3);
+      assert.equal(
+        new Set(beats.map((c) => flow.byId.get(c.id)?.lane)).size,
+        1,
+      );
+      assert.equal(scenarioDraft(s, path, 25).scenes.at(-1)?.id, root);
+      assert.ok(
+        beats.every(
+          (v, n) =>
+            v.text && v.refs.includes(actor.id) && v.alternative?.step === n,
+        ),
+      );
+      assert.ok(
+        from.choices!.some((c) => c.next === root) && from.choices!.length >= 2,
+      );
+      assert.deepEqual(
+        sequence(s, from.id, { [from.id]: root }).map((c) => c.id),
+        [from.id, ...beats.map((v) => v.id)],
+      );
+      const draft = scenarioDraft(s, path);
+      assert.equal(draft.scenes.at(-1)?.id, beats[2].id);
+      assert.ok(
+        draft.scenes.every(
+          (c) => !c.alternative && !c.choices && c.id !== from.id,
+        ),
+      );
+      assert.equal(draft.edges.length, draft.scenes.length - 1);
+    }
+    assert.ok(
+      readJSON(output(scenarioDraft(s, paths[0]), "json")).scenes.length >= 3,
+    );
     if (
       key === "Macbeth" ||
       key === "Let’s Learn English" ||

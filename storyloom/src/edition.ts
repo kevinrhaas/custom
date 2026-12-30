@@ -1,3 +1,4 @@
+import { addAlternatives, type PathSpec } from "./alternatives";
 import catalog from "./editions.json";
 import {
   act,
@@ -33,7 +34,7 @@ export type EditionData = {
     mentions: number[];
     attributions?: Record<string, number>;
     speakers?: Record<string, number>;
-    decision?: [number, string];
+    paths?: PathSpec[];
     locations?: string[];
     objects?: string[];
   }[];
@@ -41,7 +42,7 @@ export type EditionData = {
 export async function fetchEdition(key: string, signal: AbortSignal) {
   const meta = editions.get(key)!;
   const res = await fetch(
-    "./editions/" + meta.slug + ".json?map=" + meta.cards,
+    "./editions/" + meta.slug + ".json?paths=" + meta.graphSize,
     { signal },
   );
   if (!res.ok) throw Error();
@@ -225,12 +226,12 @@ export function buildEdition(key: string, data: EditionData): Story {
       s.edges.push(
         edge(from.id, to.id, to.arc, u.next ? "Possible Ink divert" : ""),
       );
-      if (card.decision || exits.length > 1) {
-        const [actor, label] = card.decision ?? [0, to.title];
+      if (exits.length > 1) {
+        const [actor, label] = [0, to.title];
         (from.choices ??= []).push({
           next: to.id,
           label,
-          outcome: card.decision ? to.title : "Possible Ink divert",
+          outcome: "Possible Ink divert",
           ...(from.refs.includes(people[actor])
             ? { characterId: people[actor] }
             : {}),
@@ -239,6 +240,9 @@ export function buildEdition(key: string, data: EditionData): Story {
     }
   });
   s.target = Math.ceil(s.scenes.reduce((n, c) => n + c.minutes, 0));
+  addAlternatives(s, cards, people);
+  if (s.scenes.length !== meta.graphSize)
+    throw Error("Incomplete edition paths");
   arrange(s);
   return s;
 }

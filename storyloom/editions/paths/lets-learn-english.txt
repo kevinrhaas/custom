@@ -1,0 +1,8 @@
+1 0,1 2|Correct the spelling|Let Pete write one N|The welcome card says Ana.|Jonathan repeats the spelling.|Marsha has to correct the name on the door.
+1 1,0 2|Welcome Anna at the address|Walk her to C2|Pete helps with the bags.|Jonathan meets them upstairs.|The neighbours sketch a map for the new arrival.
+2 2,0 3|Introduce himself and his apartment|Offer a neighbourhood tour|Anna sees the shops.|She already knows where to buy food.|She invites her guide to dinner.
+2 1,0 5|Ask Anna to call Marsha|Call Marsha together|Pete makes the introduction.|Anna has the right number stored.|The lesson ends with an invitation instead of a wrong number.
+3 0,3 5|Call Marsha for directions|Ask Jonathan next door|Anna knocks at B4.|Jonathan walks her to the supermarket.|Anna introduces her roommate to a new friend over dinner.
+4 4,0 5|Explain the wrong number|End the call immediately|Anna never hears the digits she dialled.|She repeats the same mistake.|A neighbour helps her compare the numbers aloud.
+5 0,3 6|Try the number again|Leave a note for Marsha|Anna waits before shopping.|Marsha comes home to an empty kitchen.|They plan a meal and shop together.
+5 3,0 6|Give directions by phone|Offer to bring groceries|Anna writes a shopping list.|The roommates cook together.|The closing conversation practises food words.

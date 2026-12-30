@@ -700,7 +700,23 @@
         "Elsinore",
         "Denmark"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Tell Hamlet about the ghost",
+          "alternate": "Inform the council first",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 4,
+          "beats": [
+            "The watch is questioned separately.",
+            "Guards bar Hamlet from the battlements.",
+            "The murder inquiry starts as a dispute over who commands the watch."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -737,7 +753,37 @@
         "Elsinore",
         "Denmark"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Keep Hamlet at court",
+          "alternate": "Let Hamlet return to Wittenberg",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 9,
+          "beats": [
+            "Hamlet sails under guard.",
+            "The players find no prince to commission a test.",
+            "Horatio must carry the accusation abroad."
+          ]
+        },
+        {
+          "original": "Urge Hamlet to stay",
+          "alternate": "Travel with her son",
+          "cast": [
+            21,
+            1
+          ],
+          "target": 15,
+          "beats": [
+            "Gertrude leaves Claudius alone on the throne.",
+            "Mother and son can speak without a hidden listener.",
+            "Their return becomes a challenge to the king’s legitimacy."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -761,17 +807,29 @@
       "locations": [
         "Denmark"
       ],
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Obey the ban on Hamlet",
+          "alternate": "Tell Hamlet about the order",
+          "cast": [
+            22,
+            2
+          ],
+          "target": 12,
+          "beats": [
+            "The lovers agree on a private signal.",
+            "Hamlet recognizes the arranged encounter as surveillance.",
+            "Ophelia becomes a witness against the spies."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
       "start": 0,
       "title": "Hamlet follows the ghost",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Follow the apparition"
-      ],
       "cast": [
         1,
         3,
@@ -789,7 +847,23 @@
       "locations": [
         "Denmark"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Follow the ghost alone",
+          "alternate": "Insist Horatio accompany him",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 6,
+          "beats": [
+            "The ghost faces a second listener.",
+            "Horatio hears the accusation or sees the spirit refuse him.",
+            "Hamlet must weigh testimony against the danger of deception."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -824,7 +898,23 @@
       "locations": [
         "Denmark"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Demand revenge",
+          "alternate": "Ask for public proof",
+          "cast": [
+            30,
+            1
+          ],
+          "target": 15,
+          "beats": [
+            "Hamlet promises an inquiry.",
+            "He needs Polonius alive to establish access to the orchard.",
+            "A council hearing replaces the duel."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -852,7 +942,23 @@
       "objects": [
         "sword"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Adopt an antic disposition",
+          "alternate": "Announce a period of mourning",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 12,
+          "beats": [
+            "The court sees grief without madness.",
+            "Polonius loses his excuse for testing Ophelia.",
+            "Claudius must justify sending a sane heir away."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -873,7 +979,23 @@
         "Reynaldo": 15,
         "Ophelia": 22
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Use Ophelia’s revelations",
+          "alternate": "Keep her confidence",
+          "cast": [
+            2,
+            22
+          ],
+          "target": 12,
+          "beats": [
+            "Polonius withholds the letters.",
+            "Claudius cannot stage the nunnery encounter.",
+            "Ophelia remains free to verify Hamlet’s intentions."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -912,7 +1034,24 @@
         "Elsinore",
         "Denmark"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Report to the King",
+          "alternate": "Warn Hamlet who sent them",
+          "cast": [
+            7,
+            8,
+            1
+          ],
+          "target": 18,
+          "beats": [
+            "The schoolfellows reveal their commission.",
+            "Hamlet asks them to open the sealed orders together.",
+            "All three return alive to expose the plot."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -941,10 +1080,6 @@
       "start": 334,
       "title": "Hamlet plans a test",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Test the King with a play"
-      ],
       "cast": [
         1,
         2,
@@ -963,7 +1098,23 @@
       "locations": [
         "Elsinore"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Test Claudius with a play",
+          "alternate": "Confront him privately",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 13,
+          "beats": [
+            "Claudius learns what the ghost disclosed.",
+            "Horatio loses the chance to observe an unguarded reaction.",
+            "The King offers the succession in exchange for silence."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -994,7 +1145,23 @@
       "objects": [
         "sword"
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Say her father is at home",
+          "alternate": "Point out the watchers",
+          "cast": [
+            22,
+            1
+          ],
+          "target": 15,
+          "beats": [
+            "Hamlet breaks off the performance.",
+            "Polonius is too discredited to hide in Gertrude’s room.",
+            "Laertes comes home to a disgraced but living father."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -1039,17 +1206,29 @@
       "objects": [
         "poison"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Stop the play",
+          "alternate": "Sit through the poisoning",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 14,
+          "beats": [
+            "Horatio sees no confession in the audience.",
+            "Hamlet hesitates even when the King is alone.",
+            "The accusation depends on finding the poison."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
       "start": 0,
       "title": "Claudius at prayer",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Spare Claudius at prayer"
-      ],
       "cast": [
         0,
         1,
@@ -1068,7 +1247,37 @@
       "objects": [
         "sword"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Keep the fruits of murder",
+          "alternate": "Surrender the crown",
+          "cast": [
+            0,
+            21
+          ],
+          "target": 22,
+          "beats": [
+            "Claudius summons Gertrude to hear his confession.",
+            "Laertes has no royal patron for a rigged match.",
+            "Fortinbras arrives during a contested abdication."
+          ]
+        },
+        {
+          "original": "Spare Claudius at prayer",
+          "alternate": "Strike in the chapel",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 15,
+          "beats": [
+            "The king dies apparently penitent.",
+            "Polonius arrests Hamlet before the closet meeting.",
+            "Denmark tries its heir for regicide."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -1088,7 +1297,23 @@
         "Queen": 21,
         "Ghost": 30
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Stab through the arras",
+          "alternate": "Pull the curtain aside",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 20,
+          "beats": [
+            "Polonius is exposed alive.",
+            "Ophelia keeps her father and Laertes has no blood debt.",
+            "The poisoned match never recruits a challenger."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1112,7 +1337,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Describe Hamlet as mad",
+          "alternate": "Reveal the murder accusation",
+          "cast": [
+            21,
+            0
+          ],
+          "target": 18,
+          "beats": [
+            "Gertrude demands an answer from her husband.",
+            "She refuses to seal the order for England.",
+            "The court splits over which king she believes."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -1157,7 +1398,23 @@
       "objects": [
         "sword"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Order Hamlet’s execution",
+          "alternate": "Order permanent exile",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 21,
+          "beats": [
+            "The English warrant carries no death sentence.",
+            "Hamlet has no reason to condemn his escorts.",
+            "He returns with diplomatic allies."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -1219,7 +1476,23 @@
         "sword",
         "poison"
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Hear Claudius in private",
+          "alternate": "Demand an open inquest",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 22,
+          "beats": [
+            "The crowd stays in the hall.",
+            "The King cannot propose poison before witnesses.",
+            "Laertes wins a trial instead of a funeral."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -1246,17 +1519,29 @@
       "objects": [
         "letter"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Go to meet Hamlet",
+          "alternate": "Summon loyal guards",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 24,
+          "beats": [
+            "The sailors disclose the landing place.",
+            "An escort inspects the wager and its weapons.",
+            "Horatio can disarm the plot before the first touch."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
       "start": 0,
       "title": "A poisoned wager",
       "kind": "Scene",
-      "decision": [
-        4,
-        "Use a poisoned blade"
-      ],
       "cast": [
         0,
         4,
@@ -1277,7 +1562,37 @@
       "objects": [
         "sword"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Poison the blade",
+          "alternate": "Insist on blunted foils",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 24,
+          "beats": [
+            "The duel retains only one lethal device.",
+            "The King must get Hamlet to drink.",
+            "Laertes survives to identify the cup."
+          ]
+        },
+        {
+          "original": "Prepare a poisoned cup",
+          "alternate": "Trust the weapon alone",
+          "cast": [
+            0,
+            21
+          ],
+          "target": 24,
+          "beats": [
+            "The wine remains safe.",
+            "Gertrude lives to see the exchanged blades.",
+            "She can name the conspirator before Fortinbras enters."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -1316,7 +1631,23 @@
       "objects": [
         "skull"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Challenge Laertes at the grave",
+          "alternate": "Let Laertes mourn",
+          "cast": [
+            1,
+            4
+          ],
+          "target": 24,
+          "beats": [
+            "Hamlet admits the harm he caused.",
+            "The men meet without a public insult between them.",
+            "Laertes reveals the sharpened foil during their reconciliation."
+          ]
+        }
+      ]
     },
     {
       "unit": 20,
@@ -1358,7 +1689,51 @@
       "objects": [
         "poison"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Accept the wager",
+          "alternate": "Heed Horatio’s warning",
+          "cast": [
+            1,
+            3
+          ],
+          "target": 24,
+          "beats": [
+            "Hamlet asks for a delay.",
+            "Horatio has time to question Osric about the foils.",
+            "The royal trap becomes evidence in a succession hearing."
+          ]
+        },
+        {
+          "original": "Drink to Hamlet",
+          "alternate": "Offer the cup to Claudius",
+          "cast": [
+            21,
+            1
+          ],
+          "target": 24,
+          "beats": [
+            "The King refuses his own wine.",
+            "Hamlet halts the bout and demands a taster.",
+            "His mother lives to preside over the reckoning."
+          ]
+        },
+        {
+          "original": "Live to tell Hamlet’s story",
+          "alternate": "Drink the last poison",
+          "cast": [
+            3,
+            18
+          ],
+          "target": 24,
+          "beats": [
+            "The last independent witness dies.",
+            "Fortinbras hears only the ambassadors’ account.",
+            "Denmark remembers a palace massacre without the prince’s defence."
+          ]
+        }
+      ]
     }
   ]
 }

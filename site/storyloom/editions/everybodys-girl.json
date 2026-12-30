@@ -1520,7 +1520,23 @@
         2
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Offer a shared room",
+          "alternate": "Organize a tenants’ petition",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 11,
+          "beats": [
+            "Florence meets the other women first.",
+            "The lack of a parlour becomes a shared grievance.",
+            "Oldport has signatures to take to the owner."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1626,7 +1642,23 @@
       "objects": [
         "whisk-broom"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Move into Brickdust Row",
+          "alternate": "Look for a room with a parlour",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 30,
+          "beats": [
+            "Ella loses a roommate.",
+            "Florence can receive callers indoors.",
+            "Blinker meets a stranger with no debt to his building."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -1747,7 +1779,23 @@
         5
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Rush to golf",
+          "alternate": "Read the lease proposal",
+          "cast": [
+            1,
+            5
+          ],
+          "target": 49,
+          "beats": [
+            "Blinker reserves a room for tenants.",
+            "Florence has somewhere to invite a caller.",
+            "The outing becomes an ordinary date without a secret address."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -1855,7 +1903,23 @@
         2
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Adopt Ella’s street etiquette",
+          "alternate": "Organize a shop girls’ club",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 49,
+          "beats": [
+            "The women meet after work.",
+            "Florence visits the island with friends.",
+            "Blinker has to make an introduction before an audience."
+          ]
+        }
+      ]
     },
     {
       "unit": 31,
@@ -1926,7 +1990,23 @@
         5
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Spend Sunday at Coney Island",
+          "alternate": "Inspect the tenements",
+          "cast": [
+            1,
+            5
+          ],
+          "target": 46,
+          "beats": [
+            "Blinker arrives at his own property.",
+            "Florence meets him as a landlord.",
+            "He hears the complaint before falling in love."
+          ]
+        }
+      ]
     },
     {
       "unit": 37,
@@ -2066,7 +2146,23 @@
         0
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Encourage a conversation",
+          "alternate": "Change seats",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 49,
+          "beats": [
+            "Blinker loses sight of Florence.",
+            "He must choose whether to approach her ashore.",
+            "He returns to the city curious about a missed encounter."
+          ]
+        }
+      ]
     },
     {
       "unit": 48,
@@ -2089,7 +2185,23 @@
         1
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Accept Florence’s invitation to talk",
+          "alternate": "Introduce himself formally",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 105,
+          "beats": [
+            "Florence hears the owner’s surname.",
+            "She asks about Brickdust Row before he declares himself.",
+            "His courtship starts with a promise of repairs."
+          ]
+        }
+      ]
     },
     {
       "unit": 50,
@@ -2337,7 +2449,23 @@
         0
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Go home alone",
+          "alternate": "Show Blinker her building",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 100,
+          "beats": [
+            "He recognizes the address.",
+            "Bill sees the landlord arrive in person.",
+            "Blinker learns what his leases do before the fire."
+          ]
+        }
+      ]
     },
     {
       "unit": 70,
@@ -2373,7 +2501,23 @@
       "locations": [
         "Brickdust Row"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Fight the rival",
+          "alternate": "Walk away",
+          "cast": [
+            3,
+            9
+          ],
+          "target": 86,
+          "beats": [
+            "The rival leaves unhurt.",
+            "No fugitive bursts into Florence’s room.",
+            "Bill has no debt to repay on the boat."
+          ]
+        }
+      ]
     },
     {
       "unit": 73,
@@ -2439,7 +2583,23 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Hide upstairs",
+          "alternate": "Surrender at the entrance",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 88,
+          "beats": [
+            "The police take Bill outside.",
+            "Florence never plays his sister.",
+            "She faces the boat fire without a protector."
+          ]
+        }
+      ]
     },
     {
       "unit": 79,
@@ -2470,10 +2630,6 @@
       "start": 0,
       "title": "81 · \"Cops\" before \"Brickdust Row.\" Night.",
       "kind": "Scene",
-      "decision": [
-        7,
-        "Search the house"
-      ],
       "cast": [
         7
       ],
@@ -2481,7 +2637,7 @@
       "locations": [
         "Brickdust Row"
       ],
-      "type": "Decision"
+      "type": "Action"
     },
     {
       "unit": 82,
@@ -2543,7 +2699,23 @@
         7
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Pretend Bill is her brother",
+          "alternate": "Tell the officer he is a stranger",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 94,
+          "beats": [
+            "Bill is searched.",
+            "The spent cartridge becomes police evidence.",
+            "His loyalty to Florence never develops."
+          ]
+        }
+      ]
     },
     {
       "unit": 87,
@@ -2570,7 +2742,23 @@
         7
       ],
       "mentions": [],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Go along with the deception",
+          "alternate": "Admit the shooting",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 92,
+          "beats": [
+            "Florence learns the truth directly.",
+            "She checks the injured man before promising help.",
+            "Bill’s gratitude rests on forgiveness rather than concealment."
+          ]
+        }
+      ]
     },
     {
       "unit": 89,
@@ -2651,7 +2839,23 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Protect Bill after seeing the cartridge",
+          "alternate": "Hand the cartridge to police",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 97,
+          "beats": [
+            "The officer returns for Bill.",
+            "Her embrace cannot serve as an alibi.",
+            "Blinker faces the sailors alone."
+          ]
+        }
+      ]
     },
     {
       "unit": 95,
@@ -2673,10 +2877,6 @@
       "start": 0,
       "title": "96 · Ella's room--looking toward door. Gas-lit.",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Protect Bill from the police"
-      ],
       "cast": [
         0,
         2,
@@ -2684,7 +2884,7 @@
         7
       ],
       "mentions": [],
-      "type": "Decision"
+      "type": "Suspense"
     },
     {
       "unit": 97,
@@ -2698,7 +2898,23 @@
         7
       ],
       "mentions": [],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Leave the room",
+          "alternate": "Question the pair separately",
+          "cast": [
+            7,
+            3
+          ],
+          "target": 100,
+          "beats": [
+            "The false family story unravels.",
+            "Bill is detained instead of following the couple.",
+            "Florence must explain herself to Ella."
+          ]
+        }
+      ]
     },
     {
       "unit": 98,
@@ -2734,7 +2950,23 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Watch over Florence",
+          "alternate": "Respect her privacy",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 131,
+          "beats": [
+            "Bill stays ashore.",
+            "Blinker lacks a partner in the fight.",
+            "The rivals never learn to trust each other."
+          ]
+        }
+      ]
     },
     {
       "unit": 101,
@@ -2802,7 +3034,23 @@
         1
       ],
       "mentions": [],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Confess love on the boat",
+          "alternate": "Ask about her home first",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 118,
+          "beats": [
+            "Florence describes the rented parlours.",
+            "Blinker recognizes the harm before judging her.",
+            "He can apologize without a rescue forcing the issue."
+          ]
+        }
+      ]
     },
     {
       "unit": 106,
@@ -2857,7 +3105,23 @@
         0
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Explain her other escorts",
+          "alternate": "Let Blinker believe he is the first",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 118,
+          "beats": [
+            "He promises a future on a false assumption.",
+            "The fire interrupts an apparently happy courtship.",
+            "A later visit to the Row tests his double standard."
+          ]
+        }
+      ]
     },
     {
       "unit": 111,
@@ -2949,7 +3213,23 @@
         1
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Recoil from Florence’s story",
+          "alternate": "Admit he owns the Row",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 140,
+          "beats": [
+            "Florence learns who made the rule.",
+            "The rescue cannot erase her anger.",
+            "He must earn a second meeting by changing the lease."
+          ]
+        }
+      ]
     },
     {
       "unit": 119,
@@ -2991,7 +3271,23 @@
         8
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Force a path to a boat",
+          "alternate": "Stay with the orderly crowd",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 133,
+          "beats": [
+            "Florence keeps her place in line.",
+            "She boards before the davits are overrun.",
+            "Blinker has to win her back without a heroic fight."
+          ]
+        }
+      ]
     },
     {
       "unit": 122,
@@ -3115,17 +3411,29 @@
       "start": 0,
       "title": "131 · Other boat.",
       "kind": "Scene",
-      "decision": [
-        3,
-        "Join Blinker in the fight"
-      ],
       "cast": [
         0,
         1,
         3
       ],
       "mentions": [],
-      "type": "Decision"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Fight beside Blinker",
+          "alternate": "Take Florence to safety first",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 140,
+          "beats": [
+            "The two men separate.",
+            "Bill reaches the survivors without knowing Blinker’s intentions.",
+            "He refuses to arrange their reunion."
+          ]
+        }
+      ]
     },
     {
       "unit": 132,
@@ -3351,7 +3659,23 @@
         3
       ],
       "mentions": [],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Go back with Bill",
+          "alternate": "Sign new leases first",
+          "cast": [
+            1,
+            5
+          ],
+          "target": 156,
+          "beats": [
+            "Oldport gets written instructions.",
+            "Florence receives a key to a common room.",
+            "The tenants benefit regardless of her answer."
+          ]
+        }
+      ]
     },
     {
       "unit": 150,
@@ -3426,7 +3750,23 @@
         3
       ],
       "mentions": [],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Give the couple privacy",
+          "alternate": "Stay as Florence’s witness",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 156,
+          "beats": [
+            "Blinker has to state his intentions.",
+            "Ella asks what becomes of the other tenants.",
+            "The embrace follows a promise made before a neighbour."
+          ]
+        }
+      ]
     },
     {
       "unit": 156,

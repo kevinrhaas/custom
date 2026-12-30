@@ -2834,7 +2834,23 @@
       "locations": [
         "Marseilles"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Honour Leclère’s delivery",
+          "alternate": "Hand the packet to Morrel",
+          "cast": [
+            0,
+            47
+          ],
+          "target": 44,
+          "beats": [
+            "The owner logs the sealed letter.",
+            "Villefort cannot bury the only copy of the voyage record.",
+            "The conspiracy faces a commercial witness."
+          ]
+        }
+      ]
     },
     {
       "unit": 0,
@@ -2881,7 +2897,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Recommend Edmond as captain",
+          "alternate": "Offer joint command",
+          "cast": [
+            8,
+            3
+          ],
+          "target": 18,
+          "beats": [
+            "Danglars receives a share of authority.",
+            "He has less to gain from a denunciation.",
+            "Fernand has to engineer the betrayal alone."
+          ]
+        }
+      ]
     },
     {
       "unit": 0,
@@ -2918,7 +2950,23 @@
       "attributions": {
         "Dantès": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Leave his father after the visit",
+          "alternate": "Arrange regular support",
+          "cast": [
+            0,
+            7
+          ],
+          "target": 157,
+          "beats": [
+            "A neighbour holds money for Louis.",
+            "Caderousse reports a survivor after the arrest.",
+            "Edmond comes home to someone who can still forgive."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -3048,7 +3096,23 @@
       "locations": [
         "Marseilles"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Reject Fernand’s suit",
+          "alternate": "Ask Fernand to leave the village",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 21,
+          "beats": [
+            "The cousins part before the tavern meeting.",
+            "Danglars has no jealous courier.",
+            "The wedding proceeds unless he signs the accusation himself."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -3167,10 +3231,6 @@
       "start": 53,
       "title": "Danglars asks for pen and ink",
       "kind": "Scene",
-      "decision": [
-        3,
-        "Write an anonymous denunciation"
-      ],
       "cast": [
         0,
         1,
@@ -3191,7 +3251,23 @@
       "objects": [
         "pistol"
       ],
-      "type": "Decision"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Write the denunciation",
+          "alternate": "Destroy the paper",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 38,
+          "beats": [
+            "Fernand leaves empty-handed.",
+            "No anonymous charge reaches Villefort.",
+            "Danglars contests the captaincy in public."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -3238,7 +3314,37 @@
       "locations": [
         "Marseilles"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Deliver the accusation",
+          "alternate": "Return it to Edmond",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 21,
+          "beats": [
+            "Edmond recognizes a shipmate’s grudge.",
+            "The feast becomes a confrontation with Danglars.",
+            "Fernand earns the friendship of his rival."
+          ]
+        },
+        {
+          "original": "Keep silent after the plot",
+          "alternate": "Warn Morrel",
+          "cast": [
+            5,
+            0
+          ],
+          "target": 45,
+          "beats": [
+            "The shipowner saves a handwriting sample.",
+            "The jail receives a formal protest with evidence.",
+            "Caderousse becomes a witness rather than a beneficiary of guilt."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -3362,7 +3468,23 @@
       "attributions": {
         "M. Morrel": 8
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Go quietly with the officers",
+          "alternate": "Ask Mercédès to follow",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 38,
+          "beats": [
+            "She hears the destination.",
+            "She identifies the magistrate who examined Edmond.",
+            "The disappearance leaves a trail to Villefort."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -3662,7 +3784,23 @@
         "Villefort": 4,
         "Dantès": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Name the letter’s recipient",
+          "alternate": "Insist on a written inventory",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 44,
+          "beats": [
+            "The clerk records the address.",
+            "Burning the letter cannot protect Noirtier.",
+            "Villefort has to negotiate with his prisoner."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -3733,10 +3871,6 @@
       "start": 90,
       "title": "A letter in the fire",
       "kind": "Scene",
-      "decision": [
-        4,
-        "Burn the incriminating letter"
-      ],
       "cast": [
         0,
         4
@@ -3748,7 +3882,23 @@
       "locations": [
         "Marseilles"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Burn the letter and bury the case",
+          "alternate": "Release Edmond after burning it",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 71,
+          "beats": [
+            "The prosecutor protects his father without a prisoner.",
+            "Faria never meets Edmond.",
+            "The captain sails with a secret powerful enough to ruin a judge."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -4074,7 +4224,23 @@
       "attributions": {
         "Louis XVIII": 57
       },
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Use the intelligence for advancement",
+          "alternate": "Disclose his father’s involvement",
+          "cast": [
+            4,
+            15
+          ],
+          "target": 63,
+          "beats": [
+            "The court questions Villefort’s loyalty.",
+            "Noirtier goes underground.",
+            "The family loses influence but the prison files are reviewed."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -4278,7 +4444,23 @@
       "objects": [
         "pistol"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Petition for release",
+          "alternate": "Hire an independent advocate",
+          "cast": [
+            8,
+            0
+          ],
+          "target": 167,
+          "beats": [
+            "A second record survives the regime change.",
+            "The register can be challenged in court.",
+            "Morrel risks his fortune to free a friend sooner."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -4423,7 +4605,23 @@
       "objects": [
         "treasure"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Accept the prison record",
+          "alternate": "Reopen the accusation",
+          "cast": [
+            67,
+            0
+          ],
+          "target": 76,
+          "beats": [
+            "Edmond receives a hearing.",
+            "The tunnel reaches an empty cell.",
+            "A freed sailor faces enemies without a fortune."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -4460,7 +4658,23 @@
         83
       ],
       "mentions": [],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Answer the digging",
+          "alternate": "Report the noise",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 85,
+          "beats": [
+            "Guards seal the tunnel.",
+            "The two prisoners never share lessons.",
+            "Edmond survives by obedience and loses his route to freedom."
+          ]
+        }
+      ]
     },
     {
       "unit": 14,
@@ -4672,7 +4886,23 @@
         "Dantès": 0,
         "Faria": 6
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Teach Edmond",
+          "alternate": "Keep the escape plan secret",
+          "cast": [
+            6,
+            0
+          ],
+          "target": 92,
+          "beats": [
+            "Faria works alone.",
+            "Edmond never gains the education to impersonate a nobleman.",
+            "Revenge takes the form of a sailor’s testimony."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -4818,7 +5048,23 @@
       "attributions": {
         "Dantès": 0
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Reconstruct the betrayal",
+          "alternate": "Refuse to name suspects",
+          "cast": [
+            6,
+            0
+          ],
+          "target": 157,
+          "beats": [
+            "Edmond knows the injury but not its authors.",
+            "Caderousse controls the first account of the plot.",
+            "An unreliable witness can redirect the entire revenge."
+          ]
+        }
+      ]
     },
     {
       "unit": 16,
@@ -4933,7 +5179,23 @@
       "attributions": {
         "Dantès": 0
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Remain with the paralysed abbé",
+          "alternate": "Escape through the tunnel alone",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 112,
+          "beats": [
+            "Faria loses his companion.",
+            "The treasure instructions die with him.",
+            "Edmond returns penniless to ask Morrel for work."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -5033,7 +5295,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Bequeath the Spada treasure",
+          "alternate": "Leave it for the poor",
+          "cast": [
+            6,
+            0
+          ],
+          "target": 138,
+          "beats": [
+            "Edmond accepts a trust.",
+            "He opens the cave as an executor.",
+            "The fortune finances relief while he pursues justice by law."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -5210,10 +5488,6 @@
       "start": 10,
       "title": "A prisoner changes places with the dead",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Take Faria’s place in the sack"
-      ],
       "cast": [
         0,
         6,
@@ -5222,7 +5496,23 @@
         69
       ],
       "mentions": [],
-      "type": "Decision"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Take Faria’s place in the sack",
+          "alternate": "Bribe a turnkey with the map",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 122,
+          "beats": [
+            "The guard demands a share.",
+            "A witness accompanies Edmond to sea.",
+            "His new identity can be sold to the highest bidder."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -5361,7 +5651,23 @@
         "Marseilles",
         "Château d’If"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Help the castaway",
+          "alternate": "Leave him on the rocks",
+          "cast": [
+            36,
+            0
+          ],
+          "target": 133,
+          "beats": [
+            "Edmond misses the smugglers’ passage.",
+            "A different crew hears about the island.",
+            "The treasure becomes a race among salvagers."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
@@ -5475,7 +5781,23 @@
       "attributions": {
         "Jacopo": 36
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Feign injury to stay alone",
+          "alternate": "Trust Jacopo with the search",
+          "cast": [
+            0,
+            36
+          ],
+          "target": 138,
+          "beats": [
+            "Jacopo discovers the cave beside Edmond.",
+            "The fortune has two custodians.",
+            "A friend can veto the cruelest revenge."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -5646,7 +5968,23 @@
       "locations": [
         "Marseilles"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Investigate in disguise",
+          "alternate": "Go to Mercédès first",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 157,
+          "beats": [
+            "She recognizes the sailor.",
+            "Edmond hears her reasons before Caderousse’s account.",
+            "Albert grows up knowing why his mother waited."
+          ]
+        }
+      ]
     },
     {
       "unit": 24,
@@ -5820,7 +6158,23 @@
       "objects": [
         "diamond"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Reward Caderousse with a diamond",
+          "alternate": "Offer steady employment",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 322,
+          "beats": [
+            "Caderousse enters Morrel’s service.",
+            "The inn never hosts a fatal diamond sale.",
+            "Benedetto loses his future blackmailer."
+          ]
+        }
+      ]
     },
     {
       "unit": 25,
@@ -5925,7 +6279,23 @@
       "attributions": {
         "Caderousse": 5
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Reveal the conspirators",
+          "alternate": "Protect Danglars",
+          "cast": [
+            5,
+            3
+          ],
+          "target": 167,
+          "beats": [
+            "The banker’s name drops out of the account.",
+            "Edmond must rely on the prison register.",
+            "The financial revenge stalls while Villefort becomes the first target."
+          ]
+        }
+      ]
     },
     {
       "unit": 26,
@@ -6015,7 +6385,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Marry Fernand after waiting",
+          "alternate": "Remain independent",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 293,
+          "beats": [
+            "Fernand rises without Mercédès.",
+            "Edmond finds no son of hers to use as an introduction.",
+            "Their reunion is a reckoning between two survivors."
+          ]
+        }
+      ]
     },
     {
       "unit": 26,
@@ -6138,7 +6524,23 @@
       "objects": [
         "treasure"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Recover the prison evidence privately",
+          "alternate": "Publish the register",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 590,
+          "beats": [
+            "Villefort faces an inquiry.",
+            "Paris sees the avenger’s real name before the Morcerf trial.",
+            "The cases become linked in public."
+          ]
+        }
+      ]
     },
     {
       "unit": 27,
@@ -6409,7 +6811,23 @@
       "attributions": {
         "Maximilian": 9
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Prepare to die for the debt",
+          "alternate": "Tell Julie the truth",
+          "cast": [
+            8,
+            10
+          ],
+          "target": 186,
+          "beats": [
+            "The family gathers before the deadline.",
+            "Julie can negotiate openly with creditors.",
+            "Morrel survives even if the purse arrives late."
+          ]
+        }
+      ]
     },
     {
       "unit": 29,
@@ -6475,7 +6893,23 @@
       "objects": [
         "diamond"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Rescue Morrel anonymously",
+          "alternate": "Sign the gift as Edmond",
+          "cast": [
+            0,
+            8
+          ],
+          "target": 358,
+          "beats": [
+            "Morrel learns his protégé survived.",
+            "Maximilian recognizes his benefactor on sight.",
+            "The family can appeal to Edmond before his revenge reaches Valentine."
+          ]
+        }
+      ]
     },
     {
       "unit": 30,
@@ -6628,7 +7062,23 @@
       "attributions": {
         "Franz": 26
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Entertain Franz as Sinbad",
+          "alternate": "Declare himself a former prisoner",
+          "cast": [
+            0,
+            26
+          ],
+          "target": 205,
+          "beats": [
+            "Franz remembers the account instead of the spectacle.",
+            "He asks about the Count’s interest in Roman outlaws.",
+            "Paris receives a warning before the mysterious guest."
+          ]
+        }
+      ]
     },
     {
       "unit": 30,
@@ -7134,7 +7584,23 @@
         25,
         39
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Take command of the bandits",
+          "alternate": "Leave with Teresa",
+          "cast": [
+            37,
+            39
+          ],
+          "target": 261,
+          "beats": [
+            "The band disperses.",
+            "Albert falls into less predictable hands.",
+            "The Count loses the authority needed for a theatrical rescue."
+          ]
+        }
+      ]
     },
     {
       "unit": 32,
@@ -7500,7 +7966,23 @@
       "locations": [
         "Rome"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Secure Peppino’s pardon",
+          "alternate": "Let the sentence stand",
+          "cast": [
+            0,
+            38
+          ],
+          "target": 261,
+          "beats": [
+            "Vampa loses a man.",
+            "The bandits refuse to honour the Count’s wishes.",
+            "Albert’s freedom costs a real ransom."
+          ]
+        }
+      ]
     },
     {
       "unit": 34,
@@ -7811,7 +8293,23 @@
       "locations": [
         "Rome"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Follow the carnival invitation",
+          "alternate": "Bring Franz along",
+          "cast": [
+            25,
+            26
+          ],
+          "target": 261,
+          "beats": [
+            "The friends notice the trap.",
+            "Neither needs rescue from the catacombs.",
+            "The Count enters Paris without a debt of gratitude."
+          ]
+        }
+      ]
     },
     {
       "unit": 35,
@@ -7964,7 +8462,23 @@
       "locations": [
         "Rome"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Rescue Albert through Vampa",
+          "alternate": "Tell the police where to look",
+          "cast": [
+            0,
+            25
+          ],
+          "target": 280,
+          "beats": [
+            "Officers raid the hideout.",
+            "Albert thanks the authorities at breakfast.",
+            "Vampa refuses to help with Danglars later."
+          ]
+        }
+      ]
     },
     {
       "unit": 36,
@@ -8066,7 +8580,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Promise a Paris introduction",
+          "alternate": "Repay the debt in cash",
+          "cast": [
+            25,
+            0
+          ],
+          "target": 293,
+          "beats": [
+            "The Count receives money without access.",
+            "Mercédès misses the first chance to recognize him.",
+            "The revenge must proceed through the bank."
+          ]
+        }
+      ]
     },
     {
       "unit": 37,
@@ -8729,7 +9259,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Keep her recognition private",
+          "alternate": "Name Edmond before Fernand",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 605,
+          "beats": [
+            "The household hears the old name.",
+            "Albert asks his father about Marseilles before the duel.",
+            "Fernand must answer his son without a public scandal to hide behind."
+          ]
+        }
+      ]
     },
     {
       "unit": 40,
@@ -8838,7 +9384,23 @@
       "locations": [
         "Auteuil"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Buy the house at Auteuil",
+          "alternate": "Give the evidence to a magistrate",
+          "cast": [
+            0,
+            34
+          ],
+          "target": 444,
+          "beats": [
+            "Bertuccio identifies the garden privately.",
+            "The dinner guests hear no insinuations about a grave.",
+            "The hidden child becomes a legal witness sooner."
+          ]
+        }
+      ]
     },
     {
       "unit": 42,
@@ -9008,7 +9570,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Attack Villefort in the garden",
+          "alternate": "Follow him to a witness",
+          "cast": [
+            34,
+            4
+          ],
+          "target": 718,
+          "beats": [
+            "The burial is interrupted in public.",
+            "Benedetto grows up with an acknowledged history.",
+            "A public record replaces the revelation at the assizes."
+          ]
+        }
+      ]
     },
     {
       "unit": 43,
@@ -9042,7 +9620,23 @@
         "Monte Cristo": 0,
         "Bertuccio": 34
       },
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Rescue and foster the child",
+          "alternate": "Deliver him to the authorities",
+          "cast": [
+            34,
+            20
+          ],
+          "target": 403,
+          "beats": [
+            "The infant enters a public register.",
+            "The fabricated Cavalcanti pedigree fails an inspection.",
+            "Eugénie avoids a fraudulent engagement."
+          ]
+        }
+      ]
     },
     {
       "unit": 43,
@@ -9225,7 +9819,23 @@
         51
       ],
       "mentions": [],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Kill for the diamond proceeds",
+          "alternate": "Let the jeweller go",
+          "cast": [
+            5,
+            51
+          ],
+          "target": 571,
+          "beats": [
+            "The innkeeper keeps only the sale price.",
+            "He never meets Benedetto in prison.",
+            "The burglary plot loses its inside information."
+          ]
+        }
+      ]
     },
     {
       "unit": 44,
@@ -9424,7 +10034,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Grant unlimited credit",
+          "alternate": "Demand verifiable collateral",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 434,
+          "beats": [
+            "Danglars limits his exposure.",
+            "The Count cannot amplify a market loss through unlimited withdrawals.",
+            "The banker retains a reserve for his flight."
+          ]
+        }
+      ]
     },
     {
       "unit": 45,
@@ -9647,7 +10273,23 @@
       "mentions": [
         14
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Stage a rescue with the horses",
+          "alternate": "Introduce himself formally",
+          "cast": [
+            0,
+            13
+          ],
+          "target": 371,
+          "beats": [
+            "Madame de Villefort owes him no debt.",
+            "She never seeks the secrets of his medicines.",
+            "The family’s poisonings take a different course."
+          ]
+        }
+      ]
     },
     {
       "unit": 46,
@@ -9886,7 +10528,23 @@
       "objects": [
         "diamond"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Shelter Haydée in seclusion",
+          "alternate": "Introduce her as an independent claimant",
+          "cast": [
+            0,
+            29
+          ],
+          "target": 590,
+          "beats": [
+            "Haydée secures her own counsel.",
+            "She can choose the timing of her testimony.",
+            "Her future is independent of the Count’s plans."
+          ]
+        }
+      ]
     },
     {
       "unit": 48,
@@ -10071,7 +10729,23 @@
         12
       ],
       "mentions": [],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Meet Maximilian secretly",
+          "alternate": "Confide in Noirtier",
+          "cast": [
+            12,
+            9
+          ],
+          "target": 496,
+          "beats": [
+            "The grandfather learns of the attachment.",
+            "He intervenes before the marriage promise hardens.",
+            "Valentine gains a public advocate for her choice."
+          ]
+        }
+      ]
     },
     {
       "unit": 50,
@@ -10293,7 +10967,23 @@
         "Monte Cristo": 0,
         "Madame de Villefort": 13
       },
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Explain the uses of poison",
+          "alternate": "Warn the family physician",
+          "cast": [
+            0,
+            13
+          ],
+          "target": 552,
+          "beats": [
+            "The doctor begins tracking each dose.",
+            "The lethal lemonade is examined before anyone drinks.",
+            "Barrois survives to identify the hand behind it."
+          ]
+        }
+      ]
     },
     {
       "unit": 51,
@@ -10850,7 +11540,23 @@
       "attributions": {
         "Monte Cristo": 0
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Construct a false noble family",
+          "alternate": "Expose Benedetto’s identity",
+          "cast": [
+            0,
+            20
+          ],
+          "target": 642,
+          "beats": [
+            "The young man loses his title.",
+            "Danglars cannot arrange the advantageous match.",
+            "Benedetto turns against his father without a society scandal."
+          ]
+        }
+      ]
     },
     {
       "unit": 54,
@@ -11111,7 +11817,23 @@
       "attributions": {
         "Valentine": 12
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Consider flight with Valentine",
+          "alternate": "Trust Noirtier’s intervention",
+          "cast": [
+            9,
+            12
+          ],
+          "target": 515,
+          "beats": [
+            "The lovers stay within the household.",
+            "They hear the signed statement together.",
+            "Franz withdraws without a midnight escape."
+          ]
+        }
+      ]
     },
     {
       "unit": 56,
@@ -11309,7 +12031,23 @@
         "Villefort": 4,
         "Valentine": 12
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Threaten disinheritance",
+          "alternate": "Disclose the duel immediately",
+          "cast": [
+            15,
+            12
+          ],
+          "target": 515,
+          "beats": [
+            "Franz learns how his father died.",
+            "The engagement dissolves before the wedding preparations.",
+            "Valentine keeps her inheritance and her dangerous position."
+          ]
+        }
+      ]
     },
     {
       "unit": 58,
@@ -11521,7 +12259,23 @@
         76
       ],
       "mentions": [],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Bribe the telegraph operator",
+          "alternate": "Leave the message intact",
+          "cast": [
+            0,
+            76
+          ],
+          "target": 683,
+          "beats": [
+            "Danglars trades on accurate news.",
+            "His accounts withstand the next withdrawal.",
+            "The Count must confront him without engineered ruin."
+          ]
+        }
+      ]
     },
     {
       "unit": 60,
@@ -11750,7 +12504,23 @@
       "locations": [
         "Rome"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Tell the dinner guests about the buried child",
+          "alternate": "Confront the parents privately",
+          "cast": [
+            0,
+            21
+          ],
+          "target": 467,
+          "beats": [
+            "The former lovers meet without an audience.",
+            "They can coordinate a search for the surviving boy.",
+            "Benedetto finds both parents waiting at his trial."
+          ]
+        }
+      ]
     },
     {
       "unit": 62,
@@ -12630,7 +13400,23 @@
         "Monte Cristo": 0,
         "Mercédès": 1
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Seek a pledge through hospitality",
+          "alternate": "Tell Albert the whole history",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 609,
+          "beats": [
+            "Albert learns who refuses his mother’s food.",
+            "He understands the Count’s grievance before issuing a challenge.",
+            "The family can leave Paris without a duel."
+          ]
+        }
+      ]
     },
     {
       "unit": 70,
@@ -12835,7 +13621,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Submit to the family promise",
+          "alternate": "Declare her attachment",
+          "cast": [
+            12,
+            9
+          ],
+          "target": 515,
+          "beats": [
+            "Villefort learns of Maximilian.",
+            "Noirtier turns the marriage meeting into a defence of the lovers.",
+            "Valentine can leave the poisoned household earlier."
+          ]
+        }
+      ]
     },
     {
       "unit": 72,
@@ -13219,7 +14021,23 @@
         "Barrois": 19,
         "Franz": 26
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Produce the signed account of the duel",
+          "alternate": "Keep his oath of secrecy",
+          "cast": [
+            15,
+            26
+          ],
+          "target": 636,
+          "beats": [
+            "Franz remains engaged.",
+            "Maximilian must oppose the wedding personally.",
+            "The lovers face exile instead of a sanctioned union."
+          ]
+        }
+      ]
     },
     {
       "unit": 74,
@@ -13529,7 +14347,23 @@
         "Albert": 25,
         "Monte Cristo": 0
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Tell Albert about Janina",
+          "alternate": "Name his father directly",
+          "cast": [
+            29,
+            25
+          ],
+          "target": 590,
+          "beats": [
+            "Albert hears the accusation from a survivor.",
+            "He investigates before the peers assemble.",
+            "His challenge is directed at Fernand."
+          ]
+        }
+      ]
     },
     {
       "unit": 76,
@@ -13997,7 +14831,23 @@
       "attributions": {
         "Valentine": 12
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Drink the lemonade",
+          "alternate": "Notice the altered taste",
+          "cast": [
+            19,
+            15
+          ],
+          "target": 559,
+          "beats": [
+            "Barrois preserves the glass.",
+            "The doctor has a sample and a living witness.",
+            "Valentine can be cleared before another attack."
+          ]
+        }
+      ]
     },
     {
       "unit": 78,
@@ -14185,7 +15035,23 @@
       "attributions": {
         "d’Avrigny": 54
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Suppress the physician’s suspicions",
+          "alternate": "Open a criminal inquiry",
+          "cast": [
+            4,
+            54
+          ],
+          "target": 722,
+          "beats": [
+            "The servants give statements.",
+            "The family poisoner loses access to Edward.",
+            "The prosecutor pays with his reputation instead of his child."
+          ]
+        }
+      ]
     },
     {
       "unit": 80,
@@ -14432,7 +15298,23 @@
         "Monte Cristo": 0,
         "Caderousse": 5
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Break into the Count’s house",
+          "alternate": "Seek protection from Busoni",
+          "cast": [
+            5,
+            20
+          ],
+          "target": 578,
+          "beats": [
+            "Caderousse identifies his blackmailer.",
+            "Benedetto cannot wait outside for an unsuspecting victim.",
+            "The assizes hear from an accomplice."
+          ]
+        }
+      ]
     },
     {
       "unit": 81,
@@ -14516,7 +15398,23 @@
         "Monte Cristo": 0,
         "Caderousse": 5
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Silence Caderousse",
+          "alternate": "Buy his silence",
+          "cast": [
+            20,
+            5
+          ],
+          "target": 715,
+          "beats": [
+            "The wounded witness never reaches the Count.",
+            "Police have no murder charge to pursue.",
+            "The false prince reaches his wedding contract unchallenged."
+          ]
+        }
+      ]
     },
     {
       "unit": 82,
@@ -14601,7 +15499,23 @@
       "objects": [
         "pistol"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Investigate before answering Albert",
+          "alternate": "Publish a retraction",
+          "cast": [
+            27,
+            25
+          ],
+          "target": 590,
+          "beats": [
+            "The newspaper backs down.",
+            "Fernand faces no immediate hearing.",
+            "Haydée must bring the accusation herself."
+          ]
+        }
+      ]
     },
     {
       "unit": 83,
@@ -14837,7 +15751,23 @@
       "attributions": {
         "president": 79
       },
-      "type": "Chase"
+      "type": "Chase",
+      "paths": [
+        {
+          "original": "Testify against Morcerf",
+          "alternate": "Offer mercy for an admission",
+          "cast": [
+            29,
+            2
+          ],
+          "target": 621,
+          "beats": [
+            "Fernand has a chance to confess.",
+            "Albert hears repentance alongside the evidence.",
+            "The disgraced general lives in exile."
+          ]
+        }
+      ]
     },
     {
       "unit": 85,
@@ -15001,7 +15931,23 @@
         "Beauchamp": 27,
         "Albert": 25
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Challenge the Count",
+          "alternate": "Ask for the prison record",
+          "cast": [
+            25,
+            0
+          ],
+          "target": 610,
+          "beats": [
+            "Albert studies the original betrayal.",
+            "The seconds carry documents instead of pistols.",
+            "He seeks a settlement for his mother."
+          ]
+        }
+      ]
     },
     {
       "unit": 87,
@@ -15127,7 +16073,23 @@
       "objects": [
         "pistol"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Beg Edmond to spare Albert",
+          "alternate": "Bring Albert to the meeting",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 610,
+          "beats": [
+            "The son hears his mother call the Count Edmond.",
+            "The two men refuse the duel together.",
+            "Mercédès leaves without believing either must die."
+          ]
+        }
+      ]
     },
     {
       "unit": 88,
@@ -15180,10 +16142,6 @@
       "start": 54,
       "title": "The price of Albert’s life",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Spare Albert at the duel"
-      ],
       "cast": [
         0,
         1
@@ -15193,7 +16151,23 @@
         "Monte Cristo": 0,
         "Mercédès": 1
       },
-      "type": "Decision"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Consent to spare Albert at his own expense",
+          "alternate": "Reveal the danger to the seconds",
+          "cast": [
+            0,
+            25
+          ],
+          "target": 610,
+          "beats": [
+            "The seconds suspend the meeting.",
+            "Albert must hear why his opponent would die for him.",
+            "The men part as witnesses to their fathers’ choices."
+          ]
+        }
+      ]
     },
     {
       "unit": 89,
@@ -15308,7 +16282,23 @@
         "Debray": 24,
         "Franz": 26
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Apologize publicly",
+          "alternate": "Insist on firing",
+          "cast": [
+            25,
+            1
+          ],
+          "target": 617,
+          "beats": [
+            "The Count leaves his weapon lowered.",
+            "Mercédès learns what her intervention cost.",
+            "Albert inherits the guilt he wanted to avenge."
+          ]
+        }
+      ]
     },
     {
       "unit": 89,
@@ -15402,7 +16392,23 @@
         "valet": 82,
         "Albert": 25
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Abandon Fernand’s wealth",
+          "alternate": "Hold it in trust for victims",
+          "cast": [
+            1,
+            25
+          ],
+          "target": 621,
+          "beats": [
+            "Albert inventories the estate.",
+            "Haydée can claim restitution.",
+            "The family name survives through public repayment."
+          ]
+        }
+      ]
     },
     {
       "unit": 90,
@@ -15527,7 +16533,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Take his own life",
+          "alternate": "Face the inquiry",
+          "cast": [
+            2,
+            1
+          ],
+          "target": 727,
+          "beats": [
+            "Fernand surrenders his sword.",
+            "Mercédès is called to testify about Marseilles.",
+            "Edmond hears his rival acknowledge the betrayal."
+          ]
+        }
+      ]
     },
     {
       "unit": 92,
@@ -15661,7 +16683,23 @@
         "Monte Cristo": 0,
         "Maximilian": 9
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Confide in the Count",
+          "alternate": "Take Valentine to a physician",
+          "cast": [
+            9,
+            0
+          ],
+          "target": 667,
+          "beats": [
+            "Maximilian arranges independent care.",
+            "The Count loses control of her apparent death.",
+            "The lovers reunite without a test of despair."
+          ]
+        }
+      ]
     },
     {
       "unit": 93,
@@ -15843,7 +16881,23 @@
         "Danglars": 3,
         "Eugénie": 22
       },
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Bargain over the marriage contract",
+          "alternate": "Reject it in front of the bank",
+          "cast": [
+            22,
+            23
+          ],
+          "target": 648,
+          "beats": [
+            "Eugénie refuses to sign.",
+            "Louise helps her leave before the arrest.",
+            "The musicians begin abroad without a pursuit."
+          ]
+        }
+      ]
     },
     {
       "unit": 94,
@@ -16053,7 +17107,23 @@
       "objects": [
         "treasure"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Escape in disguise",
+          "alternate": "Travel openly as musicians",
+          "cast": [
+            22,
+            23
+          ],
+          "target": 652,
+          "beats": [
+            "The pair draw attention at the border.",
+            "Police question them about Andrea at the inn.",
+            "Eugénie publicly clears herself and claims her profession."
+          ]
+        }
+      ]
     },
     {
       "unit": 96,
@@ -16407,7 +17477,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Trust the Count’s sleeping draught",
+          "alternate": "Bring the doctor into the room",
+          "cast": [
+            12,
+            0
+          ],
+          "target": 689,
+          "beats": [
+            "A witness sees the attempted poisoning.",
+            "The family cannot stage an unquestioned burial.",
+            "Maximilian is spared the counterfeit loss."
+          ]
+        }
+      ]
     },
     {
       "unit": 99,
@@ -16615,7 +17701,23 @@
       "objects": [
         "poison"
       ],
-      "type": "Escape"
+      "type": "Escape",
+      "paths": [
+        {
+          "original": "Keep Valentine’s survival secret",
+          "alternate": "Tell Maximilian at once",
+          "cast": [
+            0,
+            9
+          ],
+          "target": 754,
+          "beats": [
+            "Maximilian joins the rescue.",
+            "The island meeting becomes a wedding plan.",
+            "Edmond learns gratitude without manufacturing despair."
+          ]
+        }
+      ]
     },
     {
       "unit": 102,
@@ -16754,7 +17856,23 @@
       "locations": [
         "Rome"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Flee with the funds",
+          "alternate": "Submit the books to creditors",
+          "cast": [
+            3,
+            21
+          ],
+          "target": 747,
+          "beats": [
+            "Danglars stays in Paris.",
+            "Vampa waits for a traveller who never comes.",
+            "Restitution is decided by a court."
+          ]
+        }
+      ]
     },
     {
       "unit": 103,
@@ -17260,7 +18378,23 @@
       "attributions": {
         "Villefort": 4
       },
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Order his wife to judge herself",
+          "alternate": "Put her under guard",
+          "cast": [
+            4,
+            13
+          ],
+          "target": 722,
+          "beats": [
+            "The poison is removed.",
+            "Edward survives while his father faces the assizes.",
+            "Villefort must live as a disgraced parent."
+          ]
+        }
+      ]
     },
     {
       "unit": 107,
@@ -17438,7 +18572,23 @@
         "Paris",
         "Auteuil"
       ],
-      "type": "Confrontation"
+      "type": "Confrontation",
+      "paths": [
+        {
+          "original": "Name Villefort as his father",
+          "alternate": "Offer the evidence in camera",
+          "cast": [
+            20,
+            4
+          ],
+          "target": 722,
+          "beats": [
+            "The court clears the gallery.",
+            "Villefort reaches home before the public collapse.",
+            "He can intervene in his wife’s final decision."
+          ]
+        }
+      ]
     },
     {
       "unit": 109,
@@ -17593,7 +18743,23 @@
       "locations": [
         "Paris"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Confront Villefort with his identity",
+          "alternate": "Call for help before revealing himself",
+          "cast": [
+            0,
+            14
+          ],
+          "target": 735,
+          "beats": [
+            "The Count tries to save the child immediately.",
+            "A living Edward confronts him with the cost of revenge.",
+            "The last debtor receives mercy without another funeral."
+          ]
+        }
+      ]
     },
     {
       "unit": 111,
@@ -18114,10 +19280,6 @@
       "start": 70,
       "title": "Danglars thought of the old man whom, in his…",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Forgive Danglars"
-      ],
       "cast": [
         0,
         3,
@@ -18127,7 +19289,23 @@
       "attributions": {
         "Danglars": 3
       },
-      "type": "Decision"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Forgive Danglars",
+          "alternate": "Demand a public confession first",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 754,
+          "beats": [
+            "Danglars writes out the conspiracy.",
+            "The island receives a signed explanation.",
+            "Edmond can leave his name cleared in the record."
+          ]
+        }
+      ]
     },
     {
       "unit": 116,
@@ -18198,7 +19376,23 @@
       "locations": [
         "Château d’If"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Accept the Count’s final potion",
+          "alternate": "Refuse to die",
+          "cast": [
+            9,
+            12
+          ],
+          "target": 760,
+          "beats": [
+            "Maximilian chooses to live with grief.",
+            "Valentine hears him make that choice before revealing herself.",
+            "The reunion begins with a demand for honesty."
+          ]
+        }
+      ]
     },
     {
       "unit": 116,
@@ -18270,7 +19464,23 @@
         "Valentine": 12,
         "Jacopo": 36
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Sail away with Haydée",
+          "alternate": "Return to Marseilles alone",
+          "cast": [
+            0,
+            29
+          ],
+          "target": 761,
+          "beats": [
+            "Haydée receives the ship and fortune.",
+            "Edmond faces his old home without a title.",
+            "Their futures depend on free choice rather than rescue."
+          ]
+        }
+      ]
     }
   ]
 }

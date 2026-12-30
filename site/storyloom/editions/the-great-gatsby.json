@@ -1469,7 +1469,23 @@
       "locations": [
         "West Egg"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Rent in West Egg",
+          "alternate": "Live in Manhattan",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 19,
+          "beats": [
+            "Nick never becomes Gatsby’s neighbour.",
+            "Jordan has to make the introduction herself.",
+            "Nick reconstructs the summer from other people’s accounts."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1568,7 +1584,23 @@
       "locations": [
         "New York"
       ],
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Tell Nick about Tom’s affair",
+          "alternate": "Keep Daisy’s confidence",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 14,
+          "beats": [
+            "Nick trusts the dinner party.",
+            "The trip to the apartment shocks him into leaving.",
+            "Tom loses a witness he assumed would keep quiet."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,
@@ -1588,7 +1620,23 @@
       "attributions": {
         "the nurse": 18
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Endure the interrupted dinner",
+          "alternate": "Answer Myrtle’s call",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 34,
+          "beats": [
+            "Daisy learns where Tom spends his afternoons.",
+            "Jordan has a different marriage to describe.",
+            "Daisy confronts Tom before Gatsby can offer an escape."
+          ]
+        }
+      ]
     },
     {
       "unit": 4,
@@ -1650,7 +1698,23 @@
         "West Egg",
         "New York"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Bring Nick to the apartment",
+          "alternate": "Send Nick home",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 18,
+          "beats": [
+            "Nick never meets Myrtle socially.",
+            "Nobody from Daisy’s circle witnesses Tom’s violence.",
+            "Nick doubts the garage witnesses after the crash."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1697,7 +1761,23 @@
       "locations": [
         "New York"
       ],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Accompany Tom to town",
+          "alternate": "Refuse another secret afternoon",
+          "cast": [
+            5,
+            3
+          ],
+          "target": 18,
+          "beats": [
+            "Myrtle demands a date for separation.",
+            "The apartment party falls apart.",
+            "Tom must abandon the affair or acknowledge it."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -1792,7 +1872,23 @@
         "Mrs. Wilson": 5,
         "Mr. McKee": 14
       },
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Strike Myrtle",
+          "alternate": "Leave the party",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 61,
+          "beats": [
+            "Myrtle keeps the apartment key.",
+            "She has somewhere to go when George locks her in.",
+            "Her escape has a destination beyond the road."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1811,7 +1907,23 @@
       "locations": [
         "New York"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Accept Gatsby’s invitation",
+          "alternate": "Return the invitation unopened",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 32,
+          "beats": [
+            "Gatsby loses his route through the neighbour.",
+            "Jordan arranges a meeting without Nick.",
+            "The reunion begins without a neutral host."
+          ]
+        }
+      ]
     },
     {
       "unit": 6,
@@ -1956,7 +2068,23 @@
       "mentions": [
         4
       ],
-      "type": "Reflection"
+      "type": "Reflection",
+      "paths": [
+        {
+          "original": "Pursue Jordan",
+          "alternate": "Keep their distance",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 70,
+          "beats": [
+            "Jordan stops treating Nick as a confidant.",
+            "There is no last angry call to distract him.",
+            "Nick spends Gatsby’s final afternoon at the mansion."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -2063,7 +2191,23 @@
       "locations": [
         "West Egg"
       ],
-      "type": "Negotiation"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Offer a polished autobiography",
+          "alternate": "Tell Nick about James Gatz",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 36,
+          "beats": [
+            "Nick sees the reinvention early.",
+            "He insists Daisy hear it before tea.",
+            "The Plaza confrontation loses its most damaging surprise."
+          ]
+        }
+      ]
     },
     {
       "unit": 9,
@@ -2115,7 +2259,23 @@
       "attributions": {
         "Gatsby": 1
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Introduce Wolfshiem",
+          "alternate": "Keep business partners separate",
+          "cast": [
+            1,
+            7
+          ],
+          "target": 57,
+          "beats": [
+            "Nick misses the connection to gambling.",
+            "Tom’s accusation has one less witness.",
+            "Daisy must decide how much she trusts Tom’s evidence."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -2161,7 +2321,23 @@
         "Louisville",
         "Plaza"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Go through with the wedding",
+          "alternate": "Send back the pearls",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 39,
+          "beats": [
+            "Tom loses his bride.",
+            "Gatsby returns to a woman who waited.",
+            "Without the obstacle of marriage he must face how much both have changed."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -2187,10 +2363,6 @@
       "start": 0,
       "title": "The request for tea",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Arrange tea with Daisy"
-      ],
       "cast": [
         0,
         1,
@@ -2206,7 +2378,37 @@
         "New York",
         "Plaza"
       ],
-      "type": "Decision"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Ask Nick to arrange tea",
+          "alternate": "Tell Daisy the plan",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 39,
+          "beats": [
+            "Daisy chooses whether to attend.",
+            "Gatsby cannot stage a chance meeting.",
+            "Daisy sets the boundaries of the affair."
+          ]
+        },
+        {
+          "original": "Host the reunion",
+          "alternate": "Decline to deceive Daisy",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 43,
+          "beats": [
+            "Gatsby has to write in his own name.",
+            "The mansion tour becomes a formal invitation.",
+            "Daisy can show Tom the letter or keep it."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -2226,7 +2428,23 @@
       "locations": [
         "West Egg"
       ],
-      "type": "Suspense"
+      "type": "Suspense",
+      "paths": [
+        {
+          "original": "Refuse Gatsby’s business offer",
+          "alternate": "Accept the commission",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 75,
+          "beats": [
+            "Nick becomes financially involved.",
+            "The police ask about his connection to the estate.",
+            "His account of Gatsby must include his own complicity."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -2278,7 +2496,23 @@
       "mentions": [
         26
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Leave them alone",
+          "alternate": "Stay through tea",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 43,
+          "beats": [
+            "The old lovers speak cautiously.",
+            "Daisy leaves before the tour.",
+            "The affair continues by letter instead of across the bay."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -2370,7 +2604,23 @@
         "West Egg",
         "New York"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Become Jay Gatsby",
+          "alternate": "Keep his birth name",
+          "cast": [
+            1,
+            11
+          ],
+          "target": 52,
+          "beats": [
+            "Cody hires James Gatz.",
+            "The Buchanan circle can trace his origins.",
+            "Tom cannot expose a secret Gatsby never kept."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -2487,7 +2737,23 @@
         2
       ],
       "mentions": [],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Insist the past can be repeated",
+          "alternate": "Accept Daisy’s intervening years",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 59,
+          "beats": [
+            "Gatsby stops rehearsing an ultimatum.",
+            "Daisy need not deny ever loving Tom.",
+            "Her decision turns on where her daughter will live."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -2508,7 +2774,23 @@
       "locations": [
         "West Egg"
       ],
-      "type": "Indoor discussion"
+      "type": "Indoor discussion",
+      "paths": [
+        {
+          "original": "Replace the servants",
+          "alternate": "Keep the household staff",
+          "cast": [
+            1,
+            7
+          ],
+          "target": 75,
+          "beats": [
+            "Rumours reach Tom sooner.",
+            "Long-serving staff can testify about who drove home.",
+            "The investigation has independent witnesses."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -2573,7 +2855,23 @@
         "Gatsby": 1,
         "Tom": 3
       },
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Drive Gatsby’s yellow car",
+          "alternate": "Keep his own coupé",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 61,
+          "beats": [
+            "Myrtle associates Tom with the other car.",
+            "She ignores the yellow car on its return.",
+            "The fatal pursuit never begins."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -2597,7 +2895,23 @@
         "Tom": 3,
         "Wilson": 6
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Plan to move west",
+          "alternate": "Confront Tom immediately",
+          "cast": [
+            6,
+            5
+          ],
+          "target": 61,
+          "beats": [
+            "George demands an explanation at the pump.",
+            "Myrtle learns that both men know.",
+            "She leaves the garage in daylight."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2655,10 +2969,6 @@
       "start": 69,
       "title": "A demand about the past",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Demand that Daisy deny loving Tom"
-      ],
       "cast": [
         0,
         1,
@@ -2672,7 +2982,23 @@
         "Tom": 3,
         "Daisy": 2
       },
-      "type": "Decision"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Demand a denial of love",
+          "alternate": "Ask what she wants now",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 60,
+          "beats": [
+            "Daisy can admit mixed feelings.",
+            "Tom loses the chance to disprove Gatsby’s demand.",
+            "The three negotiate a separation."
+          ]
+        }
+      ]
     },
     {
       "unit": 18,
@@ -2695,7 +3021,37 @@
         "Gatsby": 1,
         "Tom": 3
       },
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Retreat toward Tom",
+          "alternate": "Choose Gatsby openly",
+          "cast": [
+            2,
+            1
+          ],
+          "target": 64,
+          "beats": [
+            "Daisy takes her own taxi.",
+            "Gatsby has no driver to protect.",
+            "Tom fights for custody instead of covering a collision."
+          ]
+        },
+        {
+          "original": "Send Daisy home with Gatsby",
+          "alternate": "Ride home with Daisy",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 62,
+          "beats": [
+            "Tom controls the return trip.",
+            "Myrtle sees him beside his wife.",
+            "The roadside confrontation exposes both marriages."
+          ]
+        }
+      ]
     },
     {
       "unit": 19,
@@ -2714,7 +3070,23 @@
       "locations": [
         "New York"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Run toward the yellow car",
+          "alternate": "Call out from the window",
+          "cast": [
+            5,
+            6
+          ],
+          "target": 62,
+          "beats": [
+            "The car passes the garage.",
+            "Michaelis hears Myrtle identify the man she expects.",
+            "George takes the affair to the police instead of taking a gun."
+          ]
+        }
+      ]
     },
     {
       "unit": 20,
@@ -2785,17 +3157,29 @@
         "West Egg",
         "New York"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Take the blame for Daisy",
+          "alternate": "Name the driver",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 73,
+          "beats": [
+            "Nick contacts the police.",
+            "George hears the car owner was a passenger.",
+            "Daisy must answer for the crash."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
       "start": 37,
       "title": "A new point of view occurred to me",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Keep watch outside the house"
-      ],
       "cast": [
         0,
         1,
@@ -2803,7 +3187,23 @@
         3
       ],
       "mentions": [],
-      "type": "Decision"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Leave Gatsby on watch",
+          "alternate": "Describe the kitchen scene plainly",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 69,
+          "beats": [
+            "Gatsby learns Daisy and Tom are acting together.",
+            "He gives up waiting for a call.",
+            "The pool lies empty when Wilson arrives."
+          ]
+        }
+      ]
     },
     {
       "unit": 22,
@@ -2865,7 +3265,23 @@
       "locations": [
         "Louisville"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Stay for Daisy’s call",
+          "alternate": "Take Nick’s advice and leave",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 74,
+          "beats": [
+            "Gatsby boards a train.",
+            "Wilson finds only the gardener.",
+            "Nick receives a letter asking whether Daisy ever called."
+          ]
+        }
+      ]
     },
     {
       "unit": 26,
@@ -2903,7 +3319,23 @@
       "objects": [
         "yellow car"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Leave Wilson to rest",
+          "alternate": "Stay with him",
+          "cast": [
+            16,
+            6
+          ],
+          "target": 73,
+          "beats": [
+            "Michaelis sees the gun.",
+            "He summons help before George leaves.",
+            "A coroner hears Wilson’s suspicions."
+          ]
+        }
+      ]
     },
     {
       "unit": 27,
@@ -2941,7 +3373,23 @@
       "objects": [
         "yellow car"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Track the owner himself",
+          "alternate": "Give the lead to detectives",
+          "cast": [
+            6,
+            1
+          ],
+          "target": 74,
+          "beats": [
+            "Police reach the mansion first.",
+            "Gatsby is questioned beside the pool.",
+            "Wilson lives to hear whose hands held the wheel."
+          ]
+        }
+      ]
     },
     {
       "unit": 29,
@@ -3058,7 +3506,23 @@
       "locations": [
         "West Egg"
       ],
-      "type": "Aftermath"
+      "type": "Aftermath",
+      "paths": [
+        {
+          "original": "Avoid the funeral",
+          "alternate": "Stand beside Nick",
+          "cast": [
+            7,
+            0
+          ],
+          "target": 81,
+          "beats": [
+            "Wolfshiem identifies old associates.",
+            "Business partners attend under scrutiny.",
+            "The mourners reveal the price of Gatsby’s fortune."
+          ]
+        }
+      ]
     },
     {
       "unit": 31,
@@ -3134,7 +3598,23 @@
         5,
         6
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Admit identifying Gatsby to Wilson",
+          "alternate": "Admit what Daisy told him too",
+          "cast": [
+            3,
+            6
+          ],
+          "target": 84,
+          "beats": [
+            "Nick has grounds to reopen the case.",
+            "He delays leaving the East.",
+            "The final account becomes sworn testimony."
+          ]
+        }
+      ]
     },
     {
       "unit": 35,

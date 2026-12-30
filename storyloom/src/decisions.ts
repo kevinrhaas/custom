@@ -1,3 +1,4 @@
+import { alternatives, scenarioDraft } from "./alternatives";
 import { uid, arrange, type Story, removeScenes } from "./model";
 export interface Decision {
   characterId?: string;
@@ -53,6 +54,17 @@ export function fork(
   choice: Decision,
   strength: number,
 ) {
+  const path = alternatives(s).find(
+    (p) => p.from.id === from && p.root === choice.next,
+  );
+  if (path) {
+    const draft = scenarioDraft(s, path, strength);
+    const first = draft.scenes.find((c) => c.id === path.root)!;
+    first.result = choiceLabel(s, choice);
+    first.summary = choice.outcome;
+    first.text = first.result + "\n\n" + choice.outcome;
+    return draft;
+  }
   const d = structuredClone(s),
     c = d.scenes.find((c) => c.id === from)!;
   const { affected, off, range } = trace(s, from, choice.next, strength);

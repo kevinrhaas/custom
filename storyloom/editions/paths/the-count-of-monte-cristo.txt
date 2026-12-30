@@ -1,0 +1,77 @@
+3 0,47 45|Honour Leclère’s delivery|Hand the packet to Morrel|The owner logs the sealed letter.|Villefort cannot bury the only copy of the voyage record.|The conspiracy faces a commercial witness.
+5 8,3 19|Recommend Edmond as captain|Offer joint command|Danglars receives a share of authority.|He has less to gain from a denunciation.|Fernand has to engineer the betrayal alone.
+7 0,7 158|Leave his father after the visit|Arrange regular support|A neighbour holds money for Louis.|Caderousse reports a survivor after the arrest.|Edmond comes home to someone who can still forgive.
+13 1,2 22|Reject Fernand’s suit|Ask Fernand to leave the village|The cousins part before the tavern meeting.|Danglars has no jealous courier.|The wedding proceeds unless he signs the accusation himself.
+19 3,2 39|Write the denunciation|Destroy the paper|Fernand leaves empty-handed.|No anonymous charge reaches Villefort.|Danglars contests the captaincy in public.
+21 2,0 22|Deliver the accusation|Return it to Edmond|Edmond recognizes a shipmate’s grudge.|The feast becomes a confrontation with Danglars.|Fernand earns the friendship of his rival.
+21 5,0 46|Keep silent after the plot|Warn Morrel|The shipowner saves a handwriting sample.|The jail receives a formal protest with evidence.|Caderousse becomes a witness rather than a beneficiary of guilt.
+27 0,1 39|Go quietly with the officers|Ask Mercédès to follow|She hears the destination.|She identifies the magistrate who examined Edmond.|The disappearance leaves a trail to Villefort.
+41 0,4 45|Name the letter’s recipient|Insist on a written inventory|The clerk records the address.|Burning the letter cannot protect Noirtier.|Villefort has to negotiate with his prisoner.
+45 4,0 72|Burn the letter and bury the case|Release Edmond after burning it|The prosecutor protects his father without a prisoner.|Faria never meets Edmond.|The captain sails with a secret powerful enough to ruin a judge.
+60 4,15 64|Use the intelligence for advancement|Disclose his father’s involvement|The court questions Villefort’s loyalty.|Noirtier goes underground.|The family loses influence but the prison files are reviewed.
+69 8,0 168|Petition for release|Hire an independent advocate|A second record survives the regime change.|The register can be challenged in court.|Morrel risks his fortune to free a friend sooner.
+75 67,0 77|Accept the prison record|Reopen the accusation|Edmond receives a hearing.|The tunnel reaches an empty cell.|A freed sailor faces enemies without a fortune.
+77 0,6 86|Answer the digging|Report the noise|Guards seal the tunnel.|The two prisoners never share lessons.|Edmond survives by obedience and loses his route to freedom.
+90 6,0 93|Teach Edmond|Keep the escape plan secret|Faria works alone.|Edmond never gains the education to impersonate a nobleman.|Revenge takes the form of a sailor’s testimony.
+98 6,0 158|Reconstruct the betrayal|Refuse to name suspects|Edmond knows the injury but not its authors.|Caderousse controls the first account of the plot.|An unreliable witness can redirect the entire revenge.
+105 0,6 113|Remain with the paralysed abbé|Escape through the tunnel alone|Faria loses his companion.|The treasure instructions die with him.|Edmond returns penniless to ask Morrel for work.
+110 6,0 139|Bequeath the Spada treasure|Leave it for the poor|Edmond accepts a trust.|He opens the cave as an executor.|The fortune finances relief while he pursues justice by law.
+120 0,6 123|Take Faria’s place in the sack|Bribe a turnkey with the map|The guard demands a share.|A witness accompanies Edmond to sea.|His new identity can be sold to the highest bidder.
+128 36,0 134|Help the castaway|Leave him on the rocks|Edmond misses the smugglers’ passage.|A different crew hears about the island.|The treasure becomes a race among salvagers.
+135 0,36 139|Feign injury to stay alone|Trust Jacopo with the search|Jacopo discovers the cave beside Edmond.|The fortune has two custodians.|A friend can veto the cruelest revenge.
+145 0,1 158|Investigate in disguise|Go to Mercédès first|She recognizes the sailor.|Edmond hears her reasons before Caderousse’s account.|Albert grows up knowing why his mother waited.
+155 0,5 323|Reward Caderousse with a diamond|Offer steady employment|Caderousse enters Morrel’s service.|The inn never hosts a fatal diamond sale.|Benedetto loses his future blackmailer.
+160 5,3 168|Reveal the conspirators|Protect Danglars|The banker’s name drops out of the account.|Edmond must rely on the prison register.|The financial revenge stalls while Villefort becomes the first target.
+164 1,2 294|Marry Fernand after waiting|Remain independent|Fernand rises without Mercédès.|Edmond finds no son of hers to use as an introduction.|Their reunion is a reckoning between two survivors.
+169 0,4 591|Recover the prison evidence privately|Publish the register|Villefort faces an inquiry.|Paris sees the avenger’s real name before the Morcerf trial.|The cases become linked in public.
+184 8,10 187|Prepare to die for the debt|Tell Julie the truth|The family gathers before the deadline.|Julie can negotiate openly with creditors.|Morrel survives even if the purse arrives late.
+187 0,8 359|Rescue Morrel anonymously|Sign the gift as Edmond|Morrel learns his protégé survived.|Maximilian recognizes his benefactor on sight.|The family can appeal to Edmond before his revenge reaches Valentine.
+195 0,26 206|Entertain Franz as Sinbad|Declare himself a former prisoner|Franz remembers the account instead of the spectacle.|He asks about the Count’s interest in Roman outlaws.|Paris receives a warning before the mysterious guest.
+222 37,39 262|Take command of the bandits|Leave with Teresa|The band disperses.|Albert falls into less predictable hands.|The Count loses the authority needed for a theatrical rescue.
+242 0,38 262|Secure Peppino’s pardon|Let the sentence stand|Vampa loses a man.|The bandits refuse to honour the Count’s wishes.|Albert’s freedom costs a real ransom.
+258 25,26 262|Follow the carnival invitation|Bring Franz along|The friends notice the trap.|Neither needs rescue from the catacombs.|The Count enters Paris without a debt of gratitude.
+266 0,25 281|Rescue Albert through Vampa|Tell the police where to look|Officers raid the hideout.|Albert thanks the authorities at breakfast.|Vampa refuses to help with Danglars later.
+271 25,0 294|Promise a Paris introduction|Repay the debt in cash|The Count receives money without access.|Mercédès misses the first chance to recognize him.|The revenge must proceed through the bank.
+301 1,0 606|Keep her recognition private|Name Edmond before Fernand|The household hears the old name.|Albert asks his father about Marseilles before the duel.|Fernand must answer his son without a public scandal to hide behind.
+306 0,34 445|Buy the house at Auteuil|Give the evidence to a magistrate|Bertuccio identifies the garden privately.|The dinner guests hear no insinuations about a grave.|The hidden child becomes a legal witness sooner.
+314 34,4 719|Attack Villefort in the garden|Follow him to a witness|The burial is interrupted in public.|Benedetto grows up with an acknowledged history.|A public record replaces the revelation at the assizes.
+316 34,20 404|Rescue and foster the child|Deliver him to the authorities|The infant enters a public register.|The fabricated Cavalcanti pedigree fails an inspection.|Eugénie avoids a fraudulent engagement.
+324 5,51 572|Kill for the diamond proceeds|Let the jeweller go|The innkeeper keeps only the sale price.|He never meets Benedetto in prison.|The burglary plot loses its inside information.
+334 3,0 435|Grant unlimited credit|Demand verifiable collateral|Danglars limits his exposure.|The Count cannot amplify a market loss through unlimited withdrawals.|The banker retains a reserve for his flight.
+345 0,13 372|Stage a rescue with the horses|Introduce himself formally|Madame de Villefort owes him no debt.|She never seeks the secrets of his medicines.|The family’s poisonings take a different course.
+357 0,29 591|Shelter Haydée in seclusion|Introduce her as an independent claimant|Haydée secures her own counsel.|She can choose the timing of her testimony.|Her future is independent of the Count’s plans.
+366 12,9 497|Meet Maximilian secretly|Confide in Noirtier|The grandfather learns of the attachment.|He intervenes before the marriage promise hardens.|Valentine gains a public advocate for her choice.
+377 0,13 553|Explain the uses of poison|Warn the family physician|The doctor begins tracking each dose.|The lethal lemonade is examined before anyone drinks.|Barrois survives to identify the hand behind it.
+402 0,20 643|Construct a false noble family|Expose Benedetto’s identity|The young man loses his title.|Danglars cannot arrange the advantageous match.|Benedetto turns against his father without a society scandal.
+415 9,12 516|Consider flight with Valentine|Trust Noirtier’s intervention|The lovers stay within the household.|They hear the signed statement together.|Franz withdraws without a midnight escape.
+425 15,12 516|Threaten disinheritance|Disclose the duel immediately|Franz learns how his father died.|The engagement dissolves before the wedding preparations.|Valentine keeps her inheritance and her dangerous position.
+435 0,76 684|Bribe the telegraph operator|Leave the message intact|Danglars trades on accurate news.|His accounts withstand the next withdrawal.|The Count must confront him without engineered ruin.
+446 0,21 468|Tell the dinner guests about the buried child|Confront the parents privately|The former lovers meet without an audience.|They can coordinate a search for the surviving boy.|Benedetto finds both parents waiting at his trial.
+489 1,0 610|Seek a pledge through hospitality|Tell Albert the whole history|Albert learns who refuses his mother’s food.|He understands the Count’s grievance before issuing a challenge.|The family can leave Paris without a duel.
+498 12,9 516|Submit to the family promise|Declare her attachment|Villefort learns of Maximilian.|Noirtier turns the marriage meeting into a defence of the lovers.|Valentine can leave the poisoned household earlier.
+516 15,26 637|Produce the signed account of the duel|Keep his oath of secrecy|Franz remains engaged.|Maximilian must oppose the wedding personally.|The lovers face exile instead of a sanctioned union.
+530 29,25 591|Tell Albert about Janina|Name his father directly|Albert hears the accusation from a survivor.|He investigates before the peers assemble.|His challenge is directed at Fernand.
+553 19,15 560|Drink the lemonade|Notice the altered taste|Barrois preserves the glass.|The doctor has a sample and a living witness.|Valentine can be cleared before another attack.
+562 4,54 723|Suppress the physician’s suspicions|Open a criminal inquiry|The servants give statements.|The family poisoner loses access to Edward.|The prosecutor pays with his reputation instead of his child.
+575 5,20 579|Break into the Count’s house|Seek protection from Busoni|Caderousse identifies his blackmailer.|Benedetto cannot wait outside for an unsuspecting victim.|The assizes hear from an accomplice.
+579 20,5 716|Silence Caderousse|Buy his silence|The wounded witness never reaches the Count.|Police have no murder charge to pursue.|The false prince reaches his wedding contract unchallenged.
+583 27,25 591|Investigate before answering Albert|Publish a retraction|The newspaper backs down.|Fernand faces no immediate hearing.|Haydée must bring the accusation herself.
+594 29,2 622|Testify against Morcerf|Offer mercy for an admission|Fernand has a chance to confess.|Albert hears repentance alongside the evidence.|The disgraced general lives in exile.
+601 25,0 611|Challenge the Count|Ask for the prison record|Albert studies the original betrayal.|The seconds carry documents instead of pistols.|He seeks a settlement for his mother.
+607 1,0 611|Beg Edmond to spare Albert|Bring Albert to the meeting|The son hears his mother call the Count Edmond.|The two men refuse the duel together.|Mercédès leaves without believing either must die.
+610 0,25 611|Consent to spare Albert at his own expense|Reveal the danger to the seconds|The seconds suspend the meeting.|Albert must hear why his opponent would die for him.|The men part as witnesses to their fathers’ choices.
+615 25,1 618|Apologize publicly|Insist on firing|The Count leaves his weapon lowered.|Mercédès learns what her intervention cost.|Albert inherits the guilt he wanted to avenge.
+619 1,25 622|Abandon Fernand’s wealth|Hold it in trust for victims|Albert inventories the estate.|Haydée can claim restitution.|The family name survives through public repayment.
+625 2,1 728|Take his own life|Face the inquiry|Fernand surrenders his sword.|Mercédès is called to testify about Marseilles.|Edmond hears his rival acknowledge the betrayal.
+631 9,0 668|Confide in the Count|Take Valentine to a physician|Maximilian arranges independent care.|The Count loses control of her apparent death.|The lovers reunite without a test of despair.
+640 22,23 649|Bargain over the marriage contract|Reject it in front of the bank|Eugénie refuses to sign.|Louise helps her leave before the arrest.|The musicians begin abroad without a pursuit.
+650 22,23 653|Escape in disguise|Travel openly as musicians|The pair draw attention at the border.|Police question them about Andrea at the inn.|Eugénie publicly clears herself and claims her profession.
+670 12,0 690|Trust the Count’s sleeping draught|Bring the doctor into the room|A witness sees the attempted poisoning.|The family cannot stage an unquestioned burial.|Maximilian is spared the counterfeit loss.
+681 0,9 755|Keep Valentine’s survival secret|Tell Maximilian at once|Maximilian joins the rescue.|The island meeting becomes a wedding plan.|Edmond learns gratitude without manufacturing despair.
+687 3,21 748|Flee with the funds|Submit the books to creditors|Danglars stays in Paris.|Vampa waits for a traveller who never comes.|Restitution is decided by a court.
+712 4,13 723|Order his wife to judge herself|Put her under guard|The poison is removed.|Edward survives while his father faces the assizes.|Villefort must live as a disgraced parent.
+720 20,4 723|Name Villefort as his father|Offer the evidence in camera|The court clears the gallery.|Villefort reaches home before the public collapse.|He can intervene in his wife’s final decision.
+727 0,14 736|Confront Villefort with his identity|Call for help before revealing himself|The Count tries to save the child immediately.|A living Edward confronts him with the cost of revenge.|The last debtor receives mercy without another funeral.
+754 0,3 755|Forgive Danglars|Demand a public confession first|Danglars writes out the conspiracy.|The island receives a signed explanation.|Edmond can leave his name cleared in the record.
+758 9,12 761|Accept the Count’s final potion|Refuse to die|Maximilian chooses to live with grief.|Valentine hears him make that choice before revealing herself.|The reunion begins with a demand for honesty.
+762 0,29 762|Sail away with Haydée|Return to Marseilles alone|Haydée receives the ship and fortune.|Edmond faces his old home without a title.|Their futures depend on free choice rather than rescue.

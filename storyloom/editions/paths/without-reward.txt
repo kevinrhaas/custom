@@ -1,0 +1,16 @@
+2 5,3 22|Offer a reward|Offer a hearing for surrender|The cowboys lose their financial incentive.|Steve reaches the doctor without a bounty chase.|A public hearing replaces the secret escape.
+5 4,0 11|Send Freeman for ice|Ask neighbours for help|A rider searches the hills.|Steve finds a search party at the ranch.|His rescue has independent witnesses.
+6 0,1 9|Leave Jess in charge|Send a hired rider|Freeman answers the stranger himself.|Steve has to earn a father’s trust.|The family can vouch for him together.
+8 1,3 11|Offer the stranger water|Send him on|Steve rides past the kitchen.|Nobody remembers the ice cave.|Norma must wait for her father.
+9 1,3 10|Invite Steve to eat|Ask his name first|Steve recognizes the danger.|Jess has to choose whether to admit an outlaw.|Her appeal to the sheriff becomes a conscious defence.
+9 1,2 11|Explain Norma’s illness|Hide the family’s vulnerability|Steve finishes his meal unaware.|The second horse stays in the stable.|Freeman returns to a crisis he thought he had time to solve.
+11 3,1 17|Ride for the cave|Draw Jess a map|Jess sends for a neighbour.|Steve disappears before the ice arrives.|A map replaces the photograph as their only connection.
+15 3,2 18|Return with the ice|Wait until dark|Steve avoids the road patrol.|Norma’s condition worsens during the delay.|The family must decide how much his late help counts.
+18 3,1 22|Ride for replacement medicine|Ask Jess to ride|Steve stays beside Norma.|Jess sees the reward notice in town.|She returns with both medicine and a difficult question.
+20 7,3 22|Pursue Steve|Follow at a distance|Steve reaches the doctor unwounded by the chase.|The cowboys hear why he came.|A witness steps between the crowd and the prisoner.
+22 3,4 25|Risk capture at the doctor’s door|Leave a message outside|The doctor prepares another bottle.|The sheriff has no prisoner to release.|Steve must decide whether to return voluntarily.
+23 0,4 25|Go to plead for Steve|Stay with Norma|The doctor faces the sheriff alone.|The sheriff lacks the father’s word.|Jess has to take her testimony to town.
+25 5,3 27|Open the rear door|Insist on a lawful hearing|Steve stays in custody.|Freeman and Turner face the crowd publicly.|A conditional release gives Steve a lawful route back.
+25 3,5 28|Slip out the back|Refuse to compromise the sheriff|Steve asks for the front door.|The crowd hears his request for a trial.|Jess’s faith becomes evidence for clemency.
+28 3,1 31|Return to the ranch|Ride directly out of the county|Jess finds an empty yard.|Steve never receives the photograph.|His reform must survive without a promise of reunion.
+31 1,3 33|Ask for word in a year|Ask Steve to surrender|Steve turns back toward town.|The family waits for a court decision.|A release order replaces the anniversary letter.

@@ -236,7 +236,23 @@
       "locations": [
         "Baker Street"
       ],
-      "type": "Journey"
+      "type": "Journey",
+      "paths": [
+        {
+          "original": "Visit Baker Street",
+          "alternate": "Walk past the door",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 11,
+          "beats": [
+            "Holmes lacks a trusted assistant.",
+            "A hired hand must throw the rocket.",
+            "Adler spots a paid accomplice and calls the police."
+          ]
+        }
+      ]
     },
     {
       "unit": 0,
@@ -267,7 +283,23 @@
       "attributions": {
         "Holmes": 0
       },
-      "type": "Reveal"
+      "type": "Reveal",
+      "paths": [
+        {
+          "original": "Let Watson stay",
+          "alternate": "Demand absolute privacy",
+          "cast": [
+            3,
+            1
+          ],
+          "target": 6,
+          "beats": [
+            "Watson leaves the room.",
+            "The King cannot use him as a witness later.",
+            "Holmes must choose between his word and his client’s."
+          ]
+        }
+      ]
     },
     {
       "unit": 0,
@@ -287,7 +319,23 @@
       "objects": [
         "photograph"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Seek the photograph secretly",
+          "alternate": "Negotiate through counsel",
+          "cast": [
+            3,
+            2
+          ],
+          "target": 18,
+          "beats": [
+            "Adler names her conditions.",
+            "The King receives a written pledge at Briony Lodge.",
+            "She keeps her protection without leaving England."
+          ]
+        }
+      ]
     },
     {
       "unit": 0,
@@ -309,17 +357,29 @@
       "objects": [
         "photograph"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Hide the affair from his fiancée",
+          "alternate": "Tell her first",
+          "cast": [
+            3,
+            5
+          ],
+          "target": 20,
+          "beats": [
+            "The princess reads the correspondence.",
+            "Adler loses the threat of a surprise disclosure.",
+            "The engagement survives only on the princess’s terms."
+          ]
+        }
+      ]
     },
     {
       "unit": 0,
       "start": 105,
       "title": "Holmes takes the case",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Accept the case"
-      ],
       "cast": [
         0,
         1,
@@ -335,7 +395,23 @@
       "objects": [
         "photograph"
       ],
-      "type": "Decision"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Accept the commission",
+          "alternate": "Refuse the intrusion",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 19,
+          "beats": [
+            "The King sends another burglar.",
+            "Adler catches him with a royal warrant.",
+            "The scandal becomes an abuse of power."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -377,7 +453,23 @@
       "objects": [
         "photograph"
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Pose as a groom",
+          "alternate": "Interview Norton openly",
+          "cast": [
+            0,
+            10
+          ],
+          "target": 10,
+          "beats": [
+            "Norton recognizes a professional inquiry.",
+            "The wedding takes place without Holmes as witness.",
+            "The newlyweds arrange a meeting on neutral ground."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -412,17 +504,30 @@
       "mentions": [
         11
       ],
-      "type": "Anecdote"
+      "type": "Anecdote",
+      "paths": [
+        {
+          "original": "Witness the marriage",
+          "alternate": "Give his real name first",
+          "cast": [
+            0,
+            2,
+            4
+          ],
+          "target": 16,
+          "beats": [
+            "Norton recognizes the detective.",
+            "Adler anticipates a second disguise.",
+            "She plants a decoy photograph before the alarm."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
       "start": 26,
       "title": "Watson’s instructions",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Agree to give the signal"
-      ],
       "cast": [
         0,
         1
@@ -437,7 +542,23 @@
       "objects": [
         "rocket"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Agree to the signal",
+          "alternate": "Refuse to frighten the household",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 14,
+          "beats": [
+            "Holmes loses his false fire.",
+            "The hiding place remains unknown.",
+            "Watson brokers a settlement through the groom."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -488,17 +609,29 @@
       "objects": [
         "rocket"
       ],
-      "type": "Fight"
+      "type": "Fight",
+      "paths": [
+        {
+          "original": "Admit the injured clergyman",
+          "alternate": "Send for a doctor outside",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 14,
+          "beats": [
+            "Holmes stays on the pavement.",
+            "The rocket cannot expose the hiding place.",
+            "Adler leaves at dawn with no reason to write."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
       "start": 74,
       "title": "A false alarm",
       "kind": "Scene",
-      "decision": [
-        1,
-        "Throw the rocket"
-      ],
       "cast": [
         0,
         1,
@@ -516,7 +649,37 @@
         "photograph",
         "rocket"
       ],
-      "type": "Decision"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Throw the rocket",
+          "alternate": "Delay until the street clears",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 15,
+          "beats": [
+            "The crowd disperses.",
+            "Adler sees the thrower instead of fearing a fire.",
+            "Watson has to explain himself under oath."
+          ]
+        },
+        {
+          "original": "Reach for the photograph",
+          "alternate": "Open a false panel",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 18,
+          "beats": [
+            "Holmes memorizes the wrong location.",
+            "The King retrieves an empty case.",
+            "Adler keeps the original as insurance."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -534,7 +697,23 @@
         "photograph",
         "rocket"
       ],
-      "type": "Action"
+      "type": "Action",
+      "paths": [
+        {
+          "original": "Wait until morning",
+          "alternate": "Take the photograph at once",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 18,
+          "beats": [
+            "Adler sees the theft.",
+            "Norton secures an order to recover the picture.",
+            "Holmes must testify about his own deception."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -555,7 +734,23 @@
       "locations": [
         "Baker Street"
       ],
-      "type": "Romance"
+      "type": "Romance",
+      "paths": [
+        {
+          "original": "Follow Holmes in disguise",
+          "alternate": "Confront him on the doorstep",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 18,
+          "beats": [
+            "Holmes recognizes his opponent.",
+            "He hears her terms before the King arrives.",
+            "The two negotiate custody of the evidence."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -612,10 +807,6 @@
       "start": 28,
       "title": "Irene’s letter",
       "kind": "Letter",
-      "decision": [
-        2,
-        "Leave a letter and a portrait"
-      ],
       "cast": [
         2
       ],
@@ -628,17 +819,29 @@
       "objects": [
         "photograph"
       ],
-      "type": "Letter"
+      "type": "Letter",
+      "paths": [
+        {
+          "original": "Keep the portrait as protection",
+          "alternate": "Return it under seal",
+          "cast": [
+            2,
+            3
+          ],
+          "target": 21,
+          "beats": [
+            "The King regains the original.",
+            "Norton files a witnessed copy of the agreement.",
+            "Adler’s safety depends on law and publicity."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
       "start": 33,
       "title": "A photograph as payment",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Ask for Irene’s photograph"
-      ],
       "cast": [
         0,
         1,
@@ -655,7 +858,23 @@
       "objects": [
         "photograph"
       ],
-      "type": "Decision"
+      "type": "Negotiation",
+      "paths": [
+        {
+          "original": "Ask for Adler’s photograph",
+          "alternate": "Demand immunity for Adler",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 21,
+          "beats": [
+            "The King signs a guarantee.",
+            "Watson records the promise.",
+            "Holmes keeps a political debt instead of a souvenir."
+          ]
+        }
+      ]
     },
     {
       "unit": 3,

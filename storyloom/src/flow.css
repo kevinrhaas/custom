@@ -209,6 +209,14 @@
 .flowGuide i.dashed {
   border-top: 2px dashed #8892b6;
 }
+.flowGuide .whatIf {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .flowGuide:has(.whatIf) > span {
+    display: none;
+  }
+}
 .flowGuide select {
   font-size: 12px;
   padding: 6px 9px;

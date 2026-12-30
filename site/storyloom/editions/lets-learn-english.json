@@ -90,7 +90,37 @@
         "Irving Street",
         "apartment"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Correct the spelling",
+          "alternate": "Let Pete write one N",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 1,
+          "beats": [
+            "The welcome card says Ana.",
+            "Jonathan repeats the spelling.",
+            "Marsha has to correct the name on the door."
+          ]
+        },
+        {
+          "original": "Welcome Anna at the address",
+          "alternate": "Walk her to C2",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 1,
+          "beats": [
+            "Pete helps with the bags.",
+            "Jonathan meets them upstairs.",
+            "The neighbours sketch a map for the new arrival."
+          ]
+        }
+      ]
     },
     {
       "unit": 1,
@@ -113,17 +143,43 @@
       "locations": [
         "apartment"
       ],
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Introduce himself and his apartment",
+          "alternate": "Offer a neighbourhood tour",
+          "cast": [
+            2,
+            0
+          ],
+          "target": 2,
+          "beats": [
+            "Anna sees the shops.",
+            "She already knows where to buy food.",
+            "She invites her guide to dinner."
+          ]
+        },
+        {
+          "original": "Ask Anna to call Marsha",
+          "alternate": "Call Marsha together",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 4,
+          "beats": [
+            "Pete makes the introduction.",
+            "Anna has the right number stored.",
+            "The lesson ends with an invitation instead of a wrong number."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
       "start": 0,
       "title": "Dinner in the new apartment",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Call Marsha for directions"
-      ],
       "cast": [
         0
       ],
@@ -136,7 +192,23 @@
       "locations": [
         "apartment"
       ],
-      "type": "Decision"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Call Marsha for directions",
+          "alternate": "Ask Jonathan next door",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 4,
+          "beats": [
+            "Anna knocks at B4.",
+            "Jonathan walks her to the supermarket.",
+            "Anna introduces her roommate to a new friend over dinner."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -154,17 +226,29 @@
         "Man": 4,
         "Anna": 0
       },
-      "type": "Meeting"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Explain the wrong number",
+          "alternate": "End the call immediately",
+          "cast": [
+            4,
+            0
+          ],
+          "target": 4,
+          "beats": [
+            "Anna never hears the digits she dialled.",
+            "She repeats the same mistake.",
+            "A neighbour helps her compare the numbers aloud."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
       "start": 11,
       "title": "Marsha gives directions",
       "kind": "Scene",
-      "decision": [
-        0,
-        "Try the number again"
-      ],
       "cast": [
         0,
         3
@@ -178,7 +262,37 @@
         "Irving Street",
         "apartment"
       ],
-      "type": "Decision"
+      "type": "Meeting",
+      "paths": [
+        {
+          "original": "Try the number again",
+          "alternate": "Leave a note for Marsha",
+          "cast": [
+            0,
+            3
+          ],
+          "target": 5,
+          "beats": [
+            "Anna waits before shopping.",
+            "Marsha comes home to an empty kitchen.",
+            "They plan a meal and shop together."
+          ]
+        },
+        {
+          "original": "Give directions by phone",
+          "alternate": "Offer to bring groceries",
+          "cast": [
+            3,
+            0
+          ],
+          "target": 5,
+          "beats": [
+            "Anna writes a shopping list.",
+            "The roommates cook together.",
+            "The closing conversation practises food words."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,

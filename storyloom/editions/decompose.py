@@ -6,6 +6,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from landmarks import *
+from branches import compile_paths
 
 root = Path(__file__).resolve().parents[1]
 catalog = root / "src" / "editions.json"
@@ -60,11 +61,9 @@ patterns = [
 patterns = [(k, re.compile(r"\b(?:" + v + r")\b", re.I)) for k, v in patterns]
 
 
-def classify(text, title, kind, choice, slug):
+def classify(text, title, kind, slug):
     if kind != "Scene":
         return kind
-    if choice:
-        return "Decision"
     for part in (title, text[:700], text[700:]):
         for name, pattern in patterns:
             if pattern.search(part):
@@ -441,10 +440,6 @@ def run(meta):
                     excerpt = excerpt[:47].rsplit(" ", 1)[0].rstrip(" ,.…") + "…"
                 card["title"] = excerpt or topic + " · " + str(part + 1)
 
-            for k, n, p, label in decisions.get(slug, []):
-                if j == k and start <= n % len(paras) < end:
-                    active.add(p)
-                    card["decision"] = [p, label]
             card["cast"] = sorted(active)
             card["mentions"] = sorted(mentions - active)
             if cues:
@@ -473,20 +468,17 @@ def run(meta):
             elif slug == INK and len(u.get("next", [])) > 1:
                 card["type"] = "Decision"
             else:
-                card["type"] = classify(passage, topic, kind, "decision" in card, slug)
+                card["type"] = classify(passage, topic, kind, slug)
             cards.append(card)
     assert set(range(len(cast))) == {
         i for c in cards for i in c["cast"] + c["mentions"]
     }, slug
-    assert sum("decision" in c for c in cards) == len(decisions.get(slug, [])), slug
     meta.update(
         characters=len(cast),
         cards=len(cards),
         anecdotes=sum(c["kind"] == "Anecdote" for c in cards),
-        decisions=sum(
-            "decision" in c or len(units[c["unit"]].get("next", [])) > 1 for c in cards
-        ),
     )
+    compile_paths(meta, cards, units, cast)
     data["cards"] = cards
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     print(

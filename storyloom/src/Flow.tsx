@@ -74,7 +74,12 @@ export function Flow({
   const [tool, edit] = useState<Tool>();
   const [moving, carry] = useState<{ p: Person; from: string }>();
   const [hover, over] = useState("");
-  const [paths, choose] = useState<RouteMap>({}),
+  const [paths, choose] = useState<RouteMap>(() => {
+      const branch = s.scenes.find((c) => c.id === startScene)?.alternative;
+      if (!branch || branch.step < 0) return {};
+      const prefix = viaScene(graph(s, {}, false), branch.from);
+      return { ...prefix, [branch.from]: branch.root };
+    }),
     [mainOnly, only] = useState(false),
     [compact, condense] = useState(false);
   const g = useMemo(() => graph(s, paths, mainOnly), [s, paths, mainOnly]);
@@ -116,6 +121,10 @@ export function Flow({
     showExchange(0);
     if (detail.current) detail.current.scrollTop = 0;
   }, [c, filter]);
+  const branchCount = useMemo(
+    () => s.scenes.filter((v) => v.alternative?.step === 0).length,
+    [s],
+  );
   const hasFork = g.nodes.some((n) => n.links.length > 1);
   const width = compact ? 125 : 162,
     step = width + (compact ? 58 : 78),
@@ -606,6 +615,12 @@ export function Flow({
       </section>
       <div className="flowBody">
         <div className="flowGuide">
+          {!!branchCount && (
+            <button className="whatIf" onClick={() => open("scenarios", c.id)}>
+              <GitBranch />
+              What if · {branchCount}
+            </button>
+          )}
           {focus.length ? (
             <>
               {focus.map((p) => (
@@ -657,7 +672,10 @@ export function Flow({
             value={c.id}
             onChange={(e) => visit(g.byId.get(e.target.value)!)}
           >
-            {g.nodes.map((v) => (
+            {(s.edition
+              ? [...g.nodes].sort((a, b) => a.number - b.number)
+              : g.nodes
+            ).map((v) => (
               <option value={v.c.id} key={v.c.id}>
                 {code(v.number)} · {v.c.title}
               </option>
@@ -913,7 +931,7 @@ export function Flow({
                     <span className="flowNumber">
                       {code(v.number)}{" "}
                       <span>
-                        {v.c.sceneType ||
+                        {(v.c.alternative ? v.c.beat : v.c.sceneType) ||
                           s.acts.find((a) => a.id === v.c.act)?.name}
                       </span>
                       {v.links.length > 1 ? (
@@ -1120,6 +1138,16 @@ export function Flow({
             </div>
           </div>
           <div className="flowConnections">
+            {branchCount > 0 &&
+              (c.alternative || n.links.some((d) => d.alternative)) && (
+                <button
+                  className="whatIf"
+                  onClick={() => open("scenarios", c.id)}
+                >
+                  <GitBranch />
+                  Compare outcomes
+                </button>
+              )}
             {!n.main && prefix && (
               <button
                 onClick={() => {

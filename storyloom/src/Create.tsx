@@ -297,7 +297,7 @@ export function Create({
                     {meta.anecdotes > 0 && (
                       <>{meta.anecdotes} anecdote cards · </>
                     )}
-                    {meta.decisions} decisions
+                    {meta.decisions} what-ifs
                   </p>
                 ) : (
                   <p>

@@ -388,12 +388,15 @@ export function FlowTools({ s, g, n, tool, close, commit, preset }: Props) {
               className="flowAddChoice"
               onClick={() => {
                 setRoutes([...routes, route("")]);
-                requestAnimationFrame(() =>
-                  el.current
-                    ?.querySelector<HTMLInputElement>(
-                      '[aria-label="Choice ' + (routes.length + 1) + '"]',
-                    )
-                    ?.focus(),
+                const previousFocus = document.activeElement;
+                requestAnimationFrame(
+                  () =>
+                    previousFocus === document.activeElement &&
+                    el.current
+                      ?.querySelector<HTMLInputElement>(
+                        '[aria-label="Choice ' + (routes.length + 1) + '"]',
+                      )
+                      ?.focus(),
                 );
               }}
             >

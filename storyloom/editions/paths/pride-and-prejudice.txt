@@ -1,0 +1,34 @@
+2 4,3 3|Call on Bingley secretly|Decline the visit|The Bennets need another introduction.|Jane misses the first dance with Bingley.|Charlotte has the first opportunity to encourage him.
+4 1,0 37|Slight Elizabeth at the assembly|Ask her to dance|Elizabeth meets a nervous stranger.|Wickham finds a less receptive listener.|Darcy’s first proposal meets curiosity instead of contempt.
+10 2,3 58|Conceal the depth of affection|Encourage Bingley openly|Bingley stops guessing.|Darcy cannot argue Jane is indifferent.|A winter wedding secures the Bennets early.
+13 5,2 16|Send Jane on horseback|Provide the carriage|Jane returns dry.|Elizabeth never stays at Netherfield as nurse.|Darcy knows her mainly through the assembly.
+15 0,2 26|Walk to Netherfield|Send a servant|Jane relies on Caroline.|Darcy misses the spirited debates.|Caroline controls the sisters’ reputation longer.
+29 4,10 52|Welcome the heir|Negotiate support for the daughters|Collins receives a financial question.|His proposal loses its claim to rescue the family.|Mrs Bennet can tolerate a refusal.
+35 9,0 37|Cultivate Elizabeth|Avoid the Bennets|Wickham never gains a sympathetic audience.|Darcy’s history remains private.|Elizabeth judges the proposal on its own terms.
+38 0,9 95|Accept Wickham’s account|Seek corroboration|Jane asks Bingley for details.|Elizabeth knows the debt story is disputed.|Darcy must still answer for separating Jane and Bingley.
+44 0,1 95|Dance with Darcy|Decline the set|The public exchange never happens.|Darcy doubts Elizabeth wants his company.|He waits until Pemberley to declare himself.
+52 10,0 61|Propose to Elizabeth|Ask Charlotte first|Charlotte can consider the offer quietly.|Elizabeth avoids a public family quarrel.|The Hunsford visit begins without embarrassment.
+54 0,10 79|Refuse Collins|Accept for Longbourn|Mrs Bennet secures the estate.|Elizabeth receives Darcy as mistress of the parsonage.|She must watch Jane’s prospects without freedom to choose her own.
+55 4,0 61|Defend Elizabeth’s refusal|Support his wife|Elizabeth loses her strongest ally.|Charlotte offers her shelter instead of courting Collins.|Two friends negotiate independence together.
+59 12,2 67|Discourage Jane by letter|Invite Jane to London|Jane enters Bingley’s London circle.|The supposed indifference dissolves.|Caroline loses her plan for a Darcy alliance.
+61 11,10 79|Accept Collins|Wait for affection|Collins leaves Hertfordshire alone.|Elizabeth has no friend to visit at Hunsford.|The first proposal is displaced to Derbyshire.
+76 25,0 114|Warn Elizabeth about Wickham|Warn the whole family|Mr Bennet asks about the officer’s debts.|Lydia travels under stricter supervision.|The Gardiners never have to bargain over her marriage.
+92 19,0 95|Reveal Darcy’s intervention|Keep his cousin’s confidence|Elizabeth remains unaware of Darcy’s role.|The proposal fails over Wickham alone.|Jane’s separation survives the reconciliation.
+95 1,0 100|Emphasize family objections|Ask what Elizabeth thinks of him|Darcy hears her grievances before declaring himself.|His explanation becomes a conversation.|They begin repairing Jane’s prospects together.
+98 0,1 121|Reject Darcy|Ask for time|Darcy stays in Kent.|Elizabeth visits Pemberley as a possible fiancée.|The household’s praise becomes a test of his promises.
+100 1,15 101|Disclose Georgiana’s history|Protect her confidence|Wickham’s conduct remains unproved.|Elizabeth keeps part of her prejudice.|Georgiana must decide whether to speak at Pemberley.
+103 0,9 114|Reconsider the letter privately|Show the warning to her father|Mr Bennet learns about Ramsgate.|Lydia is refused the Brighton invitation.|Darcy never has to purchase Wickham’s compliance.
+111 0,2 136|Keep Wickham’s past between sisters|Warn Lydia directly|Lydia hears how a previous elopement failed.|She demands proof of marriage before leaving Brighton.|Wickham flees his creditors alone.
+115 4,8 136|Allow Lydia to go|Keep Lydia home|Mrs Forster leaves without her companion.|Jane sends ordinary family news to Derbyshire.|The visit to Pemberley continues.
+121 0,25 129|Tour Pemberley|Remain at the inn|The Gardiners meet the housekeeper alone.|Georgiana misses her introduction.|Darcy has to seek Elizabeth out in Hertfordshire.
+129 1,15 133|Introduce his sister|Keep the families apart|Georgiana loses a potential friend.|Caroline’s account goes unanswered.|Elizabeth has less evidence that Darcy has changed.
+137 8,9 152|Elope with Wickham|Return to her sisters|Lydia reveals his debts.|The Gardiners bar him from Longbourn.|The family faces gossip without a forced marriage.
+138 0,1 162|Confide the elopement to Darcy|Keep the crisis private|Darcy cannot follow the trail.|The Gardiners must meet the whole cost.|Elizabeth learns whether affection survives financial disgrace.
+152 24,9 159|Negotiate a marriage|Bring Lydia home unmarried|Wickham leaves without a settlement.|Lydia faces the neighbours openly.|The sisters must build lives beyond Meryton’s approval.
+159 8,0 162|Mention Darcy at the wedding|Keep the secret|Elizabeth never writes to her aunt.|Darcy’s intervention stays hidden.|His second proposal has to stand without gratitude.
+163 1,9 184|Pay Wickham’s debts quietly|Require public restitution|Wickham signs an account of the debts.|Elizabeth sees the price of the rescue in print.|Darcy wins respect but loses Lydia’s goodwill.
+173 3,2 188|Propose to Jane|Ask Jane about London first|Jane tells him who kept them apart.|Bingley confronts his sister and Darcy.|The marriage starts with firmer boundaries.
+180 16,0 184|Demand a promise|Keep the rumour to herself|Elizabeth receives no warning.|Darcy never hears about her spirited refusal.|The couple wait through another season.
+180 0,16 184|Refuse to renounce Darcy|Give the promise|Lady Catherine leaves satisfied.|Darcy hears a decisive rejection.|Elizabeth must either break her word or lose him.
+184 1,0 188|Renew the proposal|Wait for an invitation|The walk ends in silence.|Elizabeth must initiate the conversation.|She claims her choice in a letter of her own.
+189 4,0 194|Consent to the engagement|Ask them to wait|Darcy must earn Mr Bennet’s confidence.|The couple spend a season near Longbourn.|The father learns why his daughter changed her mind.

@@ -510,7 +510,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Face Harris alone",
+          "alternate": "Request a second interviewer",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 4,
+          "beats": [
+            "A second officer sits down.",
+            "Harris must repeat his accusation on the record.",
+            "A witness can challenge a coerced confession."
+          ]
+        }
+      ]
     },
     {
       "unit": 2,
@@ -561,7 +577,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Demand the component",
+          "alternate": "Ask for a timeline first",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 7,
+          "beats": [
+            "Manning reconstructs the shift.",
+            "The theory is checked against duty records.",
+            "The inquiry turns on an impossible time."
+          ]
+        }
+      ]
     },
     {
       "unit": 5,
@@ -588,7 +620,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Answer the admission probe",
+          "alternate": "Write a sealed statement",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 11,
+          "beats": [
+            "Harris cannot interrupt the account.",
+            "Hooper’s name appears only in a dated statement.",
+            "Later changes to the story become visible."
+          ]
+        }
+      ]
     },
     {
       "unit": 7,
@@ -605,7 +653,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Demand a theory",
+          "alternate": "Offer limited immunity",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 9,
+          "beats": [
+            "Manning asks what the offer covers.",
+            "The confession names a second witness.",
+            "The Captain must decide whether to honour the bargain."
+          ]
+        }
+      ]
     },
     {
       "unit": 8,
@@ -635,7 +699,23 @@
       "mentions": [
         2
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Respond under pressure",
+          "alternate": "Insist on a formal charge",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 25,
+          "beats": [
+            "Harris has to leave the room.",
+            "The threat of unofficial punishment reaches a superior.",
+            "A tribunal takes over the interrogation."
+          ]
+        }
+      ]
     },
     {
       "unit": 10,
@@ -653,7 +733,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Describe the young man",
+          "alternate": "Ask for an independent identification",
+          "cast": [
+            0,
+            5
+          ],
+          "target": 11,
+          "beats": [
+            "A witness is brought from town.",
+            "Hooper can dispute the encounter.",
+            "The account stands or falls on recognition."
+          ]
+        }
+      ]
     },
     {
       "unit": 11,
@@ -675,7 +771,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Accuse Hooper",
+          "alternate": "Ask to face Hooper together",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 13,
+          "beats": [
+            "Harris calls the two men in.",
+            "Their accounts collide before either can search the hut.",
+            "One man must retract an accusation in person."
+          ]
+        }
+      ]
     },
     {
       "unit": 12,
@@ -693,7 +805,23 @@
       "objects": [
         "component"
       ],
-      "type": "Investigation"
+      "type": "Investigation",
+      "paths": [
+        {
+          "original": "Escort Manning to the hut",
+          "alternate": "Bring Hooper’s belongings to the interview",
+          "cast": [
+            1,
+            2
+          ],
+          "target": 14,
+          "beats": [
+            "The room remains sealed.",
+            "Manning loses the opportunity to escape through the window.",
+            "The guards can account for the evidence."
+          ]
+        }
+      ]
     },
     {
       "unit": 13,
@@ -729,7 +857,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Look for a way out",
+          "alternate": "Summon a guard as witness",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 15,
+          "beats": [
+            "The guard sees the room before anything moves.",
+            "The window remains intact.",
+            "Manning trades an escape route for a credible account."
+          ]
+        }
+      ]
     },
     {
       "unit": 15,
@@ -746,7 +890,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Climb through the broken window",
+          "alternate": "Call for help after the break",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 19,
+          "beats": [
+            "The guards return immediately.",
+            "The night is spent under observation.",
+            "The captain must judge an abandoned escape."
+          ]
+        }
+      ]
     },
     {
       "unit": 16,
@@ -763,7 +923,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Approach Hooper’s sleeping quarters",
+          "alternate": "Wake Hooper openly",
+          "cast": [
+            0,
+            2
+          ],
+          "target": 18,
+          "beats": [
+            "Hooper sees Manning before anything is planted.",
+            "They return to the guards together.",
+            "The inquiry gains a reluctant witness."
+          ]
+        }
+      ]
     },
     {
       "unit": 17,
@@ -808,7 +984,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Answer Harris after the night",
+          "alternate": "Demand a medical examination",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 21,
+          "beats": [
+            "The interview pauses.",
+            "A doctor records Manning’s condition.",
+            "The tribunal questions the reliability of the night’s statements."
+          ]
+        }
+      ]
     },
     {
       "unit": 20,
@@ -825,7 +1017,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Wait through the night",
+          "alternate": "Send a note to the Captain",
+          "cast": [
+            0,
+            6
+          ],
+          "target": 22,
+          "beats": [
+            "The guard carries an appeal.",
+            "A superior arrives before release.",
+            "Harris loses sole control of the case."
+          ]
+        }
+      ]
     },
     {
       "unit": 21,
@@ -861,7 +1069,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Consider retrieving the component",
+          "alternate": "Take Russell along as witness",
+          "cast": [
+            0,
+            4
+          ],
+          "target": 24,
+          "beats": [
+            "Manning no longer walks alone.",
+            "Russell sees the hiding place first.",
+            "Both men must account for the discovery."
+          ]
+        }
+      ]
     },
     {
       "unit": 23,
@@ -908,7 +1132,23 @@
       "objects": [
         "component"
       ],
-      "type": "Decision"
+      "type": "Decision",
+      "paths": [
+        {
+          "original": "Threaten mob justice",
+          "alternate": "Guarantee a protected hearing",
+          "cast": [
+            1,
+            0
+          ],
+          "target": 29,
+          "beats": [
+            "Manning asks for written terms.",
+            "A signed confession reaches a superior.",
+            "The final wait is for judgment under an explicit promise."
+          ]
+        }
+      ]
     },
     {
       "unit": 26,
@@ -925,7 +1165,23 @@
       "objects": [
         "component"
       ],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Reveal the hiding place",
+          "alternate": "Offer a supervised recovery",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 29,
+          "beats": [
+            "Harris summons an escort.",
+            "The party verifies the account together.",
+            "Manning’s cooperation is recorded before sentence."
+          ]
+        }
+      ]
     },
     {
       "unit": 27,
@@ -937,7 +1193,23 @@
         1
       ],
       "mentions": [],
-      "type": "Conversation"
+      "type": "Conversation",
+      "paths": [
+        {
+          "original": "Keep silent",
+          "alternate": "Ask to send a final letter",
+          "cast": [
+            0,
+            1
+          ],
+          "target": 30,
+          "beats": [
+            "Harris allows a page under supervision.",
+            "The letter gives a motive without naming an accomplice.",
+            "A private record survives the official verdict."
+          ]
+        }
+      ]
     },
     {
       "unit": 28,

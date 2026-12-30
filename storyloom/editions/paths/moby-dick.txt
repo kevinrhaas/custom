@@ -1,0 +1,30 @@
+4 0,3 44|Ship as a whaleman|Take a merchant berth|Ishmael signs on for freight.|Queequeg chooses a whaler alone.|A dockside witness must reconstruct the Pequod’s loss.
+10 0,3 34|Share the harpooner’s bed|Sleep downstairs|Ishmael never makes peace with his stranger.|The men travel separately.|No oath binds them at the monkey-rope.
+34 3,0 44|Trust Ishmael as a friend|Insist on separate voyages|The men part at Nantucket.|Ishmael has to vet captains unaided.|The final coffin belongs to a stranger.
+44 0,13 77|Choose the Pequod|Demand to see Ahab first|Peleg has to explain the captain’s absence.|Ishmael glimpses the cost of the lost leg before signing.|He warns another crew about the Pequod’s true voyage.
+57 13,3 215|Hire Queequeg after his demonstration|Refuse the harpooner|Queequeg takes another berth.|Tashtego lacks his rescuer inside the whale’s head.|No coffin rises to save Ishmael.
+59 0,16 65|Dismiss Elijah’s warning|Search below decks|Ishmael finds the concealed crew.|The owners demand an explanation before departure.|Ahab loses his private boat.
+65 13,1 102|Let Ahab sail unseen|Inspect the captain’s orders|Peleg finds an unusual route.|The men know the quarry before the doubloon appears.|Ahab has to win consent ashore.
+82 1,4 106|Throw the pipe overboard|Keep the evening ritual|Ahab stays on deck with Starbuck.|The mate hears the captain’s private fears.|A small friendship survives the oath.
+103 1,4 124|Offer gold for the white whale|Reward the first full hold|Lookouts search for oil.|The chart follows ordinary grounds.|The Pequod returns profitable and Ahab returns unsatisfied.
+104 4,1 296|Protest and remain aboard|Demand a vote|The crew divides over the real contract.|Starbuck gains authority to stop for repairs.|Ahab takes his private hunt away in one boat.
+105 0,1 319|Join the oath|Stand beside Starbuck|A second dissenter speaks.|Starbuck has a witness when he considers removing Ahab.|A lawful change of command becomes possible.
+136 1,9 144|Launch with a secret crew|Introduce Fedallah openly|The mates inspect the extra boat.|Fedallah’s influence becomes a subject of debate.|His predictions lose their power to isolate Ahab.
+200 1,36 334|Disregard Gabriel’s warning|Ask for a full account|The captain records the first fatal encounter.|The Delight’s wreckage confirms a pattern.|The boats approach in pairs and break off at dusk.
+201 0,3 215|Accept the shared rope|Demand a second safety line|A spare line is rigged.|The crew uses it in the rescue from the whale’s head.|The men insist on similar precautions during the chase.
+215 3,7 297|Dive after Tashtego|Cut the head loose first|The head sinks with Tashtego trapped.|Queequeg takes the lost man’s watches.|A weakened crew cannot launch every boat.
+252 5,42 255|Trick the Rose-Bud out of its catch|Offer to share the salvage|The French crew stays alongside.|Both captains learn the value of ambergris.|A friendly ship remains close enough to hear distress guns.
+258 5,10 330|Leave Pip after he jumps|Turn back immediately|Pip is pulled aboard conscious.|Ahab never finds a mirror for his own isolation in the boy.|Pip can sound the alarm during the final lowering.
+263 0,5 312|Trust a disoriented watch|Call for relief at the tiller|The helmsman admits the danger of the fires.|The crew doubles the storm watch.|The boats are secured before lightning strikes.
+273 1,32 338|Dismiss Boomer’s example|Accept the surgeon’s advice|Ahab listens to another maimed captain.|He lets the whale pass without lowering.|He returns home to learn how to live with injury.
+296 1,4 311|Stop to fix the leak|Ignore Starbuck’s demand|Oil drains into the hold.|The owners’ losses give the mate grounds to intervene.|A forced return ends the hunt.
+298 3,24 325|Order a coffin|Ask for a sea burial|The carpenter prepares canvas.|There is no spare coffin to replace the lost buoy.|Ishmael has nothing to cling to.
+304 23,1 349|Forge a special harpoon|Refuse the blood ritual|Perth lays down his hammer.|Ahab must hunt with ordinary gear.|The crew starts to question the promises attached to the weapon.
+311 1,4 321|Smash the quadrant|Keep both means of navigation|Starbuck preserves a check on their position.|The damaged compass can be challenged.|The mate plots a course home.
+319 4,1 328|Lower the musket|Wake the mates and relieve Ahab|The officers take the cabin key.|The Rachel meets a ship under new command.|The crew searches for survivors before returning home.
+326 24,3 357|Convert the coffin into a buoy|Build a wooden raft|The coffin stays below.|Several sailors have a common float when the hull breaks.|The Rachel finds more than one witness.
+329 1,34 357|Refuse the Rachel’s plea|Search for Gardiner’s son|The Pequod turns across the current.|The white whale passes beyond the search grid.|Two fathers have to account for the lives they risked.
+330 1,10 335|Send Pip below|Keep Pip on deck|Pip holds the captain’s hand.|Starbuck’s appeal reaches Ahab in the boy’s presence.|Ahab orders the ship home for the child’s sake.
+336 1,4 338|Reject Starbuck’s appeal|Turn for Nantucket|The helm swings west.|The first sighting falls astern.|Ahab sees his son again without settling his score.
+344 1,9 349|Continue the hunt after losses|Recover the missing men|The boats search the wreckage.|Fedallah’s fate becomes a warning rather than a prophecy fulfilled.|The ship survives with an empty place at the rail.
+355 1,4 357|Make the final strike|Cut the line and retreat|The harpoon rope drops clear.|The crew abandons the boats and prepares for collision.|Ahab shares the survivors’ raft and must face their judgment.

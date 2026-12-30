@@ -1,0 +1,39 @@
+3 3,4 9|Plead for Ulysses|Seek protection for Penelope first|Pallas brings a guarantee to Ithaca.|The assembly has divine authority to clear the hall.|Ulysses returns to a house ruled by his wife.
+7 2,3 16|Take the stranger’s counsel|Wait for news at home|Telemachus stays beside his mother.|Nestor never tells him about his father’s peers.|He must learn kingship without a voyage.
+10 1,15 164|Prolong the weaving ruse|Call a public trial of the suitors|The loom becomes evidence of coercion.|The bow contest takes place before Ulysses returns.|Penelope claims a right to rule without a husband.
+13 2,14 35|Hide the voyage from Penelope|Tell her the route|She arranges a discreet escort.|The ambush is discovered before the return.|Mother and son share intelligence against the suitors.
+33 15,2 125|Plot an ambush|Offer terms to the heir|Telemachus receives a truce proposal.|His father finds him negotiating with enemies.|The suitors split between settlers and fighters.
+40 7,0 45|Release Ulysses|Defy the messenger|Calypso withholds the tools.|Nausicaä finds an empty shore.|Jove must enforce the order himself.
+40 0,7 179|Choose mortality and home|Accept immortality|The raft stays unfinished.|Penelope stops waiting when a divine messenger arrives.|Telemachus inherits while his father lives forever.
+42 5,0 45|Wreck the raft|Let the mortal pass|Ulysses lands with provisions.|He reaches the palace without depending on Nausicaä.|The Phaeacians meet a captain instead of a castaway.
+47 11,0 50|Help the stranger|Send guards to question him|Ulysses enters under escort.|The queen sees a prisoner in borrowed clothes.|A hearing replaces the hospitality feast.
+54 9,0 102|Promise safe passage|Demand a season of service|Ulysses must earn his ship.|The suitors have time to entrench themselves.|The return becomes a campaign against an established court.
+64 0,38 65|Reveal his identity|Keep his name private|The bard’s audience hears no confession.|The islanders never learn why Neptune pursues him.|An anonymous passenger endangers his hosts without warning.
+65 0,36 66|Raid the Ciconians|Sail past the settlement|No plunder delays departure.|The fleet reaches the lotus coast with more hands.|Survivors can crew a reserve ship.
+66 0,36 67|Drag the lotus eaters aboard|Honour their wish to stay|Three benches stand empty.|The crew debates whether home is compulsory.|The captain returns accountable for men left behind.
+67 0,27 74|Wait in the cave for gifts|Take the cheese and leave|The raiders reach the ships unseen.|The Cyclops never invokes his father.|The fleet approaches Ithaca without Neptune’s vendetta.
+69 0,27 72|Delay killing the Cyclops|Strike while he sleeps|The giant falls beside the stone.|The sheep cannot open the blocked entrance.|The crew must bargain with the other Cyclopes for release.
+70 0,27 71|Give a false name|Claim royal protection|The giant learns his prisoner’s identity.|Neighbours understand his cry for help.|A ring of giants blocks the shore.
+71 0,27 73|Blind Polyphemus|Trade more wine for release|The giant opens the cave for a promised cask.|The crew races to load the ship before he sobers.|Neptune hears of a theft instead of a blinding.
+73 0,5 101|Shout his name back|Leave in silence|The giant has no name for the curse.|The crew faces danger without a personal enemy at sea.|A shorter return may save the household from occupation.
+76 0,26 77|Keep the bag’s contents secret|Explain the gift to the crew|The men guard the winds while Ulysses sleeps.|The fleet misses the cannibals’ harbour.|Twelve ships reach Ithaca together.
+77 0,36 78|Moor outside the harbour|Follow the other ships inside|Boulders seal the last escape.|No ship reaches Circè.|Telemachus inherits a mystery with no survivors.
+79 36,0 80|Stay outside the hall|Enter with the men|No scout escapes the spell.|Ulysses has no warning when he approaches.|Hermes becomes the crew’s only hope of rescue.
+80 0,8 82|Demand an oath from Circè|Trust the invitation|Ulysses lowers his sword too soon.|The crew remain animals as hostages.|The homeward voyage depends on Circè’s mercy.
+82 0,8 85|Stay a year|Ask for sailing orders immediately|The crew puts to sea before winter.|The visit to the dead comes months earlier.|Ulysses reaches home before his son leaves.
+86 0,30 88|Hear the seer first|Let his mother speak first|Anticleia tells him about Penelope.|Grief distracts him from the warning about the cattle.|His men must preserve the prophecy for him.
+97 0,36 98|Listen while bound|Stop his own ears too|The crew sees no struggle at the mast.|More hands are free to steer past the rocks.|The survivors cannot recount the Sirens’ song.
+98 0,28 99|Pass Scylla without warning the crew|Tell the men the cost|The rowers demand a say.|Some refuse the dangerous passage.|The voyage stalls with trust intact and food dwindling.
+99 0,36 100|Allow a landing|Keep sailing past the cattle|The hungry crew stays aboard.|Eurylochus has no sacred herd to slaughter.|A battered crew reaches the next coast together.
+100 36,0 101|Slaughter the cattle|Ration the remaining stores|The herd stays untouched.|Jove has no sacrifice to avenge.|Ulysses comes home with witnesses to his command.
+108 0,3 125|Accept the disguise|Announce his return|The town sees its king.|The suitors organize before father and son meet.|A public contest for allegiance replaces the ambush.
+109 13,0 125|Shelter the stranger|Send him to the palace|Ulysses enters enemy territory alone.|Telemachus misses the private reunion.|The king must test loyalty in public.
+128 0,2 149|Reveal himself to his son|Continue testing him|Telemachus treats him as a guest.|No ally helps remove the weapons.|The beggar faces an armed hall.
+139 15,0 171|Strike the beggar|Offer him hospitality|The hall sees an unexpected kindness.|Ulysses hesitates before choosing the first target.|Antinoüs can argue for exile.
+150 0,1 164|Tell Penelope a traveller’s tale|Reveal himself privately|Penelope learns who sits before her.|The bow contest becomes their joint signal.|She can arrange safe passage for loyal servants.
+156 14,0 164|Keep the scar secret|Tell Penelope immediately|The queen summons the nurse in private.|She questions the stranger before offering the bow.|The bed test happens before blood is shed.
+165 1,2 171|Offer the bow contest|Ask Telemachus to rule|The bow stays locked away.|The suitors challenge the heir openly.|Father and son must win the assembly.
+170 13,0 171|Put the bow in the beggar’s hands|Yield to the suitors|The bow goes back into storage.|Ulysses loses his first unopposed shot.|The loyal herdsmen must engineer an escape.
+172 0,16 185|Reject compensation|Accept surrender and restitution|The remaining suitors lay down their arms.|Fewer families call for revenge.|The king rebuilds his estate under an uneasy pact.
+181 1,0 183|Test him with the bed|Accept the nurse’s word|The reunion comes sooner.|Penelope has no private proof against an impostor.|She asks for the buried history of their home before sharing power.
+192 3,0 192|Stop the blood feud|Let victory decide|The families renew the fighting.|Laertes must fight beside his son again.|Ulysses wins an island emptied of neighbours.

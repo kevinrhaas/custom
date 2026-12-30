@@ -1,0 +1,31 @@
+4 0,1 20|Rent in West Egg|Live in Manhattan|Nick never becomes Gatsby’s neighbour.|Jordan has to make the introduction herself.|Nick reconstructs the summer from other people’s accounts.
+9 4,0 15|Tell Nick about Tom’s affair|Keep Daisy’s confidence|Nick trusts the dinner party.|The trip to the apartment shocks him into leaving.|Tom loses a witness he assumed would keep quiet.
+10 2,3 35|Endure the interrupted dinner|Answer Myrtle’s call|Daisy learns where Tom spends his afternoons.|Jordan has a different marriage to describe.|Daisy confronts Tom before Gatsby can offer an escape.
+13 3,0 19|Bring Nick to the apartment|Send Nick home|Nick never meets Myrtle socially.|Nobody from Daisy’s circle witnesses Tom’s violence.|Nick doubts the garage witnesses after the crash.
+15 5,3 19|Accompany Tom to town|Refuse another secret afternoon|Myrtle demands a date for separation.|The apartment party falls apart.|Tom must abandon the affair or acknowledge it.
+19 3,5 62|Strike Myrtle|Leave the party|Myrtle keeps the apartment key.|She has somewhere to go when George locks her in.|Her escape has a destination beyond the road.
+20 0,1 33|Accept Gatsby’s invitation|Return the invitation unopened|Gatsby loses his route through the neighbour.|Jordan arranges a meeting without Nick.|The reunion begins without a neutral host.
+28 0,4 71|Pursue Jordan|Keep their distance|Jordan stops treating Nick as a confidant.|There is no last angry call to distract him.|Nick spends Gatsby’s final afternoon at the mansion.
+30 1,0 37|Offer a polished autobiography|Tell Nick about James Gatz|Nick sees the reinvention early.|He insists Daisy hear it before tea.|The Plaza confrontation loses its most damaging surprise.
+33 1,7 58|Introduce Wolfshiem|Keep business partners separate|Nick misses the connection to gambling.|Tom’s accusation has one less witness.|Daisy must decide how much she trusts Tom’s evidence.
+35 2,3 40|Go through with the wedding|Send back the pearls|Tom loses his bride.|Gatsby returns to a woman who waited.|Without the obstacle of marriage he must face how much both have changed.
+37 4,0 40|Ask Nick to arrange tea|Tell Daisy the plan|Daisy chooses whether to attend.|Gatsby cannot stage a chance meeting.|Daisy sets the boundaries of the affair.
+37 0,1 44|Host the reunion|Decline to deceive Daisy|Gatsby has to write in his own name.|The mansion tour becomes a formal invitation.|Daisy can show Tom the letter or keep it.
+38 0,1 76|Refuse Gatsby’s business offer|Accept the commission|Nick becomes financially involved.|The police ask about his connection to the estate.|His account of Gatsby must include his own complicity.
+41 0,2 44|Leave them alone|Stay through tea|The old lovers speak cautiously.|Daisy leaves before the tour.|The affair continues by letter instead of across the bay.
+46 1,11 53|Become Jay Gatsby|Keep his birth name|Cody hires James Gatz.|The Buchanan circle can trace his origins.|Tom cannot expose a secret Gatsby never kept.
+52 1,2 60|Insist the past can be repeated|Accept Daisy’s intervening years|Gatsby stops rehearsing an ultimatum.|Daisy need not deny ever loving Tom.|Her decision turns on where her daughter will live.
+53 1,7 76|Replace the servants|Keep the household staff|Rumours reach Tom sooner.|Long-serving staff can testify about who drove home.|The investigation has independent witnesses.
+56 3,1 62|Drive Gatsby’s yellow car|Keep his own coupé|Myrtle associates Tom with the other car.|She ignores the yellow car on its return.|The fatal pursuit never begins.
+57 6,5 62|Plan to move west|Confront Tom immediately|George demands an explanation at the pump.|Myrtle learns that both men know.|She leaves the garage in daylight.
+60 1,2 61|Demand a denial of love|Ask what she wants now|Daisy can admit mixed feelings.|Tom loses the chance to disprove Gatsby’s demand.|The three negotiate a separation.
+61 2,1 65|Retreat toward Tom|Choose Gatsby openly|Daisy takes her own taxi.|Gatsby has no driver to protect.|Tom fights for custody instead of covering a collision.
+61 3,2 63|Send Daisy home with Gatsby|Ride home with Daisy|Tom controls the return trip.|Myrtle sees him beside his wife.|The roadside confrontation exposes both marriages.
+62 5,6 63|Run toward the yellow car|Call out from the window|The car passes the garage.|Michaelis hears Myrtle identify the man she expects.|George takes the affair to the police instead of taking a gun.
+65 1,2 74|Take the blame for Daisy|Name the driver|Nick contacts the police.|George hears the car owner was a passenger.|Daisy must answer for the crash.
+66 0,1 70|Leave Gatsby on watch|Describe the kitchen scene plainly|Gatsby learns Daisy and Tom are acting together.|He gives up waiting for a call.|The pool lies empty when Wilson arrives.
+70 1,0 75|Stay for Daisy’s call|Take Nick’s advice and leave|Gatsby boards a train.|Wilson finds only the gardener.|Nick receives a letter asking whether Daisy ever called.
+72 16,6 74|Leave Wilson to rest|Stay with him|Michaelis sees the gun.|He summons help before George leaves.|A coroner hears Wilson’s suspicions.
+74 6,1 75|Track the owner himself|Give the lead to detectives|Police reach the mansion first.|Gatsby is questioned beside the pool.|Wilson lives to hear whose hands held the wheel.
+80 7,0 82|Avoid the funeral|Stand beside Nick|Wolfshiem identifies old associates.|Business partners attend under scrutiny.|The mourners reveal the price of Gatsby’s fortune.
+84 3,6 85|Admit identifying Gatsby to Wilson|Admit what Daisy told him too|Nick has grounds to reopen the case.|He delays leaving the East.|The final account becomes sworn testimony.
