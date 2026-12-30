@@ -77,8 +77,12 @@ Tracking uses approximate category, position, size and color. Similar subjects c
 
 ### iPhone playback
 
+For live camera composition, install [FM1 Ambient Studio for iPhone](https://github.com/kevinrhaas/custom/tree/main/fm1/iPhone). Open the app, plug in the FM-1 and allow camera access. It sends notes directly over USB and saves scores on the phone. No export or separate player is needed.
+
+#### Browser-only playback
+
 [M-VAVE lists iOS support](https://www.cuvave.com/product?id=fm-1). Use a USB data cable. A browser needs Web MIDI with SysEx for live control, which [iPhone Safari does not provide](https://caniuse.com/midi). Browser support for the camera is separate from MIDI support.
 
-For playback through a connected FM-1, choose **Export → Portable MIDI**. Use **Share MIDI** if offered, or download to Files. Open the file in an iOS player with Core MIDI output, for example [NS MIDI Player](https://apps.apple.com/us/app/ns-midi-player/id1514225088) with the paid MIDI output feature. Select FM-1 as the hardware destination. Enable Voice 1 on channel 1 and choose a sound on the instrument. Portable MIDI uses one track and sends notes on channel 1. It contains no SysEx, controller or program changes. The current sound on the unit will differ from the layered recording.
+For file playback from the browser, choose **Export → Portable MIDI**. Use **Share MIDI** if offered, or download to Files. Open the file in an iOS player with Core MIDI output, for example [NS MIDI Player](https://apps.apple.com/us/app/ns-midi-player/id1514225088) with the paid MIDI output feature. Select FM-1 as the hardware destination. Enable Voice 1 on channel 1 and choose a sound on the instrument. Portable MIDI uses one track and sends notes on channel 1. It contains no SysEx, controller or program changes. The current sound on the unit will differ from the layered recording.
 
 The browser assets in vision/ include [MediaPipe Tasks Vision 1.5.0](https://www.npmjs.com/package/@mediapipe/tasks-vision), its license and notices, and Google's [EfficientDet Lite0 int8 COCO detector](https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector). The model comes from the [versioned MediaPipe release](https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite).
