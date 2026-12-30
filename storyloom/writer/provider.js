@@ -25,6 +25,21 @@ export async function requestText({ provider, key, model, prompt }, send) {
       ),
     },
   );
+  if (!r.ok && r.status === 429) {
+    const { error } = await r.json().catch(() => ({}));
+    if (!claude && error?.code === "credit_balance_exhausted")
+      return send(429, {
+        error:
+          "OpenAI API credits are exhausted. Use Anthropic or Offline, or add credits in OpenAI API billing.",
+      });
+    if (error?.type === "insufficient_quota")
+      return send(429, {
+        error: provider + " quota reached. Check billing and usage limits.",
+      });
+    return send(429, {
+      error: provider + " rate limit reached. Wait before trying again.",
+    });
+  }
   if (!r.ok)
     return send(502, {
       error:

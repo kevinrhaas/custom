@@ -42,3 +42,24 @@ test("local writer only sends explicit requests", async (t) => {
   assert.equal(writerCalls[0].body.messages[0].content, "Draft");
   assert.equal(writerCalls[1].body.input, "Draft");
 });
+test("writing feedback distinguishes credit exhaustion and throttling", async (t) => {
+  const send = global.fetch;
+  t.after(() => {
+    global.fetch = send;
+  });
+  const { requestText } = await import("../writer/provider.js");
+  for (const [code, expected] of [
+    ["credit_balance_exhausted", /credits are exhausted/],
+    ["rate_limit_exceeded", /rate limit/],
+  ]) {
+    global.fetch = async () =>
+      Response.json({ error: { code } }, { status: 429 });
+    await requestText(
+      { provider: "OpenAI", key: "fixture", model: "fixture", prompt: "Draft" },
+      (status, body) => {
+        assert.equal(status, 429);
+        assert.match(body.error, expected);
+      },
+    );
+  }
+});
