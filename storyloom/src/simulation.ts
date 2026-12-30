@@ -1,3 +1,4 @@
+import { revisedTitle } from "./timing";
 import { alternatives } from "./alternatives";
 import { materialize, review, turn, type Turn, type Review } from "./reflow";
 import { sequence } from "./drafting";
@@ -328,7 +329,12 @@ export function simulate(
       change,
       anchor: !!anchors.length,
       score: main?.r.score ?? 0,
-      title: change && !edit ? (main?.r.title ?? c.title) : c.title,
+      title:
+        edit?.writer && edit.text
+          ? revisedTitle(c.title, c.text, edit.text)
+          : change && !edit
+            ? (main?.r.title ?? c.title)
+            : c.title,
       proposal,
       suggestion,
       status,

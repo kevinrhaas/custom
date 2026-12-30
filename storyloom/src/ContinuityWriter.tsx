@@ -20,6 +20,8 @@ import {
 import type { WriterOptions } from "./ReflowPanel";
 import { meterKey, writeScene } from "./writing";
 import { ledger, subscribe } from "./usage";
+import { checks, parseCheck, type Finding } from "./continuityCheck";
+import { calendarFlags } from "./timing";
 import { Meter } from "./Meter";
 import { local } from "./store";
 
@@ -45,7 +47,27 @@ export function ContinuityWriter({
   const r = useMemo(() => simulate(s), [s]);
   const plan = useMemo(() => repairPlan(s, r), [s, r]);
   const { targets, decisions } = plan;
-  const conflicts = targets.filter((i) => i.status === "Check fit");
+  const [whole, setWhole] = useState(false);
+  const [audit, setAudit] = useState<{
+    signature: string;
+    issues: Finding[];
+    count: number;
+  }>();
+  // Keep findings selectable while the author changes scope or writing direction.
+  const [feedback, setFeedback] = useState(
+    () =>
+      new Map(
+        calendarFlags(plan.affected, plan.chosen, (i) =>
+          i.resolved ? i.proposal : sourceText(i.source),
+        )
+          .filter((f) => targets.some((i) => i.number === f.scene))
+          .map((f) => [f.scene, f.issue]),
+      ),
+  );
+
+  const conflicts = targets.filter(
+    (i) => i.status === "Check fit" || feedback.has(i.number),
+  );
   const scopeList = (scope: Scope) =>
     scope === "Current scene"
       ? targets.filter((i) => i.source.id === current)
@@ -62,10 +84,16 @@ export function ContinuityWriter({
       .map((i) => i.source.id);
   const [selection, select] = useState(() => initial(scope));
   const [notes, instructions] = useState("");
+  const direction = useMemo(
+    () => (n: number) => [notes, feedback.get(n)].filter(Boolean).join("\n"),
+    [notes, feedback],
+  );
   const [done, report] = useState(new Map<string, Revision>());
   const [ignored, ignore] = useState(new Set<string>());
   const [busy, status] = useState("");
   const [err, error] = useState("");
+  // A malformed or interrupted later group should not rebill earlier checks.
+  const completed = useRef(new Map<string, Finding[]>());
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
   const online = engine.provider !== "Offline";
@@ -76,7 +104,7 @@ export function ContinuityWriter({
     const prior = new Map<string, Revision>();
     return new Map(
       targets.map((i) => {
-        const text = plan.request(i, prior, notes);
+        const text = plan.request(i, prior, direction(i.number));
         return [
           i.source.id,
           {
@@ -86,7 +114,7 @@ export function ContinuityWriter({
         ] as const;
       }),
     );
-  }, [plan, notes, targets]);
+  }, [plan, direction, targets]);
   const queue = rows.filter(
     (i) => selection.includes(i.source.id) && !done.has(i.source.id),
   );
@@ -97,12 +125,12 @@ export function ContinuityWriter({
       targets
         .filter((i) => selection.includes(i.source.id))
         .map((i) => {
-          const text = plan.request(i, prior, notes);
+          const text = plan.request(i, prior, direction(i.number));
           prior.set(i.source.id, {
             action: "rewrite",
             scene: i.number,
             reason: "",
-            text: "x".repeat(450),
+            text: sourceText(i.source),
           });
           return [
             i.source.id,
@@ -113,7 +141,7 @@ export function ContinuityWriter({
           ] as const;
         }),
     );
-  }, [plan, notes, targets, selection]);
+  }, [plan, direction, targets, selection]);
   const cost = queue.reduce(
     (sum, i) => {
       const e = batchEstimates.get(i.source.id)!;
@@ -131,13 +159,56 @@ export function ContinuityWriter({
       (batchEstimates.get(i.source.id) ?? estimates.get(i.source.id)!).total,
     0,
   );
-  const total = cost.input + cost.output;
+
   const approved = new Map(
     [...done].filter(([id, v]) => !ignored.has(id) && v.action !== "conflict"),
   );
-  const invalid = [...approved.values()].some(
-    (v) => v.action === "rewrite" && !v.text?.trim(),
+  const invalid = [...approved].some(
+    ([id, v]) =>
+      v.action === "rewrite" &&
+      (!v.text?.trim() ||
+        (plan.chosen.has(id) &&
+          v.text.trim() === sourceText(r.impacts.get(id)!.source).trim())),
   );
+  const signature = (proposals: Map<string, Revision>) =>
+    JSON.stringify([key, notes, whole, [...proposals]]);
+  const valid = audit?.signature === signature(approved);
+  const blocked =
+    !valid ||
+    [...approved.values()].some((v) =>
+      audit?.issues.some((f) => f.scene === v.scene),
+    );
+  const projected = useMemo(() => {
+    const proposals = new Map<string, Revision>();
+    if (done.size) {
+      for (const [id, v] of done)
+        if (!ignored.has(id) && v.action !== "conflict") proposals.set(id, v);
+    } else
+      for (const i of targets)
+        if (selection.includes(i.source.id))
+          proposals.set(i.source.id, {
+            scene: i.number,
+            action: "rewrite",
+            reason: "",
+            text: sourceText(i.source),
+          });
+    return checks(plan, proposals, notes, whole);
+  }, [plan, targets, selection, notes, whole, done, ignored]);
+  const standalone = useMemo(
+    () => (whole && !done.size ? checks(plan, new Map(), notes, true) : []),
+    [plan, whole, notes, done.size],
+  );
+  const validationCost = projected.reduce(
+    (acc, c) => acc + c.input + c.output,
+    0,
+  );
+  const large = projected.some((c) => c.prompt.length > 80000);
+  if (!done.size)
+    for (const c of projected) {
+      cost.input += c.input;
+      cost.output += c.output;
+    }
+  const total = cost.input + cost.output;
   const frozen = !!busy || done.size > 0;
   const permission = local
     ? "Local writer · Uses the server key or a temporary key below."
@@ -145,6 +216,7 @@ export function ContinuityWriter({
       ? "Hosted writer · Uses the configured owner’s key."
       : "Sign in with the owner’s Google account to run the hosted writer.";
   function reset() {
+    setAudit(undefined);
     report(new Map());
     ignore(new Set());
     error("");
@@ -156,18 +228,25 @@ export function ContinuityWriter({
         : [...selection, id],
     );
   }
-  async function run() {
-    if (abort.current || !ready || !queue.length || cost.large) return;
+  async function run(checkOnly = false) {
+    if (
+      abort.current ||
+      !ready ||
+      large ||
+      (!checkOnly && (!queue.length || cost.large))
+    )
+      return;
+    setAudit(undefined);
     const ctrl = new AbortController();
     abort.current = ctrl;
-    const revisions = new Map(done);
+    const revisions = new Map(approved);
     error("");
     try {
-      for (const [j, i] of queue.entries()) {
+      for (const [j, i] of (checkOnly ? [] : queue).entries()) {
         if (ctrl.signal.aborted) break;
         const id = i.source.id;
         status("Scene " + i.number + " · " + (j + 1) + " of " + queue.length);
-        const prompt = plan.request(i, revisions, notes);
+        const prompt = plan.request(i, revisions, direction(i.number));
         if (prompt.length > 80000)
           throw Error(
             "The scene and its updated context exceed the writer limit. Try a smaller selection.",
@@ -178,6 +257,37 @@ export function ContinuityWriter({
         revisions.set(id, v);
         report(new Map(revisions));
       }
+      if (ctrl.signal.aborted) return;
+      const proposals = new Map(
+        [...revisions].filter(([, v]) => v.action !== "conflict"),
+      );
+      const parts = checks(plan, proposals, notes, whole);
+      const issues: Finding[] = [];
+      let count = 0;
+      for (const [idx, part] of parts.entries()) {
+        if (ctrl.signal.aborted) return;
+        if (part.prompt.length > 80000)
+          throw Error(
+            "The continuity check exceeds the writer limit. Shorten the scene or choice text.",
+          );
+        status(
+          "Checking decisions and dates · " + (idx + 1) + " of " + parts.length,
+        );
+        const cacheKey = JSON.stringify([key, part.prompt, part.flags]);
+        const cached = completed.current.get(cacheKey);
+        if (cached) issues.push(...cached);
+        else {
+          const raw = await writeScene(engine, part.prompt, ctrl.signal);
+          if (ctrl.signal.aborted) return;
+          const checked = parseCheck(raw, part);
+          completed.current.set(cacheKey, checked);
+          issues.push(...checked);
+        }
+        count += part.scenes.length;
+      }
+      completed.current.clear();
+      setFeedback(new Map(issues.map((f) => [f.scene, f.issue])));
+      setAudit({ signature: signature(proposals), issues, count });
     } catch (e) {
       if (!ctrl.signal.aborted)
         error(e instanceof Error ? e.message : "Writer unavailable.");
@@ -187,6 +297,7 @@ export function ContinuityWriter({
     }
   }
   function accept() {
+    if (blocked || invalid || !approved.size) return;
     try {
       const next = applyRepairs(s.simulation!, r, approved);
       apply(next, approved.size, [...approved.keys()][0]);
@@ -278,6 +389,81 @@ export function ContinuityWriter({
           )}
         </details>
       )}
+      <div className="repairReview repairAudit">
+        <label>
+          <input
+            type="checkbox"
+            checked={whole}
+            disabled={!!busy}
+            onChange={(e) => {
+              setWhole(e.target.checked);
+              setAudit(undefined);
+            }}
+          />
+          Check all {plan.affected.length} affected scenes
+        </label>
+        <small>
+          Each run checks proposed prose against character decisions and scans
+          affected scenes locally for outdated dates.{" "}
+          {whole
+            ? "The full check also sends the text of every affected scene, including locked scenes, for review."
+            : "Turn on the full check to find conflicts beyond this batch."}
+        </small>
+        {whole && !done.size && !busy && (
+          <button
+            disabled={
+              !ready || large || standalone.some((c) => c.prompt.length > 80000)
+            }
+            onClick={() => run(true)}
+          >
+            Check without rewriting · ≈{" "}
+            {fmt(standalone.reduce((a, c) => a + c.input + c.output, 0))} tokens
+          </button>
+        )}
+        {valid && audit && (
+          <div role="status">
+            <b>
+              {audit.count} checked · {audit.issues.length} flagged
+            </b>
+            {audit.issues.map((f) => (
+              <p key={f.scene} className="warn">
+                #{f.scene} · {f.issue}
+              </p>
+            ))}
+            {audit.issues.length > 0 && !busy && (
+              <button
+                onClick={() => {
+                  reset();
+                  setWhole(false);
+                  filter("Conflicts");
+                  select(
+                    targets
+                      .filter((i) => feedback.has(i.number))
+                      .slice(0, batchSize)
+                      .map((i) => i.source.id),
+                  );
+                }}
+              >
+                {done.size
+                  ? "Discard batch and select flagged scenes"
+                  : "Select flagged scenes"}
+              </button>
+            )}
+            {audit.issues.length > 0 && (
+              <small>
+                Only proposals that passed can be applied. Date flags may extend
+                beyond the selected scenes. Other flagged scenes still need
+                review. Unlock previously reviewed scenes in Flow with
+                Automatic.
+              </small>
+            )}
+          </div>
+        )}
+      </div>
+      {targets.length === 0 && busy && (
+        <button onClick={() => abort.current?.abort()}>Stop · {busy}</button>
+      )}
+      {targets.length === 0 && err && <p role="alert">{err}</p>}
       {targets.length === 0 ? (
         <p>
           There are no unresolved scenes to send. Add a choice or unlock a scene
@@ -320,7 +506,7 @@ export function ContinuityWriter({
                       <span>
                         #{i.number} · {i.source.title}
                         <small>
-                          {i.status} · {i.causes[0]}
+                          {i.status} · {feedback.get(i.number) ?? i.causes[0]}
                         </small>
                       </span>
                       <small>
@@ -337,7 +523,10 @@ export function ContinuityWriter({
                   disabled={!!busy}
                   maxLength={1200}
                   value={notes}
-                  onChange={(e) => instructions(e.target.value)}
+                  onChange={(e) => {
+                    instructions(e.target.value);
+                    setAudit(undefined);
+                  }}
                   placeholder="Keep the stage directions brief and let the argument play out in dialogue."
                 />
               </label>
@@ -366,6 +555,30 @@ export function ContinuityWriter({
                       · {i.source.title}
                     </summary>
                     <p>{v.reason}</p>
+                    {valid &&
+                      audit?.issues
+                        .filter((f) => f.scene === i.number)
+                        .map((f) => (
+                          <p key={f.scene} className="warn">
+                            {f.issue}
+                          </p>
+                        ))}
+                    {v.action === "keep" && (
+                      <button
+                        disabled={!!busy}
+                        onClick={() =>
+                          report(
+                            new Map(done).set(id, {
+                              ...v,
+                              action: "rewrite",
+                              text: sourceText(i.source),
+                            }),
+                          )
+                        }
+                      >
+                        Edit original
+                      </button>
+                    )}
                     {v.action === "rewrite" && (
                       <div className="reflowCompare">
                         <div>
@@ -412,12 +625,12 @@ export function ContinuityWriter({
               })}
             </div>
           )}
-          {!!queue.length && (
+          {!done.size && !!queue.length && (
             <div className="repairEstimate" aria-live="polite">
               <div>
                 <small>
-                  Estimated tokens · {queue.length}{" "}
-                  {queue.length === 1 ? "request" : "requests"}
+                  Estimated tokens · {queue.length} writes + {projected.length}{" "}
+                  checks
                 </small>
                 <b>≈ {fmt(total)}</b>
               </div>
@@ -430,15 +643,16 @@ export function ContinuityWriter({
                 <b>{fmt(cost.output)}</b>
               </div>
               <small>
-                Local estimate from prompt and scene lengths. Later requests
-                include earlier revisions. Actual usage varies. Output limit is
-                4,096 tokens per scene.
+                Includes ≈ {fmt(validationCost)} tokens for validation. Local
+                estimate from prompt and scene lengths. Later requests include
+                earlier revisions. Actual usage varies. Output limit is 4,096
+                tokens per scene.
                 {rows.length > queue.length && !done.size
                   ? " All " +
                     rows.length +
                     " in scope would use roughly " +
                     fmt(overall) +
-                    " tokens across batches."
+                    " writing tokens before validation."
                   : ""}
               </small>
               {online &&
@@ -463,7 +677,7 @@ export function ContinuityWriter({
               on this device.
             </p>
           )}
-          {cost.large && (
+          {(cost.large || large) && (
             <p className="warn">
               A selected prompt exceeds 80,000 characters. Deselect that scene
               or shorten it first.
@@ -487,9 +701,17 @@ export function ContinuityWriter({
                 {done.size > 0 ? (
                   <>
                     <button onClick={reset}>Discard suggestions</button>
+                    {!valid && !!approved.size && (
+                      <button
+                        disabled={!ready || large || invalid}
+                        onClick={() => run(true)}
+                      >
+                        Recheck · ≈ {fmt(validationCost)} tokens
+                      </button>
+                    )}
                     <button
                       className="primary"
-                      disabled={!approved.size || invalid}
+                      disabled={!approved.size || invalid || blocked}
                       onClick={accept}
                     >
                       <Check />
@@ -512,8 +734,8 @@ export function ContinuityWriter({
                     </small>
                     <button
                       className="primary"
-                      disabled={!ready || !queue.length || cost.large}
-                      onClick={run}
+                      disabled={!ready || !queue.length || cost.large || large}
+                      onClick={() => run()}
                     >
                       <Sparkles />
                       {online

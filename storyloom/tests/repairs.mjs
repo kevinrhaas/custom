@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" });
 const p = await browser.newPage({ viewport: { width: 1360, height: 940 } });
 const errors = [],
-  requests = [];
+  requests = [],
+  audits = [];
 const url = process.env.URL || "http://localhost:5184/";
 const click = (t) => p.getByText(t, { exact: true }).first().click();
 const label = (t) => p.getByLabel(t, { exact: true });
@@ -21,6 +22,27 @@ try {
     if (!/api.openai|api.anthropic|\/api\/write|run.app\/write/.test(req.url()))
       return route.continue();
     const body = req.postDataJSON();
+    if (body.prompt.startsWith("You are an independent continuity")) {
+      audits.push(body);
+      const rows = body.prompt
+        .trim()
+        .split("\n")
+        .slice(5)
+        .map((t) => JSON.parse(t));
+      return route.fulfill({
+        json: {
+          text: JSON.stringify({
+            checks: rows.map((r, k) => [
+              r.scene,
+              k === 0 && audits.length === 1
+                ? "Check who granted the title."
+                : "",
+            ]),
+          }),
+          usage: { input: 200, output: 36 },
+        },
+      });
+    }
     requests.push(body);
     const data = JSON.parse(body.prompt.split("\n").at(-1));
     const scene = data.target.scene;
@@ -84,6 +106,9 @@ try {
     await button(/Run Anthropic/).click();
     await button(/Apply to plan · 2/).waitFor();
     assert.equal(requests.length, 2);
+    assert.equal(audits.length, 1);
+    assert.match(audits[0].prompt, /Bring the treaty/);
+    assert.ok(await button(/Apply to plan · 2/).isDisabled());
     for (const body of requests) {
       assert.equal(body.provider, "Anthropic");
       const data = JSON.parse(body.prompt.split("\n").at(-1));
@@ -98,6 +123,14 @@ try {
       .first()
       .fill("DUNCAN\nThe title shall remain vacant.");
     await shot("review");
+    assert.ok(await button(/Apply to plan · 2/).isDisabled());
+    await button(/Recheck/).click();
+    await p.getByText("2 checked · 0 flagged").waitFor();
+    assert.equal(audits.length, 2);
+    assert.match(audits[1].prompt, /title shall remain vacant/);
+    await p.locator(".repairReview details input").first().uncheck();
+    assert.ok(await button(/Apply to plan · 1/).isDisabled());
+    await p.locator(".repairReview details input").first().check();
     await button(/Apply to plan · 2/).click();
     await label("Resolved scenes").waitFor();
     await p
@@ -110,6 +143,13 @@ try {
     await label("Review scope").selectOption("Affected scenes");
     await click("Clear");
     await scenes.first().check();
+    await label("Continuity writer").selectOption("OpenAI");
+    await p.getByLabel(/Check all .* affected scenes/).check();
+    await button(/Check without rewriting/).click();
+    await p.getByText(/checked · 0 flagged/).waitFor();
+    assert.ok(audits.length > 2);
+    assert.equal(requests.length, 2);
+    await p.getByLabel(/Check all .* affected scenes/).uncheck();
     mode = "bad";
     await button(/Run OpenAI/).click();
     await p
@@ -131,7 +171,7 @@ try {
     await button(/Run OpenAI/).click();
     await click("Stop writing");
     await button(/Run OpenAI/).waitFor();
-    assert.equal(await p.locator(".repairReview").count(), 0);
+    assert.equal(await p.locator(".repairReview:not(.repairAudit)").count(), 0);
     mode = "write";
     await button(/Run OpenAI/).click();
     await button(/Apply to plan · 1/).click();

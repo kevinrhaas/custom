@@ -1,3 +1,5 @@
+import { checks, parseCheck } from "../src/continuityCheck";
+import { revisedTitle, timeEvidence } from "../src/timing";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -166,5 +168,116 @@ test("Responses cannot select a different scene or overwrite an unresolved confl
   assert.ok(
     estimateRequest("Longer request".repeat(2000), "").input >
       estimateRequest("Short", "").input,
+  );
+});
+
+test("The date, speaker and full dialogue survive beyond the previous excerpt", () => {
+  const s = edition("Macbeth"),
+    r = simulate(s),
+    p = repairPlan(s, r);
+  const first = p.targets[0],
+    last = p.targets.at(-1)!;
+  const text =
+    '"You go. I stay." The 5th of August.\n\n' + "Watch. ".repeat(100);
+  const v = parseRevision(
+    JSON.stringify({
+      action: "rewrite",
+      scene: first.number,
+      reason: "A shorter extension.",
+    }) +
+      "\n" +
+      text,
+    first,
+    true,
+  );
+  assert.equal(v.text, text.trim());
+  const revisions = new Map([[first.source.id, v]]);
+  assert.match(p.request(last, revisions, ""), /5th of August/);
+  assert.match(timeEvidence(text), /5th of August/);
+  const selected = checks(p, revisions, "", false);
+  assert.equal(selected.length, 1);
+  assert.deepEqual(selected[0].scenes, [first.number]);
+  assert.match(selected[0].prompt, /You go. I stay./);
+  const all = checks(p, revisions, "", true);
+  assert.deepEqual(
+    all.flatMap((c) => c.scenes),
+    p.affected.map((i) => i.number),
+  );
+  assert.ok(all.every((c) => c.prompt.length <= 80000));
+  assert.throws(() => parseCheck('{"checks":[]}', selected[0]));
+  const n = first.number;
+  assert.throws(() =>
+    parseCheck(
+      JSON.stringify({
+        checks: [
+          [n, ""],
+          [n, ""],
+        ],
+      }),
+      selected[0],
+    ),
+  );
+  assert.throws(() => parseCheck('{"checks":[[-100,""]]}', selected[0]));
+  assert.deepEqual(
+    parseCheck(
+      "Review\n" +
+        JSON.stringify({
+          checks: [[n, "The speaker leaves instead of staying."]],
+        }) +
+        "\n" +
+        String.fromCharCode(96).repeat(3),
+      selected[0],
+    ),
+    [{ scene: n, issue: "The speaker leaves instead of staying." }],
+  );
+});
+
+test("An obsolete deadline cannot be cleared by a model keep verdict, including in later recollections", () => {
+  const s = edition("The Count of Monte Cristo");
+  const choices = optionsFor(s).filter(
+    (o) =>
+      [215, 246, 254].includes(o.number) &&
+      /refuge|two months|Send Emmanuel/.test(o.t.decision),
+  );
+  assert.equal(choices.length, 3);
+  s.simulation = choices.reduce(
+    (a, c, k) => selectOption(a, choices, c, [40, 45, 60][k]),
+    emptyPlan(),
+  );
+  const r = simulate(s),
+    p = repairPlan(s, r);
+  const pivot = s.scenes[245];
+  const v: Revision = {
+    scene: 246,
+    action: "rewrite",
+    reason: "Two months",
+    text: pivot.text.replaceAll("September", "August"),
+  };
+  const proposed = new Map([[pivot.id, v]]);
+  const parts = checks(p, proposed, "", true);
+  const flagged = parts.flatMap((c) =>
+    parseCheck(JSON.stringify({ checks: c.scenes.map((n) => [n, ""]) }), c),
+  );
+  for (const n of [247, 250, 254, 384, 481])
+    assert.ok(
+      flagged.some((f) => f.scene === n),
+      "missed #" + n,
+    );
+  assert.ok(!flagged.some((f) => f.scene === 965));
+  assert.equal(
+    revisedTitle(
+      "The Fifth of September",
+      "The Fifth of September",
+      "The Fifth of August",
+    ),
+    "The Fifth of August",
+  );
+  assert.equal(
+    revisedTitle(
+      "September",
+      "5th of September",
+      "September 5, a month after August 5",
+    ),
+    "September",
   );
 });
