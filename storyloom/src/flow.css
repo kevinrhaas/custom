@@ -1220,3 +1220,17 @@
   width: 16px;
   height: 16px;
 }
+.flowPane {
+  touch-action: none;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+.flowPane::-webkit-scrollbar {
+  display: none;
+}
+.flowPane.canPan * {
+  cursor: grab !important;
+}
+.flowPane.canPan:active * {
+  cursor: grabbing !important;
+}

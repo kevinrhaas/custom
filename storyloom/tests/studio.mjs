@@ -24,7 +24,7 @@ try {
   const click = (t) => p.getByText(t, { exact: true }).first().click();
   const keys = (k) => p.keyboard.press(k);
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.locator(".node").first().waitFor();
+  await p.locator(".flowNode").first().waitFor();
   await keys("?");
   await p.locator(".desk").waitFor();
   await shot("desk");
@@ -64,7 +64,7 @@ try {
   await keys("Enter");
   await p.locator("dialog").waitFor({ state: "hidden" });
   await p.reload();
-  await p.locator(".node").first().waitFor();
+  await p.locator(".flowNode").first().waitFor();
   await keys("/");
   await field.fill("writing room");
   await keys("Enter");
@@ -123,7 +123,7 @@ try {
     .first()
     .fill("Mara and Inez rescue a stranded pilot.");
   await click("Create story");
-  await p.locator(".node").first().waitFor();
+  await p.locator(".flowNode").first().waitFor();
   assert.deepEqual(issues, []);
   console.log(
     "Story desk, writing persistence, keyboard navigation, responsive header and quick start passed.",

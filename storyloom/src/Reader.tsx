@@ -192,7 +192,7 @@ export function Reader({
         )}
         <div className="row wrap">
           <button onClick={() => flow(c.id)}>Show in Flow</button>
-          <button onClick={() => reveal(c.id)}>Show on canvas</button>
+          <button onClick={() => reveal(c.id)}>Show in Freeform</button>
           <button onClick={() => open("scene", c.id)}>Edit passage</button>
         </div>
         <div className="tags">

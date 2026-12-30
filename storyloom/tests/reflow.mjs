@@ -41,6 +41,7 @@ try {
     });
   });
   await p.goto(url);
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await click("Templates");
   await click("Full texts · 16");
   await click("Pride and Prejudice");
@@ -78,7 +79,8 @@ try {
   await label("New location name").fill("Bennet library");
   await click("Save scene");
   await chosen.filter({ hasText: "Bennet library" }).waitFor();
-  await click("Canvas");
+  await p.getByTitle("Flow", { exact: true }).click();
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await click("Templates");
   await click("Full texts · 16");
   await click("Macbeth");

@@ -57,8 +57,8 @@ export function QuickFind({ s, open, visit }: Tools) {
     const actions = [
       ["Story desk", "Progress, pacing and scene checks", "desk"],
       ["Writing room", "Focus on one scene", "writing"],
-      ["Open character flow", "Branches, choices and cast", "Flow"],
-      ["Story canvas", "Visual scene map", "Canvas"],
+      ["Flow · Paths", "Branches, choices and cast", "Flow"],
+      ["Flow · Freeform", "Arrange cards on a 2D or 3D canvas", "Canvas"],
       ["Story outline", "Sections and order", "Outline"],
       ["Add blank scenes", "Plan a sequence", "blanks"],
       ["Generate text", "Draft empty scenes", "generate"],
@@ -101,7 +101,7 @@ export function QuickFind({ s, open, visit }: Tools) {
       ...[...s.items, ...s.acts, ...s.arcs].map((v) => ({
         title: v.name,
         kind: "kind" in v ? String(v.kind) : "color" in v ? "Arc" : "Section",
-        detail: "Highlight on canvas",
+        detail: "Highlight in Freeform",
         text: "notes" in v ? String(v.notes) : "",
         run: () => visit("Canvas", v.id),
       })),

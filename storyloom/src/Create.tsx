@@ -1,3 +1,7 @@
+import { SetupCoach } from "./SetupCoach";
+import { labels, type Key } from "./setupWriter";
+import { type Engine } from "./writing";
+import { useLayoutEffect } from "react";
 import { openSample, samples } from "./samples";
 import { editions, fetchEdition } from "./edition";
 import { useState, useRef, useEffect } from "react";
@@ -46,7 +50,7 @@ export function Field({
   };
   return (
     <label>
-      {label}
+      <span>{label}</span>
       {area ? <textarea rows={rows} {...props} /> : <input {...props} />}
     </label>
   );
@@ -64,7 +68,7 @@ export function Choice({
 }) {
   return (
     <label>
-      {label}
+      <span>{label}</span>
       <select value={value} onChange={(e) => set(e.target.value)}>
         {values.map((v) => (
           <option key={v}>{v}</option>
@@ -86,7 +90,7 @@ export function Num({
 }) {
   return (
     <label>
-      {label}
+      <span>{label}</span>
       <input
         type="number"
         min={0}
@@ -103,41 +107,53 @@ export function Num({
 }
 export function Specs({
   o,
+  hint,
   set,
 }: {
+  hint?: (k: Key) => React.ReactNode;
   o: Pick<Story, "format" | "target" | "mode">;
   set: (o: Partial<Options>) => void;
 }) {
   return (
     <div className="cols specs">
-      <Choice
-        label="Format"
-        value={o.format}
-        values={formats}
-        set={(format) => set({ format, target: defaultTarget(format) })}
-      />
-      <Choice
-        label="Writing style"
-        value={o.mode}
-        values={modes}
-        set={(mode) => set({ mode })}
-      />
-      <Num
-        label={
-          isBook(o)
-            ? "Target words"
-            : o.format === "Game"
-              ? "Play time in hours"
-              : "Target minutes"
-        }
-        value={o.format === "Game" ? o.target / 60 : o.target}
-        set={(n) => set({ target: o.format === "Game" ? n * 60 : n })}
-      />
+      <div className="ideaField">
+        <Choice
+          label="Format"
+          value={o.format}
+          values={formats}
+          set={(format) => set({ format, target: defaultTarget(format) })}
+        />
+        {hint?.("format")}
+      </div>
+      <div className="ideaField">
+        <Choice
+          label="Writing style"
+          value={o.mode}
+          values={modes}
+          set={(mode) => set({ mode })}
+        />
+        {hint?.("mode")}
+      </div>
+      <div className="ideaField">
+        <Num
+          label={
+            isBook(o)
+              ? "Target words"
+              : o.format === "Game"
+                ? "Play time in hours"
+                : "Target minutes"
+          }
+          value={o.format === "Game" ? o.target / 60 : o.target}
+          set={(n) => set({ target: o.format === "Game" ? n * 60 : n })}
+        />
+        {hint?.("target")}
+      </div>
     </div>
   );
 }
 export function Create({
   mix,
+  engine,
   templates,
   quick = false,
   create,
@@ -145,6 +161,7 @@ export function Create({
   empty,
   upload,
 }: {
+  engine: Engine;
   mix: (ids: number[]) => void;
   templates: boolean;
   quick?: boolean;
@@ -206,6 +223,60 @@ export function Create({
       ))}
     </div>
   );
+  const [writer, configure] = useState(engine);
+  const [field, suggest] = useState<Key | null>(null);
+  const previous = useRef<Key | null>(null);
+  const scroll = useRef(0);
+  const hint = (k: Key) => (
+    <button
+      type="button"
+      className="suggestBtn"
+      data-suggest={k}
+      title={"Suggest " + labels[k]}
+      aria-label={"Suggest " + labels[k]}
+      onClick={(e) => {
+        scroll.current = e.currentTarget.closest("dialog")?.scrollTop ?? 0;
+        previous.current = k;
+        suggest(k);
+      }}
+    >
+      <Sparkles />
+      {(k === "title" || k === "prompt") && <span>Suggest</span>}
+    </button>
+  );
+  useLayoutEffect(() => {
+    const box = document.querySelector("dialog");
+    if (!box) return;
+    if (field) {
+      box.scrollTop = 0;
+      box
+        .querySelector<HTMLElement>("[data-setup-back]")
+        ?.focus({ preventScroll: true });
+    } else if (previous.current) {
+      box.scrollTop = scroll.current;
+      box
+        .querySelector<HTMLElement>('[data-suggest="' + previous.current + '"]')
+        ?.focus({ preventScroll: true });
+      previous.current = null;
+    }
+  }, [field]);
+  if (field)
+    return (
+      <SetupCoach
+        field={field}
+        manual={manual}
+        engine={writer}
+        change={configure}
+        o={o}
+        back={() => suggest(null)}
+        apply={(patch) => {
+          if (field === "cast" || (field === "prompt" && o.cast.trim()))
+            edit(true);
+          set(patch);
+          suggest(null);
+        }}
+      />
+    );
   return list ? (
     <>
       <p>
@@ -393,6 +464,7 @@ export function Create({
             ? "Change templates"
             : "Explore " + library.length + " templates"}
         </button>
+        {hint("templates")}
         <div className="grow" />
         <button onClick={upload}>Import</button>
         <button onClick={empty}>Blank canvas</button>
@@ -424,6 +496,7 @@ export function Create({
         <>
           <p>{selected.map((t) => t.roles.join(", ")).join(" · ")}</p>
           <div className="tags">
+            {hint("keep")}
             {["Reimagine cast", "Keep original names"].map((label, i) => (
               <button
                 key={label}
@@ -436,69 +509,90 @@ export function Create({
           </div>
         </>
       )}
-      <Field
-        label="Title"
-        placeholder={
-          selected.map((t) => t.title).join(" × ") || "Name your story"
-        }
-        value={o.title}
-        set={(title) => set({ title })}
-      />
-      <Field
-        label="What happens?"
-        placeholder="Mara and Ben must guide an exiled queen through a blockade before the last star goes dark…"
-        value={o.prompt}
-        set={(prompt) =>
-          set({
-            prompt,
-            ...(!manual ? { cast: parseCast(prompt).join(", ") } : {}),
-          })
-        }
-        area
-      />
+      <div className="ideaField">
+        <Field
+          label="Title"
+          placeholder={
+            selected.map((t) => t.title).join(" × ") || "Name your story"
+          }
+          value={o.title}
+          set={(title) => set({ title })}
+        />
+        {hint("title")}
+      </div>
+      <div className="ideaField">
+        <Field
+          label="What happens?"
+          placeholder="Mara and Ben must guide an exiled queen through a blockade before the last star goes dark…"
+          value={o.prompt}
+          set={(prompt) =>
+            set({
+              prompt,
+              ...(!manual ? { cast: parseCast(prompt).join(", ") } : {}),
+            })
+          }
+          area
+        />
+        {hint("prompt")}
+      </div>
       {!simple && (
         <>
           <div className="cols">
-            <Field
-              label="Theme"
-              value={o.theme}
-              placeholder="What does freedom cost?"
-              set={(theme) => set({ theme })}
-            />
-            <Field
-              label="Overall goal"
-              value={o.goal}
-              set={(goal) => set({ goal })}
-              placeholder={selected[0]?.goal || "Rescue the queen"}
-            />
+            <div className="ideaField">
+              <Field
+                label="Theme"
+                value={o.theme}
+                placeholder="What does freedom cost?"
+                set={(theme) => set({ theme })}
+              />
+              {hint("theme")}
+            </div>
+            <div className="ideaField">
+              <Field
+                label="Overall goal"
+                value={o.goal}
+                set={(goal) => set({ goal })}
+                placeholder={selected[0]?.goal || "Rescue the queen"}
+              />
+              {hint("goal")}
+            </div>
           </div>
           <div className="cols">
-            <Field
-              label="Setting"
-              value={o.place}
-              placeholder={selected[0]?.place || "A city under siege"}
-              set={(place) => set({ place })}
-            />
-            <Field
-              label="Key object"
-              value={o.prop}
-              placeholder={selected[0]?.prop || "A stolen map"}
-              set={(prop) => set({ prop })}
-            />
+            <div className="ideaField">
+              <Field
+                label="Setting"
+                value={o.place}
+                placeholder={selected[0]?.place || "A city under siege"}
+                set={(place) => set({ place })}
+              />
+              {hint("place")}
+            </div>
+            <div className="ideaField">
+              <Field
+                label="Key object"
+                value={o.prop}
+                placeholder={selected[0]?.prop || "A stolen map"}
+                set={(prop) => set({ prop })}
+              />
+              {hint("prop")}
+            </div>
           </div>
         </>
       )}
-      <Field
-        label="Characters found · edit names separated by commas"
-        value={o.cast}
-        set={(cast) => {
-          edit(true);
-          set({ cast });
-        }}
-        placeholder="Names are suggested as you type"
-      />
+      <div className="ideaField">
+        <Field
+          label="Characters found · edit names separated by commas"
+          value={o.cast}
+          set={(cast) => {
+            edit(true);
+            set({ cast });
+          }}
+          placeholder="Names are suggested as you type"
+        />
+        {hint("cast")}
+      </div>
       {!simple && (
-        <div className="row">
+        <div className="row wrap">
           <button onClick={() => set({ extra: o.extra + 10 })}>
             <Plus />
             10 more characters
@@ -510,38 +604,50 @@ export function Create({
             </button>
           )}
           <small>{o.extra} extra</small>
+          {hint("extra")}
         </div>
       )}
-      <Specs o={o} set={set} />
+      <Specs o={o} set={set} hint={hint} />
       {!simple && (
         <>
           <div className="cols">
-            <Choice
-              label="Structure"
-              value={o.structure}
-              values={Object.keys(structures)}
-              set={(v) => set({ structure: v as Options["structure"] })}
-            />
-            <Num
-              label="Chapters / episodes"
-              value={o.chapters}
-              max={100}
-              set={(chapters) => set({ chapters })}
-            />
+            <div className="ideaField">
+              <Choice
+                label="Structure"
+                value={o.structure}
+                values={Object.keys(structures)}
+                set={(v) => set({ structure: v as Options["structure"] })}
+              />
+              {hint("structure")}
+            </div>
+            <div className="ideaField">
+              <Num
+                label="Chapters / episodes"
+                value={o.chapters}
+                max={100}
+                set={(chapters) => set({ chapters })}
+              />
+              {hint("chapters")}
+            </div>
           </div>
           <div className="cols">
             {(["depth", "plot"] as const).map((k) => (
-              <label key={k}>
-                {k === "depth" ? "Character depth" : "Plot twists"} ·{" "}
-                {["Minimal", "Light", "Rich", "Intense"][o[k]]}
-                <input
-                  type="range"
-                  min="0"
-                  max="3"
-                  value={o[k]}
-                  onChange={(e) => set({ [k]: +e.target.value })}
-                />
-              </label>
+              <div key={k} className="ideaField">
+                <label>
+                  <span>
+                    {k === "depth" ? "Character depth" : "Plot twists"} ·{" "}
+                    {["Minimal", "Light", "Rich", "Intense"][o[k]]}
+                  </span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="3"
+                    value={o[k]}
+                    onChange={(e) => set({ [k]: +e.target.value })}
+                  />
+                </label>
+                {hint(k)}
+              </div>
             ))}
           </div>
         </>

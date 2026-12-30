@@ -18,6 +18,7 @@ try {
       errors.push(r.url());
   });
   await p.goto(process.env.URL || "http://localhost:5184/");
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   const el = (s) => p.getByText(s, { exact: true }).first(),
     click = async (t) => el(t).click(),
     snap = async (n) => p.screenshot({ path: "/tmp/" + n + ".png" });
@@ -46,7 +47,7 @@ try {
     .locator("textarea")
     .first()
     .fill("Mara and Ben must find the last golden key.");
-  await p.getByLabel("Chapters / episodes").fill("50");
+  await p.getByLabel("Chapters / episodes", { exact: true }).fill("50");
   for (let i = 0; i < 6; i++) await click("10 more characters");
   await snap("start");
   await click("Create story");
@@ -62,10 +63,10 @@ try {
   await p.keyboard.press("Escape");
   await p.reload();
   await p.locator(".node").first().waitFor();
-  await click("Flow");
+  await p.getByLabel("Flow layout").selectOption("Flow");
   const jump = p.getByLabel("Jump to scene");
   assert.equal(await jump.locator("option").count(), 400);
-  assert.ok(await p.locator(".flowRoster button").count() >= 60);
+  assert.ok((await p.locator(".flowRoster button").count()) >= 60);
   await p.getByTitle("Fit flow").click();
   await jump.selectOption({ index: 399 });
   await p.locator('.flowNode[aria-label^="400 "]').waitFor();
@@ -82,7 +83,8 @@ try {
     .click();
   await click("Script");
   await p.locator("textarea").first().fill("This is a test.");
-  await click("Canvas");
+  await p.getByTitle("Flow", { exact: true }).click();
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await p.reload();
   await click("Script");
   assert.equal(

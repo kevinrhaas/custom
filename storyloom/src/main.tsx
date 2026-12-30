@@ -122,7 +122,12 @@ function Studio({ user }: { user: User | null }) {
     [active, set] = useState<Story>(),
     [err, error] = useState(""),
     [status, saved] = useState("Saved locally");
-  const [view, show] = useState("Canvas"),
+  const layoutKey = "storyloom-flow-layout";
+  const [layout, setLayout] = useState(() =>
+    localStorage.getItem(layoutKey) === "Canvas" ? "Canvas" : "Flow",
+  );
+  const [drawer, toggleDrawer] = useState(false);
+  const [view, show] = useState(layout),
     [side, sidebar] = useState(innerWidth > 940),
     [modal, dialog] = useState({ type: "", id: "" }),
     [hidden, hide] = useState<string[]>([]),
@@ -134,6 +139,12 @@ function Studio({ user }: { user: User | null }) {
   const [discard, askDiscard] = useState(false);
   const [firstLook, welcome] = useState(false);
   function dismiss() {
+    const setupBack =
+      document.querySelector<HTMLButtonElement>("[data-setup-back]");
+    if (setupBack) {
+      setupBack.click();
+      return;
+    }
     if (
       modal.type === "scene" &&
       document.querySelector("[data-unsaved=true]")
@@ -184,6 +195,7 @@ function Studio({ user }: { user: User | null }) {
     error("");
   }
   function open(type: string, id = "") {
+    toggleDrawer(false);
     askDiscard(false);
     if (!modal.type && document.activeElement instanceof HTMLElement)
       priorFocus.current = document.activeElement;
@@ -205,6 +217,7 @@ function Studio({ user }: { user: User | null }) {
     if (innerWidth <= 940) sidebar(false);
   }
   function switchTo(s: Story, home = false) {
+    toggleDrawer(false);
     welcome(false);
     search("");
     tell("");
@@ -217,7 +230,7 @@ function Studio({ user }: { user: User | null }) {
     select([]);
     light("");
     jump({ id: "open" });
-    show(home ? "Home" : "Canvas");
+    show(home ? "Home" : layout);
     close();
     localStorage.setItem(key, s.id);
     if (innerWidth <= 940) sidebar(false);
@@ -361,6 +374,10 @@ function Studio({ user }: { user: User | null }) {
   useEffect(() => {
     function keydown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        if (drawer) {
+          toggleDrawer(false);
+          return;
+        }
         if (modal.type) {
           dismiss();
           return;
@@ -442,7 +459,23 @@ function Studio({ user }: { user: User | null }) {
   const { type, id } = modal,
     stat = totals(s),
     book = isBook(s);
+  const visual = view === "Flow" || view === "Canvas";
+  function switchLayout(next: string) {
+    toggleDrawer(false);
+    setLayout(next);
+    localStorage.setItem(layoutKey, next);
+    if (next === "Canvas") {
+      const current = passage.current;
+      if (current && s.scenes.some((c) => c.id === current)) reveal(current);
+      else show(next);
+    } else {
+      const current = selected[0] || focus;
+      if (s.scenes.some((c) => c.id === current)) passage.current = current;
+      show(next);
+    }
+  }
   function reveal(id: string, fit = true) {
+    toggleDrawer(false);
     show("Canvas");
     hide([]);
     light(id);
@@ -500,11 +533,11 @@ function Studio({ user }: { user: User | null }) {
     act: "Story section",
     arcs: "Story arcs",
     arc: "Edit arc",
-    layout: "Organize canvas",
+    layout: "Organize freeform layout",
     batch: "Edit selection",
     export: "Export story",
     blanks: "Add blank scenes",
-    generate: "Generate from canvas",
+    generate: "Generate from scenes",
     writer: "Co-writer",
     settings: "Writer settings",
     search: "Find anything",
@@ -520,11 +553,11 @@ function Studio({ user }: { user: User | null }) {
     length: "Length & pacing",
     item: "Story details",
     guide: "Explore the sample",
-    help: "Canvas controls",
+    help: "Freeform controls",
   };
   function visit(destination: string, target = "") {
-    if (destination === "locate")
-      destination = view === "Flow" ? "Flow" : "Canvas";
+    toggleDrawer(false);
+    if (destination === "locate") destination = visual ? view : layout;
     if (destination === "Canvas" && target) {
       reveal(target);
       return;
@@ -599,6 +632,16 @@ function Studio({ user }: { user: User | null }) {
   return (
     <div className="app">
       <header inert={!!type}>
+        {view === "Flow" && (
+          <button
+            className="storyMenu hamburger"
+            title="Story tools"
+            aria-label="Story tools"
+            onClick={() => toggleDrawer(true)}
+          >
+            <Menu />
+          </button>
+        )}
         {!side && view !== "Home" && view !== "Flow" && (
           <button
             className="hamburger"
@@ -647,22 +690,66 @@ function Studio({ user }: { user: User | null }) {
             <div className="tabs">
               {(
                 [
-                  ["Canvas", Waypoints],
                   ["Flow", Route],
                   ["Outline", List],
                   ["Script", FileText],
                 ] as const
-              ).map(([v, I]) => (
-                <button
-                  className={view === v ? "active" : ""}
-                  key={v}
-                  title={v === "Flow" ? "Character flow" : undefined}
-                  onClick={() => show(v)}
-                >
-                  <I />
-                  {v === "Script" && editions.has(s.edition || "") ? "Read" : v}
-                </button>
-              ))}
+              ).map(([v, I]) =>
+                v === "Flow" ? (
+                  <div
+                    className={"flowTab" + (visual ? " active" : "")}
+                    key={v}
+                  >
+                    <button
+                      aria-pressed={visual}
+                      title="Flow"
+                      onClick={() => {
+                        if (!visual) show(layout);
+                      }}
+                    >
+                      <Route />
+                      Flow
+                    </button>
+                    {visual && (
+                      <label
+                        className="layoutChoice"
+                        title="Choose a Flow layout"
+                      >
+                        <span>{view === "Flow" ? "Paths" : "Freeform"}</span>
+                        <ChevronDown />
+                        <select
+                          aria-label="Flow layout"
+                          value={view}
+                          onChange={(e) => switchLayout(e.target.value)}
+                        >
+                          <option value="Flow">
+                            Paths · Characters and branches
+                          </option>
+                          <option value="Canvas">
+                            Freeform · Arrange cards in 2D or 3D
+                          </option>
+                        </select>
+                      </label>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    key={v}
+                    title={
+                      v === "Script" && editions.has(s.edition || "")
+                        ? "Read"
+                        : v
+                    }
+                    className={view === v ? "active" : ""}
+                    onClick={() => show(v)}
+                  >
+                    <I />
+                    {v === "Script" && editions.has(s.edition || "")
+                      ? "Read"
+                      : v}
+                  </button>
+                ),
+              )}
             </div>
             <div className="end">
               <button
@@ -867,11 +954,23 @@ function Studio({ user }: { user: User | null }) {
           </div>
         </main>
       ) : (
-        <div className="work" inert={!!type}>
-          {side && view !== "Flow" && (
+        <div
+          className={view === "Flow" ? "work pathLayout" : "work"}
+          inert={!!type}
+        >
+          {(view === "Flow" ? drawer : side) && (
             <>
-              <div className="shade" onClick={() => sidebar(false)} />
-              <aside>
+              <div
+                className="shade"
+                onClick={() =>
+                  view === "Flow" ? toggleDrawer(false) : sidebar(false)
+                }
+              />
+              <aside
+                onClick={() => {
+                  if (view === "Flow") toggleDrawer(false);
+                }}
+              >
                 <div className="side-top">
                   <button className="primary" onClick={() => open("create")}>
                     <Plus />
@@ -879,7 +978,9 @@ function Studio({ user }: { user: User | null }) {
                   </button>
                   <button
                     title="Collapse sidebar"
-                    onClick={() => sidebar(false)}
+                    onClick={() =>
+                      view === "Flow" ? toggleDrawer(false) : sidebar(false)
+                    }
                   >
                     <PanelLeftClose />
                   </button>
@@ -917,34 +1018,37 @@ function Studio({ user }: { user: User | null }) {
                       <Plus />
                     </button>
                   </h4>
-                  {s.arcs.map((r) => (
-                    <div
-                      className={"arcrow " + (focus === r.id ? "lit" : "")}
-                      key={r.id}
-                    >
-                      <button
-                        title="Highlight arc"
-                        onClick={() =>
-                          focus === r.id ? light("") : reveal(r.id, false)
-                        }
+                  {view !== "Flow" &&
+                    s.arcs.map((r) => (
+                      <div
+                        className={"arcrow " + (focus === r.id ? "lit" : "")}
+                        key={r.id}
                       >
-                        <span className="strand" style={{ color: r.color }} />
-                        {r.name}
-                      </button>
-                      <button
-                        title={hidden.includes(r.id) ? "Show arc" : "Hide arc"}
-                        onClick={() =>
-                          hide((v) =>
-                            v.includes(r.id)
-                              ? v.filter((k) => k !== r.id)
-                              : [...v, r.id],
-                          )
-                        }
-                      >
-                        {hidden.includes(r.id) ? <EyeOff /> : <Eye />}
-                      </button>
-                    </div>
-                  ))}
+                        <button
+                          title="Highlight arc"
+                          onClick={() =>
+                            focus === r.id ? light("") : reveal(r.id, false)
+                          }
+                        >
+                          <span className="strand" style={{ color: r.color }} />
+                          {r.name}
+                        </button>
+                        <button
+                          title={
+                            hidden.includes(r.id) ? "Show arc" : "Hide arc"
+                          }
+                          onClick={() =>
+                            hide((v) =>
+                              v.includes(r.id)
+                                ? v.filter((k) => k !== r.id)
+                                : [...v, r.id],
+                            )
+                          }
+                        >
+                          {hidden.includes(r.id) ? <EyeOff /> : <Eye />}
+                        </button>
+                      </div>
+                    ))}
                   <hr />
                   <h4>
                     <button onClick={() => open("Characters")}>Cast</button>
@@ -1012,6 +1116,18 @@ function Studio({ user }: { user: User | null }) {
                     <History />
                     Versions
                   </button>
+                  {view === "Flow" && (
+                    <button onClick={() => open("blanks")}>
+                      <Plus />
+                      Plan blank scenes
+                    </button>
+                  )}
+                  {view === "Flow" && (
+                    <button onClick={() => open("icons")}>
+                      <Waypoints />
+                      Icons
+                    </button>
+                  )}
                   <button onClick={() => open("settings")}>
                     <Settings2 />
                     Settings
@@ -1022,6 +1138,17 @@ function Studio({ user }: { user: User | null }) {
           )}
           {view === "Flow" ? (
             <Flow
+              remember={(id) => {
+                passage.current = id;
+              }}
+              guide={
+                firstLook
+                  ? () => {
+                      welcome(false);
+                      open("guide");
+                    }
+                  : undefined
+              }
               resume={
                 planSource
                   ? () => {
@@ -1083,7 +1210,15 @@ function Studio({ user }: { user: User | null }) {
             />
           ) : (
             <DocumentView
-              {...{ s, view, open, change, editText, add, reveal }}
+              {...{
+                s,
+                view,
+                open,
+                change,
+                editText,
+                add,
+                reveal: (id: string) => visit("locate", id),
+              }}
             />
           )}
         </div>
@@ -1244,6 +1379,7 @@ function Studio({ user }: { user: User | null }) {
               )}
               {["create", "templates"].includes(type) && (
                 <Create
+                  engine={{ provider, model, token }}
                   mix={(ids) => open("mixer", ids.join(","))}
                   templates={type === "templates"}
                   quick={id === "quick"}
@@ -1431,7 +1567,7 @@ function Studio({ user }: { user: User | null }) {
                     open,
                     change,
                     close,
-                    reveal,
+                    reveal: (id: string) => visit("locate", id),
                     select,
                   }}
                 />
@@ -1495,7 +1631,9 @@ function Studio({ user }: { user: User | null }) {
                     </>
                   )}
                   <button onClick={() => open("icons")}>Scene icons</button>
-                  <button onClick={() => open("help")}>Canvas controls</button>
+                  <button onClick={() => open("help")}>
+                    Freeform controls
+                  </button>
                   <button onClick={() => open("account")}>
                     {user?.displayName || "Sign in with Google"}
                   </button>
@@ -2234,7 +2372,7 @@ function Manage({
           Auto layout & fit
         </button>
         <button onClick={() => open("sections")}>Manage sections</button>
-        <button onClick={() => open("help")}>Canvas controls</button>
+        <button onClick={() => open("help")}>Freeform controls</button>
       </>
     );
   if (type === "overview" || type === "length") {

@@ -6,6 +6,11 @@ To run locally on this Mac, open [localhost](http://localhost:5184/) or double-c
 
 ## Find your way
 
+- **Flow** is the visual workspace. Use its layout selector to choose **Paths** for character interactions and branches, or **Freeform** for arranging cards, arcs and 3D. The layout preference stays on this device. Use the top-left menu in Paths to reach story tools, templates, drafts and settings.
+- In Paths, drag the background to pan. Middle-drag or hold Space and drag over a card. Scroll or pinch to zoom at the pointer, Shift-scroll to pan horizontally, **+** and **−** to zoom and **F** to fit. Jump directly to scenes with the navigator.
+- **New story → Suggest** beside any setup field uses only that setup and the direction you supply. Sign in with the configured owner account first on the hosted site. Choose Anthropic or OpenAI, check the estimate, then generate, edit and accept or discard the suggestion. No other fields are sent from your library. Format changes also set a default length, and an empty cast can be populated from the premise. **All controls** reveals the rest of the fields.
+
+
 - **My stories** lets you start from an idea, build from blank scenes or return to a draft. **New story → All controls** reveals advanced options.
 - Press **?** outside a text field for **Story desk**. See section progress, filter for unwritten scenes, decisions, missing cast or disconnected scenes, and jump directly into Flow. The navigator excludes alternate outlines.
 - **⌘K** on Mac, **Ctrl+K** or **/** opens search. Type a command, part of a line or a scene number such as **#12**. Use the arrows and Enter.
@@ -79,7 +84,7 @@ The 16 full editions have 3,140 source scenes and 827 alternate paths. To explor
 
 Changes of place, time, action and participants can divide a printed scene or chapter into several cards. Each has its own setting and cast. The numbers in the reader follow this revised sequence. Existing projects keep their own layout, links and edits. Open a fresh copy to explore the new breakdown.
 
-Select **Templates → Full texts**, choose one title and use **Open full text**. Storyloom verifies the edition and makes an editable copy. Use **Read** to page through it, **Show on canvas** to find that passage, or **Export → Plain text** to get the joined text. The **Samples** filter opens 24 short adaptations with original dialogue and alternative paths. Select a title and **Open sample** to save an editable copy and start in Flow. Each scene has action, speaker cues, a scene type, location, cast, props and a goal. Each sample has two forks with attributed choices and consequences. Each adaptation covers the characters and events of its own short script. Choose **Play** on a card to read from that point. **Remix outline** and **Blend** use the original short plot and cast summaries so you can change the structure and characters. Existing drafts stay as saved. Open another copy to get an updated sample. [Edition notes](editions/README.md) list sources, scope and limitations.
+Select **Templates → Full texts**, choose one title and use **Open full text**. Storyloom verifies the edition and makes an editable copy. Use **Read** to page through it, **Show in Freeform** to find that passage, or **Export → Plain text** to get the joined text. The **Samples** filter opens 24 short adaptations with original dialogue and alternative paths. Select a title and **Open sample** to save an editable copy and start in Flow. Each scene has action, speaker cues, a scene type, location, cast, props and a goal. Each sample has two forks with attributed choices and consequences. Each adaptation covers the characters and events of its own short script. Choose **Play** on a card to read from that point. **Remix outline** and **Blend** use the original short plot and cast summaries so you can change the structure and characters. Existing drafts stay as saved. Open another copy to get an updated sample. [Edition notes](editions/README.md) list sources, scope and limitations.
 
 ## Working on the canvas
 

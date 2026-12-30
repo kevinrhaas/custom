@@ -46,6 +46,8 @@ import {
 import type { Story, Scene } from "./model";
 
 type Props = {
+  remember: (id: string) => void;
+  guide?: () => void;
   resume?: () => void;
   savePlan: (s: Story) => void;
   generate: (id: string, paths: RouteMap) => void;
@@ -65,6 +67,8 @@ function Dot({ p }: { p: Person }) {
 const clamp = (v: number, min: number, max: number) =>
   Math.min(max, Math.max(min, v));
 export function Flow({
+  remember,
+  guide,
   resume,
   savePlan,
   s,
@@ -141,6 +145,9 @@ export function Flow({
     .sort((a, b) => a.col - b.col || a.lane - b.lane);
   const n = g.byId.get(picked) ?? matches[0] ?? g.nodes[0],
     c = n?.c;
+  useLayoutEffect(() => {
+    if (c && picked) remember(c.id);
+  }, [c?.id, picked]);
   const impact = result?.impacts.get(c?.id);
   function goTo(id: string) {
     if (!id) return;
@@ -200,8 +207,8 @@ export function Flow({
     worldH = top + g.lanes * row - 8;
   const fit = Math.max(0.001, Math.min(1.24, box.w / worldW, box.h / worldH));
   const z = zoom || clamp(fit, 0.84, 1.03);
-  const ox = Math.max(0, (box.w - worldW * z) / 2),
-    oy = Math.max(0, (box.h - worldH * z) / 2);
+  const ox = box.w / 2,
+    oy = box.h / 2;
   const x = (v: FlowNode) => pad + v.col * step,
     y = (v: FlowNode) => top + v.lane * row;
   function read() {
@@ -225,10 +232,7 @@ export function Flow({
   function center(v: FlowNode, scale = z) {
     const el = pane.current;
     if (!el) return;
-    el.scrollTo(
-      (x(v) + width / 2) * scale - el.clientWidth / 2,
-      (y(v) + row / 2) * scale - el.clientHeight / 2,
-    );
+    el.scrollTo((x(v) + width / 2) * scale, (y(v) + row / 2) * scale);
     read();
   }
   const pending = useRef(initial ? (matches[0]?.c.id ?? "") : startScene || "");
@@ -245,10 +249,131 @@ export function Flow({
       pending.current = v.c.id;
     } else if (move) center(v);
   }
-  function zoomTo(value: number) {
-    if (zoom === value && n) center(n);
-    setZoom(clamp(value, Math.min(0.5, fit), 1.7));
-    pending.current = n?.c.id || "";
+  // Keep the same story coordinate under the pointer as scale changes.
+  const anchor = useRef<{
+    x: number;
+    y: number;
+    px: number;
+    py: number;
+    scale: number;
+  } | null>(null);
+  const space = useRef(false);
+  const sized = useRef(0);
+  const fingers = useRef(new Map<number, { x: number; y: number }>());
+  function zoomTo(
+    value: number,
+    px = box.w / 2,
+    py = box.h / 2,
+    dx = 0,
+    dy = 0,
+  ) {
+    const el = pane.current;
+    if (!el) return;
+    const scale = clamp(value, Math.min(0.5, fit), 3);
+    const x = (el.scrollLeft + px - ox) / z,
+      y = (el.scrollTop + py - oy) / z;
+    pending.current = "";
+    if (scale === z) {
+      el.scrollBy(-dx, -dy);
+      return;
+    }
+    anchor.current = { x, y, px: px + dx, py: py + dy, scale };
+    setZoom(scale);
+  }
+  function fitAll() {
+    anchor.current = null;
+    pending.current = "";
+    setZoom(fit);
+    pane.current?.scrollTo((worldW * fit) / 2, (worldH * fit) / 2);
+  }
+  useLayoutEffect(() => {
+    const a = anchor.current,
+      el = pane.current;
+    if (!el) {
+      sized.current = 0;
+      return;
+    }
+    if (!box.w || !box.h) return;
+    if (a && a.scale === z) {
+      anchor.current = null;
+      el.scrollTo(ox + a.x * z - a.px, oy + a.y * z - a.py);
+      read();
+    } else if (!sized.current) {
+      sized.current = box.w;
+      if (n && (startScene || box.w < 540)) center(n);
+      else {
+        el.scrollTo(
+          Math.min(ox, (worldW * z) / 2),
+          Math.min(oy, (worldH * z) / 2),
+        );
+        read();
+      }
+    } else if (sized.current !== box.w) {
+      sized.current = box.w;
+      if (n) center(n);
+    }
+  });
+  useLayoutEffect(() => {
+    const el = pane.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        el.scrollBy(e.deltaX || e.deltaY, e.deltaX ? e.deltaY : 0);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const delta =
+        e.deltaY *
+        (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1);
+      zoomTo(
+        (anchor.current?.scale ?? z) *
+          Math.exp(-clamp(delta, -180, 180) * (e.ctrlKey ? 0.012 : 0.002)),
+        e.clientX - rect.left,
+        e.clientY - rect.top,
+      );
+    };
+    const key = (e: KeyboardEvent) => {
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        document.querySelector("dialog,.pathLayout aside") ||
+        tool ||
+        (e.target as HTMLElement).closest(
+          "input,select,textarea,[contenteditable]",
+        )
+      )
+        return;
+      if (e.code === "Space" && !(e.target as HTMLElement).closest("button")) {
+        space.current = true;
+        el.classList.add("canPan");
+        e.preventDefault();
+      }
+      if (e.key.toLowerCase() === "f") fitAll();
+      if (e.key === "+" || e.key === "=") zoomTo(z * 1.2);
+      if (e.key === "-") zoomTo(z / 1.2);
+    };
+    const up = (e: Event) => {
+      if (e.type === "blur" || (e as KeyboardEvent).code === "Space") {
+        space.current = false;
+        el.classList.remove("canPan");
+      }
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    window.addEventListener("keydown", key);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", up);
+    return () => {
+      el.removeEventListener("wheel", wheel);
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", up);
+    };
+  });
+  function release(id: number) {
+    fingers.current.delete(id);
+    drag.current = null;
   }
   function highlight(ids: string[]) {
     setFilter(ids);
@@ -394,7 +519,7 @@ export function Flow({
     return (
       <div className="flowEmpty">
         <Route />
-        <h2>Character flow</h2>
+        <h2>Start your story</h2>
         <p>
           Start with a scene, then drag characters onto it to trace their paths.
         </p>
@@ -417,7 +542,16 @@ export function Flow({
       {tools}
       <div className="flowBar">
         <h2>
-          <Route /> Character flow
+          {guide ? (
+            <button className="introFlow" onClick={guide}>
+              <Sparkles /> Explore the sample
+            </button>
+          ) : (
+            <>
+              <Route />
+              Character paths
+            </>
+          )}
         </h2>
         <button className="flowDrawer" onClick={() => toggle(!drawer)}>
           <Users />
@@ -446,6 +580,14 @@ export function Flow({
           </button>
         </div>
         <div className="grow" />
+        <button
+          className="pathsNew"
+          onClick={() => open("create", "quick")}
+          title="Start a new story"
+        >
+          <Plus />
+          New story
+        </button>
         <div className="flowActions">
           <button
             onClick={() => edit("cast")}
@@ -499,7 +641,7 @@ export function Flow({
         <button title="Zoom in" onClick={() => zoomTo(z * 1.25)}>
           <Plus />
         </button>
-        <button title="Fit flow" onClick={() => zoomTo(fit)}>
+        <button title="Fit flow" onClick={fitAll}>
           <Maximize /> <span>Fit</span>
         </button>
       </div>
@@ -768,36 +910,83 @@ export function Flow({
             if ((moving || tile) && !(e.target as Element).closest(".flowNode"))
               over("");
           }}
+          aria-label="Story paths. Drag to pan, scroll or pinch to zoom, F to fit."
           onPointerDown={(e) => {
+            const el = e.currentTarget;
+            if (e.pointerType === "touch") {
+              fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              if (fingers.current.size > 1) {
+                for (const id of fingers.current.keys())
+                  el.setPointerCapture(id);
+              }
+              return;
+            }
             if (
-              e.pointerType === "touch" ||
-              e.button !== 0 ||
-              (e.target as Element).closest("button")
+              e.button !== 1 &&
+              (e.button !== 0 ||
+                (!space.current &&
+                  (e.target as Element).closest("button,[draggable=true]")))
             )
               return;
-            e.currentTarget.setPointerCapture(e.pointerId);
+            e.preventDefault();
+            el.setPointerCapture(e.pointerId);
             drag.current = {
               x: e.clientX,
               y: e.clientY,
-              left: e.currentTarget.scrollLeft,
-              top: e.currentTarget.scrollTop,
+              left: el.scrollLeft,
+              top: el.scrollTop,
             };
           }}
           onPointerMove={(e) => {
+            const el = e.currentTarget,
+              points = fingers.current,
+              prev = points.get(e.pointerId);
+            if (prev) {
+              const dx = e.clientX - prev.x,
+                dy = e.clientY - prev.y;
+              const other = [...points.entries()].find(
+                ([id]) => id !== e.pointerId,
+              )?.[1];
+              if (other) {
+                const d = Math.hypot(prev.x - other.x, prev.y - other.y);
+                const next = Math.hypot(
+                  e.clientX - other.x,
+                  e.clientY - other.y,
+                );
+                const r = el.getBoundingClientRect();
+                if (d > 1 && next > 1)
+                  zoomTo(
+                    ((anchor.current?.scale ?? z) * next) / d,
+                    (prev.x + other.x) / 2 - r.left,
+                    (prev.y + other.y) / 2 - r.top,
+                    dx / 2,
+                    dy / 2,
+                  );
+              } else {
+                if (!el.hasPointerCapture(e.pointerId)) {
+                  if (Math.hypot(dx, dy) < 5) return;
+                  el.setPointerCapture(e.pointerId);
+                }
+                el.scrollBy(-dx, -dy);
+              }
+              points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              return;
+            }
             const a = drag.current;
             if (a)
-              e.currentTarget.scrollTo(
-                a.left + a.x - e.clientX,
-                a.top + a.y - e.clientY,
-              );
+              el.scrollTo(a.left + a.x - e.clientX, a.top + a.y - e.clientY);
           }}
-          onLostPointerCapture={() => (drag.current = null)}
+          onPointerUp={(e) => release(e.pointerId)}
+          onPointerCancel={(e) => release(e.pointerId)}
+          onLostPointerCapture={(e) => {
+            if (e.target === e.currentTarget) release(e.pointerId);
+          }}
         >
           <div
             style={{
               position: "relative",
-              width: Math.ceil(worldW * z),
-              height: Math.ceil(worldH * z),
+              width: Math.ceil(worldW * z + box.w),
+              height: Math.ceil(worldH * z + box.h),
               margin: "auto",
             }}
           >
@@ -807,8 +996,8 @@ export function Flow({
                 transform: "scale(" + z + ")",
                 width: worldW,
                 height: worldH,
-                left: 0,
-                top: 0,
+                left: ox,
+                top: oy,
               }}
             >
               <svg
@@ -1176,8 +1365,8 @@ export function Flow({
           </svg>
           <span
             style={{
-              left: (box.x / (worldW * z)) * 100 + "%",
-              width: Math.min(100, (box.w / (worldW * z)) * 100) + "%",
+              left: ((box.x - ox) / (worldW * z)) * 100 + "%",
+              width: (box.w / (worldW * z)) * 100 + "%",
             }}
           />
         </div>
@@ -1224,7 +1413,7 @@ export function Flow({
                 <PenLine />
                 <span>Edit</span>
               </button>
-              <button title="Show on canvas" onClick={() => reveal(c.id)}>
+              <button title="Show in Freeform" onClick={() => reveal(c.id)}>
                 <Focus />
               </button>
             </div>

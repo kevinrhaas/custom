@@ -15,6 +15,7 @@ try {
       errors.push(r.url());
   });
   await p.goto(process.env.URL || "http://localhost:5184/");
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   const click = (t) => p.getByText(t, { exact: true }).first().click();
   const shot = (n) => p.screenshot({ path: "/tmp/sl-samples-" + n + ".png" });
   let count = 0;
@@ -57,11 +58,12 @@ try {
     );
     assert.equal(await play.locator("em").innerText(), choice.outcome);
     await p.keyboard.press("Escape");
-    await click("Canvas");
+    await p.getByTitle("Flow", { exact: true }).click();
+    await p.getByLabel("Flow layout").selectOption("Canvas");
     count++;
   }
   await p.reload();
-  await click("Flow");
+  await p.getByLabel("Flow layout").selectOption("Flow");
   await p.getByLabel("Jump to scene").waitFor();
   assert.match(await p.locator(".project b").innerText(), /Ocean’s Eleven/);
   assert.deepEqual(errors, []);

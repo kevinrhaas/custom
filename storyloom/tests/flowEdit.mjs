@@ -16,8 +16,8 @@ try {
     card(title).locator(".flowThread").filter({ hasText: name });
   const snap = (name) => p.screenshot({ path: "/tmp/sl-" + name + ".png" });
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.locator(".node").first().waitFor();
-  await click("Flow");
+  await p.locator(".flowNode").first().waitFor();
+  await p.getByLabel("Flow layout").selectOption("Flow");
   await p
     .locator('.flowRoster button[title="Vera Okafor"]')
     .dragTo(card("First Contact"));
@@ -74,7 +74,7 @@ try {
   await p.keyboard.press("Escape");
   await p.waitForTimeout(300);
   await p.reload();
-  await click("My stories");
+  await p.getByTitle("My stories").click();
   await p.getByTitle("Open character flow").first().click();
   await p.locator(".flowBridge").waitFor();
   await card("On the run").click();

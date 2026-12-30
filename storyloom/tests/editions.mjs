@@ -13,6 +13,7 @@ try {
   });
   const click = async (t) => p.getByText(t, { exact: true }).first().click();
   await p.goto(process.env.URL || "http://localhost:5184/");
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await click("Templates");
   await click("Samples · 24");
   assert.equal(await p.locator(".library button").count(), 24);
@@ -31,19 +32,20 @@ try {
     /When shall we three meet again/i,
   );
   await p.screenshot({ path: "/tmp/sl-reader.png" });
-  await click("Show on canvas");
+  await click("Show in Freeform");
   await p.getByTitle("Fit all scenes (F)").click();
   await p
     .locator(".node")
     .nth(macbeth.graphSize - 1)
     .waitFor();
   assert.equal(await p.locator(".node").count(), macbeth.graphSize);
-  await click("Flow");
+  await p.getByLabel("Flow layout").selectOption("Flow");
   assert.equal(
     await p.getByLabel("Jump to scene").locator("option").count(),
     macbeth.graphSize,
   );
-  await click("Canvas");
+  await p.getByTitle("Flow", { exact: true }).click();
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await click("New story");
   await click("Blank canvas");
   await click("Plan blank scenes");
@@ -64,7 +66,8 @@ try {
   await p.getByTitle("Close", { exact: true }).click();
   await click("Script");
   await p.locator("textarea").last().fill("Keep this.");
-  await click("Canvas");
+  await p.getByTitle("Flow", { exact: true }).click();
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await p.getByTitle("Generate from canvas").click();
   await p.getByLabel("Draft scope").selectOption("One route");
   await p.getByLabel("Writing style").selectOption("Dialogue");
@@ -84,7 +87,8 @@ try {
   await click("Script");
   assert.equal(await p.locator("textarea").first().inputValue(), "");
   await p.setViewportSize({ width: 390, height: 844 });
-  await click("Canvas");
+  await p.getByTitle("Flow", { exact: true }).click();
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await p.screenshot({ path: "/tmp/sl-mobile.png" });
   await p.getByTitle("Add blank scenes").click();
   await p.keyboard.press("Escape");

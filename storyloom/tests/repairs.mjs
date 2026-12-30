@@ -64,6 +64,7 @@ try {
     });
   });
   await p.goto(url);
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await click("Templates");
   await click("Full texts · 16");
   await p.locator(".library").getByText("Macbeth", { exact: true }).click();
@@ -176,7 +177,7 @@ try {
     await button(/Run OpenAI/).click();
     await button(/Apply to plan · 1/).click();
     await p.reload();
-    await p.getByTitle("Character flow").click();
+    await p.getByLabel("Flow layout").selectOption("Flow");
     await label("Resolved scenes").waitFor();
     assert.equal(await label("Resolved scenes").locator("option").count(), 4);
     assert.ok(await p.getByLabel(/Save only reviewed/).isChecked());

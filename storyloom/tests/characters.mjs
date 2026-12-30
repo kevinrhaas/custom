@@ -8,8 +8,8 @@ try {
   p.setDefaultTimeout(5000);
   const click = (name) => p.getByRole("button", { name, exact: true }).click();
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.locator(".node").first().waitFor();
-  await click("Flow");
+  await p.locator(".flowNode").first().waitFor();
+  await p.getByLabel("Flow layout").selectOption("Flow");
   const scenes = p.getByLabel("Jump to scene").locator("option");
   assert.equal(await scenes.count(), 7);
   assert.ok((await p.locator(".flowLink").count()) > 0);
@@ -44,7 +44,7 @@ try {
   assert.ok(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
-  await p.getByTitle("Show on canvas").click();
+  await p.getByTitle("Show in Freeform").click();
   await p.locator(".node").first().waitFor();
   assert.deepEqual(errors, []);
   console.log("Character flow passed");

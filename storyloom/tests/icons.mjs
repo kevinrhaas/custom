@@ -9,6 +9,7 @@ test("Switch libraries without losing a scene or leaving Play", async () => {
     });
     page.setDefaultTimeout(6000);
     await page.goto(process.env.URL || "http://localhost:5184/");
+    await page.getByLabel("Flow layout").selectOption("Canvas");
     const click = (t) => page.getByText(t, { exact: true }).first().click();
     await page.locator(".node").first().waitFor();
     assert.equal(await page.locator('symbol[id^="motif-"]').count(), 415);

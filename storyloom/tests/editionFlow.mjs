@@ -15,6 +15,7 @@ try {
       errors.push(r.url());
   });
   await p.goto(process.env.URL || "http://localhost:5184/");
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   const click = (t) => p.getByText(t, { exact: true }).first().click();
   const shot = (n) => p.screenshot({ path: "/tmp/sl-" + n + ".png" });
   let count = 0;
@@ -126,7 +127,8 @@ try {
         .waitFor();
       assert.equal(await jump.locator("option").count(), m.cards);
     } else await p.keyboard.press("Escape");
-    await click("Canvas");
+    await p.getByTitle("Flow", { exact: true }).click();
+    await p.getByLabel("Flow layout").selectOption("Canvas");
     console.log(title, m.cards, "cards");
     count++;
   }

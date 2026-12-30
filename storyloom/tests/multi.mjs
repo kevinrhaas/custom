@@ -17,6 +17,7 @@ const screenshot = (name) =>
   p.screenshot({ path: "/tmp/multi-" + name + ".png" });
 try {
   await p.goto(process.env.URL || "http://localhost:5184/");
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   await click("Templates");
   await click("Full texts · 16");
   await p.locator(".library").getByText("Macbeth", { exact: true }).click();
@@ -46,7 +47,7 @@ try {
   );
   await p.setViewportSize({ width: 1420, height: 940 });
   await p.reload();
-  await p.getByTitle("Character flow").click();
+  await p.getByLabel("Flow layout").selectOption("Flow");
   await label("Resolved scenes").waitFor();
   assert.equal(await chips.count(), 2);
   await click("Save combined draft");

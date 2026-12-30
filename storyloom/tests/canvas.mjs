@@ -7,6 +7,7 @@ try {
   const errors = [];
   p.on("pageerror", (e) => errors.push(e));
   await p.goto(process.env.URL || "http://localhost:5184/");
+  await p.getByLabel("Flow layout").selectOption("Canvas");
   const click = async (t) => p.getByText(t, { exact: true }).first().click();
   const nodes = p.locator(".node");
   await nodes.first().waitFor();
@@ -49,13 +50,11 @@ try {
   const downloaded = p.waitForEvent("download");
   await click("Storyloom JSON");
   const f = await downloaded;
-  await p
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "reloaded.json",
-      mimeType: "application/json",
-      buffer: await (await import("node:fs/promises")).readFile(await f.path()),
-    });
+  await p.locator("input[type=file]").setInputFiles({
+    name: "reloaded.json",
+    mimeType: "application/json",
+    buffer: await (await import("node:fs/promises")).readFile(await f.path()),
+  });
   await p.waitForTimeout(300);
   assert.equal(await nodes.count(), 7);
   await click("New story");

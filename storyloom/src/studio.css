@@ -716,3 +716,199 @@ dialog[data-panel="writing"] {
     flex-basis: 100%;
   }
 }
+
+.ideaField {
+  position: relative;
+  min-width: 0;
+}
+.ideaField:has(.suggestBtn) label {
+  padding-top: 4px;
+  gap: 11px;
+  line-height: 18px;
+}
+.ideaField:has(.suggestBtn) label > span {
+  padding-right: 34px;
+}
+.ideaField .suggestBtn {
+  position: absolute;
+  top: -1px;
+  right: 0;
+}
+.body .suggestBtn {
+  min-width: 30px;
+  min-height: 28px;
+  padding: 4px 7px;
+  color: #ceb6ff;
+  font-size: 11px;
+  border-radius: 8px;
+}
+.suggestBtn svg {
+  width: 14px;
+  height: 14px;
+}
+.body .suggestBtn:hover {
+  color: white;
+  box-shadow: 0 0 16px #935cff35;
+}
+.setupCoach,
+.coachResult {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.setupCoach h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+.setupCoach h3 svg,
+.setupCoach summary {
+  color: var(--iris);
+}
+.setupCoach summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.setupCoach details p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.coachCurrent,
+.coachResult {
+  background: #201e33;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #b290ff36;
+}
+.coachCurrent {
+  max-height: 128px;
+  overflow: auto;
+}
+.coachResult {
+  scroll-margin: 22px;
+}
+.coachResult textarea {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coachResult,
+  .setupCoach {
+    animation: liftIn 0.18s ease-out;
+  }
+}
+
+.flowTab,
+.layoutChoice {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+.flowTab {
+  border-radius: 9px;
+}
+.flowTab.active button {
+  color: #e1d7ff;
+}
+.flowTab.active button:first-child {
+  padding-right: 8px;
+}
+.layoutChoice {
+  position: relative;
+  gap: 3px;
+  color: #d2bcff;
+  font-size: 11px;
+  padding: 0 8px;
+  min-height: 30px;
+  cursor: pointer;
+  border-left: 1px solid #ffffff22;
+}
+.layoutChoice svg.lucide {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+.layoutChoice select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.layoutChoice:hover,
+.layoutChoice:focus-within {
+  background: #ffffff12;
+  color: white;
+  border-radius: 6px;
+}
+.layoutChoice:focus-within {
+  outline: 2px solid #ad91fc;
+}
+header:has(.storyMenu) {
+  gap: 10px;
+}
+.storyMenu {
+  padding: 6px;
+  color: #d5c3ff;
+}
+.pathLayout aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 111;
+  width: 240px;
+}
+.pathLayout > .shade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: #03041099;
+  z-index: 108;
+}
+.flowPage .flowBar button.introFlow {
+  color: #d6bbff;
+  background: #2a2141;
+  border-color: #b992ff40;
+}
+@media (max-width: 1120px) and (min-width: 941px) {
+  header:has(.storyMenu) .brand {
+    font-size: 0;
+    gap: 0;
+    padding-right: 8px;
+  }
+}
+@media (max-width: 780px) {
+  header:has(.storyMenu) .brand {
+    display: none;
+  }
+  .layoutChoice {
+    padding: 0 4px;
+  }
+}
+@media (min-width: 621px) and (max-width: 780px) {
+  .layoutChoice span {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .tabs button {
+    padding-inline: 7px;
+  }
+  .layoutChoice {
+    font-size: 10px;
+  }
+  header:has(.storyMenu) {
+    gap: 4px;
+  }
+}
+
+.flowBar .pathsNew {
+  display: none;
+}
+@media (min-width: 1330px) {
+  .flowBar .pathsNew {
+    display: inline-flex;
+  }
+}
