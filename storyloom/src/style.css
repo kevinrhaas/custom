@@ -1459,3 +1459,104 @@ article footer {
 .toast {
   z-index: 190;
 }
+.editionTag {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  border: 1px solid #eaba6644;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffcc87;
+  background: #241c12f5;
+}
+.editionTag.complete {
+  color: #76efd2;
+  background: #092828f7;
+  border-color: #3bdfc877;
+}
+.library button section {
+  height: auto;
+  min-height: 145px;
+}
+.library button {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+.library button .art {
+  width: 100%;
+  flex: none;
+}
+.reader .homebody {
+  max-width: 825px;
+  padding: clamp(16px, 4vw, 44px);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reader a {
+  color: #b6a0ff;
+}
+.reader section {
+  font:
+    19px/1.75 Georgia,
+    serif;
+  color: #eee9df;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.reader section.ink {
+  font:
+    14px/1.6 ui-monospace,
+    monospace;
+}
+.reader button {
+  padding: 8px;
+  background: #202333;
+}
+.reader h1,
+.reader p {
+  margin: 0;
+}
+.planList {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #a9adc9;
+  max-height: 205px;
+  overflow: auto;
+}
+.planList b {
+  color: #e3defd;
+}
+@media (max-width: 1050px) {
+  .canvas-top .wide {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  .canvas-top button {
+    padding: 6px;
+  }
+  .canvas-top .magic {
+    font-size: 0;
+    gap: 0;
+  }
+  .canvas-top .magic .spark {
+    font-size: 18px;
+  }
+  .canvas-top button[title^="Find"] {
+    width: 32px;
+  }
+  .canvas-top {
+    gap: 4px;
+  }
+  .canvas-top .primary svg {
+    display: none;
+  }
+}

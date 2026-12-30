@@ -1,0 +1,62 @@
+{
+  "alices-adventures-in-wonderland": {
+    "repo": "lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "rev": "22e95777836f210049106f953983af7fc13cf40a",
+    "url": "https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel"
+  },
+  "frankenstein": {
+    "repo": "mary-shelley_frankenstein",
+    "rev": "ada1de28360d7392f761c68af9fea2bc9bb4f3a5",
+    "url": "https://standardebooks.org/ebooks/mary-shelley/frankenstein"
+  },
+  "hamlet": {
+    "repo": "william-shakespeare_hamlet",
+    "rev": "00fae65b041f0498aff089018c43471c56151509",
+    "url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet"
+  },
+  "macbeth": {
+    "repo": "william-shakespeare_macbeth",
+    "rev": "7d62326f0b38887ac1b3267046b99170c391c61c",
+    "url": "https://standardebooks.org/ebooks/william-shakespeare/macbeth"
+  },
+  "moby-dick": {
+    "repo": "herman-melville_moby-dick",
+    "rev": "3303b6a7dccbcb9e341819ba4cc840b38b36907f",
+    "url": "https://standardebooks.org/ebooks/herman-melville/moby-dick"
+  },
+  "pride-and-prejudice": {
+    "repo": "jane-austen_pride-and-prejudice",
+    "rev": "91ffbebc833e7e4d06730afbb81a6024dc92e7cc",
+    "url": "https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice"
+  },
+  "romeo-and-juliet": {
+    "repo": "william-shakespeare_romeo-and-juliet",
+    "rev": "b1b434c9160339efce959f048ff0685bbd0979ca",
+    "url": "https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet"
+  },
+  "the-adventures-of-sherlock-holmes": {
+    "repo": "arthur-conan-doyle_the-adventures-of-sherlock-holmes",
+    "rev": "c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes"
+  },
+  "the-count-of-monte-cristo": {
+    "repo": "alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall",
+    "rev": "983d003135bd3588dda6abea03a658a0270e69d2",
+    "url": "https://standardebooks.org/ebooks/alexandre-dumas/the-count-of-monte-cristo/chapman-and-hall"
+  },
+  "the-great-gatsby": {
+    "repo": "f-scott-fitzgerald_the-great-gatsby",
+    "rev": "e20e2dea21971a51c56f64fb2614941e90c695a2",
+    "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby"
+  },
+  "the-odyssey": {
+    "repo": "homer_the-odyssey_william-cullen-bryant",
+    "rev": "0fd7f8285a233a3763fc0d02af5a087089a24234",
+    "url": "https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant"
+  },
+  "the-wonderful-wizard-of-oz": {
+    "repo": "l-frank-baum_the-wonderful-wizard-of-oz",
+    "rev": "d302aeba0373fcef5224c12e36728c477f22fbb8",
+    "url": "https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz"
+  }
+}

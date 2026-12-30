@@ -12,7 +12,7 @@ import {
 import { fork, trace } from "../src/decisions";
 import { library, structures } from "../src/library";
 import { output, readJSON, importText } from "../src/files";
-test("36 templates and every structure produce editable JSON with valid links", () => {
+test("all templates and every structure produce editable JSON with valid links", () => {
   for (const [i] of library.entries())
     for (const structure of Object.keys(
       structures,

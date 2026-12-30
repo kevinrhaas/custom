@@ -1,0 +1,14 @@
+{
+  "name": "storyloom-writer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node cloud.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  }
+}

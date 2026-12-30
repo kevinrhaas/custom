@@ -8,9 +8,19 @@ To run locally on this Mac, open [localhost](http://localhost:5184/) or double-c
 
 - **Play** starts a read-through of *The Last Signal*. Follow the recording or search the wreck. Each choice counts only the time on that path.
 - Click the **2 choices** badge on *First Contact*. Pick an outcome, adjust ripple strength, then choose **Create version**. This creates a separate story with the chosen outgoing path, preserves shared descendants, and adds editable consequences. **Versions** reopens the original or saves a new named draft.
-- **Templates** offers 36 starting points from literature, film, theater and TV. Select up to four. Pick **Star Wars** and **Driving Miss Daisy** with default three-act settings to try a hand-authored crossover. Try either cast option. Other combinations use a local rule system to bring each cast’s goals, objects and reversals together.
+- **Templates** offers 40 starting points from literature, film, theater, TV and games. Select up to four. Pick **Star Wars** and **Driving Miss Daisy** with default three-act settings to try a hand-authored crossover. Try either cast option. Other combinations use a local rule system to bring each cast’s goals, objects and reversals together.
 - **New story** accepts a premise, theme, goal, object, setting and names. Review automatic name suggestions, which use capitalization and can mistake a place for a person. Add cast members ten at a time. Pick character depth, plot intensity and a writing style. Multiple chapters repeat the selected structure with variations. The offline engine supplies a starting outline or short draft passages. It does not generate a finished full-length manuscript.
 - **My stories** opens the home library. Duplicate, import or reopen work there. Edits in dialogs take effect when saved. The Script tab saves as you type. Keep JSON exports as backups.
+
+## From blank scenes to a draft
+
+Choose **New story → Blank canvas → Plan blank scenes**. Add up to 500 scenes per batch. Enter cast names separated by commas, optionally paste scene titles one per line, and toggle automatic connections. To add another batch use the layers button beside **Add scene**. Existing positions stay in place. Open a card to edit its beat, synopsis, elements and decisions. Use **Edit group** to attach characters to several cards.
+
+Select **Generate** to preview every empty scene, selected cards, or one route. Pick an outcome at each fork. A route stops on revisiting a card. The all-scenes pass works from incoming links and breaks cycles in outline order. Merged paths provide alternative contexts. Offline exercises use fixed language and scene details. The hosted writer uses up to ten calls per batch, one per empty scene. You can stop the batch, review partial results, edit each preview and then fill the empty cards or save a separate version. Closing the preview discards unsaved text. For a single scene, including rewriting existing text, use **Co-writer** from the card editor.
+
+## Reading the library
+
+Select **Templates → Full texts**, choose one title and use **Open full text**. Storyloom verifies the edition and makes an editable copy. Use **Read** to page through it, **Show on canvas** to find that passage, or **Export → Plain text** to get the joined text. The **Samples** filter contains outline-based starters. Remixing one or more templates uses the short plot and cast summaries. [Edition notes](editions/README.md) list sources, scope and limitations.
 
 ## Working on the canvas
 
@@ -27,7 +37,7 @@ The clock compares the scene plan and the written estimate with your target. Scr
 - The browser keeps a local copy of each signed-in draft. **Device only** means you should reconnect and wait or use **Refresh cloud library**. **Conflict · reload** means another device saved first. Reload to keep both copies and look in **My stories** for a recovered draft. Save open dialogs before refreshing. Local copies are accessible to people with access to the browser profile.
 - The site uses the existing Custom domain Firebase Auth configuration and same-origin helpers for Google sign-in. Stories are stored under `users/{uid}/stories` in the separate named Firestore database `storyloom` in `favorable-beach-192305`. Each saved draft is gzip compressed and split into up to ten 800,000-byte chunks with a transaction that checks the previous revision. Larger files should be exported as JSON. Deletion leaves an empty marker to keep other devices from restoring a deleted story.
 - The database has its own [access rules](firebase/firestore.rules). Use only the named database when deploying rules from the firebase directory. The default database belongs to another application. Publishing the website deploys only the static assets.
-- **Settings** defaults to Offline. In the Mac launcher, the optional OpenAI and Anthropic writers use a key held in tab memory. **Draft a scene** sends the key and story context through the local proxy only on request. The context includes the selected scene, linked elements, premise, theme, format, length and direction. Review before appending or replacing. Provider billing and data handling apply. No keys are exported with the story.
+- **Settings** defaults to Offline on each load. On the hosted site, select OpenAI or Anthropic and optionally change the model ID. The [hosted writer](writer/README.md) checks the Google account before accessing provider credentials. In the Mac launcher, the optional OpenAI and Anthropic writers use a key held in tab memory. **Draft a scene** sends the key and story context through the local proxy only on request. The context includes scene text, linked elements, premise, theme, format, length, direction, nearby titles, decisions and the end of preceding scenes. Review before appending or replacing. Provider billing and data handling apply. No keys are exported with the story.
 
 ## Development
 

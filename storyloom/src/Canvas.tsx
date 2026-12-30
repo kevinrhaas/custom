@@ -584,6 +584,10 @@ export function Canvas({
           <Plus />
           Add scene
         </button>
+        <button title="Add blank scenes" onClick={() => open("blanks")}>
+          <Layers3 />
+          <span className="wide">Blanks</span>
+        </button>
         <button
           title="Find scenes and characters (⌘K)"
           onClick={() => open("search")}
@@ -620,8 +624,13 @@ export function Canvas({
           <Play />
           <span className="wide">Play</span>
         </button>
-        <button className="magic" onClick={() => open("writer")}>
-          <span className="spark">✦</span> Co-writer
+        <button
+          className="magic"
+          title="Generate from canvas"
+          disabled={!s.scenes.length}
+          onClick={() => open("generate")}
+        >
+          <span className="spark">✦</span> Generate
         </button>
       </div>
       {!orbit &&
@@ -650,7 +659,7 @@ export function Canvas({
                   }}
                   onClick={() => open("act", a.id)}
                 >
-                  {s.acts.length <= 5 && (
+                  {!s.edition && s.acts.length <= 5 && (
                     <>
                       <b>
                         ACT{" "}
@@ -755,7 +764,9 @@ export function Canvas({
                     <GitFork />
                     {c.ripple
                       ? c.ripple + "%"
-                      : c.result || c.choices?.length + " choices"}
+                      : c.result ||
+                        c.choices?.length +
+                          (c.choices?.length === 1 ? " choice" : " choices")}
                   </span>
                 ) : null}
                 <strong>{c.title || "Untitled scene"}</strong>
@@ -792,9 +803,13 @@ export function Canvas({
       )}
       {!scenes.length && (
         <div className="empty ui">
-          {s.scenes.length
-            ? "All arcs hidden"
-            : "Add the first scene or start with a template."}
+          {s.scenes.length ? (
+            "All arcs hidden"
+          ) : (
+            <button className="primary" onClick={() => open("blanks")}>
+              Plan blank scenes
+            </button>
+          )}
         </div>
       )}
       {(start || selected.length > 1 || focusName || !!orbit) && (

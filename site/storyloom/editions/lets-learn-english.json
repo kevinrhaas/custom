@@ -1,0 +1,74 @@
+{
+  "cast": [
+    {
+      "name": "Anna",
+      "aliases": [
+        "Anna"
+      ],
+      "role": ""
+    },
+    {
+      "name": "Pete",
+      "aliases": [
+        "Pete"
+      ],
+      "role": ""
+    },
+    {
+      "name": "Jonathan",
+      "aliases": [
+        "Jonathan"
+      ],
+      "role": ""
+    },
+    {
+      "name": "Marsha",
+      "aliases": [
+        "Marsha"
+      ],
+      "role": ""
+    },
+    {
+      "name": "Man",
+      "aliases": [
+        "Man"
+      ],
+      "role": ""
+    }
+  ],
+  "units": [
+    {
+      "title": "Welcome!",
+      "division": "episode-1",
+      "text": "Pete: Hi! Are you Anna?\nAnna: Yes! Hi there! Are you Pete?\nPete: I am Pete.\nAnna: Nice to meet you.\nAnna: Let's try that again. I'm Anna. Nice to meet you.\nPete: I'm Pete. \"Anna\" Is that A-N-A?\nAnna: No. A-N-N-A\nPete: Well, Anna with two \"n's\" ... Welcome to ... 1400 Irving Street!\nAnna: My new apartment! Yes!",
+      "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
+      "cast": [
+        0,
+        1
+      ]
+    },
+    {
+      "title": "Hello, I’m Anna!",
+      "division": "episode-2",
+      "text": "Jonathan: Hey, Pete! Who’s your friend?\nPete: She is Anna. She is new to D.C.\nJonathan: Where are you from?\nAnna: I am from a small town.\nJonathan: Well, welcome to D.C.\nAnna: Thank you.\nJonathan: I am Jonathan. I am in apartment B4.\nAnna: I am in apartment C2. Marsha is my roommate.\nJonathan: I know Marsha. She is nice.\nPete: And I am in Apartment D7. I have to go now.\nAnna: Oh!\nPete: Remember to call  Marsha at work. Tell her you’re here.\nAnna: Right, thanks, Pete. Nice to meet you!\nJonathan: You too, Bye.\nAnna: Apartment C2, here I come!",
+      "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "I’m Here!",
+      "division": "episode-3",
+      "text": "Anna: I am in my new apartment! Great!\nI live with Marsha. We’re roommates.\nI want to cook dinner. Oh! Hmmm. Is there a supermarket near here?\nMarsha knows. Marsha's work number is 555-8986.\nMan: Hello.\nAnna: Hello. Is this Marsha? It is Anna.\nMan: I am sorry. You have the wrong number.\nAnna: Oh. Is this 555-8986?\nMan: No. This is 555-8689.\nAnna: Oh. Excuse me!\nMan: Okay. 'Bye.\nAnna: One more time. 555-8986. Please be Marsha.\nMarsha: Hello. This is Marsha.\nAnna: Yes, Marsha. I want to cook dinner.\nMarsha: Excuse me? Anna? Is that you?\nAnna: Oh, yes. I am here!\nMarsha: Good. You are there.\nAnna: I want to find a supermarket.\nMarsha: Oh, okay. The supermarket is at 1500 Irving Street. It is near the apartment.\nAnna: Great! Goodbye!\nMarsha: Goodbye, Anna.\n(Later)\nAnna: There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!",
+      "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
+      "cast": [
+        0,
+        3,
+        4
+      ]
+    }
+  ]
+}

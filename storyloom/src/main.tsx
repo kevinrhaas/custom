@@ -1,3 +1,9 @@
+import { Generate, BlankScenes } from "./Plan";
+import { localDraft, sceneRequest } from "./drafting";
+import { availability, writeScene } from "./writing";
+import { Reader } from "./Reader";
+import { editions } from "./edition";
+import { library } from "./library";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { auth, login, load, save, local, retry, redirectResult } from "./store";
@@ -105,6 +111,7 @@ function Studio({ user }: { user: User | null }) {
     [notice, tell] = useState(""),
     [q, search] = useState("");
   const [newScene, stage] = useState<Scene>();
+  const [connection, report] = useState("");
   const [provider, setProvider] = useState("Offline"),
     [token, setToken] = useState(""),
     [model, setModel] = useState("");
@@ -114,6 +121,18 @@ function Studio({ user }: { user: User | null }) {
     timer = useRef(0),
     lastWrite = useRef(0);
   const key = "storyloom-current-" + (user?.uid || "guest");
+  function chooseEngine(v: string) {
+    if (v === provider) return;
+    setProvider(v);
+    setToken("");
+    setModel(
+      v === "OpenAI"
+        ? "gpt-4.1-mini"
+        : v === "Anthropic"
+          ? "claude-sonnet-4-6"
+          : "",
+    );
+  }
   function toast(t: string) {
     tell(t);
     clearTimeout(timer.current);
@@ -129,6 +148,18 @@ function Studio({ user }: { user: User | null }) {
     error("");
     search("");
     dialog({ type, id });
+    if (type === "settings" && !local && user) {
+      report("Checking hosted writers…");
+      availability()
+        .then((enabled) =>
+          report(
+            enabled.length
+              ? "Connected keys · " + enabled.join(", ")
+              : "No hosted keys connected yet.",
+          ),
+        )
+        .catch((e) => report(e.message));
+    }
     if (innerWidth <= 940) sidebar(false);
   }
   function switchTo(s: Story, home = false) {
@@ -161,6 +192,7 @@ function Studio({ user }: { user: User | null }) {
   }
   function create(s: Story) {
     switchTo(s);
+    if (s.edition) show("Script");
     persist(s);
   }
   useEffect(() => {
@@ -332,6 +364,8 @@ function Studio({ user }: { user: User | null }) {
     layout: "Organize canvas",
     batch: "Edit selection",
     export: "Export story",
+    blanks: "Add blank scenes",
+    generate: "Generate from canvas",
     writer: "Co-writer",
     settings: "Writer settings",
     search: "Find in story",
@@ -442,7 +476,7 @@ function Studio({ user }: { user: User | null }) {
                   onClick={() => show(v)}
                 >
                   <I />
-                  {v}
+                  {v === "Script" && editions.has(s.edition || "") ? "Read" : v}
                 </button>
               ))}
             </div>
@@ -512,8 +546,8 @@ function Studio({ user }: { user: User | null }) {
             >
               <div>
                 <small>STORY TEMPLATES</small>
-                <h2>Where will your story begin?</h2>Mix 36 worlds from books,
-                film and TV <ArrowRight />
+                <h2>Where will your story begin?</h2>Explore {library.length}{" "}
+                templates · {editions.size} full texts <ArrowRight />
               </div>
             </button>
             <div className="row">
@@ -538,7 +572,13 @@ function Studio({ user }: { user: User | null }) {
                       <Art n={v.scenes[0]?.art ?? -1} />
                       <h3>{v.title}</h3>
                       <p>
-                        {v.version || v.format} · {v.scenes.length} scenes
+                        {v.version ||
+                          (v.edition
+                            ? "Full text copy"
+                            : v.sample
+                              ? "Sample remix"
+                              : v.format)}{" "}
+                        · {v.scenes.length} {v.edition ? "passages" : "scenes"}
                       </p>
                     </button>
                     <footer>
@@ -738,6 +778,8 @@ function Studio({ user }: { user: User | null }) {
                 compact: !side,
               }}
             />
+          ) : view === "Script" && editions.has(s.edition || "") ? (
+            <Reader {...{ s, open, reveal }} />
           ) : (
             <DocumentView {...{ s, view, open, change, add, reveal }} />
           )}
@@ -951,42 +993,43 @@ function Studio({ user }: { user: User | null }) {
                 <>
                   <Choice
                     label="Writing engine"
-                    values={
-                      local ? ["Offline", "OpenAI", "Anthropic"] : ["Offline"]
-                    }
+                    values={["Offline", "OpenAI", "Anthropic"]}
                     value={provider}
-                    set={(v) => {
-                      setProvider(v);
-                      setToken("");
-                      setModel(
-                        v === "OpenAI" ? "gpt-4.1-mini" : "claude-sonnet-4-6",
-                      );
-                    }}
+                    set={chooseEngine}
                   />
+                  {!local && (
+                    <p>
+                      {user
+                        ? connection
+                        : "Sign in with the owner’s Google account to use hosted keys."}
+                    </p>
+                  )}
                   {provider === "Offline" ? (
                     <p>
                       Use the built-in plot structures and writing exercises. No
                       key or network required.{" "}
-                      {!local &&
-                        "Optional external writers are available in the Mac launcher."}
                     </p>
                   ) : (
                     <>
                       <Field label="Model ID" value={model} set={setModel} />
-                      <label>
-                        API key
-                        <input
-                          type="password"
-                          autoComplete="off"
-                          value={token}
-                          onChange={(e) => setToken(e.target.value)}
-                        />
-                      </label>
+                      {local ? (
+                        <label>
+                          API key · optional when set on the server
+                          <input
+                            type="password"
+                            autoComplete="off"
+                            value={token}
+                            onChange={(e) => setToken(e.target.value)}
+                          />
+                        </label>
+                      ) : null}
                       <p>
-                        The key stays in memory until you reload. Co-writer
-                        sends the selected scene and story context through the
-                        local server to {provider} only when you request a
-                        draft. Provider charges may apply.
+                        {local
+                          ? "A key entered here stays in memory until reload."
+                          : "The hosted writer uses owner-only keys stored on the server."}{" "}
+                        Generate and Co-writer send requested scenes, connected
+                        story context and your instructions to {provider}.
+                        Provider charges may apply.
                       </p>
                     </>
                   )}
@@ -1008,6 +1051,21 @@ function Studio({ user }: { user: User | null }) {
                   Escape to clear. In 3D mode, drag to orbit. Use scene depth to
                   separate layers.
                 </p>
+              )}
+              {type === "blanks" && (
+                <BlankScenes s={s} change={change} fit={() => reveal("")} />
+              )}
+              {type === "generate" && (
+                <Generate
+                  {...{ s, selected, open, change, version }}
+                  engine={{ provider, token, model }}
+                  chooseEngine={chooseEngine}
+                  allowHosted={local || !!user}
+                  finish={() => {
+                    close();
+                    show("Script");
+                  }}
+                />
               )}
               {type === "writer" && (
                 <Writer
@@ -1524,6 +1582,7 @@ function Manage({
     () => s.acts.find((a) => a.id === id) || act(""),
   );
   const [line, edit] = useState(() => s.edges[+id]);
+  const [people, mark] = useState<string[]>([]);
   const [section, to] = useState(""),
     [rename, replace] = useState(true);
   const matches = (text: string) =>
@@ -1954,6 +2013,40 @@ function Manage({
           {selected.length} scenes selected. Drag a selected card to move the
           group.
         </p>
+        <button className="magic" onClick={() => open("generate")}>
+          Generate selection
+        </button>
+        <div className="tags">
+          {s.items
+            .filter((p) => p.kind === "Characters")
+            .map((p) => (
+              <button
+                key={p.id}
+                className={people.includes(p.id) ? "on" : ""}
+                onClick={() =>
+                  mark(
+                    people.includes(p.id)
+                      ? people.filter((x) => x !== p.id)
+                      : [...people, p.id],
+                  )
+                }
+              >
+                {p.name}
+              </button>
+            ))}
+        </div>
+        <button
+          disabled={!people.length}
+          onClick={() =>
+            done((d) => {
+              for (const c of d.scenes)
+                if (selected.includes(c.id))
+                  c.refs = [...new Set([...c.refs, ...people])];
+            })
+          }
+        >
+          Assign cast to selection
+        </button>
         <label>
           Move to section
           <select value={section} onChange={(e) => to(e.target.value)}>
@@ -2046,78 +2139,19 @@ function Writer({
     [mode, style] = useState(s.mode);
   const c = s.scenes.find((c) => c.id === k);
   if (!c) return <p>Add a scene to start writing.</p>;
-  const linked = s.items.filter((p) => c.refs.includes(p.id)),
-    [a = "A stranger", b = "The witness"] = linked
-      .filter((p) => p.kind === "Characters")
-      .map((p) => p.name),
-    prop = linked.find((p) => p.kind === "Objects")?.name || "the letter",
-    location =
-      linked.find((p) => p.kind === "Locations")?.name || "the doorway";
   async function generate() {
     if (!c) return;
     error("");
     wait(true);
     try {
-      if (provider === "Offline") {
-        const text =
-          (c.summary || s.prompt) +
-          "\n\nAt " +
-          location +
-          ", " +
-          a +
-          " holds out " +
-          prop +
-          ". " +
-          b +
-          " takes a step back. " +
-          (prompt || "Neither of them looks at the clock.");
-        const speech =
-          a.toUpperCase() +
-          "\nYou knew about " +
-          prop +
-          "?\n\n" +
-          b.toUpperCase() +
-          "\nI was the one who left it there.";
-        write(
-          mode === "Narrative"
-            ? text
-            : mode === "Dialogue"
-              ? speech
-              : mode === "Outline"
-                ? [c.beat, c.summary, prompt].filter(Boolean).join("\n")
-                : text + "\n\n" + speech,
-        );
-      } else {
-        const request =
-          "Draft only the requested scene. Style: " +
-          mode +
-          ". Format: " +
-          s.format +
-          ". Aim for " +
-          (isBook(s) ? c.minutes : Math.round(c.minutes * 140)) +
-          " words. Return plain text. Story context: " +
-          JSON.stringify({
-            theme: s.theme,
-            premise: s.prompt,
-            scene: c,
-            elements: linked,
-          }) +
-          "\nDirection: " +
-          prompt;
-        const r = await fetch("/api/write", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            provider,
-            key: token,
-            model,
-            prompt: request,
-          }),
-        });
-        const data = await r.json();
-        if (!r.ok) throw Error(data.error);
-        write(data.text);
-      }
+      write(
+        provider === "Offline"
+          ? localDraft(s, c, mode, prompt)
+          : await writeScene(
+              { provider, token, model },
+              sceneRequest(s, c, mode, prompt),
+            ),
+      );
     } catch (e) {
       error(
         e instanceof Error
@@ -2178,7 +2212,9 @@ function Writer({
         <button
           className="primary"
           disabled={
-            busy || (provider !== "Offline" && (!token || !model || !local))
+            busy ||
+            (provider !== "Offline" &&
+              (!model || (!local && !auth.currentUser)))
           }
           onClick={generate}
         >

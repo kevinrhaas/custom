@@ -71,6 +71,8 @@ export interface Scene {
   z: number;
 }
 export interface Story {
+  edition?: string;
+  sample?: boolean;
   parent?: string;
   version?: string;
   id: string;
@@ -600,6 +602,7 @@ export function generate(o: Options): Story {
   const s = blank(),
     seeds = o.templates.map((i) => library[i]),
     beats = structures[o.structure];
+  if (seeds.length) s.sample = true;
   s.format = o.format;
   s.mode = o.mode;
   s.target = o.target;

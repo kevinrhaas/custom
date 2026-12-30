@@ -19,6 +19,8 @@ const str = z.string(),
   num = z.number(),
   pos = num.nonnegative();
 const schema = z.object({
+  edition: str.optional(),
+  sample: z.boolean().optional(),
   parent: str.optional(),
   version: str.optional(),
   id,
@@ -107,6 +109,10 @@ export function heading(s: Story, c: Scene) {
 }
 export function output(s: Story, format: string) {
   if (format === "json") return JSON.stringify(s, null, 2);
+  if (s.edition && format === "txt")
+    return s.scenes
+      .map((c) => c.text)
+      .join(s.edition === "The Intercept" ? "" : "\n\n");
   const fountain = format === "fountain";
   return (
     (fountain ? "Title: " : "") +

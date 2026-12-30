@@ -1,3 +1,4 @@
+import { requestText } from "./writer/provider.js";
 async function body(req) {
   let size = 0;
   const chunks = [];
@@ -31,7 +32,12 @@ export async function api(req, res, next) {
     )
       return send(400, { error: "Expected JSON" });
     if (path === "/api/write" && req.method === "POST") {
-      const { provider, key, model, prompt } = await body(req);
+      const { provider, key: supplied, model, prompt } = await body(req);
+      const key =
+        supplied ||
+        process.env[
+          provider === "Anthropic" ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY"
+        ];
       if (
         !["Anthropic", "OpenAI"].includes(provider) ||
         !key ||
@@ -40,51 +46,7 @@ export async function api(req, res, next) {
         prompt.length > 80000
       )
         return send(400, { error: "Check the model, key and prompt length." });
-      const claude = provider === "Anthropic";
-      const r = await fetch(
-        claude
-          ? "https://api.anthropic.com/v1/messages"
-          : "https://api.openai.com/v1/responses",
-        {
-          method: "POST",
-          redirect: "error",
-          signal: AbortSignal.timeout(90000),
-          headers: {
-            "Content-Type": "application/json",
-            ...(claude
-              ? { "x-api-key": key, "anthropic-version": "2023-06-01" }
-              : { Authorization: "Bearer " + key }),
-          },
-          body: JSON.stringify(
-            claude
-              ? {
-                  model,
-                  max_tokens: 4096,
-                  messages: [{ role: "user", content: prompt }],
-                }
-              : { model, input: prompt, max_output_tokens: 4096, store: false },
-          ),
-        },
-      );
-      if (!r.ok)
-        return send(502, {
-          error:
-            provider +
-            " returned " +
-            r.status +
-            ". Check model access, key and quota.",
-        });
-      const result = await r.json(),
-        parts = claude
-          ? result.content
-          : result.output.flatMap((x) => x.content || []);
-      const text = parts
-        .map((p) => p.text)
-        .filter(Boolean)
-        .join("\n");
-      return text
-        ? send(200, { text })
-        : send(502, { error: "No text returned." });
+      return await requestText({ provider, key, model, prompt }, send);
     }
     send(404, { error: "Unknown request" });
   } catch {

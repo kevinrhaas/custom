@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { editions, fetchEdition } from "./edition";
+import { useState, useRef, useEffect } from "react";
 import {
   ArrowRight,
   Check,
@@ -152,6 +153,28 @@ export function Create({
     [manual, edit] = useState(false);
   const set = (patch: Partial<Options>) => update((v) => ({ ...v, ...patch }));
   const selected = o.templates.map((i) => library[i]);
+  const [scope, view] = useState("All"),
+    [busy, wait] = useState(false),
+    [failure, fail] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+  useEffect(() => () => controller.current?.abort(), []);
+  const full =
+    selected.length === 1 ? editions.get(selected[0].title) : undefined;
+  async function read() {
+    const request = new AbortController();
+    controller.current = request;
+    wait(true);
+    fail(false);
+    try {
+      const story = await fetchEdition(selected[0].title, request.signal);
+      if (!request.signal.aborted) create(story);
+    } catch {
+      if (!request.signal.aborted) {
+        fail(true);
+        wait(false);
+      }
+    }
+  }
   const toggle = (i: number) =>
     set({
       templates: o.templates.includes(i)
@@ -176,12 +199,14 @@ export function Create({
   return list ? (
     <>
       <p>
-        Choose one story or combine up to four. Their goals, casts and turning
-        points will intersect in your draft.
+        Open a full text as an editable copy, or choose up to four stories to
+        remix their casts and plots. Remixes use short outlines.
       </p>
       <div className="row">
         <input
-          placeholder="Search 36 stories, characters, genres…"
+          placeholder={
+            "Search " + library.length + " stories, authors, genres…"
+          }
           value={q}
           onChange={(e) => search(e.target.value)}
         />
@@ -190,17 +215,32 @@ export function Create({
           value={type}
           onChange={(e) => filter(e.target.value)}
         >
-          {["All", "Book", "Film", "TV", "Play"].map((t) => (
+          {["All", "Book", "Film", "TV", "Play", "Game"].map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
       </div>
+      <div className="tags">
+        {["All", "Full texts", "Samples"].map((name, i) => (
+          <button
+            key={name}
+            className={scope === name ? "on" : ""}
+            onClick={() => view(name)}
+          >
+            {name} ·{" "}
+            {[library.length, editions.size, library.length - editions.size][i]}
+          </button>
+        ))}
+      </div>
       {choices}
       <div className="library">
         {library.map((t, i) => {
+          const meta = editions.get(t.title);
           if (
+            (scope === "Full texts" && !meta) ||
+            (scope === "Samples" && meta) ||
             (type !== "All" && type !== t.medium) ||
-            ![t.title, t.genre, ...t.roles]
+            ![t.title, t.genre, meta?.title, meta?.author, ...t.roles]
               .join(" ")
               .toLowerCase()
               .includes(q.toLowerCase())
@@ -210,42 +250,80 @@ export function Create({
           return (
             <button
               key={i}
-              disabled={!active && selected.length >= 4}
+              disabled={busy || (!active && selected.length >= 4)}
               className={active ? "picked" : ""}
               onClick={() => toggle(i)}
             >
               <Art n={t.art} />
+              <span className={"editionTag " + (meta ? "complete" : "")}>
+                {!meta
+                  ? "Sample"
+                  : t.medium === "Film"
+                    ? "Full screenplay"
+                    : t.medium === "TV"
+                      ? "Full dialogue"
+                      : t.medium === "Game"
+                        ? "Full game script"
+                        : t.medium === "Play"
+                          ? "Full play"
+                          : "Full story"}
+              </span>
               {active && <Check />}
               <section>
                 <small>
                   {t.medium} · {t.genre}
                 </small>
                 <b>{t.title}</b>
-                <p>{t.goal[0].toUpperCase() + t.goal.slice(1)}</p>
+                {meta ? (
+                  <p>
+                    {meta.title !== t.title && t.medium !== "TV"
+                      ? meta.title
+                      : meta.author}
+                    <br />
+                    {meta.extent} · {meta.characters} cast
+                  </p>
+                ) : (
+                  <p>{t.goal[0].toUpperCase() + t.goal.slice(1)}</p>
+                )}
               </section>
             </button>
           );
         })}
       </div>
       <div className="actions sticky">
+        {failure && (
+          <p className="warn">
+            Couldn’t verify the edition. Refresh and retry.
+          </p>
+        )}
+        {!selected.length && (
+          <button
+            onClick={() => {
+              set({ templates: [] });
+              show(false);
+            }}
+          >
+            Start without a template
+          </button>
+        )}
         <button
-          onClick={() => {
-            set({ templates: [] });
-            show(false);
-          }}
-        >
-          Start without a template
-        </button>
-        <button
-          disabled={!selected.length}
-          className="primary"
+          disabled={busy || !selected.length}
+          className={full ? "" : "primary"}
           onClick={() => show(false)}
         >
           {selected.length > 1
             ? "Blend " + selected.length + " stories"
-            : "Use template"}
+            : full
+              ? "Remix outline"
+              : "Use sample"}
           <ArrowRight />
         </button>
+        {full && (
+          <button disabled={busy} className="primary" onClick={read}>
+            {busy ? "Opening…" : "Open full text"}
+            <ArrowRight />
+          </button>
+        )}
       </div>
     </>
   ) : (
@@ -253,7 +331,9 @@ export function Create({
       <div className="row wrap">
         <button onClick={() => show(true)}>
           <Shuffle />{" "}
-          {selected.length ? "Change templates" : "Explore 36 templates"}
+          {selected.length
+            ? "Change templates"
+            : "Explore " + library.length + " templates"}
         </button>
         <div className="grow" />
         <button onClick={upload}>Import</button>

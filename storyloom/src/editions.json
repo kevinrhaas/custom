@@ -1,0 +1,178 @@
+{
+  "Alice in Wonderland": {
+    "slug": "alices-adventures-in-wonderland",
+    "title": "Alice’s Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "extent": "12 chapters",
+    "url": "https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel",
+    "count": 13,
+    "characters": 54,
+    "words": 26612,
+    "sha256": "3ead48f1410661d0f022e0f2382a9df1ea623b975ab91696be2c2bc5078fe6ab"
+  },
+  "Frankenstein": {
+    "slug": "frankenstein",
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "extent": "4 letters · 24 chapters",
+    "url": "https://standardebooks.org/ebooks/mary-shelley/frankenstein",
+    "count": 33,
+    "characters": 34,
+    "words": 77754,
+    "sha256": "54e291875c5f3900bf8fd139b1c03e4ad19df2e7d5748b1b5c96f813dc56b1c3"
+  },
+  "Hamlet": {
+    "slug": "hamlet",
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "extent": "5 acts · 20 scenes",
+    "url": "https://standardebooks.org/ebooks/william-shakespeare/hamlet",
+    "count": 21,
+    "characters": 44,
+    "words": 31823,
+    "sha256": "c50d226dee7d0130cf46fad74d3b9458ae01ab10640d786ceb5c343fcb93308a"
+  },
+  "Macbeth": {
+    "slug": "macbeth",
+    "title": "Macbeth",
+    "author": "William Shakespeare",
+    "extent": "5 acts · 28 scenes",
+    "url": "https://standardebooks.org/ebooks/william-shakespeare/macbeth",
+    "count": 29,
+    "characters": 49,
+    "words": 18183,
+    "sha256": "7484cd02607a19fce6ac26635c393199c4ecb25e9f89d0b1a51c918b9cfae7ea"
+  },
+  "Moby-Dick": {
+    "slug": "moby-dick",
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "extent": "135 chapters · epilogue",
+    "url": "https://standardebooks.org/ebooks/herman-melville/moby-dick",
+    "count": 144,
+    "characters": 67,
+    "words": 209602,
+    "sha256": "d839113b1d43011b21b0647ad8bad80dd4de661b05976407bf4608cbd45a6322"
+  },
+  "Pride and Prejudice": {
+    "slug": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "extent": "61 chapters",
+    "url": "https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice",
+    "count": 67,
+    "characters": 57,
+    "words": 121558,
+    "sha256": "c862ff53a756bfa22926a737cc4f22dcd58b94f59905adace856dd9d76e4f3e9"
+  },
+  "Romeo and Juliet": {
+    "slug": "romeo-and-juliet",
+    "title": "Romeo and Juliet",
+    "author": "William Shakespeare",
+    "extent": "5 acts · 24 scenes · 2 prologues",
+    "url": "https://standardebooks.org/ebooks/william-shakespeare/romeo-and-juliet",
+    "count": 27,
+    "characters": 46,
+    "words": 25768,
+    "sha256": "9a5a7984997d75df1206b5e4b63300513f98f762dad0230bb1f439a0de302a68"
+  },
+  "Sherlock Holmes": {
+    "slug": "the-adventures-of-sherlock-holmes",
+    "title": "A Scandal in Bohemia",
+    "author": "Arthur Conan Doyle",
+    "extent": "3 parts",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes",
+    "count": 4,
+    "characters": 16,
+    "words": 8533,
+    "sha256": "eb6a31cc78ca35699971619d2cb4a5d876f5c896a10f66f000df173bef3eb010"
+  },
+  "The Count of Monte Cristo": {
+    "slug": "the-count-of-monte-cristo",
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas · Chapman and Hall translation",
+    "extent": "117 chapters",
+    "url": "https://standardebooks.org/ebooks/alexandre-dumas/the-count-of-monte-cristo/chapman-and-hall",
+    "count": 118,
+    "characters": 83,
+    "words": 459802,
+    "sha256": "55b7e07533a26b21ec4edd5fafa066884e04f3f61d184cd3b1ab731e9e126cc2"
+  },
+  "The Great Gatsby": {
+    "slug": "the-great-gatsby",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "extent": "9 chapters",
+    "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby",
+    "count": 36,
+    "characters": 114,
+    "words": 48151,
+    "sha256": "e4bbe43d326fdbd139ed8d303aec65ea567f55cb520e87041d8f2f8bc53c1150"
+  },
+  "The Odyssey": {
+    "slug": "the-odyssey",
+    "title": "The Odyssey",
+    "author": "Homer · William Cullen Bryant translation",
+    "extent": "24 books",
+    "url": "https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant",
+    "count": 25,
+    "characters": 140,
+    "words": 119117,
+    "sha256": "fef1d7c8cf65b86bada5ceeb701ea1f85476a1816870180e1079f87948717f9c"
+  },
+  "The Wizard of Oz": {
+    "slug": "the-wonderful-wizard-of-oz",
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "extent": "24 chapters",
+    "url": "https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz",
+    "count": 25,
+    "characters": 42,
+    "words": 39440,
+    "sha256": "d2e256c2b5d993e964b2fc311cce96f4042eb5ae8c86b3d4e9b52d51555b27e8"
+  },
+  "Without Reward": {
+    "slug": "without-reward",
+    "title": "Without Reward",
+    "author": "Arthur Leeds",
+    "extent": "32 scenes · silent film",
+    "url": "https://www.gutenberg.org/ebooks/17903",
+    "count": 33,
+    "characters": 9,
+    "words": 4500,
+    "sha256": "a9b3b30d38953e09d29ae2e49d9dc686145d57ca668e850386170eea4690b109"
+  },
+  "Everybody’s Girl": {
+    "slug": "everybodys-girl",
+    "title": "Everybody’s Girl",
+    "author": "A. Van Buren Powell · after O. Henry",
+    "extent": "156 scenes · silent film",
+    "url": "https://www.gutenberg.org/ebooks/17903",
+    "count": 157,
+    "characters": 9,
+    "words": 6906,
+    "sha256": "df9d410d8697d9c3919e6b6c1cabfc8f2fb8976f823e0f49f69269ebddac42e6"
+  },
+  "Let’s Learn English": {
+    "slug": "lets-learn-english",
+    "title": "Let’s Learn English · Episodes 1–3",
+    "author": "VOA Learning English",
+    "extent": "Episodes 1–3 · dialogue only",
+    "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
+    "count": 3,
+    "characters": 5,
+    "words": 323,
+    "sha256": "803d91bfa719025cf2c72998454e357bed2348cdcc6c753b16d890a7835f1a8d"
+  },
+  "The Intercept": {
+    "slug": "the-intercept",
+    "title": "The Intercept",
+    "author": "inkle · MIT license",
+    "extent": "30 knots · Ink source",
+    "url": "https://github.com/inkle/the-intercept/blob/2a816b56e61ce4bf02bec1c638074645bdd871e3/Assets/Ink/TheIntercept.ink",
+    "count": 31,
+    "characters": 7,
+    "words": 17286,
+    "sha256": "505cece3ff2e4b22ded4e4c93f9feca8c2d6f253bade7e15669114ed6093758e"
+  }
+}
