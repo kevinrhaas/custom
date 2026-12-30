@@ -1,3 +1,5 @@
+import { SceneType } from "./sceneTypes";
+import { cleanThreads } from "./flowEdit";
 import { Flow } from "./Flow";
 import { Generate, BlankScenes } from "./Plan";
 import { localDraft, sceneRequest } from "./drafting";
@@ -120,6 +122,7 @@ function Studio({ user }: { user: User | null }) {
   const [provider, setProvider] = useState("Offline"),
     [token, setToken] = useState(""),
     [model, setModel] = useState("");
+  const flowPaths = useRef<Record<string, string>>({});
   const upload = useRef<HTMLInputElement>(null),
     past = useRef<Story[]>([]),
     future = useRef<Story[]>([]),
@@ -271,6 +274,7 @@ function Studio({ user }: { user: User | null }) {
   function change(fn: (d: Story) => void, typing = false) {
     const d = structuredClone(s);
     fn(d);
+    cleanThreads(d);
     d.updated = Date.now();
     if (!typing || d.updated - lastWrite.current > 750) {
       past.current.push(s);
@@ -621,6 +625,15 @@ function Studio({ user }: { user: User | null }) {
                       {new Date(v.updated).toLocaleDateString()}
                       <div className="grow" />
                       <button
+                        title="Open character flow"
+                        onClick={() => {
+                          switchTo(v);
+                          show("Flow");
+                        }}
+                      >
+                        <Route />
+                      </button>
+                      <button
                         title="Duplicate"
                         onClick={() =>
                           create({
@@ -799,6 +812,12 @@ function Studio({ user }: { user: User | null }) {
           )}
           {view === "Flow" ? (
             <Flow
+              generate={(id, paths) => {
+                flowPaths.current = paths;
+                open("generate", id);
+              }}
+              change={change}
+              toast={toast}
               key={s.id}
               s={s}
               open={open}
@@ -1113,17 +1132,24 @@ function Studio({ user }: { user: User | null }) {
                 </p>
               )}
               {type === "blanks" && (
-                <BlankScenes s={s} change={change} fit={() => reveal("")} />
+                <BlankScenes
+                  s={s}
+                  change={change}
+                  fit={() => (view === "Flow" ? close() : reveal(""))}
+                />
               )}
               {type === "generate" && (
                 <Generate
-                  {...{ s, selected, open, change, version }}
+                  {...{ s, open, change, version }}
+                  selected={id ? [id] : selected}
+                  flowPaths={view === "Flow" ? flowPaths.current : undefined}
                   engine={{ provider, token, model }}
                   chooseEngine={chooseEngine}
                   allowHosted={local || !!user}
                   finish={() => {
                     close();
-                    show("Script");
+                    if (view !== "Flow") show("Script");
+                    else toast("Draft saved · Open Edit to read the full text");
                   }}
                 />
               )}
@@ -1290,6 +1316,10 @@ function SceneEdit({
               </select>
             </label>
           </div>
+          <SceneType
+            value={v.sceneType}
+            set={(sceneType) => patch({ sceneType })}
+          />
           <Field
             label="Story beat"
             value={v.beat}

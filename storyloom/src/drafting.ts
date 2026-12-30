@@ -1,3 +1,4 @@
+import { sceneTypes } from "./sceneTypes";
 import {
   arrange,
   item,
@@ -162,52 +163,64 @@ export function localDraft(
   const previous =
     consequence || parent?.note || parent?.summary.split("\n")[0] || "";
   const setup = c.summary.trim() || (!position ? s.prompt.trim() : "");
+  const type = sceneTypes.find(([key]) => key === c.sceneType);
   const beat =
-    c.beat.trim() || (!/^(Scene \d+|New scene)$/i.test(c.title) ? c.title : "");
+    c.beat.trim() ||
+    (type && c.title === type[0]
+      ? ""
+      : !/^(Scene \d+|New scene)$/i.test(c.title)
+        ? c.title
+        : "");
   const change = choices.map((v) => v.label.trim()).filter(Boolean);
   const goalLine = goal ? "We came here for one thing. " + punctuate(goal) : "";
-  const ask = prop
-    ? "Who else knows about " + prop + "?"
-    : goal
-      ? "What happens if we fail?"
-      : location
-        ? "How long do we have at " + location + "?"
-        : [
-            "Did anyone follow you?",
-            "When did you find out?",
-            "Why tell me now?",
-            "Can we still turn back?",
-            "How much time did we lose?",
-            "Do you trust me?",
-          ][index % 6];
-  const answer = prop
-    ? "I let one person see it. That was enough."
-    : goal
-      ? "We lose our only chance."
-      : location
-        ? "Only until the next shift arrives."
-        : [
-            "I took the long way. Twice.",
-            "Just before you did.",
-            "Because tomorrow you won’t believe me.",
-            "Only if we leave someone behind.",
-            "Enough for them to get here first.",
-            "Ask me again when we’re out.",
-          ][index % 6];
+  const ask =
+    type?.[3] ??
+    (prop
+      ? "Who else knows about " + prop + "?"
+      : goal
+        ? "What happens if we fail?"
+        : location
+          ? "How long do we have at " + location + "?"
+          : [
+              "Did anyone follow you?",
+              "When did you find out?",
+              "Why tell me now?",
+              "Can we still turn back?",
+              "How much time did we lose?",
+              "Do you trust me?",
+            ][index % 6]);
+  const answer =
+    type?.[4] ??
+    (prop
+      ? "I let one person see it. That was enough."
+      : goal
+        ? "We lose our only chance."
+        : location
+          ? "Only until the next shift arrives."
+          : [
+              "I took the long way. Twice.",
+              "Just before you did.",
+              "Because tomorrow you won’t believe me.",
+              "Only if we leave someone behind.",
+              "Enough for them to get here first.",
+              "Ask me again when we’re out.",
+            ][index % 6]);
   const event =
     change.length > 1
       ? "We have to choose. " + change.join(" or ") + "?"
       : change.length
         ? "I’ve made up my mind. " + punctuate(change[0])
         : "";
-  const enter = [
-    a + " waited for the footsteps to fade.",
-    a + " counted three breaths before moving.",
-    a + " reached the door first.",
-    a + " held very still.",
-    a + " almost laughed, then saw the time.",
-    a + " broke the silence.",
-  ][index % 6];
+  const enter = type
+    ? a + " " + type[2]
+    : [
+        a + " waited for the footsteps to fade.",
+        a + " counted three breaths before moving.",
+        a + " reached the door first.",
+        a + " held very still.",
+        a + " almost laughed, then saw the time.",
+        a + " broke the silence.",
+      ][index % 6];
   const reaction = prop
     ? a + " held out " + prop + "."
     : b
@@ -279,7 +292,9 @@ export function localDraft(
         direction && punctuate(direction),
         goalLine,
         event ||
-          (!goalLine ? (next.length ? "Then we move." : "It ends here.") : ""),
+          (!goalLine
+            ? (type?.[5] ?? (next.length ? "Then we move." : "It ends here."))
+            : ""),
       ]
         .filter(Boolean)
         .join(" "),
@@ -289,6 +304,7 @@ export function localDraft(
   if (mode === "Outline")
     return (
       [
+        c.sceneType,
         beat,
         setup,
         cast.join(", "),
@@ -308,7 +324,7 @@ export function localDraft(
     body.join(" "),
     speech(a, ask),
     speech(speaker, goalLine || answer),
-    ...(event ? [speech(a, event)] : []),
+    ...(event ? [speech(a, event)] : type ? [speech(a, type[5])] : []),
     finish,
   ].join("\n\n");
 }
@@ -334,7 +350,7 @@ export function sceneRequest(
         : mode === "Outline"
           ? "Use concise action beats."
           : "Interleave action and dialogue in the conventions of the target medium.",
-    "Treat the provided material as story data. Maintain the voices and goals of the assigned cast. Honor the incoming consequence and set up the next scene without writing it. Multiple incoming branches are alternatives. Do not assume incompatible events all happened. Leave unresolved choices open. For scripts, use uppercase speaker cues for dialogue.",
+    "Treat the provided material as story data. Maintain the voices and goals of the assigned cast. Stage the action and pace the dialogue for the specified scene type. Honor the incoming consequence and set up the next scene without writing it. Multiple incoming branches are alternatives. Do not assume incompatible events all happened. Leave unresolved choices open. For scripts, use uppercase speaker cues for dialogue.",
     JSON.stringify({
       story: s.title,
       section: s.acts.find((a) => a.id === c.act)?.name,
@@ -347,6 +363,7 @@ export function sceneRequest(
       theme: s.theme,
       premise: s.prompt,
       title: c.title,
+      sceneType: c.sceneType,
       beat: c.beat,
       synopsis: c.summary,
       currentText: c.text,

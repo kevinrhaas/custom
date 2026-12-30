@@ -1,3 +1,4 @@
+import { cleanThreads } from "./flowEdit";
 import { packs, subjects } from "./motifs";
 import { z } from "zod";
 import {
@@ -20,6 +21,7 @@ const str = z.string(),
   num = z.number(),
   pos = num.nonnegative();
 const schema = z.object({
+  threads: z.array(z.object({ person: id, from: id, to: id })).optional(),
   iconPack: z.enum(packs).optional(),
   edition: str.optional(),
   sample: z.boolean().optional(),
@@ -57,6 +59,7 @@ const schema = z.object({
   ),
   scenes: z.array(
     z.object({
+      sceneType: str.optional(),
       symbol: str.refine((name) => subjects.includes(name)).optional(),
       showFrame: z.boolean().optional(),
       choices: z
@@ -101,6 +104,7 @@ export function readJSON(raw: string): Story {
     )
   )
     throw Error("Invalid references");
+  cleanThreads(s);
   return { ...s, id: uid(), updated: Date.now() };
 }
 function placeHeading(text: string) {

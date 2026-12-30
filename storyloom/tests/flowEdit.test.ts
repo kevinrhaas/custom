@@ -1,0 +1,88 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { blank, example, removeScenes } from "../src/model";
+import { assign, connect, insert, branch } from "../src/flowEdit";
+import { output, readJSON } from "../src/files";
+import { graph } from "../src/flowGraph";
+import { localDraft, sceneRequest } from "../src/drafting";
+import { sceneTypes } from "../src/sceneTypes";
+
+test("dragging creates a separate thread, never a plot shortcut, and removes only that assignment", () => {
+  const s = example(),
+    [a, , , b] = s.scenes,
+    person = s.items[1].id;
+  const original = structuredClone(s.edges);
+  const t = { person, from: a.id, to: b.id };
+  assign(s, a.id, person, true);
+  connect(s, t);
+  connect(s, t);
+  assert.deepEqual(s.threads, [t]);
+  assert.equal(b.refs.filter((id) => id === person).length, 1);
+  assert.deepEqual(s.edges, original);
+  const copy = readJSON(output(s, "json"));
+  assert.deepEqual(copy.threads, [t]);
+  removeScenes(copy, new Set([b.id]));
+  assert.deepEqual(copy.threads, []);
+  assign(s, a.id, person, false);
+  assert.deepEqual(s.threads, []);
+  assert.ok(b.refs.includes(person));
+});
+test("inserting a scene on a choice preserves the other arm and the original consequence", () => {
+  const s = example(),
+    source = s.scenes[0],
+    [one, two] = structuredClone(source.choices!);
+  const id = insert(s, source.id, two.next, "The detour", true, "Chase");
+  const g = graph(s, { [source.id]: id }, true);
+  assert.equal(g.route[1].id, id);
+  assert.equal(g.route[2].id, two.next);
+  assert.deepEqual(source.choices, [one, { ...two, next: id }]);
+  assert.equal(g.route[1].sceneType, "Chase");
+  assert.ok(g.route[1].refs.length > 0);
+  assert.ok(
+    g.route[1].refs.every((id) =>
+      s.items.some((p) => p.kind === "Characters" && p.id === id),
+    ),
+  );
+  assert.equal(readJSON(output(s, "json")).scenes[1].sceneType, "Chase");
+});
+test("unlinked old stories retain their reading order when a new fork is added", () => {
+  const s = example();
+  s.edges = [];
+  const end = s.scenes.at(-1)!;
+  const [a, b] = branch(
+    s,
+    end.id,
+    ["Stay", "Leave"].map((label) => ({
+      label,
+      next: "",
+      outcome: "Consequence of " + label,
+      title: label,
+      sceneType: "Decision",
+    })),
+    false,
+  );
+  assert.equal(s.edges.length, 8);
+  assert.equal(graph(s, {}, true).route.at(-1)?.id, a);
+  const alt = graph(s, { [end.id]: b }, true);
+  assert.equal(alt.route.length, 8);
+  assert.match(
+    localDraft(s, alt.route.at(-1)!, "Narrative", ""),
+    /Consequence of Leave/,
+  );
+  const empty = blank();
+  insert(empty, "", "", "Opening", false, "Action");
+  assert.equal(empty.scenes.length, 1);
+});
+test("all scene types inform narration, dialogue, outline and optional model requests", () => {
+  const s = example(),
+    c = s.scenes[0];
+  for (const [kind, , action, question] of sceneTypes) {
+    c.sceneType = kind;
+    assert.ok(localDraft(s, c, "Narrative", "").includes(action));
+    assert.ok(localDraft(s, c, "Dialogue", "").includes(question));
+    assert.ok(localDraft(s, c, "Outline", "").includes(kind));
+    assert.ok(
+      sceneRequest(s, c, "Mixed", "").includes('"sceneType":"' + kind + '"'),
+    );
+  }
+});

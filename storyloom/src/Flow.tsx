@@ -1,6 +1,14 @@
+import { sceneTypes } from "./sceneTypes";
+import { FlowTools, type Tool } from "./FlowTools";
+import { assign, connect, insert } from "./flowEdit";
+import type { DragEvent } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
+  Sparkles,
+  UserPlus,
+  UserMinus,
+  GripVertical,
   ChevronLeft,
   ChevronRight,
   Focus,
@@ -27,6 +35,9 @@ import {
 import type { Story, Scene } from "./model";
 
 type Props = {
+  generate: (id: string, paths: RouteMap) => void;
+  change: (fn: (d: Story) => void) => void;
+  toast: (message: string) => void;
   s: Story;
   open: (type: string, id?: string) => void;
   reveal: (id: string) => void;
@@ -41,7 +52,26 @@ function routeName(c: Scene, d: Scene) {
 }
 const clamp = (v: number, min: number, max: number) =>
   Math.min(max, Math.max(min, v));
-export function Flow({ s, open, reveal, initial }: Props) {
+export function Flow({
+  s,
+  open,
+  reveal,
+  initial,
+  change,
+  toast,
+  generate,
+}: Props) {
+  const [palette, types] = useState(false),
+    [preset, preselect] = useState(""),
+    [tile, dragType] = useState("");
+  function addType(name = "") {
+    preselect(name);
+    toggle(false);
+    edit("scene");
+  }
+  const [tool, edit] = useState<Tool>();
+  const [moving, carry] = useState<{ p: Person; from: string }>();
+  const [hover, over] = useState("");
   const [paths, choose] = useState<RouteMap>({}),
     [mainOnly, only] = useState(false),
     [compact, condense] = useState(false);
@@ -164,6 +194,7 @@ export function Flow({ s, open, reveal, initial }: Props) {
     } else if (move) center(v);
   }
   function zoomTo(value: number) {
+    if (zoom === value && n) center(n);
     setZoom(clamp(value, Math.min(0.5, fit), 1.7));
     pending.current = n?.c.id || "";
   }
@@ -206,24 +237,124 @@ export function Flow({ s, open, reveal, initial }: Props) {
     x(v) > left && x(v) < right && y(v) > upper && y(v) < lower;
   const hits = (name: string) =>
     name.toLowerCase().includes(q.toLowerCase().trim());
+  function commit(fn: (d: Story) => string, message: string, person?: string) {
+    let id = "";
+    change((d) => {
+      id = fn(d);
+    });
+    if (tool === "branch" || !c) only(false);
+    if (
+      c &&
+      (tool === "scene" || tile) &&
+      !s.scenes.some((v) => v.id === id) &&
+      (mainOnly || paths[c.id])
+    ) {
+      choose({ ...paths, [c.id]: id });
+    }
+    if (person && !active.includes(person)) setFilter([person]);
+    if (z < 0.48) setZoom(0.92);
+    pending.current = id;
+    pick(id);
+    edit(undefined);
+    toggle(false);
+    toast(message);
+  }
+  function start(e: DragEvent, p: Person, from = "") {
+    e.dataTransfer.effectAllowed = "copyMove";
+    e.dataTransfer.setData("text/plain", p.name);
+    carry({ p, from });
+  }
+  function finish() {
+    dragType("");
+    carry(undefined);
+    over("");
+  }
+  function drop(e: DragEvent, id: string) {
+    if (tile) {
+      e.preventDefault();
+      e.stopPropagation();
+      finish();
+      commit(
+        (d) => {
+          if (id) {
+            d.scenes.find((v) => v.id === id)!.sceneType = tile;
+            return id;
+          }
+          return insert(
+            d,
+            c.id,
+            g.next.get(c.id) ?? n.links[0]?.id ?? "",
+            tile,
+            false,
+            tile,
+          );
+        },
+        id ? "Scene type updated" : tile + " scene added",
+      );
+      return;
+    }
+    if (!moving) return;
+    e.preventDefault();
+    finish();
+    const { from, p } = moving;
+    if (from === id) return;
+    const move = !!from && e.shiftKey;
+    const to = id || from;
+    commit(
+      (d) => {
+        if (!id || move) assign(d, from, p.id, false);
+        if (id) {
+          if (from && !move) connect(d, { person: p.id, from, to: id });
+          else assign(d, id, p.id, true);
+        }
+        return to;
+      },
+      p.name +
+        (!id
+          ? " removed from scene"
+          : move
+            ? " moved"
+            : from
+              ? " connected"
+              : " added to scene"),
+      id &&
+        ((active.length && !active.includes(p.id)) ||
+          (g.casts.get(id)?.length ?? 0) >= 6)
+        ? p.id
+        : undefined,
+    );
+  }
+  const tools = tool && (
+    <FlowTools
+      {...{ g, s, n, tool, commit, preset }}
+      close={() => edit(undefined)}
+    />
+  );
   if (!c)
     return (
       <div className="flowEmpty">
         <Route />
         <h2>Character flow</h2>
         <p>
-          Add scenes and assign characters in Elements to trace their paths.
+          Start with a scene, then drag characters onto it to trace their paths.
         </p>
-        <button className="primary" onClick={() => open("blanks")}>
-          Plan blank scenes
+        {tools}
+        <button className="primary" onClick={() => addType()}>
+          <Plus />
+          Add scene
         </button>
+        <button onClick={() => open("blanks")}>Plan blank scenes</button>
       </div>
     );
   const list = pairs.filter(({ a, b }) => hits(a.name + " " + b.name));
   const index = matches.indexOf(n);
   const narrow = z < 0.48;
   return (
-    <div className="flowPage">
+    <div
+      className={"flowPage" + (moving ? " isDragging" : "")}
+      onDragEnd={finish}
+    >
+      {tools}
       <div className="flowBar">
         <h2>
           <Route /> Character flow
@@ -253,6 +384,37 @@ export function Flow({ s, open, reveal, initial }: Props) {
           </button>
         </div>
         <div className="grow" />
+        <div className="flowActions">
+          <button
+            onClick={() => edit("cast")}
+            title="Assign characters and connect lines"
+          >
+            <UserPlus />
+            Scene cast
+          </button>
+          <button
+            onClick={() => addType()}
+            title="Add a scene after the selected scene"
+          >
+            <Plus />
+            Scene
+          </button>
+          <button
+            onClick={() => edit("branch")}
+            title="Create a branching decision"
+          >
+            <GitBranch />
+            Branch
+          </button>
+          <button
+            className="flowGenerate"
+            onClick={() => generate(c.id, paths)}
+            title="Draft this scene or a sequence"
+          >
+            <Sparkles />
+            Generate
+          </button>
+        </div>
         <button
           aria-pressed={compact}
           onClick={() => {
@@ -280,11 +442,21 @@ export function Flow({ s, open, reveal, initial }: Props) {
         </button>
       </div>
       {drawer && <div className="flowShade" onClick={() => toggle(false)} />}
-      <section className={"flowSide" + (drawer ? " open" : "")}>
+      <section
+        className={"flowSide" + (drawer ? " open" : "")}
+        onDragOver={(e) => {
+          if (moving?.from) {
+            e.preventDefault();
+            over("remove");
+          }
+        }}
+        onDrop={(e) => drop(e, "")}
+      >
         <div className="flowSwitch">
           <button
-            aria-pressed={!pairsMode}
+            aria-pressed={!palette && !pairsMode}
             onClick={() => {
+              types(false);
               pairsTab(false);
               search("");
             }}
@@ -292,82 +464,134 @@ export function Flow({ s, open, reveal, initial }: Props) {
             Characters
           </button>
           <button
-            aria-pressed={pairsMode}
+            aria-pressed={!palette && pairsMode}
             onClick={() => {
+              types(false);
               pairsTab(true);
               search("");
             }}
           >
             Pairs
           </button>
+          <button aria-pressed={palette} onClick={() => types(true)}>
+            Scenes
+          </button>
         </div>
-        <input
-          type="search"
-          aria-label="Search cast"
-          placeholder="Find a character…"
-          value={q}
-          onChange={(e) => search(e.target.value)}
-        />
-        <p>
-          {pairsMode
-            ? "Scenes together · choose a pair"
-            : "Select one or two characters"}
-        </p>
-        <div className="flowRoster">
-          {pairsMode
-            ? list.map(({ a, b, count }) => (
+        {palette ? (
+          <>
+            <p>
+              Drag onto a card to set its type. Drop on empty space to insert
+              after the selected scene, or tap a type to add it.
+            </p>
+            <div className="flowRoster flowTypes">
+              {sceneTypes.map(([type, Icon]) => (
                 <button
-                  key={a.id + b.id}
-                  aria-pressed={active.includes(a.id) && active.includes(b.id)}
-                  onClick={() => highlight([a.id, b.id])}
+                  key={type}
+                  draggable
+                  onClick={() => addType(type)}
+                  onDragStart={(e) => {
+                    e.dataTransfer.effectAllowed = "copy";
+                    e.dataTransfer.setData("text/plain", type);
+                    dragType(type);
+                  }}
                 >
-                  <span>
-                    <span>
-                      <Dot p={a} />
-                      {a.name}
-                    </span>
-                    <span>
-                      <Dot p={b} />
-                      {b.name}
-                    </span>
-                  </span>
-                  <small>{count}</small>
+                  <Icon />
+                  {type}
+                  <GripVertical />
                 </button>
-              ))
-            : g.people
-                .filter((p) => hits(p.name))
-                .map((p) => (
-                  <button
-                    key={p.id}
-                    title={p.name}
-                    aria-pressed={active.includes(p.id)}
-                    onClick={() => trace(p.id)}
-                  >
-                    <span>
-                      <Dot p={p} />
-                      {p.name}
-                    </span>
-                    <small>{p.count}</small>
-                  </button>
-                ))}
-          {!g.people.length && (
-            <button onClick={() => open("Characters")}>Add characters</button>
-          )}
-          {pairsMode && !list.length && (
-            <p>No pairs share a scene in this view.</p>
-          )}
-        </div>
-        <div className="flowNote">
-          {s.edition
-            ? "Links include indexed mentions."
-            : "Counts reflect scene assignments."}{" "}
-          {pairsMode
-            ? "Shared scenes can include silent roles."
-            : "Pick a name to follow its line."}
-          {active.length > 0
-            ? " Dotted color traces a gap between appearances."
-            : " Up to six names per card."}
-        </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <input
+              type="search"
+              aria-label="Search cast"
+              placeholder="Find a character…"
+              value={q}
+              onChange={(e) => search(e.target.value)}
+            />
+            <p>
+              {pairsMode
+                ? "Scenes together · choose a pair"
+                : "Select one or two characters"}
+            </p>
+            <div className="flowRoster">
+              {pairsMode
+                ? list.map(({ a, b, count }) => (
+                    <button
+                      key={a.id + b.id}
+                      aria-pressed={
+                        active.includes(a.id) && active.includes(b.id)
+                      }
+                      onClick={() => highlight([a.id, b.id])}
+                    >
+                      <span>
+                        <span>
+                          <Dot p={a} />
+                          {a.name}
+                        </span>
+                        <span>
+                          <Dot p={b} />
+                          {b.name}
+                        </span>
+                      </span>
+                      <small>{count}</small>
+                    </button>
+                  ))
+                : g.people
+                    .filter((p) => hits(p.name))
+                    .map((p) => (
+                      <button
+                        key={p.id}
+                        draggable
+                        onDragStart={(e) => start(e, p)}
+                        title={p.name}
+                        aria-pressed={active.includes(p.id)}
+                        onClick={() => trace(p.id)}
+                      >
+                        <span>
+                          <GripVertical className="flowGrip" />
+                          <Dot p={p} />
+                          {p.name}
+                        </span>
+                        <small>{p.count}</small>
+                      </button>
+                    ))}
+              {!g.people.length && (
+                <button onClick={() => open("Characters")}>
+                  Add characters
+                </button>
+              )}
+              {pairsMode && !list.length && (
+                <p>No pairs share a scene in this view.</p>
+              )}
+            </div>
+            {!pairsMode && (
+              <button
+                className="flowNew"
+                onClick={() => {
+                  toggle(false);
+                  open("item", "Characters");
+                }}
+              >
+                <UserPlus />
+                New character
+              </button>
+            )}
+            <div className="flowNote">
+              {s.edition
+                ? "Links include indexed mentions."
+                : "Counts reflect scene assignments."}{" "}
+              {pairsMode
+                ? "Shared scenes can include silent roles."
+                : "Drag a name into a scene. Drag between scenes to connect, or hold Shift to move."}
+              {active.length > 0
+                ? " Dotted color traces a gap between appearances."
+                : " Up to six names per card."}
+            </div>
+          </>
+        )}
       </section>
       <div className="flowBody">
         <div className="flowGuide">
@@ -433,6 +657,14 @@ export function Flow({ s, open, reveal, initial }: Props) {
           className="flowPane"
           ref={pane}
           onScroll={read}
+          onDrop={(e) => {
+            if (tile) drop(e, "");
+          }}
+          onDragOver={(e) => {
+            if (tile) e.preventDefault();
+            if ((moving || tile) && !(e.target as Element).closest(".flowNode"))
+              over("");
+          }}
           onPointerDown={(e) => {
             if (
               e.pointerType === "touch" ||
@@ -545,6 +777,79 @@ export function Flow({ s, open, reveal, initial }: Props) {
                     </g>
                   );
                 })}
+                {s.threads?.map((t, i) => {
+                  let a = g.byId.get(t.from),
+                    b = g.byId.get(t.to);
+                  const p = g.person.get(t.person);
+                  if (
+                    !p ||
+                    !a ||
+                    !b ||
+                    a.links.includes(b.c) ||
+                    b.links.includes(a.c)
+                  )
+                    return null;
+                  if (a.col > b.col) [a, b] = [b, a];
+                  const j = visible.get(a.c.id)!.indexOf(p),
+                    k = visible.get(b.c.id)!.indexOf(p);
+                  if (j < 0 || k < 0) return null;
+                  const start = x(a) + width,
+                    end = x(b),
+                    sy = y(a) + first + j * slot,
+                    ey = y(b) + first + k * slot;
+                  const mid = y(a) + row - 24 + (i % 5) * 4;
+                  const d =
+                    a.col === b.col
+                      ? "M" +
+                        start +
+                        " " +
+                        sy +
+                        " c45 0 45 " +
+                        (ey - sy) +
+                        " 0 " +
+                        (ey - sy)
+                      : "M" +
+                        start +
+                        " " +
+                        sy +
+                        " C" +
+                        (start + 36) +
+                        " " +
+                        sy +
+                        " " +
+                        (start + 10) +
+                        " " +
+                        mid +
+                        " " +
+                        (start + 42) +
+                        " " +
+                        mid +
+                        " H" +
+                        (end - 42) +
+                        " C" +
+                        (end - 10) +
+                        " " +
+                        mid +
+                        " " +
+                        (end - 36) +
+                        " " +
+                        ey +
+                        " " +
+                        end +
+                        " " +
+                        ey;
+                  return (
+                    <path
+                      key={i}
+                      className="flowBridge"
+                      d={d}
+                      stroke={p.color}
+                      strokeWidth={active.length ? 4 : 3}
+                      strokeDasharray="9 4"
+                      strokeLinecap="round"
+                    />
+                  );
+                })}
               </svg>
               {g.nodes.filter(onScreen).map((v) => {
                 const people = visible.get(v.c.id)!,
@@ -556,6 +861,7 @@ export function Flow({ s, open, reveal, initial }: Props) {
                     type="button"
                     className={[
                       "flowNode",
+                      hover === v.c.id ? "dropHere" : "",
                       v.main ? "primaryRoute" : "",
                       v === n ? "chosen" : "",
                       match(v) ? "" : "muted",
@@ -563,9 +869,13 @@ export function Flow({ s, open, reveal, initial }: Props) {
                       narrow ? "mini" : "",
                     ].join(" ")}
                     aria-label={code(v.number) + " " + v.c.title}
-                    title={
-                      v.c.title + " · " + all.map((p) => p.name).join(", ")
-                    }
+                    title={[
+                      v.c.title,
+                      v.c.sceneType,
+                      all.map((p) => p.name).join(", "),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                     style={{
                       left: x(v),
                       top: y(v),
@@ -575,12 +885,22 @@ export function Flow({ s, open, reveal, initial }: Props) {
                         Math.max(1, people.length) * slot +
                         (compact ? 7 : 6),
                     }}
+                    onDragOver={(e) => {
+                      if (!tile && (!moving || moving.from === v.c.id)) return;
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = e.shiftKey ? "move" : "copy";
+                      over(v.c.id);
+                    }}
+                    onDrop={(e) => drop(e, v.c.id)}
                     onClick={() => visit(v, false)}
                     onDoubleClick={() => open("scene", v.c.id)}
                   >
                     <span className="flowNumber">
                       {code(v.number)}{" "}
-                      <span>{s.acts.find((a) => a.id === v.c.act)?.name}</span>
+                      <span>
+                        {v.c.sceneType ||
+                          s.acts.find((a) => a.id === v.c.act)?.name}
+                      </span>
                       {v.links.length > 1 ? (
                         <GitBranch />
                       ) : !v.links.length ? (
@@ -595,6 +915,13 @@ export function Flow({ s, open, reveal, initial }: Props) {
                           (v.c.refs.includes(p.id) ? "" : " offstage")
                         }
                         key={p.id}
+                        draggable={v.c.refs.includes(p.id)}
+                        onDragStart={(e) => start(e, p, v.c.id)}
+                        title={
+                          v.c.refs.includes(p.id)
+                            ? "Drag to connect " + p.name + " · Shift to move"
+                            : undefined
+                        }
                         style={{ top: first + slot * i, color: p.color }}
                       >
                         {v.c.refs.includes(p.id) && <b>{!compact && p.name}</b>}
@@ -615,7 +942,18 @@ export function Flow({ s, open, reveal, initial }: Props) {
           </div>
         </div>
         <div
-          className="flowMini"
+          className={
+            "flowMini" +
+            (moving ? " flowDropping" : "") +
+            (hover === "remove" ? " dropHere" : "")
+          }
+          onDragOver={(e) => {
+            if (moving?.from) {
+              e.preventDefault();
+              over("remove");
+            }
+          }}
+          onDrop={(e) => drop(e, "")}
           title="Jump along the storyline"
           onClick={(e) => {
             const bounds = e.currentTarget.getBoundingClientRect();
@@ -638,6 +976,18 @@ export function Flow({ s, open, reveal, initial }: Props) {
             if (v) visit(v);
           }}
         >
+          {moving && (
+            <div className="flowDropNote">
+              {moving.from ? (
+                <>
+                  <UserMinus />
+                  Drop here to remove {moving.p.name} from this scene
+                </>
+              ) : (
+                <>Drop {moving.p.name} onto a scene</>
+              )}
+            </div>
+          )}
           <svg
             width="100%"
             height="100%"
@@ -714,8 +1064,10 @@ export function Flow({ s, open, reveal, initial }: Props) {
               </button>
             </div>
             <p>
+              {c.sceneType && <b className="flowKind">{c.sceneType} · </b>}
               {c.summary ||
                 c.beat ||
+                c.text.slice(0, 185) ||
                 "Add a synopsis or assign characters in the scene editor."}
             </p>
             <div className="flowChips">

@@ -52,6 +52,7 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  sceneType?: string;
   symbol?: string;
   showFrame?: boolean;
   choices?: import("./decisions").Decision[];
@@ -73,6 +74,7 @@ export interface Scene {
   z: number;
 }
 export interface Story {
+  threads?: import("./flowEdit").Thread[];
   iconPack?: import("./motifs").Pack;
   edition?: string;
   sample?: boolean;
@@ -205,6 +207,8 @@ export function scene(s: Story, a = s.acts[0].id, r = s.arcs[0].id): Scene {
 }
 export function removeScenes(s: Story, ids: Set<string>) {
   s.scenes = s.scenes.filter((c) => !ids.has(c.id));
+  if (s.threads)
+    s.threads = s.threads.filter((t) => !ids.has(t.from) && !ids.has(t.to));
   for (const c of s.scenes)
     if (c.choices) c.choices = c.choices.filter((v) => !ids.has(v.next));
   s.edges = s.edges.filter((e) => !ids.has(e.from) && !ids.has(e.to));

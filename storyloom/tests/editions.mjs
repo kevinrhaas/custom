@@ -33,6 +33,12 @@ try {
   await p.getByTitle("Fit all scenes (F)").click();
   await p.locator(".node").nth(28).waitFor();
   assert.equal(await p.locator(".node").count(), 29);
+  await click("Flow");
+  assert.equal(
+    await p.getByLabel("Jump to scene").locator("option").count(),
+    29,
+  );
+  await click("Canvas");
   await click("New story");
   await click("Blank canvas");
   await click("Plan blank scenes");

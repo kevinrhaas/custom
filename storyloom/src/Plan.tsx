@@ -12,7 +12,7 @@ import { writeScene, type Engine } from "./writing";
 type Base = {
   s: Story;
   change: (fn: (d: Story) => void) => void;
-  open: (type: string) => void;
+  open: (type: string, id?: string) => void;
 };
 export function BlankScenes({
   s,
@@ -102,6 +102,7 @@ export function BlankScenes({
 export function Generate({
   s,
   selected,
+  flowPaths,
   open,
   change,
   finish,
@@ -111,6 +112,7 @@ export function Generate({
   allowHosted,
 }: Base & {
   selected: string[];
+  flowPaths?: Record<string, string>;
   finish: () => void;
   version: (d: Story, n: string) => void;
   engine: Engine;
@@ -121,7 +123,7 @@ export function Generate({
       selected.length ? "Selection" : "All scenes",
     ),
     [start, begin] = useState(s.scenes[0]?.id),
-    [paths, branch] = useState<Record<string, string>>({}),
+    [paths, branch] = useState<Record<string, string>>(flowPaths ?? {}),
     [mode, style] = useState(s.mode === "Outline" ? "Mixed" : s.mode),
     [prompt, direct] = useState(""),
     [busy, wait] = useState(false),
@@ -131,7 +133,12 @@ export function Generate({
     [progress, count] = useState(0);
   const cancel = useRef<AbortController | null>(null);
   useEffect(() => () => cancel.current?.abort(), []);
-  const route = scope === "One route" ? sequence(s, start, paths) : undefined;
+  const route =
+    scope === "One route"
+      ? flowPaths && !s.edges.length
+        ? s.scenes.slice(s.scenes.findIndex((v) => v.id === start))
+        : sequence(s, start, paths)
+      : undefined;
   const candidates =
     route ??
     sequence(s).filter((v) => scope !== "Selection" || selected.includes(v.id));
@@ -205,6 +212,13 @@ export function Generate({
               values={modes}
             />
           </div>
+          {flowPaths && scope === "Selection" && (
+            <p>
+              Selected scene · <b>{candidates[0]?.title}</b>. Choose “One route”
+              to follow your Flow preview or “All scenes” to include every
+              branch.
+            </p>
+          )}
           {route && (
             <>
               <label>
@@ -269,7 +283,7 @@ export function Generate({
             </p>
           )}
           <div className="row wrap">
-            <button onClick={() => open("writer")}>
+            <button onClick={() => open("writer", selected[0])}>
               Single scene co-writer
             </button>
           </div>
@@ -286,7 +300,8 @@ export function Generate({
             <div className="planList">
               {batch.map((c) => (
                 <div key={c.id}>
-                  <b>{c.title}</b> ·{" "}
+                  <b>{c.title}</b>
+                  {c.sceneType && " · " + c.sceneType} ·{" "}
                   {context(s, c, route)
                     .linked.filter((p) => p.kind === "Characters")
                     .map((p) => p.name)

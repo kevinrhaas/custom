@@ -46,6 +46,15 @@ Choose one character to trace their appearances or use **Pairs** to rank charact
 
 Use the detail arrows to step through matching scenes. **Dialogue** shows adjacent turns with recognized uppercase screenplay cues. When both selected characters have a matching exchange, use the counter to read the next one. Drag the background to pan, use **Compact** or **Fit** for an overview, and click the strip below the graph to jump to a scene.
 
+### Edit in Flow
+
+- Open **Flow** on any draft, or use the branching line icon on a saved project. The graph uses the same scenes and assignments as Canvas. Edits autosave and support Undo and Redo.
+- Drag a character from **Characters** onto a scene. Drag a name from one card to another to continue the line, or hold Shift to move the appearance. Drop a name on the removal strip to take it out of that scene. This leaves written dialogue intact.
+- Shared cast on adjacent scenes connects automatically. Long dashes show manual character links across gaps. These links never add a plot shortcut. **Scene cast** lets you assign characters, add new ones and connect or disconnect manual lines without dragging.
+- Select a scene and choose **+ Scene** to insert a new scene after it. At a fork choose which path to split. Under **Scenes**, drop a preset onto a card to change its type or onto the background to add a scene after the selected one. Tap a preset to name the new scene first.
+- **Branch** adds a playable choice with an optional consequence and a new or existing destination. At an ending, create two choices together. The Decision scene type guides the writing. Use Branch to build the actual paths.
+- **Generate** starts with the selected scene. Choose **One route** to follow the preview or **All scenes** to draft across branches. Review before filling empty scenes. Existing text stays protected. Offline uses short templates for each scene type. The optional hosted writers receive the scene type and assigned elements with the prompt.
+
 ## Files and storage
 
 - Storyloom JSON restores the complete editable project including positions and links. Reimport creates a new copy. Fountain and plain text exchange linear scripts and drafts. Their importers recognize common headings and uppercase speaker cues. They do not preserve branching or every Fountain extension.
