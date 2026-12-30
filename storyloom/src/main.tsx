@@ -1,3 +1,5 @@
+import { draftEstimate } from "./repair";
+import { estimateLabel } from "./pricing";
 import { stageEdition, setting } from "./places";
 import { ContinuityWriter } from "./ContinuityWriter";
 import { Meter } from "./Meter";
@@ -2476,6 +2478,14 @@ function Writer({
   return (
     <>
       <Meter provider={provider} model={model} />
+      {provider !== "Offline" && (
+        <small className="costSplit">
+          Estimated draft · ≈{" "}
+          {estimateLabel({ provider, model }, [
+            draftEstimate(s, c, mode, prompt),
+          ])}
+        </small>
+      )}
       <label>
         Scene
         <select

@@ -1,4 +1,11 @@
 import {
+  estimateLabel,
+  price,
+  sumCounts,
+  totalCounts,
+  type Counts,
+} from "./pricing";
+import {
   useEffect,
   useMemo,
   useRef,
@@ -47,6 +54,13 @@ export function ContinuityWriter({
   const r = useMemo(() => simulate(s), [s]);
   const plan = useMemo(() => repairPlan(s, r), [s, r]);
   const { targets, decisions } = plan;
+  const [focused, setFocused] = useState(true);
+  const [receipt, setReceipt] = useState<{
+    key: string;
+    estimate: Counts;
+    actual: Counts;
+    missing: number;
+  }>();
   const [whole, setWhole] = useState(false);
   const [audit, setAudit] = useState<{
     signature: string;
@@ -171,7 +185,7 @@ export function ContinuityWriter({
           v.text.trim() === sourceText(r.impacts.get(id)!.source).trim())),
   );
   const signature = (proposals: Map<string, Revision>) =>
-    JSON.stringify([key, notes, whole, [...proposals]]);
+    JSON.stringify([key, notes, whole, focused, [...proposals]]);
   const valid = audit?.signature === signature(approved);
   const blocked =
     !valid ||
@@ -192,16 +206,16 @@ export function ContinuityWriter({
             reason: "",
             text: sourceText(i.source),
           });
-    return checks(plan, proposals, notes, whole);
-  }, [plan, targets, selection, notes, whole, done, ignored]);
+    return checks(plan, proposals, notes, whole, focused);
+  }, [plan, targets, selection, notes, whole, focused, done, ignored]);
   const standalone = useMemo(
-    () => (whole && !done.size ? checks(plan, new Map(), notes, true) : []),
-    [plan, whole, notes, done.size],
+    () =>
+      whole && !done.size ? checks(plan, new Map(), notes, true, focused) : [],
+    [plan, whole, focused, notes, done.size],
   );
-  const validationCost = projected.reduce(
-    (acc, c) => acc + c.input + c.output,
-    0,
-  );
+  const validationCost = totalCounts(projected);
+  const excerpts = projected.reduce((n, c) => n + c.excerpts.length, 0);
+  const writingCost = { input: cost.input, output: cost.output };
   const large = projected.some((c) => c.prompt.length > 80000);
   if (!done.size)
     for (const c of projected) {
@@ -236,6 +250,13 @@ export function ContinuityWriter({
       (!checkOnly && (!queue.length || cost.large))
     )
       return;
+    const baseline = ledger(key);
+    const estimate = checkOnly
+      ? done.size
+        ? validationCost
+        : totalCounts(standalone)
+      : cost;
+    setReceipt(undefined);
     setAudit(undefined);
     const ctrl = new AbortController();
     abort.current = ctrl;
@@ -261,7 +282,7 @@ export function ContinuityWriter({
       const proposals = new Map(
         [...revisions].filter(([, v]) => v.action !== "conflict"),
       );
-      const parts = checks(plan, proposals, notes, whole);
+      const parts = checks(plan, proposals, notes, whole, focused);
       const issues: Finding[] = [];
       let count = 0;
       for (const [idx, part] of parts.entries()) {
@@ -292,6 +313,13 @@ export function ContinuityWriter({
       if (!ctrl.signal.aborted)
         error(e instanceof Error ? e.message : "Writer unavailable.");
     } finally {
+      const used = ledger(key);
+      setReceipt({
+        key,
+        estimate,
+        actual: sumCounts(used, baseline, -1),
+        missing: used.missing - baseline.missing,
+      });
       abort.current = null;
       status("");
     }
@@ -402,13 +430,46 @@ export function ContinuityWriter({
           />
           Check all {plan.affected.length} affected scenes
         </label>
-        <small>
-          Each run checks proposed prose against character decisions and scans
-          affected scenes locally for outdated dates.{" "}
-          {whole
-            ? "The full check also sends the text of every affected scene, including locked scenes, for review."
-            : "Turn on the full check to find conflicts beyond this batch."}
-        </small>
+        {whole ? (
+          <>
+            <label>
+              Validation depth
+              <select
+                aria-label="Validation depth"
+                value={focused ? "Focused" : "Full text"}
+                disabled={!!busy}
+                onChange={(e) => {
+                  setFocused(e.target.value === "Focused");
+                  setAudit(undefined);
+                }}
+              >
+                <option value="Focused">
+                  Focused · full key scenes + excerpts
+                </option>
+                <option value="Full text">
+                  Full text · every affected scene
+                </option>
+              </select>
+            </label>
+            <small>
+              {focused ? (
+                <>
+                  Projected review · {plan.affected.length - excerpts} complete
+                  scenes and {excerpts} excerpts. Distant details may be missed.
+                  Use Full text for a final pass.
+                </>
+              ) : (
+                "Sends every affected scene in full, including locked scenes. Large stories can cost significantly more."
+              )}
+            </small>
+          </>
+        ) : (
+          <small>
+            Each run checks proposed prose against decisions and scans affected
+            scenes locally for outdated dates. Turn on a wider review to catch
+            conflicts beyond this batch.
+          </small>
+        )}
         {whole && !done.size && !busy && (
           <button
             disabled={
@@ -416,8 +477,7 @@ export function ContinuityWriter({
             }
             onClick={() => run(true)}
           >
-            Check without rewriting · ≈{" "}
-            {fmt(standalone.reduce((a, c) => a + c.input + c.output, 0))} tokens
+            Check without rewriting · ≈ {estimateLabel(engine, standalone)}
           </button>
         )}
         {valid && audit && (
@@ -460,6 +520,16 @@ export function ContinuityWriter({
           </div>
         )}
       </div>
+      {receipt?.key === key && (
+        <div className="costReceipt" role="status">
+          <b>Last run · {price(engine, receipt.actual)}</b>
+          <small>
+            {fmt(receipt.actual.input)} in · {fmt(receipt.actual.output)} out ·
+            Estimated {price(engine, receipt.estimate)}
+            {receipt.missing > 0 ? " · Missing usage excluded" : ""}
+          </small>
+        </div>
+      )}
       {targets.length === 0 && busy && (
         <button onClick={() => abort.current?.abort()}>Stop · {busy}</button>
       )}
@@ -643,10 +713,17 @@ export function ContinuityWriter({
                 <b>{fmt(cost.output)}</b>
               </div>
               <small>
-                Includes ≈ {fmt(validationCost)} tokens for validation. Local
-                estimate from prompt and scene lengths. Later requests include
-                earlier revisions. Actual usage varies. Output limit is 4,096
-                tokens per scene.
+                {online && (
+                  <span className="costSplit">
+                    <strong>Estimated cost {price(engine, cost)}</strong> ·
+                    Writing {price(engine, writingCost)} · Validation{" "}
+                    {price(engine, validationCost)}
+                  </span>
+                )}
+                Includes ≈ {fmt(validationCost.input + validationCost.output)}{" "}
+                tokens for validation. Local estimate from prompt and scene
+                lengths. Later requests include earlier revisions. Actual usage
+                varies. Output limit is 4,096 tokens per scene.
                 {rows.length > queue.length && !done.size
                   ? " All " +
                     rows.length +
@@ -664,6 +741,7 @@ export function ContinuityWriter({
                 )}
             </div>
           )}
+
           {online && <Meter provider={engine.provider} model={engine.model} />}
           {online ? (
             <small>
@@ -706,7 +784,7 @@ export function ContinuityWriter({
                         disabled={!ready || large || invalid}
                         onClick={() => run(true)}
                       >
-                        Recheck · ≈ {fmt(validationCost)} tokens
+                        Recheck · ≈ {estimateLabel(engine, projected)}
                       </button>
                     )}
                     <button
@@ -730,7 +808,9 @@ export function ContinuityWriter({
                           batchSize +
                           " scenes"
                         : "Choose up to " + batchSize + " scenes"}
-                      {online ? " · Charges may apply" : ""}
+                      {online && queue.length
+                        ? " · " + price(engine, cost)
+                        : ""}
                     </small>
                     <button
                       className="primary"

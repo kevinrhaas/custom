@@ -115,7 +115,21 @@ test("writer meters cache, rate windows, truncated output and throttling without
       "anthropic-ratelimit-input-tokens-reset": "2030-01-01T00:00:00Z",
     },
   );
-  assert.deepEqual(claude.usage, { input: 171, output: 11 });
+  assert.deepEqual(claude.usage, {
+    input: 171,
+    output: 11,
+    cached: 100,
+    created: 50,
+  });
+  const cached = await run(
+    "OpenAI",
+    {
+      usage: { ...usage, input_tokens_details: { cached_tokens: 15 } },
+      output: [{ content: [{ text: "done" }] }],
+    },
+    headers,
+  );
+  assert.deepEqual(cached.usage, { input: 21, output: 11, cached: 15 });
   assert.equal(claude.windows[0].remaining, 0);
   assert.equal(claude.windows[0].resetAt, Date.UTC(2030, 0, 1));
   const partial = await run(

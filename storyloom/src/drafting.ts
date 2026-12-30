@@ -361,6 +361,9 @@ export function localDraft(
     finish,
   ].join("\n\n");
 }
+export function plannedWords(s: Story, c: Scene) {
+  return Math.max(40, Math.round(c.minutes * (isBook(s) ? 1 : 140)));
+}
 export function sceneRequest(
   s: Story,
   c: Scene,
@@ -374,7 +377,7 @@ export function sceneRequest(
       " style for a " +
       s.format +
       ". Aim for " +
-      Math.max(40, Math.round(c.minutes * (isBook(s) ? 1 : 140))) +
+      plannedWords(s, c) +
       " words. Return only the draft.",
     mode === "Dialogue"
       ? "Only speaker cues and spoken lines. No narration or stage directions."

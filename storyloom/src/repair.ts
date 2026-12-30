@@ -1,5 +1,5 @@
 import { timeEvidence } from "./timing";
-import { sequence } from "./drafting";
+import { sequence, sceneRequest, plannedWords } from "./drafting";
 import { setting } from "./places";
 import type { Scene, Story } from "./model";
 import type { Impact, Result, Simulation } from "./simulation";
@@ -21,6 +21,18 @@ export function estimateRequest(prompt: string, source: string) {
   const input = 20 + estimateTokens(prompt);
   const output = Math.min(4096, 110 + Math.ceil(estimateTokens(source) * 1.15));
   return { input, output, total: input + output };
+}
+export function draftEstimate(
+  s: Story,
+  c: Scene,
+  mode: string,
+  direction: string,
+  route?: Scene[],
+) {
+  return {
+    input: 20 + estimateTokens(sceneRequest(s, c, mode, direction, route)),
+    output: Math.min(4096, Math.ceil(plannedWords(s, c) * 1.45)),
+  };
 }
 export const sourceText = (c: Scene) => (c.text.trim() ? c.text : c.summary);
 export function eligible(i: Impact) {
@@ -191,7 +203,11 @@ export function repairPlan(s: Story, r: Result) {
       JSON.stringify(data),
     ].join("\n");
   }
-  return { targets, affected, decisions, chosen, request, evidence };
+  const neighbors = (id: string) => [
+    ...(incoming.get(id) ?? []),
+    ...(outgoing.get(id) ?? []),
+  ];
+  return { targets, affected, decisions, chosen, request, evidence, neighbors };
 }
 
 export function parseRevision(

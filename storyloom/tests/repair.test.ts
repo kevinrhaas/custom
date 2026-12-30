@@ -281,3 +281,36 @@ test("An obsolete deadline cannot be cleared by a model keep verdict, including 
     "September",
   );
 });
+test("Focused review preserves every verdict and full key scenes in Monte Cristo", () => {
+  const s = edition("The Count of Monte Cristo");
+  const choices = optionsFor(s).filter(
+    (o) =>
+      [215, 246, 254].includes(o.number) &&
+      /refuge|two months|Send Emmanuel/.test(o.t.decision),
+  );
+  s.simulation = choices.reduce(
+    (a, c, k) => selectOption(a, choices, c, [40, 45, 60][k]),
+    emptyPlan(),
+  );
+  const p = repairPlan(s, simulate(s));
+  const reduced = checks(p, new Map(), "", true, true);
+  const whole = checks(p, new Map(), "", true);
+  const sum = (a: typeof reduced) =>
+    a.reduce((n, v) => n + v.input + v.output, 0);
+  assert.ok(sum(reduced) < sum(whole) * 0.5);
+  assert.deepEqual(
+    reduced.flatMap((c) => c.scenes),
+    whole.flatMap((c) => c.scenes),
+  );
+  assert.equal(reduced.flatMap((c) => c.scenes).length, 389);
+  for (const n of [
+    215, 246, 247, 248, 250, 252, 254, 255, 256, 257, 258, 259, 384, 481, 884,
+    965,
+  ]) {
+    const part = reduced.find((c) => c.scenes.includes(n))!;
+    assert.ok(
+      part.prompt.includes(JSON.stringify(s.scenes[n - 1].text)),
+      String(n),
+    );
+  }
+});

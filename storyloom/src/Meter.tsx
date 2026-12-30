@@ -1,3 +1,5 @@
+import { customRate, price, rates, saveRate } from "./pricing";
+import { useState } from "react";
 import { useSyncExternalStore } from "react";
 import { ledger, subscribe, budget, clearUsage } from "./usage";
 import { meterKey } from "./writing";
@@ -38,6 +40,10 @@ export function Meter({
   model: string;
   settings?: boolean;
 }) {
+  const [revision, tick] = useState(0);
+  const [message, warn] = useState("");
+  const engine = { provider, model };
+  const rate = rates(engine);
   const key = meterKey({ provider, model });
   const u = useSyncExternalStore(subscribe, () => ledger(key));
   if (provider === "Offline") return null;
@@ -54,6 +60,86 @@ export function Meter({
         {fmt(u.input)} in · {fmt(u.output)} out{" "}
         {u.last && " · Last request " + fmt(u.last.input + u.last.output)}
       </small>
+      <div className="meterCost">
+        <b>{price(engine, u)}</b> · actual usage at{" "}
+        {customRate(engine) ? "custom" : "standard"} rates
+        {u.last && <> · Last request {price(engine, u.last)}</>}
+      </div>
+      {!!u.cached && (
+        <small>{fmt(u.cached)} cached input tokens included.</small>
+      )}
+      <small>
+        {rate
+          ? "USD per million · $" +
+            rate[0] +
+            " input · $" +
+            rate[1] +
+            " cached · $" +
+            rate[2] +
+            " output. Excludes taxes, credits and discounts."
+          : "Set this model’s USD rates in Settings to see costs."}
+      </small>
+      {settings && model.trim() && (
+        <details key={key + revision}>
+          <summary>Custom pricing · USD per million tokens</summary>
+          {["Input", "Cached input", "Output"].map((name, k) => (
+            <label key={name}>
+              {name}
+              <input
+                type="number"
+                min="0"
+                step="any"
+                defaultValue={rate?.[k]}
+              />
+            </label>
+          ))}
+          <div className="row wrap">
+            <button
+              type="button"
+              onClick={(e) => {
+                const a = Array.from(
+                  e.currentTarget.closest("details")!.querySelectorAll("input"),
+                  (i) => i.valueAsNumber,
+                );
+                if (!a.every((n) => Number.isFinite(n) && n >= 0)) {
+                  warn("Enter all three nonnegative rates.");
+                  return;
+                }
+                try {
+                  saveRate(engine, [a[0], a[1], a[2]]);
+                  tick((x) => x + 1);
+                  warn("");
+                } catch {
+                  warn("Browser storage unavailable.");
+                }
+              }}
+            >
+              Save rates
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                try {
+                  saveRate(engine);
+                  tick((x) => x + 1);
+                  warn("");
+                } catch {
+                  warn("Browser storage unavailable.");
+                }
+              }}
+            >
+              Restore standard rates
+            </button>
+          </div>
+          {message && <small role="alert">{message}</small>}
+        </details>
+      )}
+      {settings && (
+        <small>
+          Prices apply to all displayed usage for this model on this device.
+          They may differ from your invoice.
+        </small>
+      )}
       {u.missing > 0 && (
         <small>{u.missing} requests without reported counts excluded.</small>
       )}

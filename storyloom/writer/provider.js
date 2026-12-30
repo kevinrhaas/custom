@@ -49,7 +49,18 @@ function usage(u, claude) {
     (claude
       ? (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0)
       : 0);
-  return { input, output: u.output_tokens };
+  const cached = claude
+    ? u.cache_read_input_tokens
+    : u.input_tokens_details?.cached_tokens;
+  const created = claude ? u.cache_creation_input_tokens : 0;
+  const long = claude ? u.cache_creation?.ephemeral_1h_input_tokens : 0;
+  const metering = { input, output: u.output_tokens };
+  if (Number.isSafeInteger(cached) && cached > 0 && cached <= input)
+    metering.cached = cached;
+  if (Number.isSafeInteger(created) && created > 0) metering.created = created;
+  if (Number.isSafeInteger(long) && long > 0 && long <= created)
+    metering.long = long;
+  return metering;
 }
 export async function requestText({ provider, key, model, prompt }, respond) {
   const claude = provider === "Anthropic";

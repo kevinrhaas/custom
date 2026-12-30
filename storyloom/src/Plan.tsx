@@ -1,3 +1,5 @@
+import { draftEstimate } from "./repair";
+import { estimateLabel } from "./pricing";
 import { Meter } from "./Meter";
 import { choiceLabel } from "./decisions";
 import { useState, useEffect, useRef } from "react";
@@ -302,6 +304,15 @@ export function Generate({
                 ". One paid request per scene, up to ten at a time."
               : "Offline uses short, rule-based writing exercises. Scene titles, beats, goals, cast and decision outcomes give it more to work with."}
           </p>
+          {online && !!batch.length && (
+            <small className="costSplit">
+              Estimated batch · ≈{" "}
+              {estimateLabel(
+                engine,
+                batch.map((c) => draftEstimate(s, c, mode, prompt, route)),
+              )}
+            </small>
+          )}
           {!!batch.length && (
             <div className="planList">
               {batch.map((c) => (

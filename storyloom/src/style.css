@@ -2371,3 +2371,8 @@ button.whatIf,
     padding: 9px;
   }
 }
+.costReceipt,.costSplit,.meterCost {font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums;display:block}
+.costReceipt {display:grid;gap:5px;color:#b7f8e5;background:#152b2e;border:1px solid #345558;border-radius:12px;padding:12px 16px}
+.costSplit {color:#a2f1da;margin-bottom:5px}
+.usagePanel summary{cursor:pointer;font-size:13px;color:#cbb6ff}
+.usagePanel details label{margin:8px 0}

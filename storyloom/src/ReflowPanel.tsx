@@ -1,3 +1,4 @@
+import { estimateLabel } from "./pricing";
 import { estimateRequest, estimateTokens, sourceText } from "./repair";
 import { acceptContinuity, continuityRequest } from "./continuity";
 import { useState, useEffect, useRef, useMemo } from "react";
@@ -222,15 +223,12 @@ export function ReflowPanel({
   }
   function writingEstimate(list: Review[]) {
     try {
-      return list
-        .reduce(
-          (total, r) =>
-            total +
-            estimateRequest(prompt(s, t, rows, r, edits), sourceText(r.source))
-              .total,
-          0,
-        )
-        .toLocaleString();
+      return estimateLabel(
+        engine,
+        list.map((r) =>
+          estimateRequest(prompt(s, t, rows, r, edits), sourceText(r.source)),
+        ),
+      );
     } catch {
       return "over input limit";
     }
@@ -408,20 +406,19 @@ export function ReflowPanel({
         <>
           <Meter provider={engine.provider} model={engine.model} />
           <small>
-            Local token estimates · Check continuity ≈{" "}
-            {groups
-              .slice(0, 10)
-              .reduce(
-                (total, group) =>
-                  total +
-                  estimateTokens(
-                    continuityRequest(s, t, rows, group, edits, strength),
-                  ) +
-                  20 +
-                  Math.min(4096, group.length * 100),
-                0,
-              )
-              .toLocaleString()}{" "}
+            Check continuity ≈{" "}
+            {estimateLabel(
+              engine,
+              groups
+                .slice(0, 10)
+                .map((group) => ({
+                  input:
+                    estimateTokens(
+                      continuityRequest(s, t, rows, group, edits, strength),
+                    ) + 20,
+                  output: Math.min(4096, group.length * 100),
+                })),
+            )}
             · This scene ≈ {writingEstimate(current.change ? [current] : [])} ·
             Next {batch.length} ≈ {writingEstimate(batch)}. Actual usage varies.
           </small>

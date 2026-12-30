@@ -1,10 +1,10 @@
+import { sumCounts, type Counts } from "./pricing";
 type WindowLimit = {
   kind: string;
   limit: number;
   remaining: number;
   resetAt?: number;
 };
-type Counts = { input: number; output: number };
 type Report = { usage?: Counts; windows?: WindowLimit[] };
 type Ledger = Counts & {
   last?: Counts;
@@ -58,8 +58,7 @@ export function record(key: string, result: Report, ok: boolean) {
     ...old,
     windows: result.windows ?? [],
     at: Date.now(),
-    input: old.input + (u?.input ?? 0),
-    output: old.output + (u?.output ?? 0),
+    ...sumCounts(old, u ?? { input: 0, output: 0 }),
     last: u,
     missing: old.missing + Number(ok && !u),
   });
