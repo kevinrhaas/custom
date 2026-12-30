@@ -165,14 +165,14 @@ export function Create({
     selected.length === 1 ? editions.get(selected[0].title) : undefined;
   const sample =
     selected.length === 1 ? samples.get(selected[0].title) : undefined;
-  async function read() {
+  async function read(inFlow = false) {
     const request = new AbortController();
     controller.current = request;
     wait(true);
     fail(false);
     try {
       const story = await fetchEdition(selected[0].title, request.signal);
-      if (!request.signal.aborted) create(story);
+      if (!request.signal.aborted) (inFlow ? preview : create)(story);
     } catch {
       if (!request.signal.aborted) {
         fail(true);
@@ -292,7 +292,12 @@ export function Create({
                       ? meta.title
                       : meta.author}
                     <br />
-                    {meta.extent} · {meta.characters} cast
+                    {meta.cards} cards · {meta.characters} cast
+                    <br />
+                    {meta.anecdotes > 0 && (
+                      <>{meta.anecdotes} anecdote cards · </>
+                    )}
+                    {meta.decisions} decisions
                   </p>
                 ) : (
                   <p>
@@ -350,10 +355,18 @@ export function Create({
           </button>
         )}
         {full && (
-          <button disabled={busy} className="primary" onClick={read}>
-            {busy ? "Opening…" : "Open full text"}
-            <ArrowRight />
-          </button>
+          <>
+            <button disabled={busy} onClick={() => read(false)}>
+              {busy ? "Opening…" : "Open full text"}
+            </button>
+            <button
+              disabled={busy}
+              className="primary"
+              onClick={() => read(true)}
+            >
+              Open in Flow <ArrowRight />
+            </button>
+          </>
         )}
       </div>
     </>

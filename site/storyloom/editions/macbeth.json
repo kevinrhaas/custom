@@ -751,5 +751,879 @@
         30
       ]
     }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "Cast",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "The witches arrange a meeting",
+      "kind": "Scene",
+      "cast": [
+        38,
+        44,
+        48
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Third Witch": 48
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "The sergeant’s battle report",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        2,
+        6,
+        18,
+        32
+      ],
+      "mentions": [
+        3,
+        4
+      ],
+      "speakers": {
+        "Duncan": 0,
+        "Malcolm": 1,
+        "Sergeant": 18
+      },
+      "locations": [
+        "Forres"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 2,
+      "start": 19,
+      "title": "Ross brings news of Cawdor",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        6,
+        7
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Malcolm": 1,
+        "Lennox": 6,
+        "Ross": 7,
+        "Duncan": 0
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "The sailor’s wife and the chestnuts",
+      "kind": "Anecdote",
+      "cast": [
+        38,
+        44,
+        48
+      ],
+      "mentions": [],
+      "speakers": {
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Third Witch": 48
+      },
+      "locations": [
+        "Forres"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 3,
+      "start": 23,
+      "title": "The witches greet Macbeth and Banquo",
+      "kind": "Scene",
+      "cast": [
+        3,
+        4,
+        7,
+        9,
+        38,
+        44,
+        48
+      ],
+      "mentions": [],
+      "speakers": {
+        "Third Witch": 48,
+        "Macbeth": 3,
+        "Banquo": 4,
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Ross": 7,
+        "Angus": 9
+      },
+      "locations": [
+        "Forres"
+      ],
+      "objects": [
+        "crown"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "Duncan names his heir",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Name Malcolm heir"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        32
+      ],
+      "mentions": [],
+      "speakers": {
+        "Duncan": 0,
+        "Malcolm": 1,
+        "Macbeth": 3,
+        "Banquo": 4
+      },
+      "locations": [
+        "Forres",
+        "Inverness"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "Lady Macbeth reads the letter",
+      "kind": "Scene",
+      "cast": [
+        3,
+        21,
+        40
+      ],
+      "mentions": [
+        0
+      ],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Messenger": 40,
+        "Macbeth": 3
+      },
+      "locations": [
+        "Inverness"
+      ],
+      "objects": [
+        "crown"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "Duncan arrives at Inverness",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        21,
+        32
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "Duncan": 0,
+        "Banquo": 4,
+        "Lady Macbeth": 21
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "The murder plan",
+      "kind": "Scene",
+      "decision": [
+        3,
+        "Go through with the murder"
+      ],
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [
+        0
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "Lady Macbeth": 21
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "The dagger in the air",
+      "kind": "Scene",
+      "cast": [
+        3,
+        4,
+        11,
+        45
+      ],
+      "mentions": [
+        0,
+        24
+      ],
+      "speakers": {
+        "Banquo": 4,
+        "Fleance": 11,
+        "Macbeth": 3
+      },
+      "objects": [
+        "dagger",
+        "sword"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "Bloody hands",
+      "kind": "Scene",
+      "cast": [
+        3,
+        21
+      ],
+      "mentions": [
+        0,
+        2
+      ],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Macbeth": 3
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "The porter opens the gate",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        19,
+        21
+      ],
+      "mentions": [
+        0,
+        39
+      ],
+      "speakers": {
+        "Porter": 19,
+        "Macduff": 5,
+        "Lennox": 6,
+        "Macbeth": 3,
+        "Lady Macbeth": 21,
+        "Banquo": 4,
+        "Donalbain": 2,
+        "Malcolm": 1
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "Omens and a coronation",
+      "kind": "Scene",
+      "cast": [
+        5,
+        7,
+        41
+      ],
+      "mentions": [
+        1,
+        2,
+        3
+      ],
+      "speakers": {
+        "Old Man": 41,
+        "Ross": 7,
+        "Macduff": 5
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "Banquo becomes a target",
+      "kind": "Scene",
+      "decision": [
+        3,
+        "Hire men to kill Banquo"
+      ],
+      "cast": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        21,
+        27,
+        31,
+        32,
+        34,
+        37,
+        43
+      ],
+      "mentions": [
+        11
+      ],
+      "speakers": {
+        "Banquo": 4,
+        "Macbeth": 3,
+        "Lady Macbeth": 21,
+        "Attendant": 34,
+        "First Murderer": 37,
+        "Second Murderer": 43
+      },
+      "locations": [
+        "Forres"
+      ],
+      "objects": [
+        "crown"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "A secret between spouses",
+      "kind": "Scene",
+      "cast": [
+        3,
+        21,
+        45
+      ],
+      "mentions": [
+        0,
+        4,
+        11,
+        24
+      ],
+      "speakers": {
+        "Lady Macbeth": 21,
+        "Servant": 45,
+        "Macbeth": 3
+      },
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "Fleance escapes",
+      "kind": "Scene",
+      "cast": [
+        4,
+        11,
+        31,
+        37,
+        43,
+        47
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "First Murderer": 37,
+        "Third Murderer": 47,
+        "Second Murderer": 43,
+        "Banquo": 4
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "A ghost at the banquet",
+      "kind": "Scene",
+      "cast": [
+        3,
+        6,
+        7,
+        21,
+        27,
+        32,
+        37
+      ],
+      "mentions": [
+        0,
+        4,
+        5,
+        11,
+        28
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "Lords": 27,
+        "Lady Macbeth": 21,
+        "First Murderer": 37,
+        "Lennox": 6,
+        "Ross": 7
+      },
+      "objects": [
+        "dagger",
+        "sword"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "Hecate sets a trap",
+      "kind": "Scene",
+      "cast": [
+        24,
+        38
+      ],
+      "mentions": [
+        3
+      ],
+      "speakers": {
+        "First Witch": 38,
+        "Hecate": 24
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "Lennox suspects the king",
+      "kind": "Scene",
+      "cast": [
+        6,
+        39
+      ],
+      "mentions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        11,
+        12
+      ],
+      "speakers": {
+        "Lennox": 6,
+        "Lord": 39
+      },
+      "locations": [
+        "Forres"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "Three apparitions",
+      "kind": "Scene",
+      "decision": [
+        3,
+        "Strike at Macduff’s family"
+      ],
+      "cast": [
+        3,
+        6,
+        24,
+        36,
+        38,
+        42,
+        44,
+        46,
+        48
+      ],
+      "mentions": [
+        4,
+        5,
+        26
+      ],
+      "speakers": {
+        "First Witch": 38,
+        "Second Witch": 44,
+        "Third Witch": 48,
+        "Hecate": 24,
+        "Macbeth": 3,
+        "First Apparition": 36,
+        "Second Apparition": 42,
+        "Third Apparition": 46,
+        "Lennox": 6
+      },
+      "locations": [
+        "Dunsinane",
+        "Birnam"
+      ],
+      "objects": [
+        "crown",
+        "sword"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "The attack at Fife",
+      "kind": "Scene",
+      "cast": [
+        7,
+        15,
+        22,
+        31,
+        37,
+        40
+      ],
+      "mentions": [
+        5
+      ],
+      "speakers": {
+        "Lady Macduff": 22,
+        "Ross": 7,
+        "Son": 15,
+        "Messenger": 40,
+        "First Murderer": 37
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "Malcolm tests Macduff",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5,
+        7,
+        35
+      ],
+      "mentions": [
+        3,
+        12
+      ],
+      "speakers": {
+        "Malcolm": 1,
+        "Macduff": 5,
+        "Doctor": 35,
+        "Ross": 7
+      },
+      "objects": [
+        "sword"
+      ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "The sleepwalker",
+      "kind": "Scene",
+      "cast": [
+        21,
+        23,
+        35
+      ],
+      "mentions": [
+        4
+      ],
+      "speakers": {
+        "Doctor": 35,
+        "Gentlewoman": 23,
+        "Lady Macbeth": 21
+      },
+      "locations": [
+        "Dunsinane"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "The thanes assemble",
+      "kind": "Scene",
+      "cast": [
+        6,
+        8,
+        9,
+        10,
+        30
+      ],
+      "mentions": [
+        1,
+        2,
+        5,
+        12
+      ],
+      "speakers": {
+        "Menteith": 8,
+        "Angus": 9,
+        "Caithness": 10,
+        "Lennox": 6
+      },
+      "locations": [
+        "Dunsinane",
+        "Birnam"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "Macbeth demands his armour",
+      "kind": "Scene",
+      "cast": [
+        3,
+        14,
+        32,
+        35,
+        45
+      ],
+      "mentions": [
+        1,
+        30
+      ],
+      "speakers": {
+        "Macbeth": 3,
+        "Servant": 45,
+        "Seyton": 14,
+        "Doctor": 35
+      },
+      "locations": [
+        "Dunsinane",
+        "Birnam"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "Branches from Birnam Wood",
+      "kind": "Scene",
+      "decision": [
+        1,
+        "Cut branches to hide the army"
+      ],
+      "cast": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        15,
+        30
+      ],
+      "mentions": [],
+      "speakers": {
+        "Malcolm": 1,
+        "Menteith": 8,
+        "Siward": 12,
+        "Soldiers": 30,
+        "Macduff": 5
+      },
+      "locations": [
+        "Dunsinane",
+        "Birnam"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 25,
+      "start": 0,
+      "title": "Tomorrow and tomorrow",
+      "kind": "Scene",
+      "cast": [
+        3,
+        14,
+        30,
+        40
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Seyton": 14,
+        "Messenger": 40
+      },
+      "locations": [
+        "Dunsinane",
+        "Birnam"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 26,
+      "start": 0,
+      "title": "The siege begins",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5,
+        12
+      ],
+      "mentions": [],
+      "speakers": {
+        "Malcolm": 1,
+        "Siward": 12,
+        "Macduff": 5
+      },
+      "locations": [
+        "Dunsinane"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 27,
+      "start": 0,
+      "title": "Young Siward falls",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3,
+        5,
+        12,
+        13
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Young Siward": 13,
+        "Macduff": 5,
+        "Siward": 12,
+        "Malcolm": 1
+      },
+      "objects": [
+        "sword"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "Macduff confronts Macbeth",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3,
+        5,
+        7,
+        12,
+        30
+      ],
+      "mentions": [],
+      "speakers": {
+        "Macbeth": 3,
+        "Macduff": 5,
+        "Malcolm": 1,
+        "Siward": 12,
+        "Ross": 7
+      },
+      "locations": [
+        "Dunsinane",
+        "Birnam"
+      ],
+      "objects": [
+        "crown",
+        "sword"
+      ],
+      "type": "Fight"
+    }
   ]
 }

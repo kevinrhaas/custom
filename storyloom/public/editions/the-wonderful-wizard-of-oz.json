@@ -762,5 +762,1739 @@
         6
       ]
     }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "Introduction",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        5
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "The Cyclone",
+      "kind": "Scene",
+      "cast": [
+        0,
+        6,
+        7,
+        39
+      ],
+      "mentions": [],
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 1,
+      "start": 4,
+      "title": "When Aunt Em came there to live she was a…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "The Council with the Munchkins",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        7,
+        13
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 2,
+      "start": 7,
+      "title": "When these people drew near the house where…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        6,
+        8,
+        9,
+        10,
+        13
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "little old woman": 9,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 2,
+      "start": 34,
+      "title": "The silver shoes and the yellow road",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Follow the yellow brick road"
+      ],
+      "cast": [
+        0,
+        5,
+        8,
+        9,
+        13
+      ],
+      "mentions": [
+        1,
+        10,
+        27,
+        28
+      ],
+      "attributions": {
+        "little old woman": 9,
+        "Dorothy": 0
+      },
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "How Dorothy Saved the Scarecrow",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        10,
+        13
+      ],
+      "mentions": [
+        2,
+        5,
+        8,
+        12
+      ],
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 3,
+      "start": 17,
+      "title": "When Boq saw her silver shoes he said, “You…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        12,
+        13
+      ],
+      "mentions": [
+        10
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Boq": 12
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 3,
+      "start": 28,
+      "title": "A voice from a pole",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        13
+      ],
+      "mentions": [
+        5,
+        39
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "The Road Through the Forest",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 4,
+      "start": 14,
+      "title": "The Scarecrow’s first days",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        13,
+        39,
+        40
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "farmer": 39,
+        "Munchkin": 13,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 4,
+      "start": 27,
+      "title": "Night in the forest",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "attributions": {
+        "Scarecrow": 2,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "The Rescue of the Tin Woodman",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Dorothy": 0,
+        "tin man": 3,
+        "Tin Woodman": 3
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 5,
+      "start": 34,
+      "title": "It was a bit of good luck to have their new…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tin Woodman": 3,
+        "Scarecrow": 2,
+        "Woodman": 3
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 42,
+      "title": "How the Woodman lost his heart",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        3,
+        8,
+        10,
+        13,
+        14,
+        41
+      ],
+      "mentions": [
+        34
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 5,
+      "start": 50,
+      "title": "The road ahead",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [
+        1,
+        6
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Tin Woodman": 3
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "The Cowardly Lion",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        2,
+        4
+      ],
+      "attributions": {
+        "Tin Woodman": 3
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 6,
+      "start": 8,
+      "title": "A roar on the road",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Lion": 4,
+        "Dorothy": 0,
+        "Scarecrow": 2,
+        "Tin Woodman": 3,
+        "Woodman": 3,
+        "Cowardly Lion": 4
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 6,
+      "start": 44,
+      "title": "So once more the little company set off upon…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "The Journey to the Great Oz",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        1,
+        5
+      ],
+      "attributions": {
+        "Lion": 4
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 7,
+      "start": 7,
+      "title": "The Lion leaps the ditch",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Tin Woodman": 3,
+        "Cowardly Lion": 4,
+        "Scarecrow": 2,
+        "Lion": 4
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 7,
+      "start": 20,
+      "title": "The Kalidahs give chase",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        26
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Lion": 4,
+        "Dorothy": 0,
+        "Cowardly Lion": 4,
+        "Scarecrow": 2,
+        "Woodman": 3,
+        "Tin Woodman": 3
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "The Deadly Poppy Field",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        1,
+        10
+      ],
+      "attributions": {
+        "Tin Woodman": 3,
+        "Scarecrow": 2,
+        "Cowardly Lion": 4,
+        "Dorothy": 0,
+        "Lion": 4
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 21,
+      "title": "So, when they were rested, Dorothy picked up…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        20
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0,
+        "Stork": 20
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 8,
+      "start": 40,
+      "title": "A field of poppies",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Scarecrow": 2,
+        "Tin Woodman": 3,
+        "Lion": 4
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "The Queen of the Field Mice",
+      "kind": "Scene",
+      "cast": [
+        2,
+        3,
+        37
+      ],
+      "mentions": [
+        18,
+        19
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Woodman": 3
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 9,
+      "start": 11,
+      "title": "At that moment several mice were seen running…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2,
+        3,
+        4,
+        18,
+        19,
+        37
+      ],
+      "mentions": [],
+      "attributions": {
+        "Woodman": 3,
+        "little Queen": 18,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 9,
+      "start": 32,
+      "title": "They came from all directions, and there were…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        18,
+        19
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "The Guardian of the Gate",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        4,
+        13,
+        19
+      ],
+      "mentions": [
+        1,
+        5,
+        15,
+        39
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 10,
+      "start": 18,
+      "title": "So they all entered the house, where there…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2,
+        "Tin Woodman": 3,
+        "Cowardly Lion": 4
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 10,
+      "start": 42,
+      "title": "The next morning, as soon as the sun was up…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        5,
+        15
+      ],
+      "mentions": [
+        1,
+        3,
+        4,
+        13
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "The Wonderful City of Oz",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5,
+        15,
+        16,
+        17
+      ],
+      "mentions": [
+        1,
+        2,
+        3,
+        38
+      ],
+      "attributions": {
+        "Guardian of the Gates": 15,
+        "soldier": 16,
+        "green girl": 17
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
+      "start": 19,
+      "title": "The next morning, after breakfast, the green…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        16,
+        17
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "soldier": 16
+      },
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 11,
+      "start": 26,
+      "title": "Dorothy faces the Head",
+      "kind": "Scene",
+      "decision": [
+        5,
+        "Demand the Witch’s death"
+      ],
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 11,
+      "start": 53,
+      "title": "The Scarecrow and the Lady",
+      "kind": "Scene",
+      "cast": [
+        2,
+        5
+      ],
+      "mentions": [
+        0,
+        3,
+        10,
+        16
+      ],
+      "attributions": {
+        "Scarecrow": 2
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 11,
+      "start": 67,
+      "title": "The Woodman and the Beast",
+      "kind": "Scene",
+      "cast": [
+        3,
+        5
+      ],
+      "mentions": [
+        0,
+        4,
+        10,
+        16
+      ],
+      "attributions": {
+        "Woodman": 3
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 11,
+      "start": 80,
+      "title": "The Lion and the Ball of Fire",
+      "kind": "Scene",
+      "cast": [
+        4,
+        5
+      ],
+      "mentions": [
+        0,
+        10,
+        16,
+        27
+      ],
+      "attributions": {
+        "Lion": 4
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 11,
+      "start": 91,
+      "title": "The friends make a plan",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        17
+      ],
+      "mentions": [
+        1,
+        7
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Dorothy": 0,
+        "green girl": 17,
+        "Lion": 4,
+        "Tin Woodman": 3
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "The Search for the Wicked Witch",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        10,
+        15,
+        16
+      ],
+      "mentions": [
+        3,
+        4,
+        27
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Guardian of the Gates": 15,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 12,
+      "start": 13,
+      "title": "A pack of wolves",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        10,
+        30
+      ],
+      "mentions": [
+        4
+      ],
+      "attributions": {
+        "wolf": 30,
+        "Woodman": 3
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 12,
+      "start": 24,
+      "title": "The wild crows",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        10,
+        29
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 12,
+      "start": 32,
+      "title": "A swarm of bees",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        10,
+        27,
+        31
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 12,
+      "start": 40,
+      "title": "The Golden Cap",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        4,
+        10,
+        22
+      ],
+      "mentions": [
+        5,
+        27,
+        30,
+        31
+      ],
+      "attributions": {
+        "Wicked Witch": 10
+      },
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 12,
+      "start": 52,
+      "title": "The Winged Monkeys attack",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        10,
+        22
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 12,
+      "start": 65,
+      "title": "So after that she took no food to the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        6,
+        10,
+        27
+      ],
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 12,
+      "start": 70,
+      "title": "The stolen shoe",
+      "kind": "Scene",
+      "cast": [
+        0,
+        10
+      ],
+      "mentions": [
+        30,
+        31
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "objects": [
+        "silver shoes",
+        "Golden Cap"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 12,
+      "start": 77,
+      "title": "A bucket of water",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Throw water on the Witch"
+      ],
+      "cast": [
+        0,
+        10
+      ],
+      "mentions": [
+        4,
+        14
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "The Rescue",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        10,
+        22,
+        27
+      ],
+      "mentions": [],
+      "attributions": {
+        "Lion": 4,
+        "Tin Woodman": 3
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 13,
+      "start": 17,
+      "title": "It was a very tall tree, and the trunk was so…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        27
+      ],
+      "mentions": [
+        1,
+        6
+      ],
+      "attributions": {
+        "Woodman": 3,
+        "Scarecrow": 2,
+        "Lion": 4,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "The Winged Monkeys",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        18,
+        19,
+        22
+      ],
+      "mentions": [
+        1,
+        10
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Cowardly Lion": 4,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 15,
+      "title": "Dorothy tries the Golden Cap",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Use the Golden Cap"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        18,
+        22
+      ],
+      "mentions": [
+        1,
+        4,
+        19
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Queen of the Mice": 18,
+        "Scarecrow": 2,
+        "Tin Woodman": 3
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 14,
+      "start": 34,
+      "title": "The Monkey King’s grandfather",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        22,
+        23,
+        24
+      ],
+      "mentions": [
+        10,
+        21,
+        27
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 14,
+      "start": 42,
+      "title": "The flight ends",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        21,
+        22
+      ],
+      "attributions": {
+        "Lion": 4
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "The Discovery of Oz, the Terrible",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        15,
+        16,
+        17,
+        22
+      ],
+      "mentions": [],
+      "attributions": {
+        "Scarecrow": 2,
+        "Lion": 4,
+        "green girl": 17,
+        "Tin Woodman": 3,
+        "Cowardly Lion": 4,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 34,
+      "title": "Behind the screen",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "little man": 5,
+        "Dorothy": 0,
+        "Scarecrow": 2,
+        "Tin Woodman": 3,
+        "Lion": 4
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 15,
+      "start": 62,
+      "title": "How a balloon brought Oz",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mentions": [
+        1,
+        8
+      ],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 15,
+      "start": 76,
+      "title": "Promises from a humbug",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Scarecrow": 2,
+        "Lion": 4,
+        "Tin Woodman": 3,
+        "Dorothy": 0,
+        "little man": 5
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "The Magic Art of the Great Humbug",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2,
+        "Tin Woodman": 3,
+        "Lion": 4,
+        "Woodman": 3,
+        "little man": 5
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "How the Balloon Was Launched",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        5,
+        16
+      ],
+      "mentions": [
+        4,
+        26
+      ],
+      "attributions": {
+        "little man": 5,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 17,
+      "start": 21,
+      "title": "When it was all ready, Oz sent word to his…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Wizard": 5,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Emerald City"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "Away to the South",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        5,
+        6,
+        7,
+        22,
+        39
+      ],
+      "attributions": {
+        "Tin Woodman": 3,
+        "Lion": 4,
+        "Scarecrow": 2,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 18,
+      "start": 17,
+      "title": "When she brought it into the Throne Room she…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        11,
+        16,
+        21,
+        22,
+        28
+      ],
+      "mentions": [
+        4
+      ],
+      "attributions": {
+        "Monkey King": 21,
+        "Dorothy": 0,
+        "Scarecrow": 2,
+        "soldier": 16,
+        "Tin Woodman": 3
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "Attacked by the Fighting Trees",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        15,
+        16
+      ],
+      "mentions": [
+        17
+      ],
+      "attributions": {
+        "Lion": 4,
+        "Tin Woodman": 3,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 19,
+      "start": 16,
+      "title": "In the morning they traveled on until they…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Dorothy": 0,
+        "Lion": 4,
+        "Woodman": 3,
+        "Tin Woodman": 3
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "The Dainty China Country",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Woodman": 3,
+        "Dorothy": 0
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 20,
+      "start": 11,
+      "title": "Before them was a great stretch of country…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        32,
+        33,
+        34
+      ],
+      "mentions": [
+        3
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "milkmaid": 33
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 20,
+      "start": 27,
+      "title": "She had such a frightened little voice that…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        4,
+        32,
+        35,
+        36
+      ],
+      "mentions": [
+        6,
+        34
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "The Lion Becomes the King of Beasts",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        38
+      ],
+      "mentions": [
+        3,
+        30
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "Lion": 4,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "The Country of the Quadlings",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        11,
+        16,
+        22,
+        25,
+        28,
+        39
+      ],
+      "mentions": [
+        3,
+        13,
+        21,
+        27
+      ],
+      "attributions": {
+        "Scarecrow": 2,
+        "farmer": 39
+      },
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "Glinda the Good Witch Grants Dorothy’s Wish",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        11,
+        22,
+        25,
+        27
+      ],
+      "mentions": [
+        6,
+        7,
+        10,
+        16,
+        21
+      ],
+      "attributions": {
+        "Dorothy": 0,
+        "Glinda": 11,
+        "Scarecrow": 2
+      },
+      "locations": [
+        "Kansas",
+        "Emerald City"
+      ],
+      "objects": [
+        "Golden Cap"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 23,
+      "start": 23,
+      "title": "The Scarecrow and the Tin Woodman and the Lion…",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Return to Kansas"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        11
+      ],
+      "mentions": [
+        39
+      ],
+      "attributions": {
+        "Glinda": 11,
+        "Scarecrow": 2,
+        "Tin Woodman": 3,
+        "Dorothy": 0
+      },
+      "locations": [
+        "Kansas"
+      ],
+      "objects": [
+        "silver shoes"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "Home Again",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        6
+      ],
+      "mentions": [],
+      "attributions": {
+        "Dorothy": 0
+      },
+      "type": "Action"
+    }
   ]
 }

@@ -1878,3 +1878,24 @@ article footer {
     max-width: calc(100% - 60px);
   }
 }
+.editionNav {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 10px;
+}
+.editionNav select {
+  min-width: 0;
+}
+.reader h2 {
+  margin: 0.3em 0 0;
+}
+.reader summary {
+  cursor: pointer;
+  color: #b6a0ff;
+  font-size: 13px;
+}
+@media (max-width: 580px) {
+  .editionNav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

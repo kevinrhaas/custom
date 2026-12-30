@@ -10,3 +10,11 @@ The [catalog](../src/editions.json) records title, translation where applicable,
 Cast links are an editable index. The build combines play rosters and speaker cues, curated names, group roles and alias matches. Mentions can refer to someone offstage. Ambiguous references and unnamed roles can be missed or misassigned. Durations are writing estimates.
 
 Run `python3 -B editions/build.py` from the app directory. A local download cache is optional. The literary extraction checks that division splitting preserves the text. The media imports check scene numbering, dialogue line counts and exact Ink reconstruction. Inspect catalog changes, then run `npm test` to verify all plain-text exports and JSON round trips.
+
+## Scene maps
+
+Run `python3 -B editions/decompose.py` after rebuilding the source editions, or directly against the bundled files. It runs offline and can be repeated. The source units remain intact. Each card points to a unit and its first paragraph. Its range ends at the next start in that unit, or at the end of the unit. The VOA transcripts use line offsets. Ink knots keep their existing exit graph and exact separators.
+
+`landmarks.py` places editorial breaks, titles, character decisions and embedded accounts. For long stretches between landmarks, the compiler uses paragraph length, scene transitions and shifts back to narration. Some events span several cards. Short excerpts name inferred breaks. Cast links combine editorial assignments, stage and TV cues, alias matches, frequency, grammatical context and narrative viewpoint. The separate mention index covers additional references, including the front matter. These assignments and the scene classifications are estimates. A decision on a linear source points to the following passage. Ink choices represent possible destinations.
+
+`npm test` checks the reconstructed editions against the original catalog hashes after a JSON round trip, validates character and decision links, and checks speaker examples. `node tests/editionFlow.mjs` opens all editions in Chrome, checks navigation and filters, and verifies no model calls are made. The maps apply to fresh copies. Existing user drafts keep their own structure.

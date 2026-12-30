@@ -481,5 +481,506 @@
         5
       ]
     }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "License & setup",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        2
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "Start",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Hut 14"
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "Missing reel",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4
+      ],
+      "objects": [
+        "component",
+        "reel"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "Here at bletchley diversion",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "locations": [
+        "Bletchley"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "Harris demands component",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Bletchley"
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "Harris presses for details",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Investigation"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "Admitted to something",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "Harris asks for theory",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "Harris has seen it before",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        5
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "Harris demands you speak",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "I met a young man",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        5
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "Claim hooper took component",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        3,
+        5
+      ],
+      "locations": [
+        "Bletchley"
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "Harris takes you to hooper",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "Inside hoopers hut",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "Slam door shut and gone",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [
+        6
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "Smash the window",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "Go to hoopers dorm",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "Live on the run",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "Return to room after excursion",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "Night passes",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "Night falls",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "Harris certain is you",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "Head for my dorm free",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "mentions": [
+        5
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "Ending return to normal",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "Go to where component is hidden",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        4
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 25,
+      "start": 0,
+      "title": "Harris threatens lynching",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 26,
+      "start": 0,
+      "title": "Reveal location of component",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "component"
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 27,
+      "start": 0,
+      "title": "My lips are sealed",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "All too farfetched",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "objects": [
+        "component"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 29,
+      "start": 0,
+      "title": "Left alone",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "Make your peace",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2,
+        5
+      ],
+      "type": "Negotiation"
+    }
   ]
 }

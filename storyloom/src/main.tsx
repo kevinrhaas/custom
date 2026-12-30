@@ -123,6 +123,7 @@ function Studio({ user }: { user: User | null }) {
   const [provider, setProvider] = useState("Offline"),
     [token, setToken] = useState(""),
     [model, setModel] = useState("");
+  const passage = useRef("");
   const flowPaths = useRef<Record<string, string>>({});
   const upload = useRef<HTMLInputElement>(null),
     past = useRef<Story[]>([]),
@@ -174,6 +175,7 @@ function Studio({ user }: { user: User | null }) {
   function switchTo(s: Story, home = false) {
     search("");
     tell("");
+    passage.current = "";
     past.current = [];
     future.current = [];
     set(s);
@@ -813,6 +815,11 @@ function Studio({ user }: { user: User | null }) {
           )}
           {view === "Flow" ? (
             <Flow
+              start={passage.current}
+              readPassage={(id) => {
+                passage.current = id;
+                show("Script");
+              }}
               generate={(id, paths) => {
                 flowPaths.current = paths;
                 open("generate", id);
@@ -843,7 +850,16 @@ function Studio({ user }: { user: User | null }) {
               }}
             />
           ) : view === "Script" && editions.has(s.edition || "") ? (
-            <Reader {...{ s, open, reveal }} />
+            <Reader
+              key={s.id}
+              start={passage.current}
+              flow={(id) => {
+                passage.current = id;
+                light("");
+                show("Flow");
+              }}
+              {...{ s, open, reveal }}
+            />
           ) : (
             <DocumentView {...{ s, view, open, change, add, reveal }} />
           )}
@@ -900,6 +916,10 @@ function Studio({ user }: { user: User | null }) {
                   templates={type === "templates"}
                   preview={(v) => {
                     create(v);
+                    if (v.edition)
+                      passage.current =
+                        v.scenes.find((c) => c.source?.kind !== "Front matter")
+                          ?.id || "";
                     show("Flow");
                   }}
                   create={create}

@@ -68,6 +68,27 @@
         "crowd"
       ],
       "role": ""
+    },
+    {
+      "name": "Injured man",
+      "role": "Man shot outside Brickdust Row",
+      "aliases": [
+        "Injured man"
+      ]
+    },
+    {
+      "name": "Sailors",
+      "role": "Crew on the burning boat",
+      "aliases": [
+        "Sailors"
+      ]
+    },
+    {
+      "name": "Ship’s officer",
+      "role": "Officer at the davits",
+      "aliases": [
+        "Ship’s officer"
+      ]
     }
   ],
   "units": [
@@ -1442,6 +1463,1983 @@
         1,
         2
       ]
+    }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "Synopsis & cast",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "1 · Interior small hat-trimming shop.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "2 · Boarding house steps.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "3 · Street near boarding house.",
+      "kind": "Scene",
+      "cast": [
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "4 · Boarding house steps, as in 2. Close-up of two girls.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "5 · Wider view of steps.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        6
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "6 · A street corner.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "7 · Street corner--close-up of hands.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "8 · Wider view of street corner.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "9 · Long view of street with typical tenements.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "10 · Closer view doorway.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "11 · Lower hall of tenement.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        6
+      ],
+      "mentions": [],
+      "objects": [
+        "whisk-broom"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "12 · Bust view. Wall.",
+      "kind": "Insert",
+      "cast": [],
+      "mentions": [],
+      "objects": [
+        "whisk-broom"
+      ],
+      "type": "Insert"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "13 · Wider view of hall.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "14 · Ella's tiny but neat room--window on fire-escape.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "15 · Oldport's legal office. Close-up at door.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "16 · Oldport's office--wider view.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "17 · Close-up of Oldport.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "18 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "19 · Ella's room. A few touches indicating the refining influence of",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "20 · Oldport's office.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "21 · Close-up door of Oldport office.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "22 · Front of hat-shop where Florence is employed.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        4
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "23 · Exterior of golf club.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "24 · Street in tenement district.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        6
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 25,
+      "start": 0,
+      "title": "25 · Door in Brickdust Row.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 26,
+      "start": 0,
+      "title": "26 · Golf course.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 27,
+      "start": 0,
+      "title": "27 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "28 · A street corner.",
+      "kind": "Scene",
+      "cast": [
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 29,
+      "start": 0,
+      "title": "29 · Golf course.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "30 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 31,
+      "start": 0,
+      "title": "31 · A park entrance.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 32,
+      "start": 0,
+      "title": "32 · Outside moving picture house. Night.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 33,
+      "start": 0,
+      "title": "33 · Park seat near lake. Moon on water for pretty view.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 34,
+      "start": 0,
+      "title": "34 · Front door, Brickdust Row. Evening.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 35,
+      "start": 0,
+      "title": "35 · Street corner.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 36,
+      "start": 0,
+      "title": "36 · Oldport's office.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 37,
+      "start": 0,
+      "title": "37 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 38,
+      "start": 0,
+      "title": "38 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 39,
+      "start": 0,
+      "title": "39 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 40,
+      "start": 0,
+      "title": "40 · Apartment.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Coney Island"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 41,
+      "start": 0,
+      "title": "41 · Dock, gangplank.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Coney Island"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 42,
+      "start": 0,
+      "title": "42 · Deck chair or camp stool, on Coney Island boat.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "deck",
+        "Coney Island"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 43,
+      "start": 0,
+      "title": "43 · Deck location.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "deck"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 44,
+      "start": 0,
+      "title": "44 · Deck, wider view.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "deck"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 45,
+      "start": 0,
+      "title": "45 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 46,
+      "start": 0,
+      "title": "46 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 47,
+      "start": 0,
+      "title": "47 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 48,
+      "start": 0,
+      "title": "48 · Wider-angle view.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 49,
+      "start": 0,
+      "title": "49 · Closer view, toward water.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 50,
+      "start": 0,
+      "title": "50 · Same scene, different angle.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Coney Island"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 51,
+      "start": 0,
+      "title": "51 · Steeplechase Amusement Park.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 52,
+      "start": 0,
+      "title": "52 · Closer view.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 53,
+      "start": 0,
+      "title": "53 · Some open-air amusement, as \"The Whip.\"",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 54,
+      "start": 0,
+      "title": "54 · Front of a show.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 55,
+      "start": 0,
+      "title": "55 · Inside the show.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 56,
+      "start": 0,
+      "title": "56 · Closer view of the two.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 57,
+      "start": 0,
+      "title": "57 · The flying horses.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Coney Island"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 58,
+      "start": 0,
+      "title": "58 · Flash on horse.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 59,
+      "start": 0,
+      "title": "59 · Another horse--parallel.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 60,
+      "start": 0,
+      "title": "60 · Horses on track in Steeplechase, running parallel.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 61,
+      "start": 0,
+      "title": "61 · A rolling open field.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 62,
+      "start": 0,
+      "title": "62 · Steeplechase horses.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 63,
+      "start": 0,
+      "title": "63 · Front of tawdry amusement place.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 64,
+      "start": 0,
+      "title": "64 · Front of fairy castle.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 65,
+      "start": 0,
+      "title": "65 · Front of amusement place.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 66,
+      "start": 0,
+      "title": "66 · A show (Slide).",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 67,
+      "start": 0,
+      "title": "67 · Bottom of slide.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 68,
+      "start": 0,
+      "title": "68 · Park entrance. Night.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 69,
+      "start": 0,
+      "title": "69 · Room.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 70,
+      "start": 0,
+      "title": "70 · Blinker's apartment. Lit up.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 71,
+      "start": 0,
+      "title": "71 · Florence's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 72,
+      "start": 0,
+      "title": "72 · Front of \"Brickdust Row.\" Night.",
+      "kind": "Scene",
+      "cast": [
+        3
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 73,
+      "start": 0,
+      "title": "73 · Corner. Night.",
+      "kind": "Scene",
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 74,
+      "start": 0,
+      "title": "74 · Front of \"Row.\" Night.",
+      "kind": "Scene",
+      "cast": [
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 75,
+      "start": 0,
+      "title": "75 · Corner. Night.",
+      "kind": "Scene",
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 76,
+      "start": 0,
+      "title": "76 · Front of \"Row.\" Night.",
+      "kind": "Scene",
+      "cast": [
+        9
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 77,
+      "start": 0,
+      "title": "77 · Corner. Night.",
+      "kind": "Scene",
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 78,
+      "start": 0,
+      "title": "78 · Hall. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 79,
+      "start": 0,
+      "title": "79 · Front row. Night.",
+      "kind": "Scene",
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 80,
+      "start": 0,
+      "title": "80 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 81,
+      "start": 0,
+      "title": "81 · \"Cops\" before \"Brickdust Row.\" Night.",
+      "kind": "Scene",
+      "decision": [
+        7,
+        "Search the house"
+      ],
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 82,
+      "start": 0,
+      "title": "82 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 83,
+      "start": 0,
+      "title": "83 · Hall. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 84,
+      "start": 0,
+      "title": "84 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 85,
+      "start": 0,
+      "title": "85 · Outside the door of Ella's room. Gas light in room; dimmer light",
+      "kind": "Scene",
+      "cast": [
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 86,
+      "start": 0,
+      "title": "86 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        7
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 87,
+      "start": 0,
+      "title": "87 · Front of \"Row.\" Night.",
+      "kind": "Scene",
+      "cast": [
+        7,
+        8,
+        9
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 88,
+      "start": 0,
+      "title": "88 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        7
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 89,
+      "start": 0,
+      "title": "89 · Roof of house. Night.",
+      "kind": "Scene",
+      "cast": [
+        7
+      ],
+      "mentions": [],
+      "locations": [
+        "roof"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 90,
+      "start": 0,
+      "title": "90 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 91,
+      "start": 0,
+      "title": "91 · Front of \"Row.\" Night. From the tenement doorway.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        6,
+        9
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 92,
+      "start": 0,
+      "title": "92 · Ella's room. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "objects": [
+        "cartridge",
+        "revolver"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 93,
+      "start": 0,
+      "title": "93 · Bust of hand holding discharged cartridge.",
+      "kind": "Insert",
+      "cast": [],
+      "mentions": [],
+      "objects": [
+        "cartridge"
+      ],
+      "type": "Insert"
+    },
+    {
+      "unit": 94,
+      "start": 0,
+      "title": "94 · Back to 92.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 95,
+      "start": 0,
+      "title": "95 · Roof of house. Night.",
+      "kind": "Scene",
+      "cast": [
+        6,
+        7
+      ],
+      "mentions": [],
+      "locations": [
+        "roof"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 96,
+      "start": 0,
+      "title": "96 · Ella's room--looking toward door. Gas-lit.",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Protect Bill from the police"
+      ],
+      "cast": [
+        0,
+        2,
+        3,
+        7
+      ],
+      "mentions": [],
+      "type": "Decision"
+    },
+    {
+      "unit": 97,
+      "start": 0,
+      "title": "97 · Ella's room--from hall, through opening door. Gas-lit.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        7
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 98,
+      "start": 0,
+      "title": "98 · Close-up in room, from another angle, to get Florence in profile.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 99,
+      "start": 0,
+      "title": "99 · Park entrance.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 100,
+      "start": 0,
+      "title": "100 · Close-up of Bill.",
+      "kind": "Scene",
+      "cast": [
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 101,
+      "start": 0,
+      "title": "101 · Wider view.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 102,
+      "start": 0,
+      "title": "102 · Steeplechase Pier.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 103,
+      "start": 0,
+      "title": "103 · Any different amusement device.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "locations": [
+        "Coney Island"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 104,
+      "start": 0,
+      "title": "104 · By walking beam.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 105,
+      "start": 0,
+      "title": "105 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 106,
+      "start": 0,
+      "title": "106 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 107,
+      "start": 0,
+      "title": "107 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Investigation"
+    },
+    {
+      "unit": 108,
+      "start": 0,
+      "title": "108 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 109,
+      "start": 0,
+      "title": "109 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 110,
+      "start": 0,
+      "title": "110 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 111,
+      "start": 0,
+      "title": "111 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 112,
+      "start": 0,
+      "title": "112 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 113,
+      "start": 0,
+      "title": "113 · Both--in wider view.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 114,
+      "start": 0,
+      "title": "114 · Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 115,
+      "start": 0,
+      "title": "115 · Close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 116,
+      "start": 0,
+      "title": "116 · New angle. Close-up of Blinker.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 117,
+      "start": 0,
+      "title": "117 · Profile close-up of Florence.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 118,
+      "start": 0,
+      "title": "118 · Wider-angle view, with Blinker nearest camera.",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 119,
+      "start": 0,
+      "title": "119 · Deck, _ad lib._",
+      "kind": "Scene",
+      "cast": [
+        8
+      ],
+      "mentions": [],
+      "locations": [
+        "deck"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 120,
+      "start": 0,
+      "title": "120 · Deck, another part.",
+      "kind": "Scene",
+      "cast": [
+        8
+      ],
+      "mentions": [],
+      "locations": [
+        "deck"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 121,
+      "start": 0,
+      "title": "121 · Walking beam.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 122,
+      "start": 0,
+      "title": "122 · Deck.",
+      "kind": "Scene",
+      "cast": [
+        8
+      ],
+      "mentions": [],
+      "locations": [
+        "deck"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 123,
+      "start": 0,
+      "title": "123 · Walking beam.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 124,
+      "start": 0,
+      "title": "124 · Boat davits.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 125,
+      "start": 0,
+      "title": "125 · Another boat.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        8
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 126,
+      "start": 0,
+      "title": "126 · Boat davits.",
+      "kind": "Scene",
+      "cast": [
+        10,
+        11
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 127,
+      "start": 0,
+      "title": "127 · Fire blazing. Sailors lose heads--dash back from fire and",
+      "kind": "Scene",
+      "cast": [
+        10
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 128,
+      "start": 0,
+      "title": "128 · Other boat.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 129,
+      "start": 0,
+      "title": "129 · Different angle.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 130,
+      "start": 0,
+      "title": "130 · Different view.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 131,
+      "start": 0,
+      "title": "131 · Other boat.",
+      "kind": "Scene",
+      "decision": [
+        3,
+        "Join Blinker in the fight"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Decision"
+    },
+    {
+      "unit": 132,
+      "start": 0,
+      "title": "132 · Deck rail.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "deck"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 133,
+      "start": 0,
+      "title": "133 · Boat davits.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 134,
+      "start": 0,
+      "title": "134 · Other boat.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 135,
+      "start": 0,
+      "title": "135 · Rail.",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 136,
+      "start": 0,
+      "title": "136 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 137,
+      "start": 0,
+      "title": "137 · Hospital entry.",
+      "kind": "Scene",
+      "cast": [
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 138,
+      "start": 0,
+      "title": "138 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 139,
+      "start": 0,
+      "title": "139 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5,
+        6
+      ],
+      "mentions": [],
+      "locations": [
+        "Brickdust Row"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 140,
+      "start": 0,
+      "title": "140 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 141,
+      "start": 0,
+      "title": "141 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 142,
+      "start": 0,
+      "title": "142 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 143,
+      "start": 0,
+      "title": "143 · Close-up of Bill.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 144,
+      "start": 0,
+      "title": "144 · Wider-angle view.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 145,
+      "start": 0,
+      "title": "145 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 146,
+      "start": 0,
+      "title": "146 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 147,
+      "start": 0,
+      "title": "147 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 148,
+      "start": 0,
+      "title": "148 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "objects": [
+        "revolver"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 149,
+      "start": 0,
+      "title": "149 · Blinker's apartment.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 150,
+      "start": 0,
+      "title": "150 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 151,
+      "start": 0,
+      "title": "151 · Hall outside door.",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 152,
+      "start": 0,
+      "title": "152 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 153,
+      "start": 0,
+      "title": "153 · Crack of open door.",
+      "kind": "Scene",
+      "cast": [
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 154,
+      "start": 0,
+      "title": "154 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 155,
+      "start": 0,
+      "title": "155 · Hall outside Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 156,
+      "start": 0,
+      "title": "156 · Ella's room.",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Action"
     }
   ]
 }

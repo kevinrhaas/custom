@@ -2152,5 +2152,6140 @@
         12
       ]
     }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "Dedication",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "Etymology",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        66
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "Extracts",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        12,
+        19,
+        21,
+        36,
+        52,
+        53,
+        62,
+        63
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "Loomings",
+      "kind": "Reflection",
+      "decision": [
+        0,
+        "Go to sea"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 3,
+      "start": 7,
+      "title": "But here is an artist",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        21
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 3,
+      "start": 9,
+      "title": "No, when I go to sea, I go as a simple sailor…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        36
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 3,
+      "start": 16,
+      "title": "Though I cannot tell why it was exactly that…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "The Carpetbag",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "New Bedford"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 4,
+      "start": 6,
+      "title": "Such dreary streets",
+      "kind": "Scene",
+      "cast": [
+        0,
+        12
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "The Spouter-Inn",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Spouter-Inn"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 5,
+      "start": 6,
+      "title": "Crossing this dusky entry, and on through yon…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [
+        62
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 5,
+      "start": 12,
+      "title": "At last some four or five of us were summoned…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        17,
+        53,
+        62
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 5,
+      "start": 24,
+      "title": "It was now about nine o’clock, and the room…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [
+        24
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 5,
+      "start": 31,
+      "title": "Still, looking round me again, and seeing no…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [],
+      "type": "Investigation"
+    },
+    {
+      "unit": 5,
+      "start": 47,
+      "title": "This account cleared up the otherwise…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 5,
+      "start": 54,
+      "title": "I sat down on the side of the bed, and…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 5,
+      "start": 58,
+      "title": "Meanwhile, he continued the business of…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 5,
+      "start": 62,
+      "title": "But the interval I spent in deliberating what…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        12,
+        53
+      ],
+      "mentions": [],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "The Counterpane",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 6,
+      "start": 5,
+      "title": "Now, take away the awful fear, and my…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 6,
+      "start": 7,
+      "title": "Seeing, now, that there were no curtains to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "Breakfast",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        53
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "The Street",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3,
+        53
+      ],
+      "locations": [
+        "New Bedford"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "The Chapel",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3
+      ],
+      "locations": [
+        "New Bedford"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 9,
+      "start": 9,
+      "title": "In what census of living creatures, the dead…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "The Pulpit",
+      "kind": "Scene",
+      "cast": [
+        0,
+        11
+      ],
+      "mentions": [
+        53
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 10,
+      "start": 6,
+      "title": "But the side ladder was not the only strange…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "Father Mapple in the pulpit",
+      "kind": "Scene",
+      "cast": [
+        0,
+        11
+      ],
+      "mentions": [],
+      "type": "Conversation"
+    },
+    {
+      "unit": 11,
+      "start": 11,
+      "title": "The voyage of Jonah",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        11,
+        62
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 14,
+      "title": "Who’s there?’ cries the Captain at his busy…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        11,
+        62
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 18,
+      "title": "And now the time of tide has come",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        11,
+        62
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 21,
+      "title": "And now behold Jonah taken up as an anchor and…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        11,
+        62
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 26,
+      "title": "The preacher’s lesson",
+      "kind": "Scene",
+      "cast": [
+        0,
+        11,
+        41
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "A Bosom Friend",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "locations": [
+        "Spouter-Inn"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 12,
+      "start": 6,
+      "title": "As I sat there in that now lonely room",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "Nightgown",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "Biographical",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        3,
+        53,
+        64
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "Wheelbarrow",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        12,
+        64
+      ],
+      "attributions": {
+        "Queequeg": 3
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "harpoon",
+        "coffin"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 15,
+      "start": 6,
+      "title": "At last, passage paid, and luggage safe, we…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Queequeg": 3
+      },
+      "locations": [
+        "New Bedford"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 15,
+      "start": 15,
+      "title": "But it so happened just then, that it was high…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "Nantucket",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "Chowder",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        12,
+        18,
+        19
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "Spouter-Inn"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 17,
+      "start": 13,
+      "title": "However, a warm savory steam from the kitchen…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        18,
+        19
+      ],
+      "mentions": [],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "The Ship",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        20
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 18,
+      "start": 5,
+      "title": "You may have seen many a quaint craft in your…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 18,
+      "start": 8,
+      "title": "There was nothing so very particular, perhaps…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        13,
+        14,
+        52,
+        61
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 18,
+      "start": 27,
+      "title": "I was a little alarmed by his energy, perhaps…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14,
+        61
+      ],
+      "mentions": [],
+      "attributions": {
+        "Peleg": 13
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 18,
+      "start": 44,
+      "title": "So that there are instances among them of men…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14,
+        61
+      ],
+      "mentions": [
+        53
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 18,
+      "start": 46,
+      "title": "Now, Bildad, I am sorry to say, had the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14,
+        61
+      ],
+      "mentions": [
+        52
+      ],
+      "attributions": {
+        "Peleg": 13,
+        "Bildad": 14
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 18,
+      "start": 56,
+      "title": "It might be thought that this was a poor way…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14
+      ],
+      "mentions": [],
+      "attributions": {
+        "Peleg": 13,
+        "Bildad": 14
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 18,
+      "start": 64,
+      "title": "Bildad laid down his book, and turning…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14,
+        20
+      ],
+      "mentions": [
+        3
+      ],
+      "attributions": {
+        "Bildad": 14,
+        "Peleg": 13
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 18,
+      "start": 77,
+      "title": "But I had not proceeded far, when I began to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        13,
+        14
+      ],
+      "mentions": [
+        29,
+        52
+      ],
+      "attributions": {
+        "Peleg": 13
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "The Ramadan",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        18
+      ],
+      "mentions": [
+        20
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 19,
+      "start": 11,
+      "title": "In as calm, but rapid a manner as possible, I…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        18,
+        20
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 19,
+      "start": 22,
+      "title": "I went down to supper",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 19,
+      "start": 28,
+      "title": "I then asked Queequeg whether he himself was…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        64
+      ],
+      "attributions": {
+        "Queequeg": 3
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "His Mark",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        13,
+        14
+      ],
+      "mentions": [
+        11,
+        53
+      ],
+      "attributions": {
+        "Bildad": 14,
+        "Peleg": 13,
+        "Queequeg": 3
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 20,
+      "start": 23,
+      "title": "Meanwhile Captain Bildad sat earnestly and…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        13,
+        14,
+        53
+      ],
+      "mentions": [
+        52
+      ],
+      "attributions": {
+        "Peleg": 13,
+        "Bildad": 14
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "The Prophet",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 21,
+      "start": 28,
+      "title": "With finger pointed and eye levelled at the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        13,
+        16
+      ],
+      "mentions": [
+        1
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "All Astir",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        14,
+        15
+      ],
+      "mentions": [
+        13,
+        22
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 22,
+      "start": 7,
+      "title": "But it was startling to see this excellent…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        13,
+        14
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "Going Aboard",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        16
+      ],
+      "mentions": [],
+      "attributions": {
+        "Queequeg": 3,
+        "Elijah": 16
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 23,
+      "start": 22,
+      "title": "At last, stepping on board the Pequod, we…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        52
+      ],
+      "mentions": [
+        4,
+        16
+      ],
+      "attributions": {
+        "Queequeg": 3
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "Merry Christmas",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        13,
+        14,
+        15
+      ],
+      "mentions": [
+        3,
+        5,
+        22,
+        52
+      ],
+      "attributions": {
+        "Bildad": 14
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 24,
+      "start": 13,
+      "title": "At last the anchor was up, the sails were set…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5,
+        6,
+        13,
+        14
+      ],
+      "mentions": [
+        1,
+        53
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 25,
+      "start": 0,
+      "title": "The Lee Shore",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        17
+      ],
+      "mentions": [],
+      "locations": [
+        "New Bedford",
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 26,
+      "start": 0,
+      "title": "The Advocate",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3,
+        53
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 26,
+      "start": 9,
+      "title": "I freely assert, that the cosmopolite…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 26,
+      "start": 13,
+      "title": "The whale has no famous author, and whaling no…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        30
+      ],
+      "mentions": [
+        3,
+        53
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 27,
+      "start": 0,
+      "title": "Postscript",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "Knights and Squires",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        61
+      ],
+      "attributions": {
+        "Starbuck": 4,
+        "Stubb": 5
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 28,
+      "start": 4,
+      "title": "Starbuck was no crusader after perils",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 29,
+      "start": 0,
+      "title": "Knights and Squires",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        5,
+        6
+      ],
+      "mentions": [
+        24,
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 29,
+      "start": 6,
+      "title": "Now these three mates—Starbuck, Stubb, and…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        3,
+        4,
+        5,
+        7,
+        53
+      ],
+      "mentions": [
+        1,
+        6
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 29,
+      "start": 10,
+      "title": "Third among the harpooneers was Daggoo, a…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        8,
+        51,
+        53
+      ],
+      "mentions": [
+        1,
+        6,
+        10,
+        52
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "Ahab",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        16,
+        52,
+        53
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 30,
+      "start": 4,
+      "title": "There seemed no sign of common bodily illness…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        25
+      ],
+      "mentions": [
+        7,
+        52
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 30,
+      "start": 7,
+      "title": "Ere long, from his first visit in the air, he…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 31,
+      "start": 0,
+      "title": "Enter Ahab; To Him, Stubb",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 31,
+      "start": 6,
+      "title": "Starting at the unforseen concluding…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        22
+      ],
+      "mentions": [],
+      "attributions": {
+        "Stubb": 5
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 32,
+      "start": 0,
+      "title": "The Pipe",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 33,
+      "start": 0,
+      "title": "Queen Mab",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 34,
+      "start": 0,
+      "title": "Cetology · 1",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        12,
+        53
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 9,
+      "title": "There are only two books in being which at all…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        12,
+        37,
+        62
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 15,
+      "title": "Next: how shall we define the whale, by his…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 22,
+      "title": "Book I (Folio), chapter II (Right Whale).—In…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 25,
+      "title": "In connection with this appellative of…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 30,
+      "title": "Thus ends Book I (“Folio",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        12
+      ],
+      "mentions": [],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 35,
+      "title": "The Narwhale has a very picturesque…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 35,
+      "start": 0,
+      "title": "Cetology · 2",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 36,
+      "start": 0,
+      "title": "The Specksnyder",
+      "kind": "Reflection",
+      "cast": [
+        1,
+        53
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 36,
+      "start": 7,
+      "title": "Nor, perhaps, will it fail to be eventually…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 37,
+      "start": 0,
+      "title": "The Cabin-Table",
+      "kind": "Scene",
+      "cast": [
+        1,
+        4,
+        6,
+        22
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 37,
+      "start": 6,
+      "title": "Over his ivory-inlaid table, Ahab presided…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "mentions": [
+        29
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 37,
+      "start": 8,
+      "title": "Now, Ahab and his three mates formed what may…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        7,
+        8,
+        22,
+        53
+      ],
+      "mentions": [
+        3
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 37,
+      "start": 10,
+      "title": "It was a sight to see Queequeg seated over…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        3,
+        7,
+        22,
+        53
+      ],
+      "mentions": [
+        8
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 38,
+      "start": 0,
+      "title": "The Masthead",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 38,
+      "start": 5,
+      "title": "It may seem unwarrantable to couple in any…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 38,
+      "start": 7,
+      "title": "Concerning all this, it is much to be deplored…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 38,
+      "start": 8,
+      "title": "But if we Southern whale-fishers are not so…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3,
+        53
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 39,
+      "start": 0,
+      "title": "The Quarterdeck",
+      "kind": "Scene",
+      "cast": [
+        1,
+        5,
+        6
+      ],
+      "mentions": [
+        4,
+        52
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Ahab": 1
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 39,
+      "start": 20,
+      "title": "The doubloon on the mast",
+      "kind": "Scene",
+      "decision": [
+        1,
+        "Offer gold for the white whale"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        53
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Tashtego": 7,
+        "Ahab": 1,
+        "Daggoo": 8,
+        "Queequeg": 3,
+        "Starbuck": 4,
+        "harpooneers": 53
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 39,
+      "start": 36,
+      "title": "Starbuck challenges Ahab",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        52
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Starbuck": 4
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 39,
+      "start": 44,
+      "title": "The oath over the harpoons",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        52,
+        53
+      ],
+      "mentions": [],
+      "attributions": {
+        "Ahab": 1
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 40,
+      "start": 0,
+      "title": "Sunset",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 41,
+      "start": 0,
+      "title": "Dusk",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        4,
+        52
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 42,
+      "start": 0,
+      "title": "First Night-Watch",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        53
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 43,
+      "start": 0,
+      "title": "Midnight, Forecastle",
+      "kind": "Scene",
+      "cast": [
+        0,
+        10,
+        60
+      ],
+      "mentions": [
+        7,
+        55,
+        57,
+        58
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 43,
+      "start": 43,
+      "title": "I wonder whether those jolly lads bethink them…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        8
+      ],
+      "mentions": [
+        1,
+        7,
+        52,
+        53,
+        55,
+        56,
+        59
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 43,
+      "start": 75,
+      "title": "5th Nantucket sailor",
+      "kind": "Scene",
+      "cast": [
+        0,
+        8,
+        10,
+        59
+      ],
+      "mentions": [
+        7
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 44,
+      "start": 0,
+      "title": "Moby Dick",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 44,
+      "start": 5,
+      "title": "Nor did wild rumors of all sorts fail to…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 44,
+      "start": 9,
+      "title": "So that overawed by the rumors and portents…",
+      "kind": "Anecdote",
+      "cast": [
+        2
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 44,
+      "start": 15,
+      "title": "But even stripped of these supernatural…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 44,
+      "start": 21,
+      "title": "It is not probable that this monomania in him…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 44,
+      "start": 23,
+      "title": "Now, in his heart, Ahab had some glimpse of…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        2,
+        52
+      ],
+      "mentions": [
+        4,
+        5,
+        6
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 45,
+      "start": 0,
+      "title": "The Whiteness of the Whale",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 45,
+      "start": 5,
+      "title": "This elusive quality it is, which causes the…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        39
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 45,
+      "start": 11,
+      "title": "Nor, in some things, does the common…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 45,
+      "start": 17,
+      "title": "Nor is it, altogether, the remembrance of her…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 45,
+      "start": 22,
+      "title": "Tell me, why this strong young colt, foaled in…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 46,
+      "start": 0,
+      "title": "Hark!",
+      "kind": "Scene",
+      "cast": [
+        0,
+        26,
+        27
+      ],
+      "mentions": [
+        5,
+        6
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 47,
+      "start": 0,
+      "title": "The Chart",
+      "kind": "Reflection",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 47,
+      "start": 9,
+      "title": "There was a circumstance which at first sight…",
+      "kind": "Reflection",
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 47,
+      "start": 11,
+      "title": "But granting all this",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 48,
+      "start": 0,
+      "title": "The Affidavit",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 48,
+      "start": 6,
+      "title": "But not only did each of these famous whales…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        2,
+        49
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 48,
+      "start": 10,
+      "title": "Secondly: People ashore have indeed some…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        52
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 48,
+      "start": 15,
+      "title": "I will now refer you to Langsdorff’s Voyages…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 48,
+      "start": 20,
+      "title": "I might proceed with several more examples…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 49,
+      "start": 0,
+      "title": "Surmises",
+      "kind": "Reflection",
+      "cast": [
+        1,
+        2,
+        4,
+        52
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 49,
+      "start": 4,
+      "title": "Nor was Ahab unmindful of another thing",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1,
+        2,
+        52
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 50,
+      "start": 0,
+      "title": "The Mat-Maker · 1",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 51,
+      "start": 0,
+      "title": "The Mat-Maker · 2",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        7,
+        22
+      ],
+      "mentions": [],
+      "attributions": {
+        "Ahab": 1
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 52,
+      "start": 0,
+      "title": "The First Lowering",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        9,
+        26,
+        27,
+        52
+      ],
+      "mentions": [],
+      "attributions": {
+        "Starbuck": 4,
+        "Ahab": 1,
+        "Archy": 26
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 52,
+      "start": 14,
+      "title": "Stubb’s exordium to his crew is given here at…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        52
+      ],
+      "mentions": [
+        16,
+        22,
+        26
+      ],
+      "attributions": {
+        "Starbuck": 4
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 52,
+      "start": 22,
+      "title": "Meantime, Ahab, out of hearing of his…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        52
+      ],
+      "mentions": [
+        3,
+        9,
+        53
+      ],
+      "attributions": {
+        "Starbuck": 4
+      },
+      "type": "Action"
+    },
+    {
+      "unit": 52,
+      "start": 32,
+      "title": "Meanwhile Stubb, the third mate, betrayed no…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        52
+      ],
+      "mentions": [
+        7,
+        53
+      ],
+      "attributions": {
+        "Starbuck": 4
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 52,
+      "start": 40,
+      "title": "It was a sight full of quick wonder and awe",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        4
+      ],
+      "mentions": [
+        52,
+        53
+      ],
+      "attributions": {
+        "Starbuck": 4
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 52,
+      "start": 48,
+      "title": "Though completely swamped, the boat was nearly…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 53,
+      "start": 0,
+      "title": "The Hyena",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mentions": [
+        52
+      ],
+      "attributions": {
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 54,
+      "start": 0,
+      "title": "Ahab’s Boat and Crew. Fedallah · 1",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        6
+      ],
+      "mentions": [
+        1,
+        9
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Flask": 6
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 55,
+      "start": 0,
+      "title": "Ahab’s Boat and Crew. Fedallah · 2",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        52
+      ],
+      "mentions": [
+        2,
+        24,
+        27
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 55,
+      "start": 4,
+      "title": "But be all this as it may, certain it is that…",
+      "kind": "Scene",
+      "cast": [
+        9
+      ],
+      "mentions": [
+        1,
+        52
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 56,
+      "start": 0,
+      "title": "The Spirit-Spout",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        9,
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 56,
+      "start": 6,
+      "title": "Nor with the immemorial superstition of their…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        52
+      ],
+      "mentions": [
+        2
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 57,
+      "start": 0,
+      "title": "The Albatross",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        39
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 58,
+      "start": 0,
+      "title": "The Gam",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 58,
+      "start": 6,
+      "title": "So, then, we see that of all ships separately…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 58,
+      "start": 10,
+      "title": "There is another little item about Gamming…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        52,
+        53
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 59,
+      "start": 0,
+      "title": "The Town-Ho’s Story · 1",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        7,
+        46
+      ],
+      "mentions": [
+        1,
+        47,
+        48
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 7,
+      "title": "Though no small passage was before her, yet…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        45,
+        46,
+        48
+      ],
+      "mentions": [
+        52,
+        65
+      ],
+      "attributions": {
+        "Don Sebastian": 48
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 10,
+      "title": "It was not more than a day or two at the…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        45,
+        46
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 14,
+      "title": "Aye, aye, my merry lads, it’s a lively leak this",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        45
+      ],
+      "mentions": [
+        46
+      ],
+      "attributions": {
+        "Steelkilt": 44
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 20,
+      "title": "Therefore, in his ordinary tone, only a little…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        45,
+        47,
+        54
+      ],
+      "mentions": [],
+      "attributions": {
+        "Don Pedro": 47
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 29,
+      "title": "For three hundred and sixty miles, gentlemen…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        47,
+        48
+      ],
+      "mentions": [
+        54
+      ],
+      "attributions": {
+        "Don Pedro": 47,
+        "Don Sebastian": 48
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 34,
+      "title": "I see! I see!’ impetuously exclaimed Don…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        47
+      ],
+      "mentions": [
+        22,
+        53,
+        54
+      ],
+      "attributions": {
+        "Don Pedro": 47,
+        "Steelkilt": 44,
+        "Lakeman": 44
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 45,
+      "title": "Steelkilt glanced round him a moment, and then…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44
+      ],
+      "mentions": [
+        22
+      ],
+      "attributions": {
+        "Steelkilt": 44
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 54,
+      "title": "It was at this point, gentlemen, that enraged…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44
+      ],
+      "mentions": [
+        53,
+        54
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 59,
+      "title": "My wrist is sprained with ye",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        45
+      ],
+      "mentions": [
+        46,
+        52
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 70,
+      "title": "During the night, Radney had an unseamanlike…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        44,
+        45,
+        47,
+        48
+      ],
+      "mentions": [],
+      "attributions": {
+        "Lakeman": 44,
+        "Don Sebastian": 48,
+        "Don Pedro": 47
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 86,
+      "title": "No need, gentlemen",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        44,
+        45,
+        46,
+        52,
+        53
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 59,
+      "start": 89,
+      "title": "The ship’s company being reduced to but a…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        44,
+        48,
+        52,
+        56
+      ],
+      "mentions": [
+        45
+      ],
+      "attributions": {
+        "Lakeman": 44,
+        "Don Sebastian": 48
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 60,
+      "start": 0,
+      "title": "The Town-Ho’s Story · 2",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        48
+      ],
+      "mentions": [
+        44,
+        45,
+        52
+      ],
+      "attributions": {
+        "Don Sebastian": 48
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 61,
+      "start": 0,
+      "title": "Of the Monstrous Pictures of Whales",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        62
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 61,
+      "start": 6,
+      "title": "In the vignettes and other embellishments of…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        62
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 61,
+      "start": 12,
+      "title": "As for the sign-painters’ whales seen in the…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 62,
+      "start": 0,
+      "title": "Of the Less Erroneous Pictures of Whales, and the True Pictures of Whaling Scenes",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 62,
+      "start": 7,
+      "title": "Who Garnery the painter is, or was, I know not",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 63,
+      "start": 0,
+      "title": "Of Whales in Paint; in Teeth; in Wood; in Sheet-Iron; in Stone; in Mountains; in Stars",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "New Bedford"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 63,
+      "start": 9,
+      "title": "In bony, ribby regions of the earth, where at…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 64,
+      "start": 0,
+      "title": "Brit",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 64,
+      "start": 9,
+      "title": "Wherein differ the sea and the land, that a…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        56
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 65,
+      "start": 0,
+      "title": "Squid",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        6,
+        8
+      ],
+      "mentions": [
+        4
+      ],
+      "attributions": {
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 65,
+      "start": 12,
+      "title": "Whatever superstitions the sperm whalemen in…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 66,
+      "start": 0,
+      "title": "The Line",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        65
+      ],
+      "mentions": [
+        53
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 66,
+      "start": 7,
+      "title": "Both ends of the line are exposed",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        52
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 67,
+      "start": 0,
+      "title": "Stubb Kills a Whale",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        52
+      ],
+      "mentions": [
+        3,
+        4
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 67,
+      "start": 11,
+      "title": "Yes, a mighty change had come over the fish",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        7
+      ],
+      "mentions": [
+        3,
+        8,
+        29
+      ],
+      "attributions": {
+        "Stubb": 5
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 67,
+      "start": 19,
+      "title": "The red tide now poured from all sides of the…",
+      "kind": "Scene",
+      "cast": [
+        5,
+        8
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daggoo": 8
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 68,
+      "start": 0,
+      "title": "The Dart",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 69,
+      "start": 0,
+      "title": "The Crotch",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        53
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 70,
+      "start": 0,
+      "title": "Stubb’s Supper",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "mentions": [
+        4,
+        8
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 70,
+      "start": 8,
+      "title": "About midnight that steak was cut and cooked",
+      "kind": "Scene",
+      "cast": [
+        5,
+        21
+      ],
+      "mentions": [
+        24
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 70,
+      "start": 12,
+      "title": "The old black, not in any very high glee at…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        21
+      ],
+      "mentions": [],
+      "attributions": {
+        "Stubb": 5
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 70,
+      "start": 23,
+      "title": "Once more the sermon proceeded",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        21
+      ],
+      "mentions": [],
+      "attributions": {
+        "Stubb": 5,
+        "Fleece": 21
+      },
+      "type": "Conversation"
+    },
+    {
+      "unit": 70,
+      "start": 43,
+      "title": "Faintly smacking his withered lips over it for…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        21
+      ],
+      "mentions": [
+        16
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Fleece": 21
+      },
+      "type": "Aftermath"
+    },
+    {
+      "unit": 71,
+      "start": 0,
+      "title": "The Whale as a Dish",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        21
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 71,
+      "start": 7,
+      "title": "It is not, perhaps, entirely because the whale…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        5
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 72,
+      "start": 0,
+      "title": "The Shark Massacre",
+      "kind": "Scene",
+      "cast": [
+        3
+      ],
+      "mentions": [
+        5,
+        52
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 73,
+      "start": 0,
+      "title": "Cutting In",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        52,
+        53
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 74,
+      "start": 0,
+      "title": "The Blanket",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 74,
+      "start": 6,
+      "title": "In life, the visible surface of the Sperm…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 75,
+      "start": 0,
+      "title": "The Funeral",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 76,
+      "start": 0,
+      "title": "The Sphynx",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 77,
+      "start": 0,
+      "title": "The Jeroboam’s Story",
+      "kind": "Anecdote",
+      "cast": [
+        5,
+        46,
+        52
+      ],
+      "mentions": [
+        4,
+        35
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 77,
+      "start": 9,
+      "title": "He had been originally nurtured among the…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        36,
+        52
+      ],
+      "mentions": [
+        35
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 77,
+      "start": 11,
+      "title": "But now Gabriel started to his feet",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        35,
+        36,
+        37
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Captain Mayhew": 35
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 77,
+      "start": 20,
+      "title": "The whole calamity, with the falling form of…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        4,
+        35,
+        36,
+        37
+      ],
+      "mentions": [
+        2,
+        52
+      ],
+      "attributions": {
+        "Ahab": 1,
+        "Gabriel": 36
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 78,
+      "start": 0,
+      "title": "The Monkey-Rope",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        53
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 78,
+      "start": 4,
+      "title": "It was a humorously perilous business for both…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        7,
+        8,
+        20
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 78,
+      "start": 9,
+      "title": "Well, well, my dear comrade and twin-brother…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        4,
+        5,
+        15,
+        22,
+        53
+      ],
+      "mentions": [],
+      "attributions": {
+        "Stubb": 5,
+        "Starbuck": 4,
+        "Dough-Boy": 22
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 79,
+      "start": 0,
+      "title": "Stubb and Flask Kill a Right Whale; and Then Have a Talk Over Him",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        6
+      ],
+      "mentions": [],
+      "attributions": {
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 79,
+      "start": 6,
+      "title": "At last his spout grew thick, and with a…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        5,
+        6,
+        9
+      ],
+      "mentions": [],
+      "attributions": {
+        "Stubb": 5,
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 79,
+      "start": 24,
+      "title": "Am I the same man that helped kill this whale",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        6,
+        9
+      ],
+      "mentions": [
+        52
+      ],
+      "attributions": {
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 80,
+      "start": 0,
+      "title": "The Sperm Whale’s Head—Contrasted View",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 80,
+      "start": 8,
+      "title": "A curious and most puzzling question might be…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 80,
+      "start": 13,
+      "title": "But come out now, and look at this portentous…",
+      "kind": "Reflection",
+      "cast": [
+        3
+      ],
+      "mentions": [
+        7,
+        8
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 81,
+      "start": 0,
+      "title": "The Right Whale’s Head—Contrasted View",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        62
+      ],
+      "mentions": [
+        24
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 81,
+      "start": 6,
+      "title": "In old times, there seem to have prevailed the…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 82,
+      "start": 0,
+      "title": "The Battering-Ram",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 83,
+      "start": 0,
+      "title": "The Great Heidelburgh Tun",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 84,
+      "start": 0,
+      "title": "Cistern and Buckets",
+      "kind": "Scene",
+      "cast": [
+        0,
+        7,
+        8
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daggoo": 8
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 84,
+      "start": 5,
+      "title": "At this instant, while Daggoo, on the summit…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        5,
+        7,
+        8
+      ],
+      "mentions": [
+        53
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Daggoo": 8
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 84,
+      "start": 13,
+      "title": "And thus, through the courage and great skill…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        7
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 85,
+      "start": 0,
+      "title": "The Prairie",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 85,
+      "start": 6,
+      "title": "But how? Genius in the Sperm Whale? Has the…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 86,
+      "start": 0,
+      "title": "The Nut",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 86,
+      "start": 7,
+      "title": "Apply this spinal branch of phrenology to the…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 87,
+      "start": 0,
+      "title": "The Pequod Meets the Virgin",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5,
+        6,
+        38
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "attributions": {
+        "Starbuck": 4,
+        "Stubb": 5,
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 87,
+      "start": 14,
+      "title": "As an overladen Indiaman bearing down the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5,
+        6,
+        38
+      ],
+      "mentions": [
+        7,
+        52
+      ],
+      "attributions": {
+        "Starbuck": 4,
+        "Stubb": 5,
+        "Flask": 6
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 87,
+      "start": 26,
+      "title": "It was a terrific, most pitiable, and…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        38,
+        53
+      ],
+      "mentions": [
+        3,
+        7,
+        8
+      ],
+      "attributions": {
+        "Stubb": 5
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 87,
+      "start": 31,
+      "title": "As the three boats lay there on that gently…",
+      "kind": "Scene",
+      "cast": [
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Starbuck": 4
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 87,
+      "start": 37,
+      "title": "As the boats now more closely surrounded him…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        6
+      ],
+      "mentions": [],
+      "attributions": {
+        "Flask": 6,
+        "Starbuck": 4
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 87,
+      "start": 43,
+      "title": "What other marvels might have been rummaged…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        5
+      ],
+      "mentions": [
+        4,
+        24,
+        38
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Queequeg": 3
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 88,
+      "start": 0,
+      "title": "The Honor and Glory of Whaling",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [
+        12,
+        62
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 88,
+      "start": 7,
+      "title": "Whether to admit Hercules among us or not…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        62
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 89,
+      "start": 0,
+      "title": "Jonah Historically Regarded",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        62
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 90,
+      "start": 0,
+      "title": "Pitchpoling",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        7
+      ],
+      "mentions": [
+        3
+      ],
+      "attributions": {
+        "Stubb": 5
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 91,
+      "start": 0,
+      "title": "The Fountain",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 91,
+      "start": 5,
+      "title": "In man, breathing is incessantly going on—one…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 91,
+      "start": 10,
+      "title": "The central body of it is hidden in the snowy…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 92,
+      "start": 0,
+      "title": "The Tail",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 92,
+      "start": 8,
+      "title": "Five great motions are peculiar to it",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 92,
+      "start": 13,
+      "title": "Fifth: As in the ordinary floating posture of…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 93,
+      "start": 0,
+      "title": "The Grand Armada",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 93,
+      "start": 6,
+      "title": "But how now? in this zoned quest, does Ahab…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        52
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 93,
+      "start": 11,
+      "title": "As marching armies approaching an unfriendly…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        7,
+        53
+      ],
+      "mentions": [
+        2,
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 93,
+      "start": 16,
+      "title": "Stripped to our shirts and drawers, we sprang…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 93,
+      "start": 19,
+      "title": "But not a bit daunted, Queequeg steered us…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        3
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 93,
+      "start": 21,
+      "title": "It had been next to impossible to dart these…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3,
+        4
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 93,
+      "start": 23,
+      "title": "But far beneath this wondrous world upon the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Queequeg": 3,
+        "Starbuck": 4
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 93,
+      "start": 29,
+      "title": "Meanwhile, as we thus lay entranced, the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        4,
+        6
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 94,
+      "start": 0,
+      "title": "Schools and Schoolmasters",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 94,
+      "start": 7,
+      "title": "But supposing the invader of domestic bliss to…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 95,
+      "start": 0,
+      "title": "Fast-Fish and Loose-Fish",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        52
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 95,
+      "start": 11,
+      "title": "Mr. Erskine was counsel for the defendants",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        53
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 96,
+      "start": 0,
+      "title": "Heads or Tails",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 96,
+      "start": 19,
+      "title": "In a word, the whale was seized and sold, and…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 97,
+      "start": 0,
+      "title": "The Pequod Meets the Rose-Bud",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        42
+      ],
+      "attributions": {
+        "Stubb": 5
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 97,
+      "start": 10,
+      "title": "By this time the faint air had become a…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        5,
+        43
+      ],
+      "mentions": [
+        42,
+        52
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Guernsey-man": 43
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 97,
+      "start": 30,
+      "title": "Stubb was struck by a shower of outcries and…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        43
+      ],
+      "mentions": [
+        52
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Guernsey-man": 43
+      },
+      "type": "Fight"
+    },
+    {
+      "unit": 97,
+      "start": 48,
+      "title": "By this time Stubb was over the side, and…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1,
+        43,
+        52
+      ],
+      "attributions": {
+        "Stubb": 5
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 98,
+      "start": 0,
+      "title": "Ambergris",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        5,
+        12
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 98,
+      "start": 8,
+      "title": "I partly surmise also, that this wicked charge…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 99,
+      "start": 0,
+      "title": "The Castaway",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        10,
+        22
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 99,
+      "start": 5,
+      "title": "It came to pass, that in the ambergris affair…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        5,
+        7,
+        10
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 99,
+      "start": 13,
+      "title": "But had Stubb really abandoned the poor little…",
+      "kind": "Anecdote",
+      "cast": [
+        5,
+        10
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 100,
+      "start": 0,
+      "title": "A Squeeze of the Hand · 1",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        5
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 101,
+      "start": 0,
+      "title": "A Squeeze of the Hand · 2",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 102,
+      "start": 0,
+      "title": "The Cassock",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        3,
+        20
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 103,
+      "start": 0,
+      "title": "The Try-Works",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 103,
+      "start": 5,
+      "title": "It was about nine o’clock at night that the…",
+      "kind": "Scene",
+      "cast": [
+        24,
+        53
+      ],
+      "mentions": [
+        5,
+        21
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 103,
+      "start": 9,
+      "title": "So seemed it to me, as I stood at her helm…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Suspense"
+    },
+    {
+      "unit": 104,
+      "start": 0,
+      "title": "The Lamp",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 105,
+      "start": 0,
+      "title": "Stowing Down and Clearing Up",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 105,
+      "start": 4,
+      "title": "At length, when the last pint is casked, and…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        52
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 106,
+      "start": 0,
+      "title": "The Doubloon",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 106,
+      "start": 7,
+      "title": "Before this equatorial coin, Ahab, not…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 106,
+      "start": 10,
+      "title": "There now’s the old Mogul,",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        4,
+        6
+      ],
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 106,
+      "start": 11,
+      "title": "I see nothing here, but a round thing made of…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        10,
+        21
+      ],
+      "mentions": [
+        1,
+        3,
+        5,
+        6,
+        9,
+        25
+      ],
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 107,
+      "start": 0,
+      "title": "Leg and Arm",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        52
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 107,
+      "start": 15,
+      "title": "It was the first time in my life that I ever…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        33,
+        52
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 107,
+      "start": 23,
+      "title": "It was a shocking bad wound,",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        32,
+        33
+      ],
+      "mentions": [
+        24
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 107,
+      "start": 36,
+      "title": "Didn’t want to try to",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        9,
+        33
+      ],
+      "mentions": [
+        32,
+        65
+      ],
+      "attributions": {
+        "Bunger": 33
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 108,
+      "start": 0,
+      "title": "The Decanter",
+      "kind": "Anecdote",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        12
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "harpoon",
+        "coffin"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 108,
+      "start": 6,
+      "title": "The beef was fine—tough, but with body in it",
+      "kind": "Anecdote",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        21,
+        52
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 108,
+      "start": 30,
+      "title": "Most statistical tables are parchingly dry in…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        53
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "New Bedford"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 109,
+      "start": 0,
+      "title": "A Bower in the Arsacides",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        50,
+        62
+      ],
+      "mentions": [
+        5,
+        21
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 109,
+      "start": 9,
+      "title": "It was a wondrous sight",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        50
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 109,
+      "start": 13,
+      "title": "These admeasurements I now propose to set…",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        50
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 110,
+      "start": 0,
+      "title": "Measurement of the Whale’s Skeleton",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 110,
+      "start": 10,
+      "title": "How vain and foolish, then, thought I, for…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 111,
+      "start": 0,
+      "title": "The Fossil Whale",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 111,
+      "start": 8,
+      "title": "When I stand among these mighty Leviathan…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 112,
+      "start": 0,
+      "title": "Does the Whale’s Magnitude Diminish?—Will He Perish?",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 112,
+      "start": 9,
+      "title": "Comparing the humped herds of whales with the…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 112,
+      "start": 14,
+      "title": "Natural as it is to be somewhat incredulous…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 113,
+      "start": 0,
+      "title": "Ahab’s Leg",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 113,
+      "start": 5,
+      "title": "Unwittingly here a secret has been divulged…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        23,
+        24
+      ],
+      "mentions": [
+        13
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 114,
+      "start": 0,
+      "title": "The Carpenter",
+      "kind": "Scene",
+      "cast": [
+        24
+      ],
+      "mentions": [
+        5
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 114,
+      "start": 6,
+      "title": "Thus, this carpenter was prepared at all…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        24
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 115,
+      "start": 0,
+      "title": "Ahab and the Carpenter",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        23,
+        24
+      ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 115,
+      "start": 18,
+      "title": "Now, what’s he speaking about, and who’s he…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        24
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 116,
+      "start": 0,
+      "title": "Ahab and Starbuck in the Cabin",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 117,
+      "start": 0,
+      "title": "Queequeg in His Coffin",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        53
+      ],
+      "mentions": [
+        12
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 117,
+      "start": 6,
+      "title": "Not a man of the crew but gave him up",
+      "kind": "Scene",
+      "cast": [
+        3,
+        24
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 117,
+      "start": 10,
+      "title": "When the last nail was driven, and the lid…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        10,
+        20
+      ],
+      "mentions": [
+        4
+      ],
+      "objects": [
+        "harpoon",
+        "coffin"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 117,
+      "start": 18,
+      "title": "But now that he had apparently made every…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3
+      ],
+      "mentions": [
+        1,
+        24
+      ],
+      "objects": [
+        "harpoon",
+        "coffin"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 118,
+      "start": 0,
+      "title": "The Pacific",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 119,
+      "start": 0,
+      "title": "The Blacksmith",
+      "kind": "Anecdote",
+      "cast": [
+        23
+      ],
+      "mentions": [
+        1,
+        53
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 119,
+      "start": 6,
+      "title": "Oh, woe on woe! Oh, Death, why canst thou not…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        23
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 120,
+      "start": 0,
+      "title": "The Forge",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        9,
+        23
+      ],
+      "mentions": [],
+      "attributions": {
+        "Perth": 23,
+        "Ahab": 1,
+        "Stubb": 5
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 120,
+      "start": 19,
+      "title": "At last the shank, in one complete rod…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        23
+      ],
+      "mentions": [
+        3,
+        7,
+        8,
+        10
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 121,
+      "start": 0,
+      "title": "The Gilder",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 122,
+      "start": 0,
+      "title": "The Pequod Meets the Bachelor",
+      "kind": "Scene",
+      "cast": [
+        21,
+        22,
+        40,
+        53
+      ],
+      "mentions": [
+        1,
+        52
+      ],
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 122,
+      "start": 8,
+      "title": "And Ahab, he too was standing on his…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        40
+      ],
+      "mentions": [
+        2,
+        52
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 123,
+      "start": 0,
+      "title": "The Dying Whale",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        40,
+        65
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 124,
+      "start": 0,
+      "title": "The Whale Watch",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        9,
+        52
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Parsee": 9,
+        "Ahab": 1
+      },
+      "objects": [
+        "coffin"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 125,
+      "start": 0,
+      "title": "The Quadrant",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        9
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Stubb": 5
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "doubloon",
+        "quadrant"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 126,
+      "start": 0,
+      "title": "The Candles",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "mentions": [
+        2,
+        6
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Starbuck": 4
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 126,
+      "start": 16,
+      "title": "At that moment in one of the intervals of…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        52
+      ],
+      "mentions": [
+        3,
+        7,
+        8
+      ],
+      "attributions": {
+        "Ahab": 1,
+        "Starbuck": 4,
+        "Stubb": 5
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 126,
+      "start": 29,
+      "title": "At that moment Starbuck caught sight of…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        9
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Ahab": 1,
+        "Starbuck": 4
+      },
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 126,
+      "start": 38,
+      "title": "Ahab’s harpoon, the one forged at Perth’s…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        2,
+        23,
+        52
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 127,
+      "start": 0,
+      "title": "The Deck Towards the End of the First Night Watch",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 128,
+      "start": 0,
+      "title": "Midnight.—The Forecastle Bulwarks",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 129,
+      "start": 0,
+      "title": "Midnight Aloft.—Thunder and Lightning",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        7
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 130,
+      "start": 0,
+      "title": "The Musket",
+      "kind": "Scene",
+      "cast": [
+        4
+      ],
+      "mentions": [
+        1,
+        5,
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 130,
+      "start": 8,
+      "title": "Ere knocking at his stateroom, he…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        30,
+        52
+      ],
+      "mentions": [
+        5
+      ],
+      "objects": [
+        "quadrant"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 131,
+      "start": 0,
+      "title": "The Needle",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        52
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 131,
+      "start": 14,
+      "title": "Meanwhile, whatever were his own secret…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        52
+      ],
+      "mentions": [
+        5,
+        6,
+        53
+      ],
+      "objects": [
+        "quadrant"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 132,
+      "start": 0,
+      "title": "The Log and Line",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        25
+      ],
+      "mentions": [
+        56
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "quadrant"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 132,
+      "start": 18,
+      "title": "Snap! the overstrained line sagged down in one…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        10,
+        25,
+        56
+      ],
+      "mentions": [
+        5,
+        23,
+        24
+      ],
+      "attributions": {
+        "Manxman": 25,
+        "Ahab": 1
+      },
+      "objects": [
+        "quadrant"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 133,
+      "start": 0,
+      "title": "The Life-Buoy",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2,
+        6,
+        25,
+        52
+      ],
+      "mentions": [
+        53
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 133,
+      "start": 9,
+      "title": "The lost life-buoy was now to be replaced",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        24
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Starbuck": 4,
+        "Stubb": 5,
+        "Flask": 6
+      },
+      "objects": [
+        "coffin"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 134,
+      "start": 0,
+      "title": "The Deck",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        10
+      ],
+      "mentions": [
+        3,
+        4
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 135,
+      "start": 0,
+      "title": "The Pequod Meets the Rachel",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [
+        25,
+        52
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 135,
+      "start": 9,
+      "title": "The story told, the stranger Captain…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        6,
+        34
+      ],
+      "mentions": [
+        4,
+        52
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Ahab": 1
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 136,
+      "start": 0,
+      "title": "The Cabin",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        10
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 137,
+      "start": 0,
+      "title": "The Hat",
+      "kind": "Scene",
+      "cast": [
+        1,
+        9,
+        52
+      ],
+      "mentions": [
+        2,
+        4,
+        5
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 137,
+      "start": 6,
+      "title": "He ate in the same open air",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        9,
+        52
+      ],
+      "mentions": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        53
+      ],
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 137,
+      "start": 11,
+      "title": "When in working with his hands at some lofty…",
+      "kind": "Scene",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        4,
+        52
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 138,
+      "start": 0,
+      "title": "The Pequod Meets the Delight",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        41
+      ],
+      "mentions": [
+        23,
+        52
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon",
+        "coffin"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 139,
+      "start": 0,
+      "title": "The Symphony",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 139,
+      "start": 10,
+      "title": "Ahab turned. Starbuck! Sir. Oh, Starbuck! it…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        30
+      ],
+      "mentions": [
+        2,
+        28,
+        29,
+        31,
+        53,
+        64
+      ],
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 139,
+      "start": 17,
+      "title": "But Ahab’s glance was averted",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        9
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 140,
+      "start": 0,
+      "title": "The Chase—First Day",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "mentions": [
+        8
+      ],
+      "attributions": {
+        "Ahab": 1,
+        "Tashtego": 7,
+        "Stubb": 5
+      },
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 140,
+      "start": 16,
+      "title": "Soon all the boats but Starbuck’s were dropped",
+      "kind": "Scene",
+      "cast": [
+        2
+      ],
+      "mentions": [
+        1,
+        4,
+        9
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 140,
+      "start": 22,
+      "title": "An hour, said Ahab, standing rooted in his…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2,
+        7,
+        9,
+        52
+      ],
+      "mentions": [
+        23
+      ],
+      "attributions": {
+        "Ahab": 1,
+        "Tashtego": 7
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 140,
+      "start": 28,
+      "title": "At that preluding moment, ere the boat was yet…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2,
+        5,
+        52
+      ],
+      "mentions": [
+        9
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 140,
+      "start": 34,
+      "title": "But this intensity of his physical prostration…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        52
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Ahab": 1,
+        "Stubb": 5
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "doubloon",
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 140,
+      "start": 42,
+      "title": "Stubb saw him pause",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        1,
+        2
+      ],
+      "attributions": {
+        "Starbuck": 4
+      },
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 141,
+      "start": 0,
+      "title": "The Chase—Second Day",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Ahab": 1,
+        "Stubb": 5
+      },
+      "locations": [
+        "Nantucket"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 141,
+      "start": 11,
+      "title": "And Stubb did but speak out for well nigh all…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        52
+      ],
+      "mentions": [
+        5
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 141,
+      "start": 18,
+      "title": "Unmindful of the tedious rope-ladders of the…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [
+        4,
+        5,
+        6
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 141,
+      "start": 23,
+      "title": "While the two crews were yet circling in the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        24
+      ],
+      "mentions": [
+        2,
+        6,
+        9
+      ],
+      "attributions": {
+        "carpenter": 24,
+        "Stubb": 5
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 141,
+      "start": 37,
+      "title": "The old man’s hinted thought was true",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        9,
+        24
+      ],
+      "mentions": [
+        2,
+        53
+      ],
+      "attributions": {
+        "Stubb": 5,
+        "Starbuck": 4,
+        "Ahab": 1
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 0,
+      "title": "The Chase—Third Day",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "attributions": {
+        "Ahab": 1
+      },
+      "objects": [
+        "doubloon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 7,
+      "title": "Steering as she had done, the wind had been…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        2,
+        9
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Nantucket",
+        "Pequod"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 22,
+      "title": "Their hands met",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        52
+      ],
+      "mentions": [
+        29,
+        30
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 32,
+      "title": "Suddenly the waters around them slowly swelled…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4,
+        9
+      ],
+      "mentions": [
+        3,
+        8
+      ],
+      "attributions": {
+        "Ahab": 1,
+        "Starbuck": 4
+      },
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 39,
+      "title": "Setting sail to the rising wind, the lonely…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        7
+      ],
+      "mentions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 44,
+      "title": "At length as the craft was cast to one side…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        52
+      ],
+      "mentions": [],
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 52,
+      "title": "Meantime, for that one beholding instant…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        7
+      ],
+      "mentions": [
+        6,
+        53
+      ],
+      "attributions": {
+        "Ahab": 1
+      },
+      "type": "Chase"
+    },
+    {
+      "unit": 142,
+      "start": 60,
+      "title": "The harpoon was darted",
+      "kind": "Scene",
+      "cast": [
+        1,
+        52
+      ],
+      "mentions": [
+        7,
+        53
+      ],
+      "locations": [
+        "Pequod"
+      ],
+      "objects": [
+        "harpoon"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 143,
+      "start": 0,
+      "title": "Epilogue",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        9
+      ],
+      "objects": [
+        "coffin"
+      ],
+      "type": "Escape"
+    }
   ]
 }

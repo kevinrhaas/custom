@@ -524,22 +524,6 @@
       ]
     },
     {
-      "name": "Ulysses Swett",
-      "role": "",
-      "aliases": [
-        "Ulysses Swett",
-        "Swett"
-      ]
-    },
-    {
-      "name": "Robert Treat",
-      "role": "",
-      "aliases": [
-        "Robert Treat",
-        "Treat"
-      ]
-    },
-    {
       "name": "De Jongs",
       "role": "",
       "aliases": [
@@ -912,7 +896,7 @@
         22,
         23,
         24,
-        111
+        109
       ]
     },
     {
@@ -944,8 +928,8 @@
         19,
         32,
         38,
-        111,
-        112
+        109,
+        110
       ]
     },
     {
@@ -963,7 +947,7 @@
         26,
         30,
         32,
-        74
+        72
       ]
     },
     {
@@ -1018,11 +1002,12 @@
         64,
         65,
         66,
-        68,
+        67,
         69,
+        70,
         71,
-        72,
         73,
+        74,
         75,
         76,
         77,
@@ -1057,9 +1042,7 @@
         106,
         107,
         108,
-        109,
-        110,
-        113
+        111
       ]
     },
     {
@@ -1132,7 +1115,7 @@
         25,
         26,
         39,
-        70
+        68
       ]
     },
     {
@@ -1194,7 +1177,7 @@
         19,
         23,
         24,
-        111
+        109
       ]
     },
     {
@@ -1210,8 +1193,7 @@
         6,
         7,
         27,
-        34,
-        67
+        34
       ]
     },
     {
@@ -1322,7 +1304,7 @@
         13,
         16,
         19,
-        111
+        109
       ]
     },
     {
@@ -1383,7 +1365,7 @@
         10,
         21,
         24,
-        112
+        110
       ]
     },
     {
@@ -1420,7 +1402,7 @@
         3,
         5,
         6,
-        111
+        109
       ]
     },
     {
@@ -1432,6 +1414,1747 @@
         1,
         2
       ]
+    }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "Dedication",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "Epigraph",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        36
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "A father’s advice",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1,
+        22
+      ],
+      "mentions": [],
+      "type": "Reflection"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "West Egg and East Egg",
+      "kind": "Scene",
+      "cast": [
+        0,
+        22,
+        23
+      ],
+      "mentions": [
+        109
+      ],
+      "attributions": {
+        "Finnish": 23
+      },
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 3,
+      "start": 8,
+      "title": "It was a matter of chance that I should have…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daisy": 2
+      },
+      "locations": [
+        "West Egg",
+        "East Egg",
+        "New York"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 3,
+      "start": 14,
+      "title": "He had changed since his New Haven years",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        3
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 3,
+      "start": 26,
+      "title": "She laughed again, as if she said something…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Miss Baker": 4
+      },
+      "locations": [
+        "West Egg",
+        "New York"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 3,
+      "start": 57,
+      "title": "Before I could reply that he was my neighbour…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daisy": 2
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 3,
+      "start": 79,
+      "title": "There was something pathetic in his…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        24
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Miss Baker": 4,
+        "Daisy": 2
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 3,
+      "start": 103,
+      "title": "The telephone rang inside, startlingly, and as…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4,
+        18
+      ],
+      "mentions": [
+        17
+      ],
+      "attributions": {
+        "the nurse": 18
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "Dinner with the Buchanans",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tom": 3
+      },
+      "locations": [
+        "New York",
+        "Louisville"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 4,
+      "start": 29,
+      "title": "Their interest rather touched me and made them…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "locations": [
+        "West Egg",
+        "New York"
+      ],
+      "objects": [
+        "green light"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "The valley of ashes",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        6,
+        19
+      ],
+      "mentions": [],
+      "locations": [
+        "West Egg",
+        "New York"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 5,
+      "start": 8,
+      "title": "The interior was unprosperous and bare",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        6
+      ],
+      "mentions": [
+        19,
+        110
+      ],
+      "attributions": {
+        "Tom": 3,
+        "Wilson": 6
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 5,
+      "start": 28,
+      "title": "Tom takes Myrtle into town",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        5,
+        109
+      ],
+      "mentions": [
+        13,
+        110
+      ],
+      "attributions": {
+        "Mrs. Wilson": 5,
+        "Tom": 3
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Conversation"
+    },
+    {
+      "unit": 5,
+      "start": 51,
+      "title": "The apartment was on the top floor—a small…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        5,
+        13,
+        14,
+        109
+      ],
+      "mentions": [],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 5,
+      "start": 56,
+      "title": "A party in the apartment",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        13,
+        14,
+        15
+      ],
+      "mentions": [
+        1,
+        109
+      ],
+      "attributions": {
+        "Mrs. McKee": 15,
+        "Tom": 3,
+        "Catherine": 13
+      },
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 5,
+      "start": 99,
+      "title": "When they do get married,",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        5,
+        13,
+        15
+      ],
+      "mentions": [
+        14,
+        32,
+        38,
+        109
+      ],
+      "attributions": {
+        "Catherine": 13,
+        "Myrtle Wilson": 5,
+        "Myrtle": 5
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 5,
+      "start": 124,
+      "title": "It was nine o’clock—almost immediately…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        5,
+        14,
+        109
+      ],
+      "mentions": [
+        13
+      ],
+      "attributions": {
+        "Mrs. Wilson": 5,
+        "Mr. McKee": 14
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "An invitation to Gatsby’s",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        24,
+        25,
+        26
+      ],
+      "locations": [
+        "New York"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 6,
+      "start": 10,
+      "title": "As soon as I arrived I made an attempt to find…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        32
+      ],
+      "mentions": [
+        1
+      ],
+      "attributions": {
+        "Jordan": 4
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 6,
+      "start": 36,
+      "title": "She narrowed her eyes and shivered",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        8,
+        32
+      ],
+      "attributions": {
+        "Jordan": 4
+      },
+      "locations": [
+        "West Egg",
+        "East Egg"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 6,
+      "start": 59,
+      "title": "There was dancing now on the canvas in the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        17,
+        24,
+        25
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 6,
+      "start": 79,
+      "title": "When he was gone I turned immediately to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        24,
+        72
+      ],
+      "mentions": [],
+      "attributions": {
+        "Jordan": 4
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 6,
+      "start": 101,
+      "title": "The large room was full of people",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        30
+      ],
+      "locations": [
+        "East Egg"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 6,
+      "start": 118,
+      "title": "Then the butler, behind his shoulder",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        8
+      ],
+      "mentions": [
+        24
+      ],
+      "attributions": {
+        "Owl Eyes": 8
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "Nick takes stock",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2,
+        4
+      ],
+      "locations": [
+        "New York"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 7,
+      "start": 6,
+      "title": "Jordan Baker instinctively avoided clever…",
+      "kind": "Reflection",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "The guest list",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        9,
+        40,
+        52,
+        57,
+        58,
+        69,
+        101,
+        108
+      ],
+      "mentions": [
+        25,
+        29,
+        33,
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        70,
+        71,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        111
+      ],
+      "locations": [
+        "West Egg",
+        "East Egg",
+        "New York"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "A drive with Gatsby",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 9,
+      "start": 21,
+      "title": "With an effort I managed to restrain my…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 9,
+      "start": 30,
+      "title": "It was a photograph of half a dozen young men…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        38
+      ],
+      "mentions": [
+        5,
+        25
+      ],
+      "attributions": {
+        "Jordan": 4
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "Lunch with Wolfshiem",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "mentions": [
+        20
+      ],
+      "attributions": {
+        "Gatsby": 1
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 10,
+      "start": 45,
+      "title": "When the subject of this instinctive trust…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Gatsby": 1
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "Jordan remembers Louisville",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        4
+      ],
+      "mentions": [
+        1,
+        3
+      ],
+      "attributions": {
+        "Jordan Baker": 4
+      },
+      "locations": [
+        "New York",
+        "Louisville",
+        "Plaza"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 11,
+      "start": 12,
+      "title": "I was scared, I can tell you",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [
+        17
+      ],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "The request for tea",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Arrange tea with Daisy"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Jordan": 4
+      },
+      "locations": [
+        "New York",
+        "Plaza"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "A reunion in the rain",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [
+        4,
+        7
+      ],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 13,
+      "start": 33,
+      "title": "The day agreed upon was pouring rain",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        23
+      ],
+      "mentions": [],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 13,
+      "start": 47,
+      "title": "Daisy arrives for tea",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        68
+      ],
+      "mentions": [
+        23,
+        25
+      ],
+      "attributions": {
+        "Gatsby": 1,
+        "Daisy": 2
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 13,
+      "start": 72,
+      "title": "Nick leaves them alone",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        26
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 13,
+      "start": 95,
+      "title": "Daisy went upstairs to wash her face—too late…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 13,
+      "start": 108,
+      "title": "Across the lawn to Gatsby’s",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        8,
+        9
+      ],
+      "objects": [
+        "shirts"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "A tour of the mansion",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "mentions": [
+        11
+      ],
+      "attributions": {
+        "Gatsby": 1,
+        "Daisy": 2
+      },
+      "objects": [
+        "green light"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 14,
+      "start": 26,
+      "title": "When Klipspringer had played “The Love Nest",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "mentions": [],
+      "locations": [
+        "West Egg",
+        "New York"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "James Gatz and Dan Cody",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        11,
+        21
+      ],
+      "mentions": [],
+      "locations": [
+        "West Egg",
+        "New York"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 15,
+      "start": 11,
+      "title": "Cody was fifty years old then, a product of…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        11,
+        12
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "An uninvited visit",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        28
+      ],
+      "mentions": [
+        4
+      ],
+      "attributions": {
+        "Gatsby": 1,
+        "Tom": 3,
+        "Mr. Sloane": 28
+      },
+      "locations": [
+        "New York"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 37,
+      "title": "The rest of us walked out on the porch, where…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        28
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tom": 3,
+        "Mr. Sloane": 28,
+        "Daisy": 2
+      },
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 63,
+      "title": "Daisy and Gatsby danced",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        29,
+        31
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daisy": 2,
+        "Miss Baedeker": 31
+      },
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 86,
+      "title": "He was silent for a moment",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Daisy": 2
+      },
+      "locations": [
+        "Louisville"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 16,
+      "start": 114,
+      "title": "He looked around him wildly, as if the past…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "A hot afternoon",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        4,
+        7,
+        23,
+        24
+      ],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Indoor discussion"
+    },
+    {
+      "unit": 17,
+      "start": 19,
+      "title": "The next day was broiling, almost the last…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        17
+      ],
+      "mentions": [
+        24
+      ],
+      "attributions": {
+        "Jordan": 4,
+        "Daisy": 2
+      },
+      "type": "Negotiation"
+    },
+    {
+      "unit": 17,
+      "start": 50,
+      "title": "The child, relinquished by the nurse, rushed…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        17
+      ],
+      "mentions": [
+        18,
+        109
+      ],
+      "attributions": {
+        "the child": 17,
+        "Tom": 3,
+        "Daisy": 2
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 17,
+      "start": 82,
+      "title": "She had told him that she loved him, and Tom…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Gatsby": 1,
+        "Tom": 3
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 17,
+      "start": 121,
+      "title": "He looked at me keenly, realizing that Jordan…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "Jordan": 4,
+        "Tom": 3,
+        "Wilson": 6
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "The confrontation at the Plaza",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [
+        6
+      ],
+      "attributions": {
+        "Jordan": 4,
+        "Tom": 3,
+        "Gatsby": 1
+      },
+      "locations": [
+        "New York",
+        "Plaza"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 18,
+      "start": 18,
+      "title": "There was a moment of silence",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        34
+      ],
+      "mentions": [],
+      "attributions": {
+        "Tom": 3,
+        "Daisy": 2,
+        "Jordan": 4,
+        "Gatsby": 1
+      },
+      "locations": [
+        "Louisville"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 18,
+      "start": 69,
+      "title": "A demand about the past",
+      "kind": "Scene",
+      "decision": [
+        1,
+        "Demand that Daisy deny loving Tom"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mentions": [],
+      "attributions": {
+        "Gatsby": 1,
+        "Tom": 3,
+        "Daisy": 2
+      },
+      "type": "Decision"
+    },
+    {
+      "unit": 18,
+      "start": 115,
+      "title": "Daisy draws back",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "mentions": [
+        27
+      ],
+      "attributions": {
+        "Daisy": 2,
+        "Gatsby": 1,
+        "Tom": 3
+      },
+      "type": "Investigation"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "Michaelis at the garage",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        5,
+        6,
+        16
+      ],
+      "mentions": [
+        38
+      ],
+      "locations": [
+        "New York"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "The wreck",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        6,
+        16,
+        37,
+        38
+      ],
+      "mentions": [
+        4,
+        5
+      ],
+      "attributions": {
+        "Tom": 3,
+        "policeman": 38,
+        "Michaelis": 16
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 20,
+      "start": 27,
+      "title": "It was a yellow car,",
+      "kind": "Scene",
+      "cast": [
+        0,
+        3,
+        6,
+        38
+      ],
+      "mentions": [],
+      "attributions": {
+        "policeman": 38,
+        "Tom": 3
+      },
+      "locations": [
+        "New York"
+      ],
+      "objects": [
+        "yellow car"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "Gatsby keeps watch",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "mentions": [
+        3,
+        6,
+        7,
+        24
+      ],
+      "locations": [
+        "West Egg",
+        "New York"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 21,
+      "start": 37,
+      "title": "A new point of view occurred to me",
+      "kind": "Scene",
+      "decision": [
+        1,
+        "Keep watch outside the house"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Decision"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "The last night",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        3,
+        11
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "Gatsby recalls Daisy",
+      "kind": "Anecdote",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        2
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "The war and the lost train home",
+      "kind": "Anecdote",
+      "cast": [
+        2
+      ],
+      "mentions": [
+        1,
+        3
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 25,
+      "start": 0,
+      "title": "Breakfast and a goodbye",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        3,
+        26
+      ],
+      "locations": [
+        "Louisville"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 26,
+      "start": 0,
+      "title": "A call from Jordan",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 27,
+      "start": 0,
+      "title": "Wilson keeps vigil",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        5,
+        6,
+        16,
+        109
+      ],
+      "mentions": [
+        13
+      ],
+      "attributions": {
+        "Wilson": 6
+      },
+      "objects": [
+        "yellow car"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 27,
+      "start": 29,
+      "title": "It was an accident, George.",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        5,
+        6,
+        16
+      ],
+      "mentions": [
+        19
+      ],
+      "attributions": {
+        "Wilson": 6
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "The search for the yellow car",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        6,
+        16
+      ],
+      "mentions": [],
+      "locations": [
+        "West Egg"
+      ],
+      "objects": [
+        "yellow car"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 29,
+      "start": 0,
+      "title": "The swimming pool",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        24,
+        25,
+        26
+      ],
+      "mentions": [
+        6,
+        7
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "The empty house",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        6,
+        24
+      ],
+      "mentions": [
+        2,
+        7,
+        11,
+        13,
+        16,
+        21,
+        38
+      ],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 30,
+      "start": 20,
+      "title": "Next morning I sent the butler to New York…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        7,
+        24
+      ],
+      "mentions": [
+        35,
+        36
+      ],
+      "locations": [
+        "New York"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 31,
+      "start": 0,
+      "title": "Gatsby’s father arrives",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        10
+      ],
+      "mentions": [
+        110
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 31,
+      "start": 23,
+      "title": "That night an obviously frightened person…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        7
+      ],
+      "mentions": [
+        9,
+        24
+      ],
+      "locations": [
+        "New York"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 31,
+      "start": 43,
+      "title": "At this moment a voice, unmistakably…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        7
+      ],
+      "mentions": [
+        10
+      ],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 31,
+      "start": 70,
+      "title": "It was a photograph of the house, cracked in…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        110
+      ],
+      "mentions": [
+        21
+      ],
+      "attributions": {
+        "old man": 110
+      },
+      "type": "Journey"
+    },
+    {
+      "unit": 32,
+      "start": 0,
+      "title": "The funeral",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        8
+      ],
+      "mentions": [
+        2,
+        10
+      ],
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 33,
+      "start": 0,
+      "title": "Winters in the Midwest",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        2,
+        3
+      ],
+      "attributions": {
+        "Jordan": 4
+      },
+      "locations": [
+        "West Egg"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 34,
+      "start": 0,
+      "title": "Tom on Fifth Avenue",
+      "kind": "Scene",
+      "cast": [
+        0,
+        2,
+        3,
+        109
+      ],
+      "mentions": [
+        5,
+        6
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 35,
+      "start": 0,
+      "title": "The green light",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [],
+      "locations": [
+        "East Egg",
+        "New York"
+      ],
+      "objects": [
+        "green light"
+      ],
+      "type": "Reflection"
     }
   ]
 }

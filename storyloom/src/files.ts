@@ -60,6 +60,17 @@ const schema = z.object({
   scenes: z.array(
     z.object({
       sceneType: str.optional(),
+      source: z
+        .object({
+          unit: num.int().nonnegative(),
+          heading: str,
+          kind: str,
+          mentions: z.array(id),
+          attributions: z.record(str, id).optional(),
+          speakers: z.record(str, id).optional(),
+          singleBreak: z.boolean().optional(),
+        })
+        .optional(),
       symbol: str.refine((name) => subjects.includes(name)).optional(),
       showFrame: z.boolean().optional(),
       choices: z
@@ -130,8 +141,15 @@ export function output(s: Story, format: string) {
   if (format === "json") return JSON.stringify(s, null, 2);
   if (s.edition && format === "txt")
     return s.scenes
-      .map((c) => c.text)
-      .join(s.edition === "The Intercept" ? "" : "\n\n");
+      .map(
+        (c, i) =>
+          (i === 0 || s.edition === "The Intercept"
+            ? ""
+            : c.source?.singleBreak
+              ? "\n"
+              : "\n\n") + c.text,
+      )
+      .join("");
   const fountain = format === "fountain";
   return (
     (fountain ? "Title: " : "") +

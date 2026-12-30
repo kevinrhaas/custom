@@ -21,7 +21,7 @@ try {
   await p.locator(".reader").waitFor();
   assert.equal(
     await p.getByLabel("Go to passage").locator("option").count(),
-    29,
+    31,
   );
   await click("Next →");
   assert.match(
@@ -31,12 +31,12 @@ try {
   await p.screenshot({ path: "/tmp/sl-reader.png" });
   await click("Show on canvas");
   await p.getByTitle("Fit all scenes (F)").click();
-  await p.locator(".node").nth(28).waitFor();
-  assert.equal(await p.locator(".node").count(), 29);
+  await p.locator(".node").nth(30).waitFor();
+  assert.equal(await p.locator(".node").count(), 31);
   await click("Flow");
   assert.equal(
     await p.getByLabel("Jump to scene").locator("option").count(),
-    29,
+    31,
   );
   await click("Canvas");
   await click("New story");

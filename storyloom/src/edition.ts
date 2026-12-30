@@ -23,10 +23,27 @@ type Unit = {
 export type EditionData = {
   cast: { name: string; role: string; aliases: string[] }[];
   units: Unit[];
+  cards: {
+    unit: number;
+    start: number;
+    title: string;
+    kind: string;
+    type: string;
+    cast: number[];
+    mentions: number[];
+    attributions?: Record<string, number>;
+    speakers?: Record<string, number>;
+    decision?: [number, string];
+    locations?: string[];
+    objects?: string[];
+  }[];
 };
 export async function fetchEdition(key: string, signal: AbortSignal) {
   const meta = editions.get(key)!;
-  const res = await fetch("./editions/" + meta.slug + ".json", { signal });
+  const res = await fetch(
+    "./editions/" + meta.slug + ".json?map=" + meta.cards,
+    { signal },
+  );
   if (!res.ok) throw Error();
   const data: EditionData = await res.json();
   const hash = await crypto.subtle.digest(
@@ -46,12 +63,14 @@ export async function fetchEdition(key: string, signal: AbortSignal) {
 export function buildEdition(key: string, data: EditionData): Story {
   const meta = editions.get(key)!,
     seed = library.find((t) => t.title === key)!;
-  const { cast, units } = data;
+  const { cast, units, cards } = data;
+  if (cards.length !== meta.cards) throw Error("Edition map unavailable");
   if (units.length !== meta.count || cast.length !== meta.characters)
     throw Error();
   const s = blank();
   s.edition = key;
   s.title = meta.title;
+  s.theme = seed.goal;
   s.structure = meta.extent;
   s.prompt = [meta.title, meta.author, meta.extent, meta.url].join("\n");
   s.format =
@@ -114,31 +133,109 @@ export function buildEdition(key: string, data: EditionData): Story {
     if (kind === "a") return meta.title;
     return kind === "epilogue" ? "Epilogue" : "Opening";
   }
-  for (const unit of units) {
+
+  const separator = meta.slug === "lets-learn-english" ? "\n" : "\n\n";
+  const paragraphs = units.map((u) => u.text.split(separator));
+  const people = s.items.map((p) => p.id);
+  const entry = (kind: "Locations" | "Objects", name: string) => {
+    let p = s.items.find((v) => v.kind === kind && v.name === name);
+    if (!p) {
+      p = item(kind, name);
+      s.items.push(p);
+    }
+    return p.id;
+  };
+  const speakerIds = (map: Record<string, number>) =>
+    Object.fromEntries(Object.entries(map).map(([cue, n]) => [cue, people[n]]));
+  const starts = new Map<number, number>();
+  cards.forEach((card, i) => {
+    const unit = units[card.unit],
+      next = cards[i + 1];
+    if (!card.start) starts.set(card.unit, i);
     const name = group(unit);
     if (s.acts.at(-1)?.name !== name) s.acts.push(act(name));
-    const c = scene(s, s.acts.at(-1)!.id);
-    c.title = unit.title;
+    const strand =
+      card.kind === "Anecdote"
+        ? "Embedded stories"
+        : card.kind === "Letter"
+          ? "Letters"
+          : card.kind === "Reflection"
+            ? "Reflections"
+            : "Original sequence";
+    let track = s.arcs.find((a) => a.name === strand);
+    if (!track) {
+      track = arc(strand, s.arcs.length);
+      s.arcs.push(track);
+    }
+    const c = scene(s, s.acts.at(-1)!.id, track.id);
+    c.title = card.title;
     c.art = seed.art;
-    c.text = unit.text;
+    c.text = paragraphs[card.unit]
+      .slice(card.start, next?.unit === card.unit ? next.start : undefined)
+      .join(separator);
+    c.sceneType = card.type;
+    c.source = {
+      unit: card.unit,
+      heading:
+        /^(act|chapter|episode)-/.test(unit.division) &&
+        !unit.title.startsWith("Chapter ")
+          ? unit.division.charAt(0).toUpperCase() +
+            unit.division.slice(1).replace("-", " ") +
+            " · " +
+            unit.title
+          : unit.title,
+      kind: card.kind,
+      mentions: card.mentions.map((n) => people[n]),
+      ...(card.speakers ? { speakers: speakerIds(card.speakers) } : {}),
+      ...(card.attributions
+        ? { attributions: speakerIds(card.attributions) }
+        : {}),
+      ...(separator === "\n" && card.start ? { singleBreak: true } : {}),
+    };
+    const excerpt = (
+      c.text
+        .split("\n\n")
+        .find(
+          (t) => t.length > 48 && t !== unit.title && !t.startsWith("==="),
+        ) || c.text
+    )
+      .trim()
+      .replace(/\s+/g, " ");
     c.summary =
-      c.text.trim().slice(0, 175).replace(/\s+/g, " ") +
-      (c.text.length > 175 ? "…" : "");
-    c.beat = unit.division.replaceAll("-", " ");
-    c.refs = unit.cast.map((n) => s.items[n].id);
+      excerpt.length > 175
+        ? excerpt.slice(0, 175).replace(/\s+\S*$/, "") + "…"
+        : excerpt;
+    c.beat = unit.division.replaceAll("-", " ") + " · " + card.kind;
+    c.refs = [
+      ...card.cast.map((n) => people[n]),
+      ...(card.locations || []).map((n) => entry("Locations", n)),
+      ...(card.objects || []).map((n) => entry("Objects", n)),
+    ];
     c.minutes = isBook(s) ? words(c.text) : Math.ceil(words(c.text) / 14) / 10;
     s.scenes.push(c);
-  }
-  units.forEach((u, i) => {
-    for (const j of u.next ?? (i + 1 < units.length ? [i + 1] : [])) {
+  });
+  cards.forEach((card, i) => {
+    const u = units[card.unit],
+      from = s.scenes[i];
+    const exits =
+      u.next?.map((j) => starts.get(j)!) ??
+      (i + 1 < cards.length ? [i + 1] : []);
+    for (const j of exits) {
+      const to = s.scenes[j];
       s.edges.push(
-        edge(
-          s.scenes[i].id,
-          s.scenes[j].id,
-          s.arcs[0].id,
-          u.next ? "Possible Ink divert" : "",
-        ),
+        edge(from.id, to.id, to.arc, u.next ? "Possible Ink divert" : ""),
       );
+      if (card.decision || exits.length > 1) {
+        const [actor, label] = card.decision ?? [0, to.title];
+        (from.choices ??= []).push({
+          next: to.id,
+          label,
+          outcome: card.decision ? to.title : "Possible Ink divert",
+          ...(from.refs.includes(people[actor])
+            ? { characterId: people[actor] }
+            : {}),
+        });
+      }
     }
   });
   s.target = Math.ceil(s.scenes.reduce((n, c) => n + c.minutes, 0));

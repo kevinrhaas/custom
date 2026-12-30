@@ -723,5 +723,1953 @@
         32
       ]
     }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "Introduction",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        0,
+        1,
+        28
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "Preface",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [],
+      "type": "Front matter"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "Dedication",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [
+        9
+      ],
+      "type": "Front matter"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "Epigraph",
+      "kind": "Front matter",
+      "cast": [],
+      "mentions": [],
+      "type": "Front matter"
+    },
+    {
+      "unit": 4,
+      "start": 0,
+      "title": "Walton plans a polar voyage",
+      "kind": "Letter",
+      "cast": [
+        2,
+        3,
+        23
+      ],
+      "mentions": [
+        6
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 5,
+      "start": 0,
+      "title": "A friend at sea",
+      "kind": "Letter",
+      "cast": [
+        2,
+        3,
+        23
+      ],
+      "mentions": [
+        16,
+        20,
+        22,
+        32
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 6,
+      "start": 0,
+      "title": "News from the north",
+      "kind": "Letter",
+      "cast": [
+        2,
+        3
+      ],
+      "mentions": [],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
+      "start": 0,
+      "title": "Two sledges on the ice",
+      "kind": "Letter",
+      "cast": [
+        1,
+        2,
+        3,
+        22,
+        23,
+        32
+      ],
+      "mentions": [],
+      "objects": [
+        "journal",
+        "sledge"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
+      "start": 26,
+      "title": "The stranger’s account",
+      "kind": "Letter",
+      "cast": [
+        2
+      ],
+      "mentions": [
+        1
+      ],
+      "objects": [
+        "sledge"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 7,
+      "start": 35,
+      "title": "Victor agrees to tell his story",
+      "kind": "Letter",
+      "cast": [
+        2
+      ],
+      "mentions": [],
+      "type": "Letter"
+    },
+    {
+      "unit": 8,
+      "start": 0,
+      "title": "How Elizabeth joined the family",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        6,
+        7,
+        8
+      ],
+      "mentions": [],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 6,
+      "title": "There was a considerable difference between…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        6,
+        7
+      ],
+      "mentions": [
+        1,
+        33
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 8,
+      "start": 9,
+      "title": "The peasant woman, perceiving that my mother…",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        4,
+        6,
+        7
+      ],
+      "mentions": [
+        1,
+        26,
+        27,
+        29,
+        33
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 9,
+      "start": 0,
+      "title": "The oak and the lightning",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        31
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 9,
+      "start": 5,
+      "title": "Meanwhile Clerval occupied himself, so to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        6
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 9,
+      "start": 9,
+      "title": "When I returned home, my first care was to…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        33
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 9,
+      "start": 13,
+      "title": "When I was about fifteen years old we had…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Action"
+    },
+    {
+      "unit": 10,
+      "start": 0,
+      "title": "The professors of Ingolstadt",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        6,
+        7
+      ],
+      "mentions": [],
+      "locations": [
+        "Geneva",
+        "Ingolstadt"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 10,
+      "start": 5,
+      "title": "She indeed veiled her grief, and strove to act…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        5
+      ],
+      "mentions": [
+        6
+      ],
+      "locations": [
+        "Ingolstadt"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 10,
+      "start": 10,
+      "title": "The next morning I delivered my letters of…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14
+      ],
+      "mentions": [
+        6
+      ],
+      "locations": [
+        "Ingolstadt"
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 10,
+      "start": 15,
+      "title": "Partly from curiosity, and partly from…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        14
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 10,
+      "start": 18,
+      "title": "I closed not my eyes that night",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14
+      ],
+      "mentions": [],
+      "attributions": {
+        "M. Waldman": 14
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 11,
+      "start": 0,
+      "title": "The secret of life",
+      "kind": "Scene",
+      "cast": [
+        0,
+        13,
+        14
+      ],
+      "mentions": [],
+      "locations": [
+        "Geneva",
+        "Ingolstadt"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 11,
+      "start": 3,
+      "title": "One of the phenomena which had peculiarly…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 11,
+      "start": 7,
+      "title": "When I found so astonishing a power placed…",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Attempt to create life"
+      ],
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Decision"
+    },
+    {
+      "unit": 11,
+      "start": 10,
+      "title": "The summer months passed while I was thus…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [],
+      "type": "Reveal"
+    },
+    {
+      "unit": 12,
+      "start": 0,
+      "title": "A November awakening",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4
+      ],
+      "locations": [
+        "Ingolstadt"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 12,
+      "start": 5,
+      "title": "I passed the night wretchedly",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "mentions": [],
+      "locations": [
+        "Ingolstadt"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 12,
+      "start": 14,
+      "title": "I trembled excessively",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        26
+      ],
+      "mentions": [
+        4,
+        6
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 12,
+      "start": 21,
+      "title": "By very slow degrees, and with frequent…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "attributions": {
+        "Clerval": 5
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 13,
+      "start": 0,
+      "title": "News from home",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        4,
+        5
+      ],
+      "type": "Narration"
+    },
+    {
+      "unit": 13,
+      "start": 2,
+      "title": "Elizabeth writes of Justine",
+      "kind": "Letter",
+      "cast": [
+        0,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "mentions": [
+        1,
+        9,
+        26
+      ],
+      "locations": [
+        "Geneva",
+        "Ingolstadt"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 13,
+      "start": 14,
+      "title": "Clerval helps Victor recover",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        13,
+        14,
+        31
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Meeting"
+    },
+    {
+      "unit": 13,
+      "start": 18,
+      "title": "Clerval had never sympathised in my tastes for…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1,
+        32,
+        33
+      ],
+      "locations": [
+        "Geneva",
+        "Ingolstadt"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 14,
+      "start": 0,
+      "title": "William is dead",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        6
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 14,
+      "start": 2,
+      "title": "A father reports William’s murder",
+      "kind": "Letter",
+      "cast": [
+        0,
+        4,
+        6,
+        9,
+        10
+      ],
+      "mentions": [],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 14,
+      "start": 15,
+      "title": "Victor learns of the murder",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        9
+      ],
+      "attributions": {
+        "Henry": 5
+      },
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Negotiation"
+    },
+    {
+      "unit": 14,
+      "start": 27,
+      "title": "It was completely dark when I arrived in the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        9
+      ],
+      "mentions": [
+        6
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 14,
+      "start": 33,
+      "title": "It was about five in the morning when I…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "mentions": [
+        24,
+        29
+      ],
+      "attributions": {
+        "Ernest": 10
+      },
+      "locations": [
+        "Ingolstadt"
+      ],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 14,
+      "start": 42,
+      "title": "This was a strange tale, but it did not shake…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        6,
+        9,
+        10,
+        11
+      ],
+      "mentions": [],
+      "attributions": {
+        "my father": 6
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 0,
+      "title": "Justine on trial",
+      "kind": "Scene",
+      "cast": [
+        0,
+        11
+      ],
+      "mentions": [
+        4
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 4,
+      "title": "Justine was called on for her defence",
+      "kind": "Scene",
+      "cast": [
+        0,
+        9,
+        11
+      ],
+      "mentions": [
+        4
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 15,
+      "start": 9,
+      "title": "Several witnesses were called, who had known…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        11
+      ],
+      "mentions": [],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 15,
+      "start": 14,
+      "title": "This was strange and unexpected intelligence",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        11
+      ],
+      "mentions": [
+        9
+      ],
+      "attributions": {
+        "Elizabeth": 4
+      },
+      "type": "Escape"
+    },
+    {
+      "unit": 15,
+      "start": 25,
+      "title": "Justine shook her head mournfully",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        11
+      ],
+      "mentions": [
+        1,
+        6,
+        9
+      ],
+      "attributions": {
+        "Elizabeth": 4
+      },
+      "type": "Suspense"
+    },
+    {
+      "unit": 16,
+      "start": 0,
+      "title": "The burden of silence",
+      "kind": "Scene",
+      "cast": [
+        0,
+        6
+      ],
+      "mentions": [
+        1,
+        4,
+        11
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 16,
+      "start": 6,
+      "title": "At these moments I wept bitterly, and wished…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        9,
+        11
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 16,
+      "start": 8,
+      "title": "When I reflect, my dear cousin,",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        11
+      ],
+      "mentions": [
+        4,
+        9
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 16,
+      "start": 13,
+      "title": "I performed the first part of my journey on…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        11
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 17,
+      "start": 0,
+      "title": "A meeting on the glacier",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Montanvert"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 17,
+      "start": 5,
+      "title": "It was nearly noon when I arrived at the top…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "attributions": {
+        "daemon": 1
+      },
+      "locations": [
+        "Montanvert"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 17,
+      "start": 11,
+      "title": "He easily eluded me, and said— “Be calm",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 17,
+      "start": 17,
+      "title": "As he said this, he led the way across the ice",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Meeting"
+    },
+    {
+      "unit": 18,
+      "start": 0,
+      "title": "Fire and shelter",
+      "kind": "Anecdote",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "locations": [
+        "Ingolstadt"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 5,
+      "title": "The moon had disappeared from the night, and…",
+      "kind": "Anecdote",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 9,
+      "title": "It was about seven in the morning, and I…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [
+        33
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 12,
+      "title": "As soon as morning dawned, I crept from my…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        28
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 18,
+      "start": 16,
+      "title": "Soon after this the young man returned…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [
+        28
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 19,
+      "start": 0,
+      "title": "Learning from the cottagers",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 19,
+      "start": 8,
+      "title": "I remember, the first time that I did this…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17,
+        18
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 19,
+      "start": 12,
+      "title": "This reading had puzzled me extremely at first",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        17,
+        18
+      ],
+      "mentions": [
+        16,
+        32
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 20,
+      "start": 0,
+      "title": "Safie arrives",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17,
+        18
+      ],
+      "mentions": [
+        19
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 20,
+      "start": 8,
+      "title": "The next morning Felix went out to his work",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17,
+        18,
+        19
+      ],
+      "mentions": [
+        32
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 20,
+      "start": 16,
+      "title": "Every conversation of the cottagers now opened…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        17
+      ],
+      "mentions": [
+        16,
+        18
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 0,
+      "title": "The exile of the De Laceys",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 8,
+      "title": "Safie related, that her mother was a Christian…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        28
+      ],
+      "mentions": [
+        30
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 21,
+      "start": 17,
+      "title": "When the news reached Leghorn, that Felix was…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        17,
+        19,
+        20
+      ],
+      "mentions": [
+        16
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 0,
+      "title": "The books and the blind man",
+      "kind": "Anecdote",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 6,
+      "title": "The volume of Plutarch’s Lives, which I…",
+      "kind": "Anecdote",
+      "cast": [
+        1
+      ],
+      "mentions": [],
+      "objects": [
+        "journal"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 9,
+      "title": "These were the reflections of my hours of…",
+      "kind": "Anecdote",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        17,
+        18,
+        19
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 13,
+      "title": "The creature approaches De Lacey",
+      "kind": "Anecdote",
+      "decision": [
+        1,
+        "Speak to the blind father alone"
+      ],
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [
+        17,
+        18,
+        19,
+        32
+      ],
+      "attributions": {
+        "old man": 16,
+        "De Lacey": 16
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 22,
+      "start": 26,
+      "title": "They are kind—they are the most excellent…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17,
+        18,
+        19
+      ],
+      "mentions": [],
+      "attributions": {
+        "old man": 16
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 0,
+      "title": "The fire and the murder",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16
+      ],
+      "mentions": [
+        17
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 8,
+      "title": "Presently two countrymen passed by",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        16,
+        17
+      ],
+      "mentions": [
+        6,
+        18
+      ],
+      "attributions": {
+        "Felix": 17
+      },
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 15,
+      "title": "The road to Geneva",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        17
+      ],
+      "mentions": [
+        6,
+        19
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 19,
+      "title": "I continued to wind among the paths of the…",
+      "kind": "Anecdote",
+      "cast": [
+        1,
+        28
+      ],
+      "mentions": [
+        29
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 23,
+      "start": 26,
+      "title": "Urged by this impulse, I seized on the boy as…",
+      "kind": "Anecdote",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        0,
+        17
+      ],
+      "objects": [
+        "portrait"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 24,
+      "start": 0,
+      "title": "The demand for a companion",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        30
+      ],
+      "attributions": {
+        "fiend": 1
+      },
+      "type": "Confrontation"
+    },
+    {
+      "unit": 24,
+      "start": 8,
+      "title": "I was moved. I shuddered when I thought of the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "type": "Escape"
+    },
+    {
+      "unit": 24,
+      "start": 15,
+      "title": "I paused some time to reflect on all he had…",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Agree to make a companion"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        30
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 25,
+      "start": 0,
+      "title": "A journey with Clerval",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        6,
+        30
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 25,
+      "start": 2,
+      "title": "It was after my return from one of these…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4,
+        6
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 25,
+      "start": 9,
+      "title": "I remembered also the necessity imposed upon…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 25,
+      "start": 14,
+      "title": "It was in the latter end of September that I…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1,
+        4
+      ],
+      "objects": [
+        "journal"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 25,
+      "start": 18,
+      "title": "We travelled at the time of the vintage, and…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 26,
+      "start": 0,
+      "title": "An island workshop",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        9,
+        11
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 26,
+      "start": 5,
+      "title": "We had arrived in England at the beginning of…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [],
+      "type": "Journey"
+    },
+    {
+      "unit": 26,
+      "start": 10,
+      "title": "We left Oxford with regret, and proceeded to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5
+      ],
+      "mentions": [
+        4,
+        6
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 26,
+      "start": 15,
+      "title": "We left Edinburgh in a week, passing through…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1
+      ],
+      "locations": [
+        "Orkneys"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 27,
+      "start": 0,
+      "title": "The unfinished companion",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        30
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 27,
+      "start": 4,
+      "title": "The creature at the window",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Destroy the unfinished companion"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        32,
+        33
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 27,
+      "start": 18,
+      "title": "All was again silent",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4,
+        5
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 27,
+      "start": 22,
+      "title": "Yet, before I departed, there was a task to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        33
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 27,
+      "start": 25,
+      "title": "I do not know how long I remained in this…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 27,
+      "start": 31,
+      "title": "I was exceedingly surprised on receiving so…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        15
+      ],
+      "mentions": [
+        24
+      ],
+      "type": "Confrontation"
+    },
+    {
+      "unit": 28,
+      "start": 0,
+      "title": "A body in Ireland",
+      "kind": "Scene",
+      "cast": [
+        0,
+        24,
+        25
+      ],
+      "mentions": [],
+      "type": "Fight"
+    },
+    {
+      "unit": 28,
+      "start": 8,
+      "title": "Mr. Kirwin, on hearing this evidence, desired…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        5,
+        15,
+        24
+      ],
+      "mentions": [
+        9,
+        11,
+        26
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 28,
+      "start": 16,
+      "title": "I replied in the same language, with a feeble…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        11,
+        15,
+        26
+      ],
+      "mentions": [],
+      "type": "Aftermath"
+    },
+    {
+      "unit": 28,
+      "start": 27,
+      "title": "As Mr. Kirwin said this, notwithstanding the…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5,
+        6,
+        15
+      ],
+      "mentions": [
+        4,
+        10,
+        24,
+        26
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 28,
+      "start": 43,
+      "title": "As my sickness quitted me, I was absorbed by a…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        5
+      ],
+      "mentions": [
+        1,
+        4,
+        10,
+        15
+      ],
+      "locations": [
+        "Geneva",
+        "Ingolstadt"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 28,
+      "start": 47,
+      "title": "Yet one duty remained to me, the recollection…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        6
+      ],
+      "mentions": [
+        5,
+        7
+      ],
+      "locations": [
+        "Geneva",
+        "Ingolstadt",
+        "Ireland"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 29,
+      "start": 0,
+      "title": "The return to Geneva",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        6,
+        11
+      ],
+      "mentions": [
+        4,
+        5,
+        9
+      ],
+      "locations": [
+        "Ireland"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 29,
+      "start": 10,
+      "title": "Elizabeth asks for the truth",
+      "kind": "Letter",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "locations": [
+        "Geneva",
+        "Ingolstadt"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 29,
+      "start": 19,
+      "title": "The marriage draws near",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        5,
+        6,
+        33
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 29,
+      "start": 24,
+      "title": "Elizabeth alone had the power to draw me from…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        6
+      ],
+      "mentions": [],
+      "type": "Romance"
+    },
+    {
+      "unit": 29,
+      "start": 33,
+      "title": "In the meantime I took every precaution to…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1,
+        6
+      ],
+      "attributions": {
+        "Elizabeth": 4
+      },
+      "type": "Romance"
+    },
+    {
+      "unit": 30,
+      "start": 0,
+      "title": "The wedding night",
+      "kind": "Scene",
+      "cast": [
+        0,
+        4
+      ],
+      "mentions": [
+        1
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 30,
+      "start": 9,
+      "title": "When I recovered, I found myself surrounded by…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4
+      ],
+      "mentions": [
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 30,
+      "start": 14,
+      "title": "There were no horses to be procured, and I…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        4,
+        24
+      ],
+      "mentions": [
+        10,
+        16
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 30,
+      "start": 23,
+      "title": "When I had concluded my narration, I said…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        24
+      ],
+      "mentions": [
+        26
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 31,
+      "start": 0,
+      "title": "The trail across the ice",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4,
+        6,
+        7,
+        9
+      ],
+      "locations": [
+        "Geneva"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 31,
+      "start": 8,
+      "title": "I darted towards the spot from which the sound…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        33
+      ],
+      "mentions": [
+        4,
+        5,
+        6
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 31,
+      "start": 13,
+      "title": "What his feelings were whom I pursued I cannot…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        4,
+        33
+      ],
+      "objects": [
+        "sledge"
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 31,
+      "start": 19,
+      "title": "On hearing this information, I suffered a…",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "objects": [
+        "sledge"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 31,
+      "start": 24,
+      "title": "But now, when I appeared almost within grasp…",
+      "kind": "Scene",
+      "cast": [
+        0
+      ],
+      "mentions": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        11
+      ],
+      "objects": [
+        "sledge"
+      ],
+      "type": "Escape"
+    },
+    {
+      "unit": 31,
+      "start": 27,
+      "title": "Walton resumes his letters",
+      "kind": "Letter",
+      "decision": [
+        2,
+        "Turn the ship homeward"
+      ],
+      "cast": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        23
+      ],
+      "mentions": [
+        0,
+        17,
+        19
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 32,
+      "start": 0,
+      "title": "A visitor at the deathbed",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2,
+        5
+      ],
+      "mentions": [
+        0,
+        32
+      ],
+      "attributions": {
+        "daemon": 1
+      },
+      "type": "Meeting"
+    },
+    {
+      "unit": 32,
+      "start": 7,
+      "title": "I was at first touched by the expressions of…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [
+        0,
+        17,
+        29
+      ],
+      "type": "Chase"
+    },
+    {
+      "unit": 32,
+      "start": 11,
+      "title": "Fear not that I shall be the instrument of…",
+      "kind": "Scene",
+      "cast": [
+        1,
+        2
+      ],
+      "mentions": [
+        0
+      ],
+      "type": "Aftermath"
+    }
   ]
 }

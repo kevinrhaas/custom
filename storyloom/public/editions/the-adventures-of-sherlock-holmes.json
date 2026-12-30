@@ -200,5 +200,479 @@
         2
       ]
     }
+  ],
+  "cards": [
+    {
+      "unit": 0,
+      "start": 0,
+      "title": "The woman",
+      "kind": "Reflection",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2
+      ],
+      "locations": [
+        "Baker Street"
+      ],
+      "type": "Reflection"
+    },
+    {
+      "unit": 0,
+      "start": 4,
+      "title": "Watson returns to Baker Street",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        6,
+        7,
+        8
+      ],
+      "locations": [
+        "Baker Street"
+      ],
+      "type": "Journey"
+    },
+    {
+      "unit": 0,
+      "start": 21,
+      "title": "The unsigned note",
+      "kind": "Letter",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [],
+      "attributions": {
+        "Holmes": 0
+      },
+      "type": "Letter"
+    },
+    {
+      "unit": 0,
+      "start": 35,
+      "title": "A masked visitor",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Holmes": 0
+      },
+      "type": "Reveal"
+    },
+    {
+      "unit": 0,
+      "start": 56,
+      "title": "The King and Irene Adler",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Holmes": 0
+      },
+      "objects": [
+        "photograph"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 0,
+      "start": 91,
+      "title": "A royal wedding at risk",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        2,
+        5
+      ],
+      "attributions": {
+        "King": 3
+      },
+      "objects": [
+        "photograph"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 0,
+      "start": 105,
+      "title": "Holmes takes the case",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Accept the case"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [],
+      "attributions": {
+        "Holmes": 0
+      },
+      "locations": [
+        "Briony Lodge"
+      ],
+      "objects": [
+        "photograph"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 1,
+      "start": 0,
+      "title": "Holmes returns in disguise",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2,
+        10
+      ],
+      "locations": [
+        "Baker Street",
+        "Briony Lodge"
+      ],
+      "type": "Investigation"
+    },
+    {
+      "unit": 1,
+      "start": 8,
+      "title": "Gossip from the stables",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        12
+      ],
+      "mentions": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "locations": [
+        "Briony Lodge"
+      ],
+      "objects": [
+        "photograph"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 14,
+      "title": "The chase to the church",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        4,
+        11
+      ],
+      "mentions": [
+        1
+      ],
+      "locations": [
+        "Edgeware Road"
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 18,
+      "title": "An unexpected witness",
+      "kind": "Anecdote",
+      "cast": [
+        0,
+        2,
+        4,
+        9
+      ],
+      "mentions": [
+        11
+      ],
+      "type": "Anecdote"
+    },
+    {
+      "unit": 1,
+      "start": 26,
+      "title": "Watson’s instructions",
+      "kind": "Scene",
+      "decision": [
+        1,
+        "Agree to give the signal"
+      ],
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        2,
+        9
+      ],
+      "locations": [
+        "Briony Lodge"
+      ],
+      "objects": [
+        "rocket"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 1,
+      "start": 52,
+      "title": "Outside Briony Lodge",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "mentions": [
+        3,
+        4,
+        13
+      ],
+      "attributions": {
+        "Holmes": 0
+      },
+      "locations": [
+        "Baker Street",
+        "Briony Lodge"
+      ],
+      "objects": [
+        "photograph",
+        "letter"
+      ],
+      "type": "Suspense"
+    },
+    {
+      "unit": 1,
+      "start": 66,
+      "title": "A staged brawl",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "mentions": [
+        13
+      ],
+      "locations": [
+        "Briony Lodge"
+      ],
+      "objects": [
+        "rocket"
+      ],
+      "type": "Fight"
+    },
+    {
+      "unit": 1,
+      "start": 74,
+      "title": "A false alarm",
+      "kind": "Scene",
+      "decision": [
+        1,
+        "Throw the rocket"
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "mentions": [
+        8,
+        12
+      ],
+      "locations": [
+        "Edgeware Road"
+      ],
+      "objects": [
+        "photograph",
+        "rocket"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 1,
+      "start": 78,
+      "title": "The hidden photograph",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1
+      ],
+      "mentions": [
+        3
+      ],
+      "objects": [
+        "photograph",
+        "rocket"
+      ],
+      "type": "Action"
+    },
+    {
+      "unit": 1,
+      "start": 90,
+      "title": "A stranger says good night",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        2
+      ],
+      "mentions": [
+        3
+      ],
+      "attributions": {
+        "Holmes": 0
+      },
+      "locations": [
+        "Baker Street"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 2,
+      "start": 0,
+      "title": "The King returns",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        2,
+        4
+      ],
+      "attributions": {
+        "Holmes": 0
+      },
+      "locations": [
+        "Baker Street",
+        "Briony Lodge"
+      ],
+      "type": "Romance"
+    },
+    {
+      "unit": 2,
+      "start": 20,
+      "title": "An empty house",
+      "kind": "Scene",
+      "cast": [
+        0,
+        1,
+        3,
+        15
+      ],
+      "mentions": [
+        2,
+        8
+      ],
+      "attributions": {
+        "King": 3
+      },
+      "locations": [
+        "Briony Lodge"
+      ],
+      "objects": [
+        "photograph",
+        "letter"
+      ],
+      "type": "Reveal"
+    },
+    {
+      "unit": 2,
+      "start": 28,
+      "title": "Irene’s letter",
+      "kind": "Letter",
+      "decision": [
+        2,
+        "Leave a letter and a portrait"
+      ],
+      "cast": [
+        2
+      ],
+      "mentions": [
+        0,
+        3,
+        4,
+        9
+      ],
+      "objects": [
+        "photograph"
+      ],
+      "type": "Letter"
+    },
+    {
+      "unit": 2,
+      "start": 33,
+      "title": "A photograph as payment",
+      "kind": "Scene",
+      "decision": [
+        0,
+        "Ask for Irene’s photograph"
+      ],
+      "cast": [
+        0,
+        1,
+        3
+      ],
+      "mentions": [
+        2
+      ],
+      "attributions": {
+        "King of Bohemia": 3,
+        "Holmes": 0,
+        "King": 3
+      },
+      "objects": [
+        "photograph"
+      ],
+      "type": "Decision"
+    },
+    {
+      "unit": 3,
+      "start": 0,
+      "title": "An enduring defeat",
+      "kind": "Reflection",
+      "cast": [
+        1
+      ],
+      "mentions": [
+        0,
+        2
+      ],
+      "objects": [
+        "photograph"
+      ],
+      "type": "Reflection"
+    }
   ]
 }

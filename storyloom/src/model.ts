@@ -52,6 +52,15 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  source?: {
+    unit: number;
+    heading: string;
+    kind: string;
+    mentions: string[];
+    attributions?: Record<string, string>;
+    speakers?: Record<string, string>;
+    singleBreak?: boolean;
+  };
   sceneType?: string;
   symbol?: string;
   showFrame?: boolean;

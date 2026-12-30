@@ -160,12 +160,57 @@ export function exchanges(c: Scene, cast: Person[]) {
     }
   }
   const turns: ({ p: Person; text: string } | null)[] = [];
-  for (const part of c.text.split(/\r?\n\s*\r?\n/)) {
-    const [cue, ...lines] = part.trim().split(/\r?\n/);
-    const p = cues.get(cue.replace(/\s*\([^)]*\)\s*$/, "").trim());
-    if (p && lines.length) turns.push({ p, text: lines.join(" ") });
-    else if (cue === cue.toUpperCase() && lines.length) turns.push(null);
-  }
+  if (c.source?.attributions) {
+    // Match the text again after edits. An unattributed quote breaks the exchange.
+    const names = Object.entries(c.source.attributions).sort(
+      (a, b) => b[0].length - a[0].length,
+    );
+    for (const paragraph of c.text.split(/\n\n/)) {
+      if (!paragraph.includes("“")) continue;
+      const match =
+        /^“([^”]+)”\s*(?:said|cried|asked|exclaimed|answered|laughed|replied|continued|remarked|added|returned|shouted|whispered|muttered|spake)\s+(?:the )?(.+)$/is.exec(
+          paragraph,
+        );
+      const id =
+        match &&
+        names.find(
+          ([name]) =>
+            match[2].startsWith(name) &&
+            !/^\p{L}/u.test(match[2].slice(name.length)),
+        )?.[1];
+      const p = cast.find((v) => v.id === id);
+      turns.push(p && match ? { p, text: match[1] } : null);
+    }
+  } else if (c.source?.speakers) {
+    const speaker = (cue: string) =>
+      cast.find((p) => p.id === c.source!.speakers?.[cue]);
+    const parts = c.text.split(/\n\n/);
+    if (parts.length === 1) {
+      for (const line of c.text.split("\n")) {
+        const match = /^([^:]+):\s*(.*)/.exec(line);
+        const last = turns.at(-1);
+        if (!match) {
+          if (last && !line.startsWith("(")) last.text += " " + line;
+          continue;
+        }
+        const p = speaker(match[1]);
+        turns.push(p ? { p, text: match[2] } : null);
+      }
+    } else {
+      parts.forEach((cue, i) => {
+        if (!Object.hasOwn(c.source!.speakers!, cue.trim())) return;
+        const p = speaker(cue.trim()),
+          text = parts[i + 1]?.trim();
+        turns.push(p && text ? { p, text } : null);
+      });
+    }
+  } else
+    for (const part of c.text.split(/\r?\n\s*\r?\n/)) {
+      const [cue, ...lines] = part.trim().split(/\r?\n/);
+      const p = cues.get(cue.replace(/\s*\([^)]*\)\s*$/, "").trim());
+      if (p && lines.length) turns.push({ p, text: lines.join(" ") });
+      else if (cue === cue.toUpperCase() && lines.length) turns.push(null);
+    }
   return turns.flatMap((turn, i) => {
     const reply = turns[i + 1];
     return turn && reply && turn.p !== reply.p ? [{ turn, reply }] : [];

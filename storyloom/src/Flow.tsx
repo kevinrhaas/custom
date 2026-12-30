@@ -43,6 +43,8 @@ type Props = {
   open: (type: string, id?: string) => void;
   reveal: (id: string) => void;
   initial?: string;
+  start?: string;
+  readPassage: (id: string) => void;
 };
 const code = (n: number) => String(n).padStart(2, "0");
 function Dot({ p }: { p: Person }) {
@@ -55,6 +57,8 @@ export function Flow({
   open,
   reveal,
   initial,
+  start: startScene,
+  readPassage,
   change,
   toast,
   generate,
@@ -74,7 +78,7 @@ export function Flow({
     [mainOnly, only] = useState(false),
     [compact, condense] = useState(false);
   const g = useMemo(() => graph(s, paths, mainOnly), [s, paths, mainOnly]);
-  const [picked, pick] = useState(""),
+  const [picked, pick] = useState(initial ? "" : startScene || ""),
     [filter, setFilter] = useState<string[]>(initial ? [initial] : []),
     [pairsMode, pairsTab] = useState(false),
     [q, search] = useState(""),
@@ -177,7 +181,7 @@ export function Flow({
       (y(v) + row / 2) * scale - el.clientHeight / 2,
     );
   }
-  const pending = useRef(initial ? (matches[0]?.c.id ?? "") : "");
+  const pending = useRef(initial ? (matches[0]?.c.id ?? "") : startScene || "");
   useLayoutEffect(() => {
     if (!pending.current) return;
     const target = g.byId.get(pending.current) ?? matches[0] ?? g.nodes[0];
@@ -585,9 +589,11 @@ export function Flow({
               </button>
             )}
             <div className="flowNote">
-              {s.edition
-                ? "Links include indexed mentions."
-                : "Counts reflect scene assignments."}{" "}
+              {s.edition && s.scenes[0]?.source
+                ? "Cast links are estimates. Read shows other mentions."
+                : s.edition
+                  ? "Links include indexed mentions."
+                  : "Counts reflect scene assignments."}{" "}
               {pairsMode
                 ? "Shared scenes can include silent roles."
                 : "Drag a name into a scene. Drag between scenes to connect, or hold Shift to move."}
@@ -1074,6 +1080,14 @@ export function Flow({
                 <Play />
                 <span>Play</span>
               </button>
+              {s.edition && (
+                <button
+                  title="Read this passage"
+                  onClick={() => readPassage(c.id)}
+                >
+                  Read
+                </button>
+              )}
               <button title="Edit scene" onClick={() => open("scene", c.id)}>
                 <PenLine />
                 <span>Edit</span>
@@ -1083,6 +1097,9 @@ export function Flow({
               </button>
             </div>
             <p>
+              {c.source && c.source.heading !== c.title && (
+                <b>{c.source.heading} · </b>
+              )}
               {c.sceneType && <b className="flowKind">{c.sceneType} · </b>}
               {c.summary ||
                 c.beat ||
@@ -1113,6 +1130,17 @@ export function Flow({
                 <Route />
                 Follow this branch
               </button>
+            )}
+            {c.source && n.links.length === 1 && c.choices?.[0] && (
+              <>
+                <small>
+                  <GitBranch /> Story decision
+                </small>
+                <button onClick={() => visit(g.byId.get(n.links[0].id)!)}>
+                  {g.person.get(c.choices[0].characterId || "")?.name} ·{" "}
+                  {c.choices[0].label} <ArrowRight />
+                </button>
+              </>
             )}
             {n.links.length > 1 && prefix && (
               <>
