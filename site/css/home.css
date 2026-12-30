@@ -87,6 +87,10 @@ img, svg, canvas { display: block; }
 :root[data-theme="light"] .theme-moon { display: none; }
 @media (max-width: 760px) { .nav-links a:not(.keep) { display: none; } }
 
+.nav-links .studio-link { display: inline-flex; gap: 7px; align-items: center; color: var(--accent); white-space: nowrap; }
+.studio-link .ic { width: 18px; height: 18px; }
+@media (max-width: 365px) { .nav-links .studio-link { padding-inline: 6px; } }
+
 /* ---- hero -------------------------------------------------------------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 120px 0 90px; isolation: isolate; }
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
@@ -249,6 +253,22 @@ section { position: relative; }
 .span-3 { grid-column: span 3; } .span-2 { grid-column: span 2; } .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; }
 @media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, 1fr); } .span-2, .span-3, .span-4 { grid-column: span 1; } .span-6, .card.wide { grid-column: 1 / -1; } }
 @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .card { padding: 24px; min-height: 0; } }
+
+/* Eight lanes in the studio's track colours. */
+.card.fm1 { --cc: #ffa17a; background: radial-gradient(ellipse at 10% 130%, #5a3134, transparent 68%), linear-gradient(135deg, #241a21, #252a3d); color: #fff4ee; border-color: #594149; }
+.card.fm1 p { max-width: 52%; color: #e4d9de; }
+.card.fm1 .sub, .card.fm1 .stat small { color: #ffc1a5; }
+.card.fm1 .arrow { background: #302732; border-color: #77616c; }
+.card.fm1:hover .arrow { background: var(--cc); }
+.fm1-roll { position: absolute; pointer-events: none; z-index: -1; top: 50%; left: 51%; width: 57%; transform: translateY(-50%) rotate(-12deg); mask-image: linear-gradient(to right, transparent, black 26%); }
+.fm1-head { opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .fm1:hover .fm1-head, .fm1:focus-visible .fm1-head { transform: translateX(92px); transition: transform 2s linear; }
+}
+@media (max-width: 620px) {
+  .card.fm1 p { max-width: none; }
+  .fm1-roll { top: -18px; left: 39%; width: 88%; height: 130px; transform: rotate(-12deg); mask-image: linear-gradient(transparent, black 25%, transparent); }
+}
 
 .card.joliet { --cc: #ffb765; background: radial-gradient(70% 120% at 100% 0%, rgba(255,183,101,.12), transparent 60%), linear-gradient(160deg, #13110d, #0a0a09); color: #efe6d4; border-color: rgba(201,173,116,.22); }
 .card.joliet p, .card.joliet .sub { color: #b5a98f; }

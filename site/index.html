@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/home.css?v=fm1">
 <script>
 /* Pre-paint: theme before first frame (saved choice, else the system's, else dark). */
 (function () {
@@ -49,6 +49,7 @@
     <symbol id="i-route" viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM7 18h6.5a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6H16"/><path d="M19.5 9.5c0-1.7 2-3 2-4.5a2 2 0 0 0-4 0c0 1.5 2 2.8 2 4.5z"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 15.5V13l2.2-4.6a1.5 1.5 0 0 1 1.4-.9h8.8a1.5 1.5 0 0 1 1.2.6l3.4 4.4 1 .5v2.5h-1.6M5.6 15.5h9.6"/><path d="M9.4 15.8a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0zM19 15.8a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0zM4.5 12.5h15"/></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 21C6 18 3.5 13 4 8c4-1 8 1 8 1s4-2 8-1c.5 5-2 10-8 13zM12 21V9"/><path d="M12 13.5l-4-2.5M12 17l-5-2M12 13.5l4-2.5M12 17l5-2"/></symbol>
+    <symbol id="i-fm1" viewBox="0 0 24 24"><path d="M1.5 10.5V14m3-7v10m3-13.5v16m3-14v12m3-9v7m3-10v13m3-11v8.5m3-6v3.5"/></symbol>
     <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M3 9.5h5.5l3-2v9l-3-2H3z"/><path d="M14 9l7-3M14 12h7.5M14 15l7 3"/></symbol>
 
     <!-- objects -->
@@ -83,6 +84,7 @@
       <a href="#chicago">Chicago</a>
       <a href="#objects">Objects</a>
       <a href="#method">Method</a>
+      <a href="fm1/" class="keep studio-link" aria-label="FM1 Ambient Studio"><svg class="ic" aria-hidden="true"><use href="#i-fm1"/></svg> FM1 Studio</a>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark">
         <svg class="ic theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="ic theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -142,12 +144,49 @@
 <section class="sec" id="tools">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num">01 · Field tools</div>
+      <div class="sec-num">01 · Interactive tools</div>
       <h2>Planned to the hour, <em>ranked to the room.</em></h2>
-      <p>Decision tools built for one real outing at a time — researched until the answer is obvious, then made
-      fast enough to use standing in a parking lot.</p>
+      <p>Compose a score for a walk through 4D Chicago, plan an afternoon of live music or compare houses for
+      a family trip. Each tool grew out of a real project.</p>
     </div>
     <div class="bento">
+      <a class="card span-6 wide fm1 reveal" href="fm1/">
+        <svg class="fm1-roll" viewBox="0 0 332 254" aria-hidden="true" fill="none">
+          <g stroke="currentColor" stroke-opacity=".055" stroke-linecap="round" stroke-width="27" stroke-dasharray="71 11">
+            <path d="M14 15H318M14 47H318M14 79H318M14 111H318M14 143H318M14 175H318M14 207H318M14 239H318"/>
+          </g>
+          <g stroke-width="3" stroke-linecap="round">
+            <path stroke="#70dfc8" d="M9 12h43m7 4h15m18-1h26m6 6h32m17-12h57m-57 6h36m47 1h61"/>
+            <path stroke="#a49ffc" d="M8 50h31m4-6h31m18 4h34m7 4h22m18-8h29m8 6h28m18-4h55"/>
+            <path stroke="#7fbafa" d="M8 81h62m21-5h56m-56 7h56m27 0h62m-62-6h46m36 5h61"/>
+            <path stroke="#ef99b7" d="M15 116h10m9-4h10m9-5h17m104 5h8m8-4h18m9 4h14m26-3h16m7 7h21"/>
+            <path stroke="#ffa17a" d="M7 149h8m7-6h13m7-5h7m8 6h12m23 0h8m7-6h13m6 5h7m7 5h13m19-6h11m8-4h8m10 7h20m25 3h18m9-6h7m7-4h14"/>
+            <path stroke="#f3cd7c" d="M90 172h17m14 4h16m57-5h10m5 6h14m43-5h13m7 6h18"/>
+            <path stroke="#a2da81" stroke-dasharray="4 6" d="M8 207H74M92 207H156M173 207H238M257 207H320"/>
+            <path stroke="#ca9df0" d="M11 244h60m20-8h22m10 5h33m100-5h33m6 7h18"/>
+          </g>
+          <path class="fm1-head" stroke="#fff" stroke-width="1.5" d="M153 0V254"/>
+        </svg>
+        <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-fm1"/></svg></div>
+        <h3>FM1 Ambient Studio</h3>
+        <div class="sub">Music · Compose in your browser</div>
+        <p>Turn a camera scene into a melody or build a Chicago 4D score with hooks and sound effects. Listen with recorded samples or plug in an M-VAVE FM-1 to play live.</p>
+        <div class="card-foot"><div class="stat" data-count="8">8<small>instrument tracks</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
+      </a>
+      <a class="card span-2 reveal" href="porchfest/" style="--cc:#ff6b4a;--d:1">
+        <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></div>
+        <h3>Porchfest Planner</h3>
+        <div class="sub">Uptown · one afternoon</div>
+        <p>Every band rated ten ways. Ask for "loud and fast" or "quiet enough for a stroller" and get a walking route solved over the real street grid.</p>
+        <div class="card-foot"><div class="stat" data-count="91">91<small>bands rated</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
+      </a>
+      <a class="card span-4 reveal" href="storyloom/" style="--cc:#a68bfa;--d:1">
+        <div class="card-ic"><img width="34" height="34" alt="" src="storyloom/mark.svg"></div>
+        <h3>Storyloom</h3>
+        <div class="sub">Visual writing studio</div>
+        <p>What if your main character made a different choice? Map the scenes, follow each character through the story and try a new ending in a separate draft. Start from a blank page or explore a classic.</p>
+        <div class="card-foot"><div class="stat">Write<small>Explore 40 templates</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
+      </a>
       <a class="card span-3 reveal" href="zion-bryce/" style="--cc:#e07a4d">
         <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-peaks"/></svg></div>
         <h3>Zion + Bryce Field Guide</h3>
@@ -183,13 +222,6 @@
         <p>About six scenario questions, and the whole 2027 mayoral field re-ranks live as you answer — plus clerk, treasurer, the 30th Ward and the citywide ballot questions, every match cited.</p>
         <div class="card-foot"><div class="stat">LIVE<small>leaderboard</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
       </a>
-      <a class="card span-2 reveal" href="porchfest/" style="--cc:#ff6b4a;--d:1">
-        <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></div>
-        <h3>Porchfest Planner</h3>
-        <div class="sub">Uptown · one afternoon</div>
-        <p>Every band rated ten ways. Ask for "loud and fast" or "quiet enough for a stroller" and get a walking route solved over the real street grid.</p>
-        <div class="card-foot"><div class="stat" data-count="91">91<small>bands rated</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
-      </a>
       <a class="card span-2 reveal" href="vehicle/" style="--cc:#e04a5f;--d:2">
         <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></div>
         <h3>Vehicle Finder</h3>
@@ -203,13 +235,6 @@
         <div class="sub">95 feet of deep shade</div>
         <p>Six designed plans for a Chicago gangway: photoreal renders, measured plans, a searchable plant finder, soil and slug strategy, and a full build budget.</p>
         <div class="card-foot"><div class="stat" data-count="74">74<small>varieties reasoned</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
-      </a>
-      <a class="card span-4 reveal" href="storyloom/" style="--cc:#a68bfa;--d:1">
-        <div class="card-ic"><img width="34" height="34" alt="" src="storyloom/mark.svg"></div>
-        <h3>Storyloom</h3>
-        <div class="sub">Visual writing studio</div>
-        <p>What if your main character made a different choice? Map the scenes, follow each character through the story and try a new ending in a separate draft. Start from a blank page or explore a classic.</p>
-        <div class="card-foot"><div class="stat">Write<small>Explore 40 templates</small></div><span class="arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></div>
       </a>
       <a class="card span-6 wide joliet reveal" style="--d:1" href="joliet/">
         <div class="beam" aria-hidden="true"></div>
@@ -424,6 +449,7 @@
         <li><a href="joliet/">Joliet</a></li>
       </ul></div>
       <div><h5>Studio</h5><ul>
+        <li><a href="fm1/">FM1 Ambient Studio</a></li>
         <li><a href="#objects">Printed objects</a></li>
         <li><a href="https://github.com/kevinrhaas/custom">Source on GitHub</a></li>
         <li><a href="https://github.com/kevinrhaas/chicago">Chicago research data</a></li>
