@@ -1,6 +1,6 @@
-import { Player } from './player.mjs?v=chamber1'
-import { $, options, icon, keys } from './ui.mjs?v=chamber1'
-import { scenes } from './engine.mjs?v=chamber1'
+import { Player } from './player.mjs?v=canvas1'
+import { $, options, icon, keys } from './ui.mjs?v=canvas1'
+import { scenes } from './engine.mjs?v=canvas1'
 
 import { styles, tint, motif, voiceFor, writeMusic } from './melody.mjs'
 const hash = (s) => [...s].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261)
@@ -165,8 +165,10 @@ export function openCamera(modal, save, hardware, route) {
     'Camera composer',
     '<div class="cameraGrid"><div><div class="lens"><video id="lens" muted playsinline></video><canvas id="boxes"></canvas><div id="shade">' +
       icon('camera') +
-      '<strong>Camera off</strong></div></div><div id="subjects"></div><p id="camStatus">Each color carries a melody. New colors join every two bars.</p><div id="cameraDemo"><a href="coral-and-aqua.mid" download>Download MIDI</a><b>Coral and Aqua</b> · FM-1<audio id="cameraAudio" controls preload="none" aria-label="Coral and Aqua recorded on FM-1" src="coral-and-aqua.mp3"></audio></div></div>' +
-      '<div><label class="label">Title</label><input type="text" id="camName" maxlength="48" value="Camera study ' +
+      '<strong>Camera off</strong><button class="primary" id="startLens">Turn on camera</button></div></div><div id="subjects"></div><p id="camStatus">Each color carries a melody. New colors join every two bars.</p><div id="cameraDemo"><a href="coral-and-aqua.mid" download>Download MIDI</a><b>Coral and Aqua</b> · Example recording<audio id="cameraAudio" controls preload="none" aria-label="Coral and Aqua recorded on FM-1" src="coral-and-aqua.mp3"></audio></div></div>' +
+      '<div class="cameraPanel"><h2>Record a song</h2><p class="outputBadge">' +
+      (hardware.sampled ? 'FM-1 samples · Device untouched' : 'Live FM-1 · USB MIDI') +
+      '</p><label class="label">Title</label><input type="text" id="camName" maxlength="48" value="Camera study ' +
       new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
       '"><label class="label">Style</label><select id="camStyle">' +
       options(
@@ -181,8 +183,8 @@ export function openCamera(modal, save, hardware, route) {
       (navigator.maxTouchPoints > 0
         ? '<div class="row"><label>Camera <select id="lensSide"><option value="user">Front</option><option value="environment">Rear</option></select></label></div>'
         : '') +
-      '<div id="camButtons"><button class="outline filled" id="enableCamera">Turn on camera</button><button class="primary filled" id="compose" disabled>Compose & save</button><button class="outline filled" id="perform" disabled>Perform live & save</button><div id="beatRail" hidden><div id="phraseBars"></div><div id="beatLine"><span id="beatInfo"></span><div id="beats"><i></i><i></i><i></i><i></i></div></div></div><div id="barStatus"></div></div></div></div>' +
-      '<p>Video stays in this tab. Saved pieces keep musical colors, notes and settings. Play them on the FM-1 or export MIDI.</p>',
+      '<div id="camButtons"><button class="outline filled" hidden id="enableCamera">Turn on camera</button><button class="primary filled" id="compose" disabled>Compose from scene</button><button class="outline filled" id="perform" disabled>Record live & save</button><button class="outline filled" hidden id="endTake">Stop & save now</button><button id="cancelTake" hidden class="filled">Discard take</button><div id="beatRail" hidden><div id="phraseBars"></div><div id="beatLine"><span id="beatInfo"></span><div id="beats"><i></i><i></i><i></i><i></i></div></div></div><div id="barStatus"></div></div></div></div>' +
+      '<p>Record live to follow movement as it happens, or compose a whole song from the scene so far. Both save editable notes to Library → Camera. Video stays in this tab.</p>',
     true,
   )
   let stream,
@@ -244,17 +246,21 @@ export function openCamera(modal, save, hardware, route) {
     lens.srcObject = null
     detector?.close()
     detector = null
+    if (disposed) return
+    $('startLens').disabled = false
+    $('startLens').textContent = 'Turn on camera'
     $('shade').hidden = false
     boxes.width = 1
     if (side) side.disabled = false
     if (!disposed) $('cameraDemo').hidden = false
+    enable.hidden = true
     enable.textContent = 'Turn on camera'
     enable.disabled = false
     apply.disabled = true
     $('subjects').textContent = ''
     playingPart = lastStrips = null
   }
-  $('dialog').addEventListener(
+  $('workspace').addEventListener(
     'close',
     () => {
       disposed = true
@@ -345,6 +351,7 @@ export function openCamera(modal, save, hardware, route) {
     }
   }
   $('camStyle').onchange = (e) => ($('camBpm').value = styles[+e.target.value].bpm)
+  $('startLens').onclick = () => enable.click()
   enable.onclick = async () => {
     if (started) {
       end()
@@ -354,6 +361,8 @@ export function openCamera(modal, save, hardware, route) {
     demo.pause()
     $('cameraDemo').hidden = true
     enable.disabled = true
+    $('startLens').disabled = true
+    $('startLens').textContent = 'Starting…'
     if (side) side.disabled = true
     status.textContent = 'Waiting for camera permission…'
     try {
@@ -390,6 +399,7 @@ export function openCamera(modal, save, hardware, route) {
       }
       started = true
       enable.disabled = false
+      enable.hidden = false
       enable.textContent = 'Turn off camera'
       stream.getVideoTracks()[0].onended = () => {
         if (!disposed) end()
@@ -424,9 +434,10 @@ export function openCamera(modal, save, hardware, route) {
       perform,
       ...document.querySelectorAll('.cameraGrid input,.cameraGrid select:not(#lensSide)'),
     ]
+    $('camButtons').classList.add('inTake')
     selectors.forEach((el) => (el.disabled = true))
     const readout = $('barStatus')
-    readout.textContent = 'Preparing the FM-1…'
+    readout.textContent = hardware.sampled ? 'Loading samples…' : 'Preparing the FM-1…'
     let loading = true,
       aborted = false,
       ending = false
@@ -440,21 +451,38 @@ export function openCamera(modal, save, hardware, route) {
       ending = true
       cancelAnimationFrame(animation)
       playingPart = null
-      rail.hidden = true
+      $('endTake').hidden = $('cancelTake').hidden = true
       performer.halt(false)
       performer.worker.terminate()
       try {
         await hardware.restore()
+        rail.hidden = true
         take = null
-        if (keep && !disposed) await save(scene)
+        if (keep && !disposed) {
+          const bars = scene.camera.form.filter(Boolean).length
+          if (!bars) {
+            readout.textContent = 'No bars captured.'
+            return
+          }
+          scene.bars = bars
+          scene.duration = (bars * 240) / scene.bpm
+          scene.camera.rows.length = bars
+          await save(scene)
+        }
       } catch (e) {
         readout.textContent = e.message
       } finally {
+        rail.hidden = true
         take = null
+        if (!disposed) $('camButtons').classList.remove('inTake')
         selectors.forEach((el) => (el.disabled = false))
       }
     }
     take = { finish }
+    $('endTake').onclick = () => finish(true)
+    $('cancelTake').onclick = () => {
+      if (confirm('Discard this camera take?')) finish(false)
+    }
     performer.beforeBar = (i) => {
       if (i >= scene.bars) return
       bar(i, i === 0 ? first : group.snapshot())
@@ -473,6 +501,7 @@ export function openCamera(modal, save, hardware, route) {
     try {
       await performer.start(scene, route, false)
       loading = false
+      if (!disposed) $('endTake').hidden = $('cancelTake').hidden = false
       if (disposed || aborted) await finish(false)
     } catch (e) {
       loading = false

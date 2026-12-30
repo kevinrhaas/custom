@@ -1,3 +1,4 @@
+import {barOf} from './clips.mjs?v=canvas1'
 // Voice pairs, listed in wire order (6→5, 4→3, 2→1) for algorithm 5.
 // Name, attack rate, release rate, sustain, modulation level, ratios, detune, upper partial, feedback
 export const colors = [
@@ -208,6 +209,7 @@ for (const [j, name] of ['Portage · Chicago 4D', 'Für Elise · Neon Keys'].ent
   scenes.push(s)
 }
 export function phrase(s, k) {
+  if (s.arr) return barOf(s,k)
   if (s.camera)
     return s.camera.rows[k % s.bars].map((e) => ({ ...e, note: e.note + s.key - s.camera.key }))
   if (s.era && s.tune) return ensemble(s, k, scales[s.mode])

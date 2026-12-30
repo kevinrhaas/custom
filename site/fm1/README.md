@@ -2,18 +2,26 @@
 
 [Open the studio](https://custom.polecat.live/fm1/)
 
-This is a static instrument controller for the M-VAVE FM-1 running official V16. Audio comes from the physical synthesizer. The player uses an audio file for comparison and sends timestamped MIDI for live performance. It has no software oscillator or substitute synthesizer.
+Create an arrangement with eight tracks and play it through recorded FM-1 samples in the browser or send it by USB to an M-VAVE FM-1 running official V16. The source selector in Compose tells you which one you are hearing.
 
-## Start here
+## Make a song
 
-1. Click **Play** in Preview to hear the selected USB recording. In **Audition**, use **Match position** to switch takes at the same timestamp.
+- Open **Compose** and press Space to hear First light. Choose **New** to start blank or generate a sixteen-bar song with your own key, mood, tempo and chord progression.
+- In **Hook palette**, audition a phrase with its play button or choose a type and press **Generate**. Drag a hook onto a track, or select it and tap a slot. Each slot covers two bars. Try changing one while the song plays.
+- Select a clip to draw or remove notes, transpose it, make a variation or save the hook under **Mine**. Drag clips to move or swap them. Hold Option while dragging to copy. Use Command-Z to undo. Click the ruler to jump in the song.
+- **Mix & FX** opens the track and shared effects controls. **FM-1 samples** plays your current notes, levels, pan and effects in the browser. It leaves your instrument alone. These sampled timbres and effects approximate the instrument. To hear changes to individual FM operators or device presets, use **Live FM-1**.
+- **Library → My songs** holds your work. Star favorites, duplicate a song or open it for editing. **Examples** plays the original recordings. Use **Match position** to compare takes, or **Edit copy** to bring the score into Compose. Editing a clip in a generative piece fixes the displayed passage into a repeatable arrangement.
+
+## Connect the hardware
+
+1. Save your work and stop any recording before connecting.
 2. For real-time control, open the studio in desktop Chrome or Edge over HTTPS. Connect one FM-1 via USB-C. Stop its sequencer, turn off USB Loopback, and listen through its headphones or speaker.
 3. Select Voice 1 on MIDI channel 1. Use PRESETS or GLOBE to set each enabled Voice to its own channel. Avoid All/Omni. Use **Connect FM-1**, allow MIDI with SysEx, and choose **Connect MIDI**. The controller requires an FM-1_016 response before starting playback.
 4. Click the routing control above the mixer. Use one part for a single timbre, three parts for the ambient recordings, Chamber for Chicago, or eight parts with Voices 1–8 enabled on channels 1–8. Select the instrument icon on a mixer strip to assign a preset. The first channel can use an original custom patch. Each of the remaining parts can select any numbered program on the device.
 5. Click **Live FM-1** and **Play**. The infinity button runs a continuous performance. Keep the computer awake and the tab open. A worker drives the scheduler, but browser suspension, sleeping, unplugging USB and closing the page can interrupt playback. Press **Stop** before leaving the page. To release stuck notes on V16, hold the instrument's PLAY/STOP button.
 6. To see and record the live stereo waveform, enable USB audio from the connection panel. Grant the browser audio input access. The browser briefly opens and closes the default input if necessary to discover labels, then accepts only FM-1 Audio. There is no monitoring loop. The record button captures up to ten minutes to WAV. Stop and save takes before changing scenes.
 
-**Save** keeps named copies of the synthesis, generator, mix, routing and effect parameters in this browser profile. Clearing site data removes them. The recording attached to a saved variation remains the original reference. To hear edits use Live FM-1.
+The current draft is restored on reload. **Save** keeps named songs, notes, synthesis settings, mix, routing and effects in this browser profile. Songs, hooks and city mixes stay on this device. Clearing site data removes them. Export your music to keep independent copies.
 
 ## Voices and level controls
 
@@ -21,13 +29,13 @@ The 20 ambient scenes have different modes, contours, progressions, chord length
 
 The eight mixer strips are musical lines. In the recorded three-part setup, the first channel carries the pad, bass and bells, channel 2 carries the strings, counterline and upper air, and channel 3 carries melody and pulse. The other two hardware timbres were the existing selections on the connected unit. Other units can sound different. V16 does not expose all eight part settings in one readable block.
 
-Volume shapes note velocity. Mute and solo affect scheduled notes. Meters show note velocity. The transport displays the recorded waveform at rest and real audio during playback or USB monitoring. Pan goes to exported eight-channel MIDI and the hardware stem mix. For live stereo placement use PRESETS → Voice → K3. The FM-1 does not expose an established per-part CC pan command on this firmware.
+Volume shapes note velocity. Mute and solo affect scheduled notes. Meters show note velocity. Pan works in sampled playback, sampled WAV, exported eight-channel MIDI and the hardware stem mix. For live stereo placement use PRESETS → Voice → K3. The FM-1 does not expose an established per-part CC pan command on this firmware.
 
 ## Files and safe operation
 
 - **8-track MIDI** exports a type-1 file with a conductor track, eight channels, shared FX controllers, pan CC10 for compatible players, and the selected custom voice when active. **Routed MIDI** retains the current grouping. Both include one beat of setup and an opening performance. MIDI playback can change the connected synth's live voice and FX.
 - **Voice SysEx** exports a 163-byte DX7 VCED single-voice frame. Its 155 data bytes start with operator 6. The checksum is the negated data sum modulo 128. This file contains the editor sound only.
-- **Preview WAV** decodes the compressed web copy. **Record USB** captures the live stereo mix. **Record stem mix** performs channels in sequence, using Voice 1 for each pass and applying the mixer pan settings on the computer. Shared effects are recorded on each pass, so the result differs from a single performance.
+- **Sample WAV** renders the edited arrangement through browser samples. **Record USB** captures the physical FM-1 in stereo. **Record stem mix** performs channels in sequence using Voice 1 for each pass and applying mixer pan on the computer. Shared effects are recorded on each pass, so the result differs from a single performance.
 - **64-step chart** gives a quantized, 16-beat excerpt for manual pattern entry. Stock V16 supports 16 patterns of up to 64 steps and an eight-row, eight-column arrangement. These charts are readable instructions. They are not device project files.
 - **Receive bank backup** listens for a panel-initiated 32-voice DX7 Bank Export. Repeat for each bank. **Download snapshot** keeps the selected edit buffer, readable settings and live effects. Neither captures a full device image.
 
@@ -37,7 +45,7 @@ All complete generative arrangements require the browser. A manually stored patc
 
 ## Recordings and sources
 
-The 20 one-minute takes and the Neon Keys performance were played through the physical FM-1 in three-part mode. The first part used the scene's original edit-buffer voice. USB audio was recorded at 44.1 kHz stereo, level matched and faded, then encoded as 192 kb/s MP3. No synth samples or preset dumps are distributed.
+The 20 one-minute takes and the Neon Keys performance were played through the physical FM-1 in three-part mode. The first part used the scene's original edit-buffer voice. USB audio was recorded at 44.1 kHz stereo, level matched and faded, then encoded as 192 kb/s MP3. The sample player uses a separate set of 29 short FM-1 note recordings.
 
 - [M-VAVE FM-1 product and downloads](https://www.sincoaudio.com/product?id=fm-1)
 - [Official V16 release notes](https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/releaseNote/firmware/FM-1.txt) supersede the older CC0–23 list. V16 uses CC70–93 on Effect Ch, CC7 for master level and CC11 for expression.
@@ -51,7 +59,7 @@ The repository's existing GitHub Pages workflow serves the static files under si
 
 [Chicago 4D library](https://custom.polecat.live/fm1/#chicago)
 
-Choose a map, a jaunt and its reading level or a self-guided trek. Play the route or jump to a stop. The music follows the route's nominal reading times. Travel between stops and branching decisions in the live Chicago app are independent. The score, pace, effects and layer controls work without the instrument. Stop all clears the mix.
+Choose a map, a jaunt and its reading level or a self-guided trek. Play the route or jump to a stop. Timing follows the route's nominal reading times. Layer sound effects, balance their levels and save a mix to recall later. These controls play recorded audio. Use the pencil on any of the 108 cues to open its actual score in Compose, including the triple-meter pieces. Editing a score leaves the route and original recording intact.
 
 - **Chamber** is the default routing for Portage and the seven map themes covering 1812, 1835, 1871, both 1893 maps, 1904 and 1933. Channel 1 carries the principal line with a custom voice. Channel 2 uses the string sound already selected on Voice 2. Select a sustained string voice there if needed. No notes go to channel 3. Other scenes keep their own routing. The eight-part version specifies string and woodwind programs for the standard bank.
 - These scores use upper melodies, moving inner parts and held cello notes. The only active effects are a low-pass filter and room reverb. The hardware previews combine a direct performance with separately recorded FM-1 bow and reed notes arranged into sections, with expressive swells, stereo placement and room ambience. Live playback is a smaller ensemble. The recordings are modern FM interpretations, not archival performances or recordings of acoustic instruments.
@@ -68,8 +76,8 @@ Choose **Camera** to audition [Coral and Aqua](coral-and-aqua.mp3), a 16-bar per
 
 1. Choose Weightless, Nocturne, Glass pulse or Film score and a key, tempo and length. On touch devices select Front or Rear before turning on the camera.
 2. Select **Turn on camera** and allow camera access. Each colored box has a matching four-note figure below the picture. These notes show its starting shape in the home key. The actual phrase adapts to the chord.
-3. **Compose & save** turns recent changes into a repeatable score. For **Perform live & save**, connect MIDI first, then open Camera. The normal three-part studio setting switches to Chamber for the camera, with a custom melody and pulse on channel 1 and sustained strings on channel 2. One-part and eight-part routing are also available. Keep the window open through the ending. Closing it early cancels the take.
-4. Open the finished piece under **Saved** in the same browser. Replay with the camera off, change the mix or export MIDI. Choose **Export → Two-bar hook** to save the opening melody as an eight-beat MIDI clip. To capture a WAV, enable USB audio and record a replay.
+3. **Compose from scene** turns recent changes into a repeatable score. **Record live & save** follows movement as you play. Select samples or connect the instrument in Compose before opening Camera. Watch the phrase indicator, let the song finish or choose **Stop & save now** to keep a shorter take.
+4. Reopen the finished piece under **Library → Camera** in the same browser. Replay with the camera off, change the notes or mix and export MIDI or WAV. Choose **Export → Two-bar hook** to save the opening melody as an eight-beat MIDI clip.
 
 The opening two-bar hook repeats immediately. A steady quarter-note pulse and a shared eighth-note grid keep the answers in time. New colors can take the next two-bar phrase, answer in a lower register or wait. The 16- and 32-bar forms bring the hook back after the contrasting section. The eight-bar sketch brings back its head before the final resolution.
 

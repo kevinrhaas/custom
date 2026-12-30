@@ -1,5 +1,5 @@
-import { allocate, routes, sysex } from './engine.mjs?v=chamber1'
-import { programFor } from './hardware.mjs?v=chamber1'
+import { allocate, routes, sysex } from './engine.mjs?v=canvas1'
+import { programFor } from './hardware.mjs?v=canvas1'
 export function download(name, content, type = 'application/octet-stream') {
   const blob = content instanceof Blob ? content : new Blob([content], { type })
   const a = document.createElement('a')
@@ -118,7 +118,11 @@ export function score(s, route, seconds = 60) {
   const held = new Map(),
     notes = [],
     limit = (seconds * s.bpm) / 60
-  for (let bar = 0; bar * s.span < limit && (!s.chamber || !s.era || bar < s.roots.length); bar++)
+  for (
+    let bar = 0;
+    bar * s.span < limit && (s.arr || !s.chamber || !s.era || bar < s.roots.length);
+    bar++
+  )
     for (const e of allocate(s, bar, route, held)) {
       if (e.at >= limit) continue
       notes.push({ ...e, off: Math.min(e.off, limit) })
@@ -182,9 +186,10 @@ export function midi(s, route = 2, fxCh = 1, seconds = 60) {
 export function portableMidi(scene, hookOnly = false) {
   const events = [
     [0, 255, 81, 3, ...be(Math.round(60000000 / scene.bpm)).slice(1)],
-    [0, 255, 88, 4, 4, 2, 24, 8],
+    [0, 255, 88, 4, scene.chamber && scene.span === 3 ? 3 : 4, 2, 24, 8],
   ]
-  const beats = hookOnly ? 8 : scene.camera ? scene.bars * 4 : 0
+  const phraseLength = scene.chamber && scene.span === 3 ? 6 : 8
+  const beats = hookOnly ? phraseLength : scene.camera || scene.arr ? scene.bars * scene.span : 0
   const source = hookOnly
     ? {
         ...scene,
@@ -192,7 +197,7 @@ export function portableMidi(scene, hookOnly = false) {
         intensity: scene.intensity || 64,
       }
     : scene
-  for (const e of score(source, 0, hookOnly ? 480 / scene.bpm : scene.duration || 60)) {
+  for (const e of score(source, 0, hookOnly ? (phraseLength * 60) / scene.bpm : scene.duration || 60)) {
     events.push([e.at, 144, e.note, e.vel], [e.off, 128, e.note, 0])
   }
   return new Uint8Array([

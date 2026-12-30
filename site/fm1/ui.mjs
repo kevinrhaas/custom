@@ -1,5 +1,14 @@
 export const $ = (id) => document.getElementById(id)
 const paths = {
+  undo: 'M9 5L3 11 9 17M3 11h12a6 6 0 0 1 0 12',
+  redo: 'M15 5l6 6-6 6M21 11H9a6 6 0 0 0 0 12',
+  spark: 'M10 3l2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3ZM19 2v6m-3-3h6',
+  copy: 'M9 9h12v12H9zM5 15H3V3h12v2',
+  trash: 'M3 6h18m-12 0V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  pen: 'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',
+  minus: 'M5 12h14',
+  plus: 'M5 12h14M12 5v14',
+  star: 'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
   camera:
     'M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7zM16 13a4 4 0 1 0-8 0 4 4 0 0 0 8 0',
   city: 'M2 21V10h6v11M8 21V5h7v16M11 5V2M15 21V8h5v13M1 21h22M11 9h1m-1 4h1m-1 4h1',

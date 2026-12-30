@@ -90,6 +90,7 @@ export function chapter(row, index) {
     id: row.id,
     source: id + 1,
     articulation: seed % 4,
+    mode: s.mode,
     notes,
     bpm: s.bpm,
     beats,

@@ -6,17 +6,17 @@
     <meta name="theme-color" content="#111115" />
     <title>FM1 Ambient Studio</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=phrases1" />
+    <link rel="stylesheet" href="style.css?v=canvas1" />
+    <link rel="stylesheet" href="canvas.css?v=canvas1" />
   </head>
   <body>
     <header>
       <div class="brand"><img src="logo.svg" alt="" /><b>FM1</b> Ambient Studio</div>
-      <nav>
-        <button id="studio" class="current" data-icon="sliders">Studio</button
-        ><button id="audition" data-icon="phones">Audition</button
-        ><button id="chicago" data-icon="city">Chicago 4D</button
-        ><button id="camera" data-icon="camera">Camera</button
-        ><button id="saved" data-icon="folder">Saved</button>
+      <nav aria-label="Workspaces">
+        <button id="studio" class="current" data-icon="pad">Compose</button>
+        <button id="saved" data-icon="folder">Library</button>
+        <button id="chicago" data-icon="city">Chicago 4D</button>
+        <button id="camera" data-icon="camera">Camera</button>
       </nav>
       <div class="actions">
         <button id="connect" class="outline" data-icon="usb">Connect FM-1</button
@@ -28,48 +28,41 @@
         ></button>
       </div>
     </header>
-    <div class="layout">
-      <aside>
-        <div class="sideTitle">
-          <h2>Soundscapes</h2>
-          <button id="search" title="Search soundscapes" aria-label="Search" data-icon="search"></button>
+
+    <section id="workspace" hidden></section>
+    <div id="desk">
+      <section class="barhead">
+        <div class="songline">
+          <button id="new" class="outline" title="Start a new song"><b>＋</b> New</button>
+          <div class="titler">
+            <input id="sceneTitle" aria-label="Song title" maxlength="55" spellcheck="false" /><span
+              id="draft"
+            ></span>
+          </div>
+          <div class="actions">
+            <button id="undo" title="Undo (⌘Z)" aria-label="Undo" data-icon="undo"></button
+            ><button id="redo" title="Redo (⇧⌘Z)" aria-label="Redo" data-icon="redo"></button>
+            <button id="save" class="outline" data-icon="save">Save</button
+            ><button id="export" class="primary" data-icon="download">Export</button>
+          </div>
         </div>
-        <input id="query" type="search" placeholder="Search the library" hidden />
-        <div id="library"></div>
-      </aside>
-      <main>
-        <button id="browse" data-icon="folder">Soundscapes</button>
-        <section class="hero">
-          <div id="cover"></div>
-          <div class="heroTop">
-            <div class="switch">
-              <button id="previewMode" class="on" data-icon="phones">Preview</button
-              ><button id="liveMode" data-icon="keyboard">Live FM-1</button>
-            </div>
-            <div class="actions">
-              <button id="save" class="glass" data-icon="save">Save</button
-              ><button id="export" class="glass" data-icon="download">Export</button>
-            </div>
-          </div>
-          <div class="title">
-            <h1 id="sceneTitle"></h1>
-            <div id="description"></div>
-          </div>
+        <div class="playrow">
           <div class="transport">
-            <button
-              id="back"
-              data-icon="prev"
-              title="Previous soundscape"
-              aria-label="Previous"
-            ></button>
             <button
               id="play"
               data-icon="play"
               title="Play or pause (space)"
               aria-label="Play or pause"
             ></button>
-            <button id="forward" data-icon="next" title="Next soundscape" aria-label="Next"></button>
-            <button id="stop" data-icon="stop" title="Stop" aria-label="Stop"></button>
+            <button id="stop" data-icon="stop" title="Stop and rewind" aria-label="Stop"></button>
+            <button
+              id="loop"
+              data-icon="infinity"
+              title="Loop"
+              aria-label="Loop"
+              aria-pressed="false"
+            ></button>
+            <button id="record" hidden data-icon="record" aria-label="Record USB audio"></button>
             <span id="time">0:00</span>
             <canvas
               id="wave"
@@ -80,47 +73,77 @@
               aria-valuenow="0"
               tabindex="0"
             ></canvas>
-            <span id="end">1:00</span>
-            <button
-              id="loop"
-              data-icon="infinity"
-              title="Continuous playback"
-              aria-label="Continuous playback"
-              aria-pressed="false"
-            ></button>
-            <button
-              id="record"
-              hidden
-              data-icon="record"
-              title="Record FM-1 USB audio"
-              aria-label="Record"
-            ></button>
+            <span id="end">0:44</span>
           </div>
-        </section>
-        <section id="params" class="panel"></section>
-        <div class="rack">
-          <section class="panel mixer">
-            <div class="panelHead">
-              <h2><i data-icon="sliders"></i>Mixer</h2>
-              <div class="actions">
-                <button id="routing" data-icon="route"></button
-                ><button id="patch" class="outline" data-icon="wave">FM editor</button>
-              </div>
+          <div class="sound">
+            <div class="switch" aria-label="Playback source">
+              <button id="previewMode" class="on" data-icon="phones">FM-1 samples</button>
+              <button id="liveMode" data-icon="usb">Live FM-1</button>
             </div>
-            <div id="channels"></div>
-          </section>
-          <section class="panel effects">
-            <div class="panelHead">
-              <h2><i data-icon="fx"></i>Effects</h2>
-              <span>Global</span>
-            </div>
-            <div id="fx"></div>
-          </section>
+            <span id="hint"></span>
+          </div>
         </div>
-        <footer>
-          <span id="hint"></span><button id="revert" data-icon="reset">Reset scene</button>
-        </footer>
-      </main>
+      </section>
+      <div class="layout">
+        <aside id="palette">
+          <div class="sideTitle">
+            <h2>Hook palette</h2>
+            <button id="hidePalette" aria-label="Close hook palette" data-icon="close"></button
+            ><button id="hearStop" hidden data-icon="stop" aria-label="Stop listening"></button>
+          </div>
+          <div class="tools">
+            <input id="hookQuery" type="search" aria-label="Search hooks" placeholder="Search hooks" />
+            <div class="generate">
+              <select id="hookKind" aria-label="Hook type"></select
+              ><button class="outline" id="generate" data-icon="spark">Generate</button>
+            </div>
+            <div class="subnav">
+              <button id="allHooks" class="selected">All hooks</button><button id="myHooks">Mine</button>
+            </div>
+          </div>
+          <div id="hooks"></div>
+          <p class="tip">Drag a hook to a track or select a hook and tap a slot. ▶ plays a sample.</p>
+        </aside>
+        <main>
+          <div id="arrHead">
+            <h2>Arrangement</h2>
+            <span id="description"></span>
+            <div class="actions">
+              <button class="outline" id="openPalette" data-icon="pad">Hooks</button>
+              <button class="outline" id="lengthen">＋ 2 bars</button
+              ><button class="outline" id="shorten" title="Remove last two bars">− 2 bars</button>
+              <button class="outline" id="mixJump" data-icon="sliders">Mix & FX</button>
+            </div>
+          </div>
+          <section id="roll" class="panel"><div id="sheet"></div></section>
+          <div id="inspector"></div>
+          <section id="piano" class="panel" hidden></section>
+          <section id="params" class="panel"></section>
+          <div class="rack">
+            <section class="panel mixer">
+              <div class="panelHead">
+                <h2><i data-icon="sliders"></i>Mixer</h2>
+                <div class="actions">
+                  <button id="routing" data-icon="route"></button
+                  ><button id="patch" class="outline" data-icon="wave">FM editor</button>
+                </div>
+              </div>
+              <div id="channels"></div>
+            </section>
+            <section class="panel effects">
+              <div class="panelHead">
+                <h2><i data-icon="fx"></i>Effects</h2>
+                <button id="fullEffects" class="outline" aria-expanded="false">Show all</button>
+              </div>
+              <div id="fx"></div>
+            </section>
+          </div>
+          <div id="effectDetails" class="panel" hidden></div>
+          <footer>
+            <span id="mixHint"></span><button id="revert" data-icon="reset">Revert song</button>
+          </footer>
+        </main>
+      </div>
     </div>
     <dialog id="dialog">
       <div class="dialogTitle">
@@ -130,6 +153,6 @@
       <div id="content"></div>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="app.mjs?v=phrases1"></script>
+    <script type="module" src="app.mjs?v=canvas1"></script>
   </body>
 </html>

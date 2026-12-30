@@ -1,4 +1,4 @@
-import { sysex, routes } from './engine.mjs?v=chamber1'
+import { sysex, routes } from './engine.mjs?v=canvas1'
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const identity = [240, 0, 50, 69, 0, 0, 0, 64, 127, 247]
 function bits(arr, width, out) {

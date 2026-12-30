@@ -1,5 +1,5 @@
-import { allocate } from './engine.mjs?v=chamber1'
-import { delay } from './hardware.mjs?v=chamber1'
+import { allocate } from './engine.mjs?v=canvas1'
+import { delay } from './hardware.mjs?v=canvas1'
 export class Player {
   constructor(hw) {
     this.hw = hw
@@ -41,19 +41,28 @@ export class Player {
     this.beat += (now - this.last) * step
     this.last = now
     const horizon = this.beat + step * 140,
-      limit = this.s.camera
-        ? this.s.duration
-        : this.s.bars
-          ? (this.s.duration * [70, 116][this.s.id - 20]) / this.s.bpm
-          : this.s.duration || 60
+      limit =
+        this.s.camera || this.s.arr
+          ? this.s.duration
+          : this.s.bars
+            ? (this.s.duration * [70, 116][this.s.id - 20]) / this.s.bpm
+            : this.s.duration || 60
+    if (this.s.arr || this.s.camera) this.elapsed = (this.beat * 60) / this.s.bpm
     if (!this.continuous && this.elapsed >= limit) {
       this.onend?.()
       return
     }
     try {
       while (this.next * this.s.span <= horizon) {
-        if (this.s.chamber && this.s.era && !this.continuous && this.next >= this.s.roots.length) break
-        if (this.s.camera && !this.continuous && this.next >= this.s.bars) break
+        if (
+          !this.s.arr &&
+          this.s.chamber &&
+          this.s.era &&
+          !this.continuous &&
+          this.next >= this.s.roots.length
+        )
+          break
+        if ((this.s.arr || this.s.camera) && !this.continuous && this.next >= this.s.bars) break
         this.beforeBar?.(this.next)
         this.queue.push(...allocate(this.s, this.next++, this.route, this.held))
       }
@@ -80,6 +89,16 @@ export class Player {
   enabled(i) {
     const t = this.s.tracks[i]
     return t.vol && !t.mute && (!this.s.tracks.some((x) => x.solo) || t.solo)
+  }
+  seek(beat) {
+    this.silence()
+    this.suspended = []
+    this.beat = beat
+    this.elapsed = (beat * 60) / this.s.bpm
+    this.last = performance.now() + 30
+    this.held.clear()
+    this.next = Math.floor(beat / this.s.span)
+    this.queue = allocate(this.s, this.next++, this.route, this.held, beat - 0.0001)
   }
   replan() {
     if (!this.running && !this.paused) return
@@ -117,7 +136,7 @@ export class Player {
     }
   }
   async fade() {
-    if (!this.running || !this.hw.ready) return this.halt(false)
+    if (this.hw.sampled || !this.running || !this.hw.ready) return this.halt(false)
     const channels = [1, 3, 8, 2][this.route]
     this.running = false
     this.worker.postMessage(false)

@@ -247,3 +247,69 @@ for (const bars of [8, 16, 32])
       }
     }
 console.log(gridBars, 'camera bars passed grid, phrasing, pitch, color and privacy checks.')
+
+import {
+  board,
+  fresh,
+  rowsFrom,
+  notes as revoice,
+  hooks,
+  makeClip,
+  generate,
+} from '../site/fm1/clips.mjs'
+import { phrase } from '../site/fm1/engine.mjs'
+const cueNotes = data('parts')
+for (const p of parts) {
+  const [beats, events, mode] = cueNotes[p.id]
+  const s = structuredClone(scenes[p.source - 1])
+  assert.equal(mode, p.mode)
+  s.mode = mode
+  s.bpm = p.bpm
+  s.density = s.complexity = s.variation = 50
+  board(s, rowsFrom(s, beats, events))
+  assert.equal(s.bars * s.span, p.beats)
+  const norm = (a) => a.sort(([i, t, n], [j, u, m]) => i - j || n - m || t - u)
+  const created = Array.from({ length: s.bars }, (_, k) =>
+    phrase(s, k).map((e) => [e.track, k * s.span + e.at, e.note]),
+  ).flat()
+  // The web library stores onset times to four decimal places in beats.
+  const expected = norm(p.notes.map((e) => [e.track, e.at, e.note]))
+  assert.equal(created.length, expected.length, p.id)
+  norm(created).forEach(([track, t, n], i) => {
+    const [lane, at, pitch] = expected[i]
+    assert.ok(track === lane && pitch === n && Math.abs(t - at) <= 0.00005001, p.id + ' note ' + i)
+  })
+}
+for (let i = 0; i < 10; i++) {
+  for (const n of i === 1 ? [36, 48] : i === 9 ? [57, 69, 81] : [48, 60, 72]) {
+    assert.ok(existsSync(root + 'samples/' + i + '-' + n + '.mp3'))
+  }
+}
+for (let seed = 0; seed < 40; seed++) {
+  const s = fresh(scenes[2], false, seed, 8, seed % 4)
+  assert.equal(s.bars, 16)
+  const copy = JSON.parse(JSON.stringify(s))
+  const transpose = seed % 10
+  copy.key += transpose
+  for (let k = 0; k < 16; k++) {
+    const bar = phrase(s, k)
+    assert(
+      bar.length &&
+        bar.every((e) => e.at >= 0 && e.at < 4 && e.note >= 12 && e.note <= 112 && e.beats > 0),
+    )
+    assert.deepEqual(
+      phrase(copy, k).map((e) => e.note),
+      bar.map((e) => e.note + transpose),
+    )
+    assert.deepEqual(phrase(s, k + 16), bar)
+  }
+  assert.ok(midi(s, 2, 1, s.duration).length > 600)
+  for (const h of [...hooks, generate(seed % 5)]) {
+    const clip = makeClip(s, h)
+    assert.deepEqual(revoice(s, clip), clip.notes)
+    assert.ok(clip.notes.every((e) => e.at >= 0 && e.at + e.beats <= 8))
+  }
+}
+console.log(
+  'Editable arrangements, generated hooks, transposition, samples and all 108 Chicago note grids passed.',
+)
