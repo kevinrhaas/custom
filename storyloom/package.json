@@ -1,0 +1,33 @@
+{
+  "name": "storyloom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost --port 5184",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
+    "start": "node serve.js",
+    "browser": "node tests/flow.mjs && node tests/canvas.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "fflate": "^0.8.4",
+    "firebase": "^13.5.1",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sirv": "^3.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

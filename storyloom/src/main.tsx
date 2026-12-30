@@ -1,0 +1,2413 @@
+import { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import { auth, login, load, save, local, retry, redirectResult } from "./store";
+import { type User } from "firebase/auth";
+import { Canvas, Avatar, Art } from "./Canvas";
+import { Field, Num, Choice, Create, Specs } from "./Create";
+import { heading, download, importText, readJSON } from "./files";
+import { trace, fork, type Decision } from "./decisions";
+import {
+  example,
+  blank,
+  uid,
+  arc,
+  act,
+  item,
+  categories,
+  arrange,
+  scene,
+  order,
+  addCast,
+  removeScenes,
+  colors,
+  duration,
+  isBook,
+  words,
+  changeFormat,
+  totals,
+  type Kind,
+  type Story,
+  type Scene,
+  type Item,
+} from "./model";
+import {
+  BookOpen,
+  LibraryBig,
+  Users,
+  MapPin,
+  Box,
+  Target,
+  PanelLeftClose,
+  ChevronDown,
+  Undo2,
+  Redo2,
+  Download,
+  CloudCheck,
+  Settings2,
+  Plus,
+  Eye,
+  EyeOff,
+  X,
+  Menu,
+  LayoutTemplate,
+  GitBranch,
+  FileText,
+  Network,
+  List,
+  Clock3,
+  Focus,
+  Trash2,
+  Copy,
+  Upload,
+  ArrowRight,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  History,
+  Split,
+  Sparkles,
+  Check,
+  UserRound,
+  FolderOpen,
+  Layers,
+  Waypoints,
+} from "lucide-react";
+import "@fontsource-variable/manrope";
+import "./style.css";
+const icons = {
+  Characters: Users,
+  Locations: MapPin,
+  Objects: Box,
+  Goals: Target,
+};
+type Change = (f: (d: Story) => void) => void;
+type Open = (type: string, id?: string) => void;
+const number = (i: number) => String(i + 1).padStart(2, "0");
+function Root() {
+  const [user, set] = useState<User | null | undefined>(undefined);
+  useEffect(() => auth.onAuthStateChanged(set), []);
+  return user === undefined ? null : (
+    <Studio key={user?.uid || "guest"} user={user} />
+  );
+}
+function Studio({ user }: { user: User | null }) {
+  const [stories, store] = useState<Story[]>([]),
+    [active, set] = useState<Story>(),
+    [err, error] = useState(""),
+    [status, saved] = useState("Saved locally");
+  const [view, show] = useState("Canvas"),
+    [side, sidebar] = useState(innerWidth > 940),
+    [modal, dialog] = useState({ type: "", id: "" }),
+    [hidden, hide] = useState<string[]>([]),
+    [focus, light] = useState(""),
+    [selected, select] = useState<string[]>([]),
+    [go, jump] = useState({ id: "open" }),
+    [notice, tell] = useState(""),
+    [q, search] = useState("");
+  const [newScene, stage] = useState<Scene>();
+  const [provider, setProvider] = useState("Offline"),
+    [token, setToken] = useState(""),
+    [model, setModel] = useState("");
+  const upload = useRef<HTMLInputElement>(null),
+    past = useRef<Story[]>([]),
+    future = useRef<Story[]>([]),
+    timer = useRef(0),
+    lastWrite = useRef(0);
+  const key = "storyloom-current-" + (user?.uid || "guest");
+  function toast(t: string) {
+    tell(t);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => tell(""), 3600);
+  }
+  function close() {
+    stage(undefined);
+    select([]);
+    dialog({ type: "", id: "" });
+    error("");
+  }
+  function open(type: string, id = "") {
+    error("");
+    search("");
+    dialog({ type, id });
+    if (innerWidth <= 940) sidebar(false);
+  }
+  function switchTo(s: Story, home = false) {
+    search("");
+    tell("");
+    past.current = [];
+    future.current = [];
+    set(s);
+    hide([]);
+    select([]);
+    light("");
+    jump({ id: "open" });
+    show(home ? "Home" : "Canvas");
+    close();
+    localStorage.setItem(key, s.id);
+    if (innerWidth <= 940) sidebar(false);
+  }
+  const writeId = useRef(0);
+  async function persist(s: Story) {
+    const seq = ++writeId.current;
+    store((old) => [s, ...old.filter((v) => v.id !== s.id)]);
+    saved("Saving…");
+    try {
+      const state = await save(user, s);
+      if (seq === writeId.current) saved(state);
+    } catch {
+      saved("Save failed");
+      toast("Storage unavailable. Export JSON to keep your work.");
+    }
+  }
+  function create(s: Story) {
+    switchTo(s);
+    persist(s);
+  }
+  useEffect(() => {
+    let live = true;
+    redirectResult.then((result) => {
+      if (live && typeof result === "string") {
+        open("account");
+        error("Google sign-in could not finish. " + result);
+      }
+    });
+    const reconnect = () => {
+      if (user)
+        retry(user).then((status) => {
+          if (live) saved(status);
+        });
+    };
+    window.addEventListener("online", reconnect);
+    load(user)
+      .then(({ stories: list, synced, recovered }) => {
+        if (!live) return;
+        if (!list.length) {
+          const s = example();
+          create(s);
+        } else {
+          store(list);
+          switchTo(
+            list.find((v) => v.id === localStorage.getItem(key)) || list[0],
+          );
+          if (user) saved(synced ? "Synced" : "Device only");
+          if (recovered)
+            toast(
+              "Two devices edited this story. Both versions are in My stories.",
+            );
+        }
+      })
+      .catch(() => {
+        if (live) {
+          switchTo(example());
+          saved("Storage unavailable");
+        }
+      });
+    return () => {
+      live = false;
+      window.removeEventListener("online", reconnect);
+    };
+  }, []);
+  const s = active!;
+  function change(fn: (d: Story) => void, typing = false) {
+    const d = structuredClone(s);
+    fn(d);
+    d.updated = Date.now();
+    if (!typing || d.updated - lastWrite.current > 750) {
+      past.current.push(s);
+      if (past.current.length > 30) past.current.shift();
+    }
+    lastWrite.current = typing ? d.updated : 0;
+    future.current = [];
+    set(d);
+    persist(d);
+  }
+  function history(redo = false) {
+    const a = redo ? future : past,
+      b = redo ? past : future,
+      v = a.current.pop();
+    if (v) {
+      b.current.push(s);
+      const d = { ...v, updated: Date.now() };
+      set(d);
+      persist(d);
+      select([]);
+      close();
+    }
+  }
+  useEffect(() => {
+    function keydown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        close();
+        select([]);
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        open("search");
+        return;
+      }
+      if (
+        (e.target as HTMLElement).closest("input,textarea,select,dialog") ||
+        !s
+      )
+        return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        history(e.shiftKey);
+      }
+      if (
+        (e.key === "Delete" || e.key === "Backspace") &&
+        selected.length &&
+        !modal.type
+      )
+        open("batch");
+    }
+    window.addEventListener("keydown", keydown);
+    return () => window.removeEventListener("keydown", keydown);
+  });
+  useEffect(() => {
+    const mq = matchMedia("(max-width:940px)");
+    const adapt = () => sidebar(!mq.matches);
+    mq.addEventListener("change", adapt);
+    return () => mq.removeEventListener("change", adapt);
+  }, []);
+  if (!active)
+    return (
+      <div className="loading">
+        <img src="./mark.svg" />
+        Opening Storyloom…
+      </div>
+    );
+  const { type, id } = modal,
+    stat = totals(s),
+    book = isBook(s);
+  function reveal(id: string, fit = true) {
+    show("Canvas");
+    hide([]);
+    light(id);
+    select([]);
+    if (fit) jump({ id });
+    close();
+    if (innerWidth <= 940) sidebar(false);
+  }
+  function add(x: number, y: number, a: string) {
+    const c = scene(s, a);
+    c.x = x;
+    c.y = y;
+    while (
+      s.scenes.some(
+        (v) => Math.abs(c.x - v.x) < 250 && Math.abs(c.y - v.y) < 205,
+      )
+    )
+      c.y += 224;
+    stage(c);
+    hide([]);
+    open("scene", c.id);
+  }
+  function version(v: Story, name: string) {
+    create({
+      ...v,
+      id: uid(),
+      updated: Date.now(),
+      parent: s.parent || s.id,
+      version: name,
+    });
+    toast("Version saved · " + name);
+  }
+  const cast = s.items.filter((p) => p.kind === "Characters");
+  const versions = stories.filter(
+    (v) => (v.parent || v.id) === (s.parent || s.id),
+  );
+  const fixTitle: Record<string, string> = {
+    play: "Play through",
+    create: "New story",
+    templates: "Story templates",
+    overview: "Story overview",
+    account: "Your account",
+    scene: "Scene editor",
+    edge: "Connection",
+    act: "Story section",
+    arcs: "Story arcs",
+    arc: "Edit arc",
+    layout: "Organize canvas",
+    batch: "Edit selection",
+    export: "Export story",
+    writer: "Co-writer",
+    settings: "Writer settings",
+    search: "Find in story",
+    versions: "Drafts & versions",
+    decision: "Explore a decision",
+    delete: "Delete story?",
+    sections: "Story sections",
+    length: "Length & pacing",
+    item: "Story details",
+    help: "Canvas controls",
+  };
+  const currentScene =
+    s.scenes.find((c) => c.id === id) ||
+    (newScene?.id === id ? newScene : undefined);
+  const account = (
+    <button
+      className="account"
+      title={user?.displayName || "Account · Sign in with Google"}
+      onClick={() => open("account")}
+    >
+      {user ? (
+        (user.displayName || user.email || "Me")
+          ?.split(" ")
+          .map((n) => n[0])
+          .join("")
+          .slice(0, 2)
+      ) : (
+        <UserRound />
+      )}
+    </button>
+  );
+  function signIn() {
+    login().catch((e) =>
+      error(
+        "Could not sign in. " +
+          e.code +
+          " · Allow the Google popup or try again in a browser.",
+      ),
+    );
+  }
+  const brand = (
+    <button
+      className="brand"
+      onClick={() => {
+        search("");
+        show("Home");
+        sidebar(innerWidth > 940);
+      }}
+    >
+      <img src="./mark.svg" />
+      Storyloom
+    </button>
+  );
+  return (
+    <div className="app">
+      <header>
+        {!side && view !== "Home" && (
+          <button
+            className="hamburger"
+            title="Open sidebar"
+            onClick={() => sidebar(true)}
+          >
+            <Menu />
+          </button>
+        )}
+        {brand}
+        {view !== "Home" ? (
+          <>
+            <div className="project">
+              <button
+                title="My stories"
+                onClick={() => {
+                  search("");
+                  show("Home");
+                }}
+              >
+                <FolderOpen />
+                <b>{s.title}</b>
+                <ChevronDown size={15} />
+              </button>
+              <span
+                title={status}
+                onClick={() => open("account")}
+                style={{ cursor: "pointer" }}
+                className={
+                  ["Save failed", "Device only", "Conflict · reload"].includes(
+                    status,
+                  )
+                    ? "warn"
+                    : ""
+                }
+              >
+                <CloudCheck />
+                {user ? status : "Sign in to sync"}
+              </span>
+            </div>
+            <div className="tabs">
+              {(
+                [
+                  ["Canvas", Waypoints],
+                  ["Outline", List],
+                  ["Script", FileText],
+                ] as const
+              ).map(([v, I]) => (
+                <button
+                  className={view === v ? "active" : ""}
+                  key={v}
+                  onClick={() => show(v)}
+                >
+                  <I />
+                  {v}
+                </button>
+              ))}
+            </div>
+            <div className="end">
+              <button
+                title="Undo"
+                disabled={!past.current.length}
+                onClick={() => history()}
+              >
+                <Undo2 />
+              </button>
+              <button
+                title="Redo"
+                disabled={!future.current.length}
+                onClick={() => history(true)}
+              >
+                <Redo2 />
+              </button>
+              <i />
+              <button
+                className="secondary"
+                title="Export"
+                onClick={() => open("export")}
+              >
+                <Download />
+                <span>Export</span>
+              </button>
+              {account}
+            </div>
+          </>
+        ) : (
+          <div className="end">
+            <button onClick={() => open("settings")}>
+              <Settings2 />
+              Settings
+            </button>
+            {!user && <button onClick={() => open("account")}>Sign in</button>}
+            {account}
+          </div>
+        )}
+      </header>
+      {view === "Home" ? (
+        <main className="home">
+          <div className="homebody">
+            <div className="row wrap">
+              <h1>My stories</h1>
+              <div className="grow" />
+              <button
+                className="secondary"
+                onClick={() => upload.current?.click()}
+              >
+                <Upload />
+                Import
+              </button>
+              <button className="primary" onClick={() => open("create")}>
+                <Plus />
+                New story
+              </button>
+            </div>
+            <button
+              className="banner"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg,#181333 10%,#251453ca 45%,transparent),url(./art/frames.webp)",
+              }}
+              onClick={() => open("templates")}
+            >
+              <div>
+                <small>STORY TEMPLATES</small>
+                <h2>Where will your story begin?</h2>Mix 36 worlds from books,
+                film and TV <ArrowRight />
+              </div>
+            </button>
+            <div className="row">
+              <h3>Projects & drafts</h3>
+              <div className="grow" />
+              <input
+                placeholder="Search stories"
+                value={q}
+                onChange={(e) => search(e.target.value)}
+              />
+            </div>
+            <div className="projects">
+              {stories
+                .filter((x) =>
+                  (x.title + " " + (x.version || ""))
+                    .toLowerCase()
+                    .includes(q.toLowerCase()),
+                )
+                .map((v) => (
+                  <article key={v.id}>
+                    <button onClick={() => switchTo(v)}>
+                      <Art n={v.scenes[0]?.art ?? -1} />
+                      <h3>{v.title}</h3>
+                      <p>
+                        {v.version || v.format} · {v.scenes.length} scenes
+                      </p>
+                    </button>
+                    <footer>
+                      {new Date(v.updated).toLocaleDateString()}
+                      <div className="grow" />
+                      <button
+                        title="Duplicate"
+                        onClick={() =>
+                          create({
+                            ...structuredClone(v),
+                            id: uid(),
+                            title: v.title + " copy",
+                            updated: Date.now(),
+                            version: undefined,
+                            parent: undefined,
+                          })
+                        }
+                      >
+                        <Copy />
+                      </button>
+                      <button
+                        title="Delete"
+                        onClick={() => open("delete", v.id)}
+                      >
+                        <Trash2 />
+                      </button>
+                    </footer>
+                  </article>
+                ))}
+            </div>
+          </div>
+        </main>
+      ) : (
+        <div className="work">
+          {side && (
+            <>
+              <div className="shade" onClick={() => sidebar(false)} />
+              <aside>
+                <div className="side-top">
+                  <button className="primary" onClick={() => open("create")}>
+                    <Plus />
+                    New story
+                  </button>
+                  <button
+                    title="Collapse sidebar"
+                    onClick={() => sidebar(false)}
+                  >
+                    <PanelLeftClose />
+                  </button>
+                </div>
+                <div className="nav">
+                  <h4>Story bible</h4>
+                  <button onClick={() => open("overview")}>
+                    <BookOpen />
+                    Overview
+                  </button>
+                  {categories.map((k) => {
+                    const I = icons[k];
+                    return (
+                      <button key={k} onClick={() => open(k)}>
+                        <I />
+                        {k}
+                        <small>
+                          {s.items.filter((i) => i.kind === k).length}
+                        </small>
+                      </button>
+                    );
+                  })}
+                  <button onClick={() => open("sections")}>
+                    <Layers />
+                    Sections<small>{s.acts.length}</small>
+                  </button>
+                  <hr />
+                  <h4>
+                    <button onClick={() => open("arcs")}>Story arcs</button>
+                    <button title="Add story arc" onClick={() => open("arc")}>
+                      <Plus />
+                    </button>
+                  </h4>
+                  {s.arcs.map((r) => (
+                    <div
+                      className={"arcrow " + (focus === r.id ? "lit" : "")}
+                      key={r.id}
+                    >
+                      <button
+                        title="Highlight arc"
+                        onClick={() =>
+                          focus === r.id ? light("") : reveal(r.id, false)
+                        }
+                      >
+                        <span className="strand" style={{ color: r.color }} />
+                        {r.name}
+                      </button>
+                      <button
+                        title={hidden.includes(r.id) ? "Show arc" : "Hide arc"}
+                        onClick={() =>
+                          hide((v) =>
+                            v.includes(r.id)
+                              ? v.filter((k) => k !== r.id)
+                              : [...v, r.id],
+                          )
+                        }
+                      >
+                        {hidden.includes(r.id) ? <EyeOff /> : <Eye />}
+                      </button>
+                    </div>
+                  ))}
+                  <hr />
+                  <h4>
+                    <button onClick={() => open("Characters")}>Cast</button>
+                    <button
+                      title="Add character"
+                      onClick={() => open("item", "Characters")}
+                    >
+                      <Plus />
+                    </button>
+                  </h4>
+                  <div className="castlist">
+                    {cast.slice(0, 5).map((p) => (
+                      <button
+                        key={p.id}
+                        title={p.name}
+                        onClick={() => open("item", p.id)}
+                      >
+                        <Avatar p={p} />
+                      </button>
+                    ))}
+                  </div>
+                  {cast.length > 5 && (
+                    <button onClick={() => open("Characters")}>
+                      View all {cast.length}
+                    </button>
+                  )}
+                </div>
+                <div className="side-bottom">
+                  <button
+                    className={"budget " + (stat.over ? "warn" : "")}
+                    onClick={() => open("length")}
+                  >
+                    <span>
+                      <Clock3 />
+                      {duration(Math.max(stat.draft, stat.plan), book)} /{" "}
+                      {duration(s.target, book)}
+                    </span>
+                    <div className="track">
+                      <div
+                        style={{
+                          width:
+                            Math.min(
+                              100,
+                              (Math.max(stat.draft, stat.plan) / s.target) *
+                                100,
+                            ) + "%",
+                        }}
+                      />
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => {
+                      search("");
+                      show("Home");
+                    }}
+                  >
+                    <LibraryBig />
+                    My stories
+                  </button>
+                  <button onClick={() => open("templates")}>
+                    <LayoutTemplate />
+                    Templates
+                  </button>
+                  <button onClick={() => open("versions")}>
+                    <History />
+                    Versions
+                  </button>
+                  <button onClick={() => open("settings")}>
+                    <Settings2 />
+                    Settings
+                  </button>
+                </div>
+              </aside>
+            </>
+          )}
+          {view === "Canvas" ? (
+            <Canvas
+              {...{
+                s,
+                change,
+                open,
+                hidden,
+                focus,
+                setFocus: light,
+                selected,
+                select,
+                go,
+                add,
+                toggle: () => sidebar(true),
+                compact: !side,
+              }}
+            />
+          ) : (
+            <DocumentView {...{ s, view, open, change, add, reveal }} />
+          )}
+        </div>
+      )}
+      <input
+        ref={upload}
+        type="file"
+        hidden
+        accept=".txt,.fountain,.json,.md"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          try {
+            const text = await f.text();
+            create(
+              /\.json$/i.test(f.name)
+                ? readJSON(text)
+                : importText(text, f.name),
+            );
+            toast("Imported " + f.name);
+          } catch {
+            toast(
+              "Could not import. Choose a Storyloom JSON, Fountain or text file.",
+            );
+          }
+        }}
+      />
+      {type && (
+        <div
+          className="overlay"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) close();
+          }}
+        >
+          <dialog
+            open
+            className={["create", "templates"].includes(type) ? "large" : ""}
+            key={type + id}
+          >
+            <div className="modalhead">
+              <h2>{fixTitle[type] || type}</h2>
+              <button title="Close" onClick={close}>
+                <X />
+              </button>
+            </div>
+            <div className="body">
+              {err && <p className="warn">{err}</p>}
+              {["create", "templates"].includes(type) && (
+                <Create
+                  templates={type === "templates"}
+                  create={create}
+                  empty={() => create(blank())}
+                  upload={() => upload.current?.click()}
+                />
+              )}
+              {type === "account" && (
+                <>
+                  {user ? (
+                    <>
+                      <b>{user.displayName}</b>
+                      <p>{user.email}</p>
+                      <p>
+                        {status === "Synced"
+                          ? "Saved to your private cloud library. Sign in with the same Google account on any device to open your stories."
+                          : status === "Conflict · reload"
+                            ? "A different device saved a newer version. Refresh to keep both drafts."
+                            : "Sync status · " +
+                              status +
+                              ". Your browser keeps a copy until uploads finish."}
+                      </p>
+                      <button
+                        onClick={async () => {
+                          const guests = await load(null);
+                          const draft = guests.stories.find(
+                            (v) =>
+                              v.id ===
+                              localStorage.getItem("storyloom-current-guest"),
+                          );
+                          if (!draft) {
+                            error("No recent guest story on this device.");
+                            return;
+                          }
+                          create({
+                            ...draft,
+                            id: uid(),
+                            updated: Date.now(),
+                            version: undefined,
+                            parent: undefined,
+                          });
+                          toast("Copied " + draft.title);
+                        }}
+                      >
+                        Copy last guest draft to my account
+                      </button>
+                      <button
+                        className="secondary"
+                        disabled={status === "Saving…"}
+                        onClick={() => location.reload()}
+                      >
+                        Refresh cloud library
+                      </button>
+                      <button
+                        disabled={status === "Saving…"}
+                        onClick={() => auth.signOut()}
+                      >
+                        Sign out
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <p>
+                        Guest stories stay on this device. Sign in to open your
+                        personal library. After sign-in, you can copy the last
+                        open guest draft into your account.
+                      </p>
+                      <button className="primary" onClick={signIn}>
+                        <UserRound />
+                        Continue with Google
+                      </button>
+                    </>
+                  )}
+                </>
+              )}
+              {type === "delete" && (
+                <>
+                  <p>
+                    Remove “{stories.find((x) => x.id === id)?.title}” from your
+                    library? Other drafts will be kept.
+                  </p>
+                  <button
+                    className="danger"
+                    onClick={async () => {
+                      const v = stories.find((v) => v.id === id)!;
+                      const list = stories.filter((v) => v.id !== id);
+                      try {
+                        saved(await save(user, v, true));
+                      } catch {
+                        error("Could not save the deletion. Try again.");
+                        return;
+                      }
+                      store(list);
+                      if (!list.length) {
+                        create(blank());
+                        show("Home");
+                      } else switchTo(list[0], true);
+                    }}
+                  >
+                    Delete permanently
+                  </button>
+                </>
+              )}
+              {type === "export" && (
+                <>
+                  {[
+                    [
+                      "json",
+                      "Storyloom JSON",
+                      "Full project with positions, decisions and connections",
+                    ],
+                    [
+                      "fountain",
+                      "Fountain screenplay",
+                      "Scene headings, action and dialogue",
+                    ],
+                    ["txt", "Plain text", "Sections and scene drafts"],
+                  ].map(([ext, label, desc]) => (
+                    <button
+                      className="entry"
+                      key={ext}
+                      onClick={() => {
+                        download(s, ext);
+                        close();
+                      }}
+                    >
+                      <Download />
+                      <div>
+                        <b>{label}</b>
+                        <p>{desc}</p>
+                      </div>
+                    </button>
+                  ))}
+                  <button onClick={() => upload.current?.click()}>
+                    <Upload />
+                    Import as new story
+                  </button>
+                </>
+              )}
+              {type === "play" && <PlayStory s={s} open={open} />}
+              {type === "versions" && (
+                <Versions {...{ s, versions, version, switchTo }} />
+              )}
+              {type === "scene" && currentScene && (
+                <SceneEdit
+                  {...{
+                    s,
+                    c: currentScene,
+                    open,
+                    change,
+                    close,
+                    reveal,
+                    select,
+                  }}
+                />
+              )}
+              {type === "decision" && currentScene && (
+                <Decisions {...{ s, c: currentScene, version, change, open }} />
+              )}
+              {type === "settings" && (
+                <>
+                  <Choice
+                    label="Writing engine"
+                    values={
+                      local ? ["Offline", "OpenAI", "Anthropic"] : ["Offline"]
+                    }
+                    value={provider}
+                    set={(v) => {
+                      setProvider(v);
+                      setToken("");
+                      setModel(
+                        v === "OpenAI" ? "gpt-4.1-mini" : "claude-sonnet-4-6",
+                      );
+                    }}
+                  />
+                  {provider === "Offline" ? (
+                    <p>
+                      Use the built-in plot structures and writing exercises. No
+                      key or network required.{" "}
+                      {!local &&
+                        "Optional external writers are available in the Mac launcher."}
+                    </p>
+                  ) : (
+                    <>
+                      <Field label="Model ID" value={model} set={setModel} />
+                      <label>
+                        API key
+                        <input
+                          type="password"
+                          autoComplete="off"
+                          value={token}
+                          onChange={(e) => setToken(e.target.value)}
+                        />
+                      </label>
+                      <p>
+                        The key stays in memory until you reload. Co-writer
+                        sends the selected scene and story context through the
+                        local server to {provider} only when you request a
+                        draft. Provider charges may apply.
+                      </p>
+                    </>
+                  )}
+                  <button onClick={() => open("help")}>Canvas controls</button>
+                  <button onClick={() => open("account")}>
+                    {user?.displayName || "Sign in with Google"}
+                  </button>
+                  <button className="primary" onClick={close}>
+                    Done
+                  </button>
+                </>
+              )}
+              {type === "help" && (
+                <p>
+                  Drag cards to move them. Drag the background to pan. Scroll or
+                  pinch to zoom. Drag a colored port to another scene to connect
+                  them. Click a line to edit it. Shift-click scenes or draw a
+                  selection box to move a group. Press F to fit, ⌘K to search,
+                  Escape to clear. In 3D mode, drag to orbit. Use scene depth to
+                  separate layers.
+                </p>
+              )}
+              {type === "writer" && (
+                <Writer
+                  {...{ s, id, provider, token, model, open, change, close }}
+                />
+              )}
+              <Manage
+                {...{
+                  s,
+                  type,
+                  id,
+                  change,
+                  open,
+                  close,
+                  reveal,
+                  selected,
+                  select,
+                  q,
+                  search,
+                }}
+              />
+            </div>
+          </dialog>
+        </div>
+      )}
+      {notice && <div className="toast">{notice}</div>}
+    </div>
+  );
+}
+function Versions({
+  s,
+  versions,
+  version,
+  switchTo,
+}: {
+  s: Story;
+  versions: Story[];
+  version: (v: Story, n: string) => void;
+  switchTo: (s: Story) => void;
+}) {
+  const [name, set] = useState("Draft " + (versions.length + 1));
+  return (
+    <>
+      <Field label="New version name" value={name} set={set} />
+      <button
+        className="primary"
+        disabled={!name.trim()}
+        onClick={() => version(s, name)}
+      >
+        <Copy />
+        Save as new draft
+      </button>
+      <p>
+        Continue writing in the new draft. Your current version will stay as it
+        is.
+      </p>
+      {versions.map((v) => (
+        <button className="entry" key={v.id} onClick={() => switchTo(v)}>
+          <History />
+          <div>
+            <b>
+              {v.version || "Original"} {v.id === s.id ? "· Current" : ""}
+            </b>
+            <p>
+              {v.scenes.length} scenes · {totals(v).count.toLocaleString()}{" "}
+              words · {new Date(v.updated).toLocaleString()}
+            </p>
+          </div>
+        </button>
+      ))}
+    </>
+  );
+}
+type Common = {
+  s: Story;
+  change: Change;
+  open: Open;
+  close: () => void;
+  reveal: (id: string) => void;
+  select: (ids: string[]) => void;
+};
+function SceneEdit({
+  s,
+  c,
+  open,
+  change,
+  close,
+  reveal,
+  select,
+}: Common & { c: Scene }) {
+  const [v, set] = useState(c),
+    [tab, show] = useState("Story"),
+    [q, search] = useState("");
+  function patch(p: Partial<Scene>) {
+    set({ ...v, ...p });
+  }
+  function saveScene(next?: () => void) {
+    change((d) => {
+      const idx = d.scenes.findIndex((a) => a.id === c.id);
+      if (idx < 0) d.scenes.push(v);
+      else d.scenes[idx] = v;
+      order(d);
+    });
+    if (next) next();
+    else if (!s.scenes.includes(c)) reveal(c.id);
+    else {
+      select([]);
+      close();
+    }
+  }
+  const linked = s.edges.filter((e) => e.from === c.id || e.to === c.id);
+  return (
+    <>
+      <div className="row">
+        <div className="thumb">
+          <Art n={v.art} />
+        </div>
+        <Field
+          label="Scene title"
+          value={v.title}
+          set={(title) => patch({ title })}
+        />
+      </div>
+      <div className="tags">
+        {["Story", "Elements", "Image", "Links"].map((t) => (
+          <button
+            className={t === tab ? "on" : ""}
+            key={t}
+            onClick={() => show(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {tab === "Story" && (
+        <>
+          <div className="cols">
+            <label>
+              Section
+              <select
+                value={v.act}
+                onChange={(e) => patch({ act: e.target.value })}
+              >
+                {s.acts.map((a) => (
+                  <option value={a.id} key={a.id}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Story arc
+              <select
+                value={v.arc}
+                onChange={(e) => patch({ arc: e.target.value })}
+              >
+                {s.arcs.map((a) => (
+                  <option value={a.id} key={a.id}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <Field
+            label="Story beat"
+            value={v.beat}
+            set={(beat) => patch({ beat })}
+            placeholder="Inciting incident, reversal, payoff…"
+          />
+          <Field
+            area
+            label="Synopsis"
+            value={v.summary}
+            set={(summary) => patch({ summary })}
+            placeholder="Who wants what? What gets in the way? What changes?"
+          />
+          <Field
+            area
+            rows={6}
+            label={
+              "Draft · " +
+              words(v.text) +
+              " words" +
+              (!isBook(s) ? " · ≈ " + duration(totals(s, [v]).draft) : "")
+            }
+            value={v.text}
+            set={(text) => patch({ text })}
+          />
+          <div className="cols">
+            <Num
+              label={isBook(s) ? "Planned words" : "Scene minutes"}
+              value={v.minutes}
+              set={(minutes) => patch({ minutes })}
+            />
+            {s.format === "Game" && (
+              <Num
+                label="Gameplay minutes"
+                value={v.play}
+                set={(play) => patch({ play })}
+              />
+            )}
+            <label>
+              3D depth · {v.z}
+              <input
+                type="range"
+                min="-500"
+                max="500"
+                value={v.z}
+                onChange={(e) => patch({ z: +e.target.value })}
+              />
+            </label>
+          </div>
+        </>
+      )}
+      {tab === "Image" && (
+        <div className="artlist">
+          {Array.from({ length: 17 }, (_, i) => (
+            <button
+              key={i}
+              onClick={() => patch({ art: i - 1 })}
+              className={v.art === i - 1 ? "picked" : ""}
+            >
+              <Art n={i - 1} />
+            </button>
+          ))}
+        </div>
+      )}
+      {tab === "Elements" && (
+        <>
+          <input
+            placeholder="Filter story elements"
+            value={q}
+            onChange={(e) => search(e.target.value)}
+          />
+          {categories.map((k) => (
+            <div key={k}>
+              <h4>{k}</h4>
+              <div className="tags">
+                {s.items
+                  .filter(
+                    (p) =>
+                      p.kind === k &&
+                      p.name.toLowerCase().includes(q.toLowerCase()),
+                  )
+                  .map((p) => (
+                    <button
+                      key={p.id}
+                      className={v.refs.includes(p.id) ? "on" : ""}
+                      onClick={() =>
+                        patch({
+                          refs: v.refs.includes(p.id)
+                            ? v.refs.filter((id) => id !== p.id)
+                            : [...v.refs, p.id],
+                        })
+                      }
+                    >
+                      {k === "Characters" && <Avatar p={p} />}
+                      {p.name}
+                    </button>
+                  ))}
+                <button onClick={() => saveScene(() => open("item", k))}>
+                  <Plus />
+                  New
+                </button>
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+      {tab === "Links" && (
+        <>
+          <p>
+            Click a connection to edit it. Draw more using the ports on the
+            canvas.
+          </p>
+          {linked.map((e) => (
+            <button
+              className="entry"
+              key={s.edges.indexOf(e)}
+              onClick={() =>
+                saveScene(() => open("edge", String(s.edges.indexOf(e))))
+              }
+            >
+              {s.scenes.find((c) => c.id === e.from)?.title}
+              <ArrowRight />
+              {s.scenes.find((c) => c.id === e.to)?.title}
+            </button>
+          ))}
+        </>
+      )}
+      <div className="row wrap">
+        <button
+          className="magic"
+          onClick={() => saveScene(() => open("decision", v.id))}
+        >
+          <Split />
+          Decisions {v.choices?.length || ""}
+        </button>
+        <button onClick={() => saveScene(() => open("writer", v.id))}>
+          <Sparkles />
+          Co-writer
+        </button>
+        <button onClick={() => saveScene(() => reveal(v.id))}>
+          <Focus />
+          Locate
+        </button>
+      </div>
+      <div className="actions sticky">
+        <button
+          className="danger"
+          disabled={!s.scenes.includes(c)}
+          title="Delete scene"
+          onClick={() => {
+            change((d) => removeScenes(d, new Set([v.id])));
+            close();
+            select([]);
+          }}
+        >
+          <Trash2 />
+        </button>
+        <button
+          title="Duplicate scene"
+          onClick={() => {
+            change((d) => {
+              d.scenes.push({
+                ...v,
+                id: uid(),
+                title: v.title + " copy",
+                x: v.x + 40,
+                y: v.y + 205,
+                choices: [],
+              });
+              order(d);
+            });
+            close();
+          }}
+        >
+          <Copy />
+        </button>
+        <div className="grow" />
+        <button onClick={close}>Cancel</button>
+        <button className="primary" onClick={() => saveScene()}>
+          Save scene
+        </button>
+      </div>
+    </>
+  );
+}
+function Decisions({
+  s,
+  c,
+  change,
+  open,
+  version,
+}: {
+  s: Story;
+  c: Scene;
+  change: Change;
+  open: Open;
+  version: (s: Story, n: string) => void;
+}) {
+  const links = s.edges
+    .filter((e) => e.from === c.id)
+    .map((e) => s.scenes.find((x) => x.id === e.to)!);
+  const [list, set] = useState<Decision[]>(
+    c.choices?.length
+      ? c.choices
+      : links.length
+        ? links.map((n) => ({ label: n.title, next: n.id, outcome: n.summary }))
+        : [{ label: "New choice", next: "", outcome: "" }],
+  );
+  const [i, pick] = useState(0),
+    [strength, impact] = useState(65),
+    cur = list[i];
+  const { affected, off } = trace(s, c.id, cur.next, strength);
+  const patch = (p: Partial<Decision>) =>
+    set(list.map((v, j) => (i === j ? { ...v, ...p } : v)));
+  function saveChoices() {
+    change((d) => {
+      d.scenes.find((x) => x.id === c.id)!.choices = list;
+    });
+    open("scene", c.id);
+  }
+  return (
+    <>
+      <small>AFTER {c.title.toUpperCase()}</small>
+      <div className="tags">
+        {list.map((v, j) => (
+          <button
+            key={j}
+            className={j === i ? "on" : ""}
+            onClick={() => pick(j)}
+          >
+            {v.label || "Choice " + (j + 1)}
+          </button>
+        ))}
+        <button
+          onClick={() => {
+            set([...list, { label: "", next: "", outcome: "" }]);
+            pick(list.length);
+          }}
+        >
+          <Plus />
+          Alternative
+        </button>
+      </div>
+      <Field
+        label="Decision"
+        value={cur.label}
+        set={(label) => patch({ label })}
+      />
+      <label>
+        Follow route
+        <select
+          value={cur.next}
+          onChange={(e) => patch({ next: e.target.value })}
+        >
+          <option value="">Keep all outgoing branches</option>
+          {links.map((v) => (
+            <option value={v.id} key={v.id}>
+              {v.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <Field
+        area
+        label="Immediate consequence"
+        value={cur.outcome}
+        set={(outcome) => patch({ outcome })}
+      />
+      {list.length > 1 && (
+        <button
+          onClick={() => {
+            set(list.filter((_, j) => i !== j));
+            pick(0);
+          }}
+        >
+          Remove alternative
+        </button>
+      )}
+      <label>
+        Ripple strength · {strength}%
+        <input
+          type="range"
+          min={1}
+          max={100}
+          value={strength}
+          onChange={(e) => impact(+e.target.value)}
+        />
+      </label>
+      <p>
+        {affected.size} scenes gain consequence notes. Strong effects also add
+        draft text. {off.size} scenes on other routes will be omitted from this
+        version.
+      </p>
+      <div className="waterfall">
+        {[...affected].map(([k, n]) => (
+          <div className="row" key={k}>
+            <span>+{n}</span>
+            {s.scenes.find((c) => c.id === k)?.title}
+          </div>
+        ))}
+      </div>
+      <div className="actions">
+        <button onClick={saveChoices}>Save choices</button>
+        <button
+          className="primary"
+          disabled={!cur.label.trim() || !cur.outcome.trim()}
+          onClick={() => {
+            const base = structuredClone(s);
+            base.scenes.find((x) => x.id === c.id)!.choices = list;
+            change((d) => {
+              d.scenes.find((x) => x.id === c.id)!.choices = list;
+            });
+            version(fork(base, c.id, cur, strength), cur.label);
+          }}
+        >
+          <GitBranch />
+          Create version
+        </button>
+      </div>
+    </>
+  );
+}
+function Manage({
+  s,
+  type,
+  id,
+  change,
+  open,
+  close,
+  reveal,
+  selected,
+  select,
+  q,
+  search,
+}: Common & {
+  type: string;
+  id: string;
+  selected: string[];
+  q: string;
+  search: (q: string) => void;
+}) {
+  const [v, set] = useState(s),
+    [count, numberSet] = useState(10);
+  const obj = s.items.find((p) => p.id === id);
+  const [p, update] = useState<Item>(() => obj || item(id as Kind, ""));
+  const [r, setArc] = useState(
+    () => s.arcs.find((a) => a.id === id) || arc("", s.arcs.length),
+  );
+  const [a, setAct] = useState(
+    () => s.acts.find((a) => a.id === id) || act(""),
+  );
+  const [line, edit] = useState(() => s.edges[+id]);
+  const [section, to] = useState(""),
+    [rename, replace] = useState(true);
+  const matches = (text: string) =>
+    text.toLowerCase().includes(q.toLowerCase());
+  const filter = (
+    <input
+      autoFocus
+      placeholder="Search…"
+      value={q}
+      onChange={(e) => search(e.target.value)}
+    />
+  );
+  function done(fn: (s: Story) => void, fit = false) {
+    change(fn);
+    select([]);
+    if (fit) reveal("");
+    else close();
+  }
+  const saveBtn = (fn: (s: Story) => void, disabled = false, fit = false) => (
+    <button
+      className="primary"
+      disabled={disabled}
+      onClick={() => done(fn, fit)}
+    >
+      Save changes
+    </button>
+  );
+  const remove = (fn: (s: Story) => void, disabled = false) => (
+    <button className="danger" disabled={disabled} onClick={() => done(fn)}>
+      <Trash2 />
+      Delete
+    </button>
+  );
+  if (type === "layout")
+    return (
+      <>
+        <p>
+          Arrange every scene in reading order, grouped by section. Keep
+          connections and reset custom positions and depth. Undo will restore
+          the previous layout.
+        </p>
+        <button className="primary" onClick={() => done(arrange, true)}>
+          <Network />
+          Auto layout & fit
+        </button>
+        <button onClick={() => open("sections")}>Manage sections</button>
+        <button onClick={() => open("help")}>Canvas controls</button>
+      </>
+    );
+  if (type === "overview" || type === "length") {
+    const stat = totals(v),
+      fmt = (n: number) => duration(n, isBook(v));
+    return (
+      <>
+        {type === "overview" && (
+          <>
+            <Field
+              label="Story title"
+              value={v.title}
+              set={(title) => set({ ...v, title })}
+            />
+            <Field
+              label="Theme or central question"
+              value={v.theme}
+              set={(theme) => set({ ...v, theme })}
+            />
+            <Field
+              area
+              label="Premise"
+              value={v.prompt}
+              set={(prompt) => set({ ...v, prompt })}
+            />
+            <small>
+              {s.structure} · {s.scenes.length} scenes · {s.items.length}{" "}
+              elements
+            </small>
+          </>
+        )}
+        <Specs
+          o={v}
+          set={(o) => {
+            const d = structuredClone(v);
+            if (o.format) changeFormat(d, o.format);
+            set({ ...d, ...o });
+          }}
+        />
+        <div className={"meter " + (stat.over ? "warn" : "")}>
+          <b>
+            {stat.over
+              ? "Over target by " +
+                fmt(Math.max(stat.plan, stat.draft) - v.target)
+              : "Within target"}
+          </b>
+          <p>
+            Planned {fmt(stat.plan)} · Draft {fmt(stat.draft)} · Target{" "}
+            {fmt(v.target)}
+          </p>
+          <div className="track">
+            <div
+              style={{
+                width: Math.min(100, (stat.plan / v.target) * 100) + "%",
+              }}
+            />
+          </div>
+        </div>
+        <p>
+          {stat.count.toLocaleString()} draft words.{" "}
+          {isBook(v)
+            ? "Plans use the word budget assigned to each scene."
+            : "Draft time estimates 140 words per minute excluding speaker cues. Adjust scene plans for action and pauses."}{" "}
+          {v.format === "Game" &&
+            fmt(stat.play) + " of gameplay included. A day is 24 hours."}{" "}
+          Totals include all branches in this version.
+        </p>
+        {v.acts.map((a) => (
+          <div className="row" key={a.id}>
+            {a.name}
+            <div className="grow" />
+            {fmt(
+              totals(
+                v,
+                v.scenes.filter((c) => c.act === a.id),
+              ).plan,
+            )}
+          </div>
+        ))}
+        {saveBtn((d) => Object.assign(d, v), !v.title.trim() || !v.target)}
+      </>
+    );
+  }
+  if (type === "search")
+    return (
+      <>
+        {filter}
+        {[...s.acts, ...s.arcs, ...s.items, ...s.scenes]
+          .filter((o) =>
+            matches(
+              "title" in o
+                ? [o.title, o.summary, o.beat, o.text].join(" ")
+                : o.name,
+            ),
+          )
+          .slice(0, 150)
+          .map((o) => (
+            <button key={o.id} className="entry" onClick={() => reveal(o.id)}>
+              <Focus />
+              {"title" in o ? String(o.title) : o.name}
+              <small>
+                {"kind" in o
+                  ? String(o.kind)
+                  : "title" in o
+                    ? "Scene"
+                    : "color" in o
+                      ? "Arc"
+                      : "Section"}
+              </small>
+            </button>
+          ))}
+      </>
+    );
+  if (categories.includes(type as Kind))
+    return (
+      <>
+        {filter}
+        <div className="row">
+          <button className="primary" onClick={() => open("item", type)}>
+            <Plus />
+            New {type.slice(0, -1).toLowerCase()}
+          </button>
+          {type === "Characters" && (
+            <>
+              <Num label="Generate" value={count} set={numberSet} max={500} />
+              <button
+                disabled={!count}
+                onClick={() => change((d) => addCast(d, Math.floor(count)))}
+              >
+                Add {count}
+              </button>
+            </>
+          )}
+        </div>
+        {s.items
+          .filter((p) => p.kind === type && matches(p.name + " " + p.notes))
+          .map((p) => (
+            <div key={p.id} className="row">
+              <button className="entry" onClick={() => open("item", p.id)}>
+                {p.kind === "Characters" && <Avatar p={p} />}
+                <div>
+                  <b>{p.name}</b>
+                  <p>{p.role || p.notes}</p>
+                </div>
+              </button>
+              <button title="Highlight scenes" onClick={() => reveal(p.id)}>
+                <Focus />
+              </button>
+            </div>
+          ))}
+      </>
+    );
+  if (type === "item")
+    return (
+      <>
+        <Field
+          label={p.kind + " · Name"}
+          value={p.name}
+          set={(name) => update({ ...p, name })}
+        />
+        <Field
+          label={p.kind === "Characters" ? "Role" : "Function in story"}
+          value={p.role}
+          set={(role) => update({ ...p, role })}
+        />
+        <Field
+          area
+          rows={5}
+          label={
+            p.kind === "Characters"
+              ? "Motivation, flaw, voice and transformation"
+              : "Notes"
+          }
+          value={p.notes}
+          set={(notes) => update({ ...p, notes })}
+        />
+        {p.kind === "Characters" && (
+          <div className="tags">
+            {Array.from({ length: 9 }, (_, i) => (
+              <button
+                key={i}
+                onClick={() => update({ ...p, pic: i - 1 })}
+                className={p.pic === i - 1 ? "on" : ""}
+              >
+                <Avatar p={{ ...p, pic: i - 1 }} />
+              </button>
+            ))}
+          </div>
+        )}
+        {obj && obj.name !== p.name && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={rename}
+              onChange={(e) => replace(e.target.checked)}
+            />
+            Update full name in scene drafts and notes
+          </label>
+        )}
+        {obj && (
+          <button onClick={() => reveal(id)}>
+            <Focus />
+            Highlight {s.scenes.filter((c) => c.refs.includes(id)).length}{" "}
+            scenes
+          </button>
+        )}
+        <div className="actions">
+          {obj &&
+            remove((d) => {
+              d.items = d.items.filter((i) => i.id !== id);
+              d.scenes.forEach(
+                (c) => (c.refs = c.refs.filter((a) => a !== id)),
+              );
+            })}
+          {saveBtn((d) => {
+            if (obj) {
+              d.items[d.items.findIndex((v) => v.id === id)] = p;
+              if (rename && obj.name && obj.name !== p.name) {
+                const swap = (value: string) =>
+                  value
+                    .split(obj.name)
+                    .join(p.name)
+                    .split(obj.name.toUpperCase())
+                    .join(p.name.toUpperCase());
+                d.prompt = swap(d.prompt);
+                for (const v of d.scenes) {
+                  v.text = swap(v.text);
+                  v.summary = swap(v.summary);
+                  v.title = swap(v.title);
+                  v.choices?.forEach((x) => {
+                    x.label = swap(x.label);
+                    x.outcome = swap(x.outcome);
+                  });
+                }
+                for (const it of d.items) it.notes = swap(it.notes);
+              }
+            } else d.items.push(p);
+          }, !p.name.trim())}
+        </div>
+      </>
+    );
+  if (type === "sections" || type === "arcs") {
+    const sections = type === "sections",
+      k = sections ? "act" : "arc";
+    return (
+      <>
+        <button className="primary" onClick={() => open(k)}>
+          <Plus />
+          Add {sections ? "section" : "arc"}
+        </button>
+        {(sections ? s.acts : s.arcs).map((v) => (
+          <div className="row" key={v.id}>
+            <button className="entry" onClick={() => open(k, v.id)}>
+              {v.name}
+              <small>
+                {s.scenes.filter((c) => c[k] === v.id).length} scenes
+              </small>
+            </button>
+            <button title="Fit and highlight" onClick={() => reveal(v.id)}>
+              <Focus />
+            </button>
+          </div>
+        ))}
+      </>
+    );
+  }
+  if (type === "act") {
+    const idx = s.acts.findIndex((x) => x.id === id),
+      group = s.scenes.filter((c) => c.act === id);
+    function shift(dir: number) {
+      done((d) => {
+        d.acts.splice(idx, 1);
+        d.acts.splice(idx + dir, 0, a);
+        arrange(d);
+      }, true);
+    }
+    return (
+      <>
+        <Field
+          label="Section title"
+          value={a.name}
+          set={(name) => setAct({ ...a, name })}
+        />
+        {id && (
+          <>
+            <div className="row">
+              <button disabled={!idx} onClick={() => shift(-1)}>
+                <ArrowUp />
+                Earlier
+              </button>
+              <button
+                disabled={idx === s.acts.length - 1}
+                onClick={() => shift(1)}
+              >
+                <ArrowDown />
+                Later
+              </button>
+              <button onClick={() => reveal(id)}>
+                <Focus />
+                Fit
+              </button>
+            </div>
+            <button
+              disabled={!group.length}
+              onClick={() => {
+                select(group.map((c) => c.id));
+                open("batch");
+              }}
+            >
+              Select all {group.length} scenes
+            </button>
+            <p>
+              Deleting this section also removes its {group.length} scenes. Undo
+              is available.
+            </p>
+          </>
+        )}
+        <div className="actions">
+          {id &&
+            remove((d) => {
+              d.acts.splice(idx, 1);
+              removeScenes(d, new Set(group.map((c) => c.id)));
+            }, s.acts.length === 1)}
+          {saveBtn((d) => {
+            if (id) d.acts[idx] = a;
+            else d.acts.push(a);
+          }, !a.name.trim())}
+        </div>
+      </>
+    );
+  }
+  if (type === "arc")
+    return (
+      <>
+        <Field
+          label="Arc title"
+          value={r.name}
+          set={(name) => setArc({ ...r, name })}
+        />
+        <Field
+          area
+          label="Dramatic question & resolution"
+          value={r.notes}
+          set={(notes) => setArc({ ...r, notes })}
+        />
+        <div className="row">
+          {colors.map((c) => (
+            <button
+              key={c}
+              style={{ background: c, width: 34 }}
+              onClick={() => setArc({ ...r, color: c })}
+            >
+              {r.color === c && <Check />}
+            </button>
+          ))}
+        </div>
+        {id && (
+          <p>
+            Deleting an arc transfers its scenes and links to the first
+            remaining arc.
+          </p>
+        )}
+        <div className="actions">
+          {id &&
+            remove((d) => {
+              d.arcs = d.arcs.filter((v) => v.id !== id);
+              for (const c of [...d.scenes, ...d.edges])
+                if (c.arc === id) c.arc = d.arcs[0].id;
+            }, s.arcs.length === 1)}
+          {saveBtn((d) => {
+            if (id) d.arcs[d.arcs.findIndex((v) => v.id === id)] = r;
+            else d.arcs.push(r);
+          }, !r.name.trim())}
+        </div>
+      </>
+    );
+  if (type === "batch")
+    return (
+      <>
+        <p>
+          {selected.length} scenes selected. Drag a selected card to move the
+          group.
+        </p>
+        <label>
+          Move to section
+          <select value={section} onChange={(e) => to(e.target.value)}>
+            <option value="">Choose section</option>
+            {s.acts.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          disabled={!section}
+          onClick={() =>
+            done((d) => {
+              d.scenes.forEach((c) => {
+                if (selected.includes(c.id)) c.act = section;
+              });
+              arrange(d);
+            }, true)
+          }
+        >
+          Move & organize
+        </button>
+        <button
+          className="danger"
+          onClick={() => done((d) => removeScenes(d, new Set(selected)))}
+        >
+          Delete {selected.length} scenes
+        </button>
+      </>
+    );
+  if (type === "edge" && line)
+    return (
+      <>
+        <p>
+          {s.scenes.find((c) => c.id === line.from)?.title} →{" "}
+          {s.scenes.find((c) => c.id === line.to)?.title}
+        </p>
+        <Field
+          label="Cause or consequence"
+          value={line.note}
+          set={(note) => edit({ ...line, note })}
+        />
+        <label>
+          Arc
+          <select
+            value={line.arc}
+            onChange={(e) => edit({ ...line, arc: e.target.value })}
+          >
+            {s.arcs.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="actions">
+          {remove((d) => {
+            const [e] = d.edges.splice(+id, 1);
+            const c = d.scenes.find((c) => c.id === e.from)!;
+            c.choices = c.choices?.filter((v) => v.next !== e.to);
+          })}
+          {saveBtn((d) => (d.edges[+id] = line))}
+        </div>
+      </>
+    );
+  return null;
+}
+function Writer({
+  s,
+  id,
+  provider,
+  token,
+  model,
+  change,
+  open,
+  close,
+}: Pick<Common, "s" | "open" | "change" | "close"> & {
+  id: string;
+  provider: string;
+  token: string;
+  model: string;
+}) {
+  const [k, set] = useState(id || s.scenes[0]?.id),
+    [prompt, ask] = useState(""),
+    [draft, write] = useState(""),
+    [busy, wait] = useState(false),
+    [err, error] = useState(""),
+    [mode, style] = useState(s.mode);
+  const c = s.scenes.find((c) => c.id === k);
+  if (!c) return <p>Add a scene to start writing.</p>;
+  const linked = s.items.filter((p) => c.refs.includes(p.id)),
+    [a = "A stranger", b = "The witness"] = linked
+      .filter((p) => p.kind === "Characters")
+      .map((p) => p.name),
+    prop = linked.find((p) => p.kind === "Objects")?.name || "the letter",
+    location =
+      linked.find((p) => p.kind === "Locations")?.name || "the doorway";
+  async function generate() {
+    if (!c) return;
+    error("");
+    wait(true);
+    try {
+      if (provider === "Offline") {
+        const text =
+          (c.summary || s.prompt) +
+          "\n\nAt " +
+          location +
+          ", " +
+          a +
+          " holds out " +
+          prop +
+          ". " +
+          b +
+          " takes a step back. " +
+          (prompt || "Neither of them looks at the clock.");
+        const speech =
+          a.toUpperCase() +
+          "\nYou knew about " +
+          prop +
+          "?\n\n" +
+          b.toUpperCase() +
+          "\nI was the one who left it there.";
+        write(
+          mode === "Narrative"
+            ? text
+            : mode === "Dialogue"
+              ? speech
+              : mode === "Outline"
+                ? [c.beat, c.summary, prompt].filter(Boolean).join("\n")
+                : text + "\n\n" + speech,
+        );
+      } else {
+        const request =
+          "Draft only the requested scene. Style: " +
+          mode +
+          ". Format: " +
+          s.format +
+          ". Aim for " +
+          (isBook(s) ? c.minutes : Math.round(c.minutes * 140)) +
+          " words. Return plain text. Story context: " +
+          JSON.stringify({
+            theme: s.theme,
+            premise: s.prompt,
+            scene: c,
+            elements: linked,
+          }) +
+          "\nDirection: " +
+          prompt;
+        const r = await fetch("/api/write", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            provider,
+            key: token,
+            model,
+            prompt: request,
+          }),
+        });
+        const data = await r.json();
+        if (!r.ok) throw Error(data.error);
+        write(data.text);
+      }
+    } catch (e) {
+      error(
+        e instanceof Error
+          ? e.message
+          : "Could not generate. Check the local server.",
+      );
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <>
+      <label>
+        Scene
+        <select
+          disabled={busy}
+          value={k}
+          onChange={(e) => {
+            set(e.target.value);
+            write("");
+          }}
+        >
+          {s.scenes.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <Choice
+        label="Writing style"
+        values={["Mixed", "Narrative", "Dialogue", "Outline"]}
+        value={mode}
+        set={style}
+      />
+      <Field
+        area
+        label={
+          provider === "Offline"
+            ? "Add a story beat"
+            : "Direction for " + provider
+        }
+        value={prompt}
+        set={ask}
+      />
+      <p>
+        {provider === "Offline"
+          ? "Local writing exercise using this scene’s details."
+          : "Send this scene, its linked elements, theme and premise to " +
+            provider +
+            "."}
+      </p>
+      <div className="row">
+        <button onClick={() => open("settings")}>
+          <Settings2 />
+          {provider}
+        </button>
+        <button
+          className="primary"
+          disabled={
+            busy || (provider !== "Offline" && (!token || !model || !local))
+          }
+          onClick={generate}
+        >
+          {busy ? "Writing…" : "Draft a scene"}
+        </button>
+      </div>
+      {err && <p className="warn">{err}</p>}
+      {draft && (
+        <>
+          <Field
+            area
+            rows={7}
+            label={"Preview · " + words(draft) + " words"}
+            value={draft}
+            set={write}
+          />
+          <div className="actions">
+            {["Append", "Replace"].map((label) => (
+              <button
+                key={label}
+                disabled={busy}
+                onClick={() => {
+                  change((d) => {
+                    d.scenes.find((c) => c.id === k)!.text =
+                      (label === "Append" ? c.text + "\n\n" : "") + draft;
+                  });
+                  close();
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+function DocumentView({
+  s,
+  view,
+  open,
+  change,
+  add,
+  reveal,
+}: {
+  s: Story;
+  view: string;
+  open: Open;
+  change: (fn: (d: Story) => void, typing?: boolean) => void;
+  add: (x: number, y: number, a: string) => void;
+  reveal: (id: string) => void;
+}) {
+  const [q, search] = useState("");
+  const script = view === "Script";
+  function shift(c: Scene, dir: number) {
+    change((d) => {
+      const i = s.scenes.indexOf(c),
+        j = i + dir;
+      d.scenes[i].act = d.scenes[j].act;
+      d.scenes.splice(j, 0, ...d.scenes.splice(i, 1));
+      arrange(d);
+    });
+  }
+  return (
+    <main className="doc">
+      <div className="homebody">
+        <div className="row wrap">
+          <h1>{view}</h1>
+          <div className="grow" />
+          <input
+            placeholder="Find a scene"
+            value={q}
+            onChange={(e) => search(e.target.value)}
+          />
+          <button onClick={() => open("length")}>
+            <Clock3 />
+            {duration(totals(s).plan, isBook(s))}
+          </button>
+        </div>
+        {s.acts.map((a) => (
+          <section key={a.id}>
+            <div className="row">
+              <button onClick={() => open("act", a.id)}>
+                <h3>{a.name}</h3>
+              </button>
+              <button onClick={() => add(0, 0, a.id)}>
+                <Plus />
+                Add scene
+              </button>
+            </div>
+            {s.scenes.map((c, i) =>
+              c.act !== a.id ||
+              ![c.title, c.summary, c.text]
+                .join(" ")
+                .toLowerCase()
+                .includes(q.toLowerCase()) ? null : script ? (
+                <div key={c.id} className="sheet">
+                  <button onClick={() => open("scene", c.id)}>
+                    {heading(s, c)}
+                  </button>
+                  <textarea
+                    placeholder={c.summary || "Write action or dialogue…"}
+                    value={c.text}
+                    rows={Math.min(
+                      40,
+                      Math.max(6, c.text.split("\n").length + 3),
+                    )}
+                    onChange={(e) =>
+                      change((d) => (d.scenes[i].text = e.target.value), true)
+                    }
+                  />
+                </div>
+              ) : (
+                <div key={c.id} className="row outline">
+                  <button className="entry" onClick={() => open("scene", c.id)}>
+                    <div className="thumb">
+                      <Art n={c.art} />
+                    </div>
+                    <div>
+                      <small>
+                        {number(i)} · {c.beat}
+                      </small>
+                      <b>{c.title}</b>
+                      <p>{c.summary}</p>
+                    </div>
+                  </button>
+                  <button title="Locate" onClick={() => reveal(c.id)}>
+                    <Focus />
+                  </button>
+                  <button
+                    title="Earlier"
+                    disabled={!i}
+                    onClick={() => shift(c, -1)}
+                  >
+                    <ArrowUp />
+                  </button>
+                  <button
+                    title="Later"
+                    disabled={i === s.scenes.length - 1}
+                    onClick={() => shift(c, 1)}
+                  >
+                    <ArrowDown />
+                  </button>
+                </div>
+              ),
+            )}
+          </section>
+        ))}
+      </div>
+    </main>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Root />);
+
+function PlayStory({ s, open }: { s: Story; open: Open }) {
+  const [path, go] = useState([s.scenes[0]]),
+    [result, show] = useState("");
+  const c = path.at(-1)!;
+  const next = s.edges
+    .filter((e) => e.from === c.id)
+    .map((e) => s.scenes.find((v) => v.id === e.to)!);
+  const choices =
+    c.choices?.filter((d) => d.next && next.some((v) => v.id === d.next)) || [];
+  const step = (id: string, text = "") => {
+    const v = s.scenes.find((c) => c.id === id);
+    if (v) {
+      go([...path, v]);
+      show(text);
+    }
+  };
+  const cost = totals(s, path);
+  return (
+    <>
+      <div className="row">
+        <small>
+          {path.length} visited · {duration(cost.plan, isBook(s))}
+        </small>
+        <div className="grow" />
+        <button
+          disabled={path.length < 2}
+          onClick={() => {
+            go(path.slice(0, -1));
+            show("");
+          }}
+        >
+          <ArrowLeft />
+          Back
+        </button>
+        <button
+          onClick={() => {
+            go([s.scenes[0]]);
+            show("");
+          }}
+        >
+          Restart
+        </button>
+      </div>
+      <div className="playart">
+        <Art n={c.art} />
+      </div>
+      <h2>{c.title}</h2>
+      {result && <em>{result}</em>}
+      <p style={{ whiteSpace: "pre-wrap" }}>
+        {c.text || c.summary || "No draft yet."}
+      </p>
+      {choices.map((d, i) => (
+        <button
+          key={i}
+          className="entry"
+          onClick={() => step(d.next, d.outcome)}
+        >
+          <GitBranch />
+          {d.label}
+        </button>
+      ))}
+      {next
+        .filter((v) => !choices.some((d) => d.next === v.id))
+        .map((v) => (
+          <button className="entry" key={v.id} onClick={() => step(v.id)}>
+            <ArrowRight />
+            {v.title}
+          </button>
+        ))}
+      {!next.length && <b>End of route</b>}
+      <button onClick={() => open("decision", c.id)}>
+        <Split />
+        Explore alternate decisions
+      </button>
+    </>
+  );
+}

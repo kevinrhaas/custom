@@ -1,0 +1,394 @@
+import { useState } from "react";
+import {
+  ArrowRight,
+  Check,
+  Shuffle,
+  Sparkles,
+  Plus,
+  Minus,
+} from "lucide-react";
+import { library, structures } from "./library";
+import {
+  settings,
+  generate,
+  parseCast,
+  formats,
+  modes,
+  defaultTarget,
+  isBook,
+  duration,
+  type Story,
+  type Options,
+} from "./model";
+import { Art } from "./Canvas";
+export function Field({
+  label,
+  value,
+  set,
+  area = false,
+  placeholder = "",
+  rows = 3,
+}: {
+  label: string;
+  value: string;
+  set: (s: string) => void;
+  area?: boolean;
+  placeholder?: string;
+  rows?: number;
+}) {
+  const props = {
+    value,
+    placeholder,
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      set(e.target.value),
+  };
+  return (
+    <label>
+      {label}
+      {area ? <textarea rows={rows} {...props} /> : <input {...props} />}
+    </label>
+  );
+}
+export function Choice({
+  label,
+  value,
+  set,
+  values,
+}: {
+  label: string;
+  value: string;
+  set: (s: string) => void;
+  values: string[];
+}) {
+  return (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => set(e.target.value)}>
+        {values.map((v) => (
+          <option key={v}>{v}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+export function Num({
+  label,
+  value,
+  set,
+  max = 1e7,
+}: {
+  label: string;
+  value: number;
+  set: (n: number) => void;
+  max?: number;
+}) {
+  return (
+    <label>
+      {label}
+      <input
+        type="number"
+        min={0}
+        max={max}
+        step="any"
+        value={value || ""}
+        placeholder="0"
+        onChange={(e) =>
+          set(Math.min(max, Math.max(0, Number(e.target.value))))
+        }
+      />
+    </label>
+  );
+}
+export function Specs({
+  o,
+  set,
+}: {
+  o: Pick<Story, "format" | "target" | "mode">;
+  set: (o: Partial<Options>) => void;
+}) {
+  return (
+    <div className="cols specs">
+      <Choice
+        label="Format"
+        value={o.format}
+        values={formats}
+        set={(format) => set({ format, target: defaultTarget(format) })}
+      />
+      <Choice
+        label="Writing style"
+        value={o.mode}
+        values={modes}
+        set={(mode) => set({ mode })}
+      />
+      <Num
+        label={
+          isBook(o)
+            ? "Target words"
+            : o.format === "Game"
+              ? "Play time in hours"
+              : "Target minutes"
+        }
+        value={o.format === "Game" ? o.target / 60 : o.target}
+        set={(n) => set({ target: o.format === "Game" ? n * 60 : n })}
+      />
+    </div>
+  );
+}
+export function Create({
+  templates,
+  create,
+  empty,
+  upload,
+}: {
+  templates: boolean;
+  create: (s: Story) => void;
+  empty: () => void;
+  upload: () => void;
+}) {
+  const [o, update] = useState(settings),
+    [list, show] = useState(templates),
+    [q, search] = useState(""),
+    [type, filter] = useState("All"),
+    [manual, edit] = useState(false);
+  const set = (patch: Partial<Options>) => update((v) => ({ ...v, ...patch }));
+  const selected = o.templates.map((i) => library[i]);
+  const toggle = (i: number) =>
+    set({
+      templates: o.templates.includes(i)
+        ? o.templates.filter((x) => x !== i)
+        : [...o.templates, i],
+    });
+  const n =
+    Math.max(1, Math.floor(o.chapters)) * structures[o.structure].length;
+  const choices = (
+    <div className="tags">
+      {selected.map((t) => (
+        <button
+          className="on"
+          key={t.title}
+          onClick={() => toggle(library.indexOf(t))}
+        >
+          {t.title} ×
+        </button>
+      ))}
+    </div>
+  );
+  return list ? (
+    <>
+      <p>
+        Choose one story or combine up to four. Their goals, casts and turning
+        points will intersect in your draft.
+      </p>
+      <div className="row">
+        <input
+          placeholder="Search 36 stories, characters, genres…"
+          value={q}
+          onChange={(e) => search(e.target.value)}
+        />
+        <select
+          style={{ width: 115 }}
+          value={type}
+          onChange={(e) => filter(e.target.value)}
+        >
+          {["All", "Book", "Film", "TV", "Play"].map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </div>
+      {choices}
+      <div className="library">
+        {library.map((t, i) => {
+          if (
+            (type !== "All" && type !== t.medium) ||
+            ![t.title, t.genre, ...t.roles]
+              .join(" ")
+              .toLowerCase()
+              .includes(q.toLowerCase())
+          )
+            return null;
+          const active = o.templates.includes(i);
+          return (
+            <button
+              key={i}
+              disabled={!active && selected.length >= 4}
+              className={active ? "picked" : ""}
+              onClick={() => toggle(i)}
+            >
+              <Art n={t.art} />
+              {active && <Check />}
+              <section>
+                <small>
+                  {t.medium} · {t.genre}
+                </small>
+                <b>{t.title}</b>
+                <p>{t.goal[0].toUpperCase() + t.goal.slice(1)}</p>
+              </section>
+            </button>
+          );
+        })}
+      </div>
+      <div className="actions sticky">
+        <button
+          onClick={() => {
+            set({ templates: [] });
+            show(false);
+          }}
+        >
+          Start without a template
+        </button>
+        <button
+          disabled={!selected.length}
+          className="primary"
+          onClick={() => show(false)}
+        >
+          {selected.length > 1
+            ? "Blend " + selected.length + " stories"
+            : "Use template"}
+          <ArrowRight />
+        </button>
+      </div>
+    </>
+  ) : (
+    <>
+      <div className="row wrap">
+        <button onClick={() => show(true)}>
+          <Shuffle />{" "}
+          {selected.length ? "Change templates" : "Explore 36 templates"}
+        </button>
+        <div className="grow" />
+        <button onClick={upload}>Import</button>
+        <button onClick={empty}>Blank canvas</button>
+      </div>
+      {choices}
+      {selected.length > 0 && (
+        <>
+          <p>{selected.map((t) => t.roles.join(", ")).join(" · ")}</p>
+          <div className="tags">
+            {["Reimagine cast", "Keep original names"].map((label, i) => (
+              <button
+                key={label}
+                className={o.keep === !!i ? "on" : ""}
+                onClick={() => set({ keep: !!i })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <Field
+        label="Title"
+        placeholder={
+          selected.map((t) => t.title).join(" × ") || "Name your story"
+        }
+        value={o.title}
+        set={(title) => set({ title })}
+      />
+      <Field
+        label="What happens?"
+        placeholder="Mara and Ben must guide an exiled queen through a blockade before the last star goes dark…"
+        value={o.prompt}
+        set={(prompt) =>
+          set({
+            prompt,
+            ...(!manual ? { cast: parseCast(prompt).join(", ") } : {}),
+          })
+        }
+        area
+      />
+      <div className="cols">
+        <Field
+          label="Theme"
+          value={o.theme}
+          placeholder="What does freedom cost?"
+          set={(theme) => set({ theme })}
+        />
+        <Field
+          label="Overall goal"
+          value={o.goal}
+          set={(goal) => set({ goal })}
+          placeholder={selected[0]?.goal || "Rescue the queen"}
+        />
+      </div>
+      <div className="cols">
+        <Field
+          label="Setting"
+          value={o.place}
+          placeholder={selected[0]?.place || "A city under siege"}
+          set={(place) => set({ place })}
+        />
+        <Field
+          label="Key object"
+          value={o.prop}
+          placeholder={selected[0]?.prop || "A stolen map"}
+          set={(prop) => set({ prop })}
+        />
+      </div>
+      <Field
+        label="Characters found · edit names separated by commas"
+        value={o.cast}
+        set={(cast) => {
+          edit(true);
+          set({ cast });
+        }}
+        placeholder="Names are suggested as you type"
+      />
+      <div className="row">
+        <button onClick={() => set({ extra: o.extra + 10 })}>
+          <Plus />
+          10 more characters
+        </button>
+        {o.extra > 0 && (
+          <button onClick={() => set({ extra: o.extra - 10 })}>
+            <Minus />
+            10
+          </button>
+        )}
+        <small>{o.extra} extra</small>
+      </div>
+      <Specs o={o} set={set} />
+      <div className="cols">
+        <Choice
+          label="Structure"
+          value={o.structure}
+          values={Object.keys(structures)}
+          set={(v) => set({ structure: v as Options["structure"] })}
+        />
+        <Num
+          label="Chapters / episodes"
+          value={o.chapters}
+          max={100}
+          set={(chapters) => set({ chapters })}
+        />
+      </div>
+      <div className="cols">
+        {(["depth", "plot"] as const).map((k) => (
+          <label key={k}>
+            {k === "depth" ? "Character depth" : "Plot twists"} ·{" "}
+            {["Minimal", "Light", "Rich", "Intense"][o[k]]}
+            <input
+              type="range"
+              min="0"
+              max="3"
+              value={o[k]}
+              onChange={(e) => set({ [k]: +e.target.value })}
+            />
+          </label>
+        ))}
+      </div>
+      <div className="actions sticky">
+        <small>
+          {n} scenes · {duration(o.target, isBook(o))} planned
+        </small>
+        <button
+          className="primary"
+          disabled={!o.target || !Number.isInteger(o.chapters) || !o.chapters}
+          onClick={() => create(generate(o))}
+        >
+          <Sparkles />
+          Create story
+        </button>
+      </div>
+    </>
+  );
+}
