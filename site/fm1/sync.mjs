@@ -60,16 +60,18 @@ await auth.authStateReady()
 export const account = auth.currentUser
 const uid = account?.uid
 export const scoped = (k) => (uid ? k + '.' + uid : k)
-const guest = ['fm1.studio.collections.1', 'fm1.myhooks.1']
+const guest = ['fm1.studio.collections.1', 'fm1.myhooks.1', 'fm1.scoreprojects.1']
 const items = uid && collection(db, 'users', uid, 'items')
 const devices = uid && collection(db, 'users', uid, 'devices')
-let data = [[], []],
+let data = [[], [], []],
   notify = () => {},
   status = uid ? 'Connecting…' : 'On this device',
   pending = false,
   ready = false
 const read = (i) => JSON.parse(localStorage.getItem(guest[i]) || '[]')
 export const songs = () => structuredClone(uid ? data[0] : read(0)).map(coloredSave)
+export const projects = () => structuredClone(uid ? data[2] : read(2))
+const prefix = ['s', 'h', 'sproject-']
 export const hooks = () => structuredClone(uid ? data[1] : read(1))
 export const summary = () => warning || (!navigator.onLine && uid ? 'Offline · queued locally' : status)
 export function login() {
@@ -124,7 +126,15 @@ export function watch(refresh) {
         try {
           const raw = JSON.parse(c.doc.get('body'))
           const x = id.startsWith('p') ? phoneSong(raw) : raw
-          if (
+          if (id.startsWith('sproject-')) {
+            if (
+              typeof x.name !== 'string' ||
+              !x.projectId ||
+              !Array.isArray(x.sections) ||
+              !x.sections.length
+            )
+              throw Error()
+          } else if (
             typeof x.name !== 'string' ||
             (!id.startsWith('h') &&
               (!Number.isSafeInteger(x.savedAt) || !Array.isArray(x.tracks) || x.tracks.length !== 8))
@@ -137,8 +147,9 @@ export function watch(refresh) {
       }
       if (invalid) warning = 'An unreadable item was skipped'
       if (changed.length || !ready) {
-        data = [[], []]
-        for (const [id, x] of cache) data[Number(id.startsWith('h'))].push(x)
+        data = [[], [], []]
+        for (const [id, x] of cache)
+          data[id.startsWith('sproject-') ? 2 : Number(id.startsWith('h'))].push(x)
         for (const group of data)
           group.sort((a, b) => (b.savedAt || b.created || 0) - (a.savedAt || a.created || 0))
       }
@@ -162,8 +173,8 @@ export function saveGroup(i, next) {
   for (const old of prev) if (!ids.has(old.syncId)) batch.delete(doc(items, old.syncId))
   for (const x of next) {
     if (x.syncId) continue
-    const id = (i ? 'h' : 's') + crypto.randomUUID()
-    if (i) x.created = Date.now()
+    const id = prefix[i] + crypto.randomUUID()
+    if (i === 1) x.created = Date.now()
     const body = JSON.stringify(x)
     if (new Blob([body]).size > 900000) throw Error('Too large for sync. Save a shorter arrangement.')
     batch.set(doc(items, id), { body })
@@ -176,20 +187,20 @@ export function saveGroup(i, next) {
   notify(false)
 }
 export function localCount() {
-  return read(0).length + read(1).length
+  return read(0).length + read(1).length + read(2).length
 }
 export async function importLocal() {
   if (!uid || !navigator.onLine) throw Error('Connect to the cloud first.')
   // Stable IDs make a retry after an interrupted import idempotent.
   const snapshots = guest.map((k) => localStorage.getItem(k))
   const writes = []
-  for (const i of [0, 1])
+  for (const i of [0, 1, 2])
     for (const x of read(i)) {
       const body = JSON.stringify(x)
       const digest = new Uint8Array(
         await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body)),
       )
-      const id = (i ? 'h' : 's') + Array.from(digest, (v) => v.toString(16).padStart(2, '0')).join('')
+      const id = prefix[i] + Array.from(digest, (v) => v.toString(16).padStart(2, '0')).join('')
       writes.push([doc(items, id), { body }])
     }
   while (writes.length) {

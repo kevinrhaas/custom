@@ -56,6 +56,19 @@ const routes4d = data('routes')
 const ids = new Set(data('score').map((r) => r.id))
 assert.equal(routes4d.jaunts.length, 301)
 assert.equal(routes4d.treks.length, 19)
+assert.equal(routes4d.treks.flatMap((x) => x.stops).length, 83)
+assert.equal(data('score').filter((x) => x.id.startsWith('lake-')).length, 39)
+const moods = new Set(data('score').map((r) => r.mood))
+assert.equal(moods.size, 16)
+for (const s of scenes.filter((x) => x.era)) {
+  const local = data('score').filter((r) => r.year === s.era)
+  assert.deepEqual(new Set(local.map((r) => r.mood)), moods)
+}
+for (const route of routes4d.treks) {
+  assert(route.stops.length >= 3)
+  assert(new Set(route.stops.map((z) => z[1])).size >= 3)
+  assert(route.stops.every((z) => z[0] && z[2] > 0))
+}
 for (const route of [...routes4d.jaunts, ...routes4d.treks]) {
   for (const id of [
     route.opening,
@@ -157,8 +170,8 @@ for (const s of chamberScenes) {
   assert.ok(!s.tracks.some((t) => /keys|bass|pulse|drone/i.test(t.role)))
 }
 const parts = chapters.map(chapter)
-assert.equal(parts.length, 108)
-assert.equal(new Set(parts.map((p) => JSON.stringify([p.bpm, p.notes]))).size, 108)
+assert.equal(parts.length, 147)
+assert.equal(new Set(parts.map((p) => JSON.stringify([p.bpm, p.notes]))).size, 147)
 for (const [i, p] of parts.entries()) {
   assert.ok(p.source >= 23 && p.source <= 29)
   assert.equal(chapters[i].source, p.source)
@@ -168,7 +181,7 @@ for (const [i, p] of parts.entries()) {
   assert.ok(p.notes.every((e) => e.note >= 45 && e.note <= 88 && e.ch < 2))
   assert.ok(p.notes.filter((e) => e.track === 1).every((e) => e.off - e.at > 1.9))
 }
-console.log('All 108 historical scores use the chamber parts and match cue timing.')
+console.log('All 147 historical scores use the chamber parts and match cue timing.')
 
 import { coloredSave, styles } from '../site/fm1/melody.mjs'
 // Recognition is approximate. The same box must survive a change of guess.
@@ -311,7 +324,7 @@ for (let seed = 0; seed < 40; seed++) {
   }
 }
 console.log(
-  'Editable arrangements, generated hooks, transposition, samples and all 108 Chicago note grids passed.',
+  'Editable arrangements, generated hooks, transposition, samples and all 147 Chicago note grids passed.',
 )
 
 import { phoneSong } from '../site/fm1/phone.mjs'

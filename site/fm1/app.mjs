@@ -1,10 +1,11 @@
-import * as cloud from './sync.mjs'
-import { homePage, cloudPanel } from './home.mjs'
+import { assignEdit } from './projects.mjs'
+import * as cloud from './sync.mjs?v=projects1'
+import { homePage, cloudPanel } from './home.mjs?v=projects1'
 import { sketch } from './patterns.mjs?v=canvas1'
 import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=canvas1'
 import { Hardware, delay, programFor } from './hardware.mjs?v=canvas1'
 import { Player } from './player.mjs?v=canvas1'
-import { wav, midi, download, USB, score, portableMidi } from './files.mjs?v=canvas1'
+import { wav, midi, download, USB, score, portableMidi } from './files.mjs?v=projects1'
 import {
   $,
   keys,
@@ -21,9 +22,9 @@ import {
 } from './ui.mjs?v=home1'
 import { Samples, timbres, voiceIndex, renderMix } from './sample.mjs?v=canvas1'
 import { fresh, board, notes, rowsFrom, meter } from './clips.mjs?v=canvas1'
-import { canvasEditor } from './canvas.mjs?v=home1'
-import { chicago } from './chicago.mjs?v=canvas1'
-import { openCamera } from './camera.mjs?v=canvas1'
+import { canvasEditor } from './canvas.mjs?v=projects1'
+import { chicago } from './chicago.mjs?v=projects1'
+import { openCamera } from './camera.mjs?v=projects1'
 icons()
 const hw = new Hardware(),
   usb = new USB(),
@@ -33,6 +34,7 @@ const dialog = $('dialog'),
   body = $('content'),
   workspace = $('workspace')
 const draftKey = cloud.scoped('fm1.desk.2')
+let cameraSession, projectSession, assignment
 let scene = fresh(scenes[2]),
   route = 1,
   live = false,
@@ -134,6 +136,9 @@ function state() {
   $('record').innerHTML =
     icon(usb.recording ? 'stop' : 'record') + (usb.recording ? 'Finish WAV' : 'Rec')
   $('record').title = usb.recording ? 'Finish WAV' : 'Record FM-1 USB audio'
+  $('disconnect').hidden = !(hw.ready || usb.ready)
+  $('disconnect').disabled = busy
+  if (page === 'camera' && cameraSession) cameraOutput()
   $('connect').classList.toggle('ready', !!hw.ready)
   $('connect').innerHTML = icon('usb') + (hw.ready ? 'FM-1 · V16' : 'Connect FM-1')
   $('loop').setAttribute('aria-pressed', loop)
@@ -284,6 +289,7 @@ async function choose(next) {
   if (usb.recording) return notice('Finish the USB take before changing songs.')
   await stop()
   leave()
+  assignment = null
   scene = structuredClone(next)
   route = scene.route ?? (scene.chamber ? chamberRoute : studioRoute)
   dirty = false
@@ -323,6 +329,7 @@ player.onerror = (e) => {
   if (live) hw.restore().catch(error)
 }
 hw.onlost = () => {
+  if (live && page === 'camera') cameraSession?.lost()
   if (live) {
     player.halt(false)
     playing = ''
@@ -784,6 +791,57 @@ async function keepAwake() {
       lock = await navigator.wakeLock.request('screen')
     } catch {}
 }
+function cameraOutput() {
+  const output = live && hw.ready ? hw : sampler
+  const onDevice = output === hw
+  if (!cameraSession.setOutput(output, onDevice ? (studioRoute === 1 ? 3 : studioRoute) : 2)) return
+  $('camLink').textContent = onDevice ? 'Disconnect FM-1' : hw.ready ? 'Use live FM-1' : 'Connect FM-1'
+  $('camLink').onclick = onDevice ? disconnect : hw.ready ? () => guard(() => setMode(true)) : device
+  $('camSample').hidden = !onDevice
+  $('camSample').onclick = () => guard(() => setMode(false))
+  $('camCloud').textContent = cloud.account ? 'Cloud · ' + cloud.summary() : 'Sign in for sync'
+  $('camCloud').onclick = () => cloudPanel({ modal, notice, close })
+  $('camWhere').textContent = cloud.account
+    ? 'Saves to your cloud library.'
+    : 'Saves in this browser. Sign in before recording to sync across devices.'
+}
+function disconnect() {
+  if (cameraSession?.recording) return notice('Stop and save your camera take before disconnecting.')
+  const during = usb.recording ? 'The current recording will finish and download as a WAV. ' : ''
+  modal(
+    'Disconnect FM-1?',
+    '<p>' +
+      during +
+      'Playback will stop. Studio will restore the selected voice and shared effects, close the USB connection and switch to FM-1 samples. Other part programs may need to be reselected.</p><p>Leave the cable connected until this finishes.</p><div class="dialogActions"><button id="keepLink" class="outline">Cancel</button><button id="confirmUnlink" class="primary">Restore & disconnect</button></div>',
+  )
+  $('keepLink').onclick = close
+  $('confirmUnlink').onclick = () =>
+    guard(async () => {
+      if (cameraSession?.recording) return notice('Finish your camera take first.')
+      $('confirmUnlink').disabled = true
+      $('keepLink').disabled = true
+      notice('Restoring settings…')
+      try {
+        if (hw.ready) {
+          await stop(false)
+          await hw.restore()
+          hw.port.onstatechange = null
+          await Promise.all([hw.input.close(), hw.port.close()])
+          hw.ready = false
+          hw.port = hw.input = null
+        } else if (usb.recording) await finishRecording()
+        if (usb.ready) usb.disconnect()
+        live = loop = false
+        player.hw = sampler
+        close()
+        if (page === 'home') renderHome()
+        notice('FM-1 disconnected · You can unplug USB now.')
+      } finally {
+        if ($('confirmUnlink')) $('confirmUnlink').disabled = $('keepLink').disabled = false
+      }
+    })
+}
+$('disconnect').onclick = disconnect
 function device() {
   if ($('beatRail') && !$('beatRail').hidden) return notice('Finish your camera take first.')
   const connected = hw.ready
@@ -815,17 +873,16 @@ function device() {
       if (!hw.ready) await hw.connect()
       await setMode(true)
       close()
-      if (page === 'camera') {
-        leave()
-        setTimeout(() => $('camera').click(), 0)
-      }
+      if (page === 'home') renderHome()
       notice('FM-1_016 verified · Ready for live playback')
     })
   $('audio').onclick = () =>
     guard(async () => {
       if (usb.recording) return notice('Finish recording first.')
-      if (usb.ready) usb.disconnect()
-      else await usb.connect()
+      if (usb.ready) {
+        if (!confirm('Disconnect the FM-1 audio input? USB monitoring will stop.')) return
+        usb.disconnect()
+      } else await usb.connect()
       device()
       notice(usb.ready ? 'FM-1 Audio connected at 44.1 kHz.' : 'USB audio off.')
     })
@@ -833,18 +890,7 @@ function device() {
   if (connected) {
     $('backup').onclick = () =>
       download('FM1-live-snapshot.json', JSON.stringify(hw.snapshot, null, 2), 'application/json')
-    $('unlink').onclick = () =>
-      guard(async () => {
-        await stop()
-        hw.ready = false
-        hw.port.onstatechange = null
-        await hw.input.close()
-        await hw.port.close()
-        if (usb.ready) usb.disconnect()
-        live = loop = false
-        player.hw = sampler
-        close()
-      })
+    $('unlink').onclick = disconnect
   }
 }
 $('connect').onclick = device
@@ -1100,6 +1146,7 @@ function storeCopy(song, name, replace = false) {
   const data = { ...song, name, savedAt: Math.max(Date.now(), (items[0]?.savedAt || 0) + 1) }
   delete data.syncId
   const i = items.findIndex((x) => sameSong(x, song))
+  data.songId = replace && i >= 0 ? song.songId || song.savedAt : crypto.randomUUID()
   if (replace && i >= 0) {
     items.splice(i, 1)
     const stars = favorites().map((id) => (id === 'p' + song.savedAt ? 'p' + data.savedAt : id))
@@ -1118,24 +1165,30 @@ $('save').onclick = () => {
   const exists = scene.savedAt && list().some((x) => sameSong(x, scene))
   modal(
     'Save song',
-    `<p>Keep the arrangement, hooks, mix, sound settings and routing ${cloud.account ? 'in your cloud library.' : 'on this device. Turn on sync from Home to share across devices.'}</p>
+    `${assignment ? '<p>This cue belongs to a project. Save and assign to update the score and return.</p>' : ''}<p>Keep the arrangement, hooks, mix, sound settings and routing ${cloud.account ? 'in your cloud library.' : 'on this device. Turn on sync from Home to share across devices.'}</p>
  <input class="filled" type="text" maxlength="55" id="saveName" aria-label="Song name" value="${text(scene.name)}">
- <div class="dialogActions"><button class="primary" id="commit">${exists ? 'Save changes' : 'Save to library'}</button>${exists ? '<button class="outline" id="copySong">Save a copy</button>' : ''}</div>`,
+ <div class="dialogActions">${assignment ? '<button class="primary" id="saveAssign">Save & assign</button>' : ''}<button class="primary" id="commit">${exists ? 'Save changes' : 'Save to library'}</button>${exists ? '<button class="outline" id="copySong">Save a copy</button>' : ''}</div>`,
   )
-  const save = (replace) =>
+  const save = (replace, goBack = false) =>
     guard(() => {
       const name = $('saveName').value.trim()
       if (!name) return notice('Enter a name.')
       const data = storeCopy({ ...scene, route }, name, replace)
-      Object.assign(scene, { name, savedAt: data.savedAt, syncId: data.syncId })
+      Object.assign(scene, { name, savedAt: data.savedAt, syncId: data.syncId, songId: data.songId })
       $('sceneTitle').value = name
       baseSong = structuredClone(data)
       dirty = false
       lastSnapshot = snapshot()
       persist()
       close()
-      notice('Saved to Library · My songs')
+      if (goBack && assignment) {
+        const linked = assignEdit(assignment, data)
+        assignment = null
+        if (linked) setTimeout(() => $('chicago').click(), 0)
+        else notice('Saved to Library. The original cue changed. Reassign it in Projects.')
+      } else notice('Saved to Library · My songs')
     })
+  if (assignment) $('saveAssign').onclick = () => save(!!exists, true)
   $('commit').onclick = () => save(!!exists)
   if (exists) $('copySong').onclick = () => save(false)
   $('saveName').onkeydown = (e) => {
@@ -1209,6 +1262,8 @@ function leave() {
   $('toast').hidden = true
   stopReview()
   workspace.dispatchEvent(new Event('close'))
+  cameraSession = null
+  projectSession = null
   workspace.replaceChildren()
   workspace.hidden = true
   $('desk').hidden = false
@@ -1228,7 +1283,7 @@ function showPage(id, title, intro, html) {
   $('toSong').onclick = () => $('studio').click()
   document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('current', b.id === id))
   icons(workspace)
-  history.replaceState(null, '', '#' + id)
+  history.replaceState(null, '', '#' + (id === 'chicago' ? 'projects' : id))
   window.scrollTo(0, 0)
 }
 function library() {
@@ -1414,16 +1469,22 @@ function navigate(id) {
     if (id === 'home') return home()
     if (id === 'saved') return library()
     if (id === 'chicago')
-      return chicago(
+      return (projectSession = await chicago(
         (_, html) =>
           showPage(
             id,
-            'Chicago 4D',
-            'Recorded cues and sound effects · Choose a year to score a walk or layer a city soundscape.',
+            'Score projects',
+            'Arrange songs and recordings into sections. Play a single chapter or the whole score.',
             html,
           ),
-        async (data) => {
+        async (data, target) => {
           archive()
+          if (data.song) {
+            await choose(data.song)
+            assignment = target
+            notice(target ? 'Edit this cue, then choose Save → Save & assign.' : 'Opened in Compose.')
+            return
+          }
           const s = structuredClone(scenes[data.source - 1])
           s.name = data.title
           s.bpm = data.bpm
@@ -1434,11 +1495,17 @@ function navigate(id) {
           s.mode = mode
           board(s, rowsFrom(s, beats, events))
           await choose(s)
-          notice('Opened the Chicago cue as an editable copy.')
+          assignment = target
+          notice(
+            target
+              ? 'Edit this cue, then choose Save → Save & assign.'
+              : 'Opened the Chicago cue as an editable copy.',
+          )
         },
-      )
+        { modal, close, notice },
+      ))
     const cameraRoute = live ? (studioRoute === 1 ? 3 : studioRoute) : 2
-    openCamera(
+    cameraSession = openCamera(
       (_, html) =>
         showPage(
           id,
@@ -1450,7 +1517,11 @@ function navigate(id) {
         archive()
         const saved = storeCopy({ ...piece, route: live ? cameraRoute : studioRoute }, piece.name)
         await choose(saved)
-        notice('Saved to Library · Camera. Play or edit the score here.')
+        notice(
+          cloud.account
+            ? 'Saved to Library · Camera. Play or edit the score here.'
+            : 'Saved on this device · Library → Camera. Sign in from Home to sync.',
+        )
       },
       live ? hw : sampler,
       cameraRoute,
@@ -1763,9 +1834,10 @@ function renderHome() {
   })
 }
 cloud.watch((changed) => {
+  if (page === 'chicago') projectSession?.changed(changed)
   if (page === 'home' && $('landing')) renderHome()
   if (changed) grid.palette()
-  if (page === 'studio') state()
+  if (page === 'studio' || page === 'camera') state()
   if (page === 'saved' && $('shelf')) {
     workspace.querySelector('.workTitle p').textContent =
       (cloud.account ? 'Cloud library · ' + cloud.summary() : 'Device library') +
@@ -1776,7 +1848,7 @@ cloud.watch((changed) => {
     }
   }
 })
-const start = location.hash.slice(1)
+const start = location.hash === '#projects' ? 'chicago' : location.hash.slice(1)
 if (start === 'hooks') {
   $('myHooks').click()
   $('palette').classList.add('expanded')

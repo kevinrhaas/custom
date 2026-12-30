@@ -1,7 +1,16 @@
+import { scoped } from './sync.mjs?v=projects1'
 import { $, icon, text, options, time } from './ui.mjs?v=canvas1'
 import { chicagoYears } from './engine.mjs?v=canvas1'
-import { download } from './files.mjs?v=canvas1'
-let openScore
+import { builder } from './projects.mjs'
+import { renderMix } from './sample.mjs?v=canvas1'
+import { download, wav, score as events } from './files.mjs?v=canvas1'
+let sectionPlaying,
+  openScore,
+  desk,
+  sourceFilter = 'area',
+  playOrder = [],
+  pending = 0
+const cache = new Map()
 const eras = [
   '1812 · Fort Dearborn',
   '1835 · River town',
@@ -13,13 +22,14 @@ const eras = [
 ]
 let catalog,
   year = 1,
-  view = 'routes',
+  view = 'plan',
   category = '',
   query = '',
   playlist = [],
   currentId,
   player,
   timer,
+  clock,
   rate = 1,
   volume = 0.58,
   stage = 0,
@@ -47,7 +57,11 @@ function fade(a, end, seconds, finish) {
 }
 function stopMusic() {
   clearTimeout(timer)
+  clock = null
   auto = false
+  sectionPlaying = null
+  pending++
+  markActive()
   if (player) {
     player.onended = null
     fade(player, 0, 0.35, true)
@@ -79,49 +93,162 @@ function fail() {
   if ($('workStatus'))
     $('workStatus').textContent = 'Audio could not load. Check the network and try again.'
 }
-function music(id, sequence = false) {
+
+function sourceFor(d) {
+  if (!d.song) return url(d)
+  const version = d.id + '-' + d.song.savedAt
+  if (cache.has(version)) {
+    const hit = cache.get(version)
+    cache.delete(version)
+    cache.set(version, hit)
+    return hit
+  }
+  // Keep the current and upcoming renders, even on a long project.
+  while (cache.size >= 3) {
+    const [old, render] = cache.entries().next().value
+    cache.delete(old)
+    render.then((link) => URL.revokeObjectURL(link)).catch(() => {})
+  }
+  const file = renderMix(d.song, d.seconds, events)
+    .then((data) => {
+      const href = URL.createObjectURL(wav([data], 44100))
+
+      return href
+    })
+    .catch((e) => {
+      if (cache.get(version) === file) cache.delete(version)
+      throw e
+    })
+  cache.set(version, file)
+  return file
+}
+function markActive() {
+  if ($('stopProject')) $('stopProject').hidden = !auto
+  const key = auto ? playOrder[stage]?.key : null
+  document
+    .querySelectorAll('.segment')
+    .forEach((el, i) => el.classList.toggle('active', auto && !key && i === stage))
+  document.querySelectorAll('[data-slot],#cueRibbon button').forEach((el) => {
+    const index = +(el.dataset.slot ?? el.dataset.jump)
+    el.classList.toggle('active', !!key && desk.current().cues[index]?.key === key)
+  })
+}
+async function music(id, sequence = false) {
   const d = catalog.byId[id]
   if (!d) return fail()
-  clearTimeout(timer)
   if (player?.dataset.key === id && !sequence) {
     stopMusic()
     return
   }
-  if (player) {
-    player.onended = null
-    fade(player, 0, 1.5, true)
-  }
-  auto = sequence
-  const a = (player = new Audio(url(d)))
-  a.dataset.key = id
-  a.dataset.title = d.title
-  a.loop = d.loop
-  a.volume = 0
-  a.playbackRate = rate
-  a.preservesPitch = true
-  a.play()
-    .then(() => {
-      if (a === player) fade(a, volume, 1.2)
-    })
-    .catch(() => {
-      if (a === player) fail()
-    })
-  a.onended = () => {
-    if (a === player) stopMusic()
-  }
-  playingLabel()
-}
-function routePlay(pos = 0) {
-  const part = playlist[pos]
-  if (!part) return
   clearTimeout(timer)
-  stage = pos
-  if (!auto || player?.dataset.key !== part.id) music(part.id, true)
-  document.querySelectorAll('.segment').forEach((el, i) => el.classList.toggle('active', i === stage))
-  if (pos < playlist.length - 1) {
-    const seconds = part.seconds ?? Math.max(3, (catalog.byId[part.id].seconds - 3) / rate)
-    timer = setTimeout(() => routePlay(pos + 1), seconds * 1000)
+  clock = null
+  const token = ++pending
+  auto = sequence
+  markActive()
+  if ($('workStatus')) $('workStatus').textContent = ''
+  try {
+    if (d.song) $('nowTitle').textContent = 'Rendering ' + d.title + '…'
+    $('cueStop').disabled = false
+    const source = await sourceFor(d)
+    if (token !== pending) return
+    const prior = player
+    const a = new Audio(source)
+    player = a
+    if (prior) {
+      prior.onended = null
+      fade(prior, 0, 1.1, true)
+    }
+    a.dataset.key = id
+    a.dataset.title = d.title
+    a.dataset.source = d.song ? 'FM-1 samples' : 'Recording'
+    a.loop = sequence || d.loop
+    a.volume = 0
+    a.playbackRate = rate
+    a.preservesPitch = true
+    a.onended = () => {
+      if (a === player) stopMusic()
+    }
+    playingLabel()
+    await a.play()
+    if (a !== player || token !== pending) return
+    fade(a, volume, 0.75)
+    return true
+  } catch (e) {
+    if (token !== pending) return
+    stopMusic()
+    if ($('workStatus'))
+      $('workStatus').textContent = d.song ? e.message : 'Unable to load this recording.'
   }
+}
+async function routePlay(pos = 0, list = playlist) {
+  const part = list[pos]
+  if (!part) return stopMusic()
+  const first = list !== playOrder || !pos || !auto
+  playOrder = list
+  clearTimeout(timer)
+  clock = null
+  if (part.key) {
+    const section = desk.follow(part.key)
+    if (section && (first || section.key !== sectionPlaying)) {
+      if (section.mix) applyMix(section.mix)
+      else if (!first && sectionPlaying) applyMix({ layers: [], volume: 0.58, rate: 1 })
+      sectionPlaying = section.key
+    }
+  }
+  stage = pos
+  if (first || player?.dataset.key !== part.id) {
+    if (!(await music(part.id, true))) return
+  }
+  markActive()
+  const seconds = part.seconds ?? catalog.byId[part.id].seconds
+  const next = list[pos + 1]
+  if (next && catalog.byId[next.id]?.song) sourceFor(catalog.byId[next.id]).catch(() => {})
+  const advance = () => {
+    if (next) routePlay(pos + 1, list)
+    else {
+      stopMusic()
+      if (part.key) {
+        for (const a of layers.values()) fade(a, 0, 0.8, true)
+        layers.clear()
+        renderLayers()
+      }
+    }
+  }
+  // Step after the assigned reading time, even if the source is a loop.
+  scheduleStep(advance, 1000 * seconds)
+}
+function scheduleStep(advance, remaining) {
+  clock = { start: performance.now(), remaining, advance }
+  timer = setTimeout(() => {
+    clock = null
+    advance()
+  }, remaining / rate)
+}
+function readMix() {
+  return { volume, rate, layers: [...layers].map(([id, a]) => [id, a.volume, a.loop]) }
+}
+function applyMix(m) {
+  for (const a of layers.values()) {
+    a.onended = a.onerror = null
+    a.pause()
+  }
+  layers.clear()
+  volume = m.volume
+  rate = m.rate
+  if (player) {
+    player.playbackRate = rate
+    fade(player, volume, 0.2)
+  }
+  $('cueLevel').value = volume * 100
+  $('rate').value = Math.round((rate - 0.8) * 10)
+  for (const [id, v, loop] of m.layers) {
+    const sound = catalog.fx.find((f) => f.id === id)
+    if (!sound) continue
+    startEffect(sound)
+    layers.get(id).volume = v
+    layers.get(id).loop = loop
+  }
+  renderLayers()
 }
 function startEffect(d) {
   const prior = layers.get(d.id)
@@ -186,6 +313,10 @@ function renderLayers() {
   })
 }
 function card(d) {
+  const actions = d.group
+    ? ''
+    : `<button class="assign" data-assign="${text(d.id)}" title="${desk.replace() ? 'Replace cue' : 'Add to section'}" aria-label="${desk.replace() ? 'Replace cue' : 'Add to section'}">${icon('plus')}</button>`
+
   const meta = d.group
     ? d.group + ' · ' + (d.recorded ? 'Library' : 'Generated')
     : d.mood + ' · ' + d.bpm + ' BPM'
@@ -204,7 +335,7 @@ function card(d) {
     '" data-' +
     (d.group ? 'fx' : 'cue') +
     '="' +
-    d.id +
+    text(d.id) +
     '">' +
     icon('play') +
     '</button><div class="itemLabel"><strong>' +
@@ -212,34 +343,34 @@ function card(d) {
     '</strong><small>' +
     text(meta) +
     ' · ' +
-    d.seconds +
+    Math.round(d.seconds * 10) / 10 +
     ' s</small>' +
     by +
     '</div>' +
     (d.group
       ? ''
       : '<button class="editSource" title="Edit this cue in Compose" data-source="' +
-        d.id +
+        text(d.id) +
         '">' +
         icon('pen') +
         '</button>') +
-    '<a class="fileLink"  href="' +
-    url(d) +
-    '" download aria-label="Download ' +
-    text(d.title) +
-    '">' +
-    icon('download') +
-    '</a></div>'
+    actions +
+    (d.song
+      ? ''
+      : `<a class="fileLink" href="${url(d)}" download aria-label="Download ${text(d.title)}">${icon('download')}</a>`) +
+    '</div>'
   )
+}
+function edit(id, target) {
+  const d = catalog.byId[id]
+  if (!d) return
+  openScore({ ...d, parts: catalog.parts[id] }, target)
 }
 function bind() {
   document
-    .querySelectorAll('[data-source]')
-    .forEach(
-      (b) =>
-        (b.onclick = () =>
-          openScore({ ...catalog.byId[b.dataset.source], parts: catalog.parts[b.dataset.source] })),
-    )
+    .querySelectorAll('[data-assign]')
+    .forEach((b) => (b.onclick = () => desk.assign(b.dataset.assign)))
+  document.querySelectorAll('[data-source]').forEach((b) => (b.onclick = () => edit(b.dataset.source)))
   document.querySelectorAll('[data-cue]').forEach((b) => (b.onclick = () => music(b.dataset.cue)))
   document
     .querySelectorAll('[data-fx]')
@@ -249,15 +380,38 @@ function bind() {
 }
 function showCards() {
   const fx = view === 'fx'
-  const rows = (fx ? catalog.fx : catalog.score).filter((d) =>
-    fx
-      ? !d.years.length || d.years.includes(yearCode().slice(0, 4))
-      : d.year === yearCode() || d.year === 'all',
-  )
+
+  const useYear = desk.current().era != null
+  const rows = fx
+    ? catalog.fx.filter((d) => !useYear || !d.years.length || d.years.includes(yearCode().slice(0, 4)))
+    : sourceFilter === 'mine'
+      ? catalog.mine
+      : sourceFilter === 'camera'
+        ? catalog.mine.filter((d) => d.song.camera)
+        : sourceFilter === 'examples'
+          ? catalog.examples
+          : sourceFilter === 'all'
+            ? catalog.score
+            : catalog.score.filter((d) => d.year === yearCode() || d.year === 'all')
+  const chips = fx
+    ? ''
+    : `<div id="sources">${Object.entries({
+        ...(useYear ? { area: 'This map' } : {}),
+        mine: 'My songs',
+        camera: 'Camera',
+        all: 'All Chicago',
+        examples: 'Examples',
+      })
+        .map(
+          ([id, label]) =>
+            `<button data-collection="${id}" class="${sourceFilter === id ? 'selected' : ''}">${label}</button>`,
+        )
+        .join('')}</div>`
   const field = fx ? 'group' : 'mood'
   const classes = [...new Set(rows.map((x) => x[field]))].sort()
   if (!classes.includes(category)) category = ''
   $('program').innerHTML =
+    chips +
     '<div class="row"><input type="search" id="findCue" placeholder="Search ' +
     rows.length +
     (fx ? ' effects' : ' cues') +
@@ -266,7 +420,10 @@ function showCards() {
     '</select></div><p>' +
     (fx
       ? 'Play several sounds together, then mix or loop each layer above. Years are creative suggestions. These recordings and generated effects are modern stand-ins.'
-      : 'Chamber arrangements for strings and winds, made from FM-1 recordings. Pace changes the speed while keeping the pitch.') +
+      : (desk.replace()
+          ? 'Select + to replace the assigned music.'
+          : 'Select + to add music to ' + text(desk.current().title) + '.') +
+        ' The pencil opens the notes in Compose.') +
     '</p><div id="results" class="audGrid"></div>'
   function draw() {
     const selected = rows.filter(
@@ -274,9 +431,23 @@ function showCards() {
         (!category || d[field] === category) &&
         [d.title, d.id, d.group, d.mood].join(' ').toLowerCase().includes(query.toLowerCase()),
     )
-    $('results').innerHTML = selected.map(card).join('') || '<p>No matches for this year.</p>'
+    $('results').innerHTML =
+      selected.map(card).join('') ||
+      '<p>' +
+        (rows.length
+          ? 'No matches. Try a different search.'
+          : 'No saved songs here yet. Save a piece in Compose or choose another collection.') +
+        '</p>'
     bind()
   }
+  document.querySelectorAll('[data-collection]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        sourceFilter = b.dataset.collection
+        category = query = ''
+        showCards()
+      }),
+  )
   $('findCue').value = query
   $('findCue').oninput = (e) => {
     query = e.target.value
@@ -316,7 +487,7 @@ function showRoutes() {
     $('journey').innerHTML =
       '<div class="row"><h3>' +
       text(r.name) +
-      '</h3><button class="primary" id="runRoute">' +
+      '</h3><button class="outline" id="addRoute">Add to section</button><button class="primary" id="runRoute">' +
       icon('play') +
       'Play route</button></div><p>Auto follows the reading times. Choose any stop to jump there. The bed continues across consecutive stops that use the same cue.</p>' +
       '<div class="segments">' +
@@ -328,6 +499,7 @@ function showRoutes() {
         .map((id) => (catalog.byId[id] ? card(catalog.byId[id]) : ''))
         .join('') +
       '</div>'
+    $('addRoute').onclick = () => desk.addRoute(playlist)
     $('runRoute').onclick = () => routePlay()
     document
       .querySelectorAll('.segment')
@@ -359,39 +531,30 @@ function showRoutes() {
   select()
 }
 function section() {
-  for (const key of ['routes', 'score', 'fx']) $('tab-' + key).classList.toggle('on', key === view)
-  if (view === 'routes') showRoutes()
+  for (const key of ['plan', 'routes', 'score', 'fx'])
+    $('tab-' + key).classList.toggle('on', key === view)
+  if (view === 'plan') {
+    desk.plan()
+    markActive()
+  } else if (view === 'routes') showRoutes()
   else showCards()
 }
-export async function chicago(modal, edit) {
-  openScore = edit
+export async function chicago(modal, open, helpers) {
+  openScore = open
   if (!catalog) {
     const [routes, score, fx, parts] = await Promise.all(
       ['routes', 'score', 'effects', 'parts'].map(async (name) =>
-        (await fetch('chicago/' + name + '.json?v=chamber1')).json(),
+        (await fetch('chicago/' + name + '.json?v=projects1')).json(),
       ),
     )
     catalog = { routes, score, fx, parts, byId: Object.fromEntries(score.map((x) => [x.id, x])) }
   }
   modal(
     'Chicago 4D · Sound library',
-    '<div id="eras">' +
-      eras
-        .map(
-          (n, i) =>
-            '<button data-era="' +
-            i +
-            '"><b>' +
-            n.slice(0, 4) +
-            '</b><span>' +
-            n.slice(7) +
-            '</span></button>',
-        )
-        .join('') +
-      '</div>' +
+    '<div id="projectBar"></div><div id="eras"></div>' +
       '<div class="cityGrid"><section class="cityPanel"><div class="cityTabs"><select id="year"  aria-label="Chicago year">' +
       options(eras, year) +
-      '</select><div class="switch"><button id="tab-routes">Jaunts</button><button id="tab-score">Score</button><button id="tab-fx">Sound effects</button></div></div>' +
+      '</select><div class="switch"><button id="tab-plan">Score</button><button id="tab-score">Music library</button><button id="tab-routes">Jaunts</button><button id="tab-fx">Sound FX</button></div></div>' +
       '<div id="program"></div></section><div class="chicagoControls"><h2>' +
       icon('sliders') +
       ' Scene mix</h2><div class="row"><button id="cueStop" title="Stop score">' +
@@ -403,7 +566,7 @@ export async function chicago(modal, edit) {
         ['Slow · 0.8×', 'Easy · 0.9×', 'Original · 1×', 'Brisk · 1.1×', 'Fast · 1.2×'],
         Math.round((rate - 0.8) * 10),
       ) +
-      '</select></label></div><input type="range" id="citySeek" aria-label="Cue position" min="0" max="1000" value="0"><small id="cityTime">No cue playing</small><h3>Sound layers</h3><div id="layers"></div><div class="row"><button class="outline" id="hush">Stop all</button><button id="mixSave" class="primary">Save mix</button></div><div id="mixes"></div><p id="cityHelp">Add a score and layer sounds from the effects tab. The pencil opens the notes of that cue in Compose.</p></div></div>' +
+      '</select></label></div><input type="range" id="citySeek" aria-label="Cue position" min="0" max="1000" value="0"><small id="cityTime">No cue playing</small><h3>Sound layers</h3><div id="layers"></div><div class="row"><button class="outline" id="hush">Stop all</button><button id="mixSave" class="primary">Save mix</button></div><div id="mixes"></div><div class="sectionMix"><button id="sectionMix" class="outline">Attach mix to section</button><button id="removeSectionMix" hidden aria-label="Remove section mix">Remove</button><small id="mixNote"></small></div><p id="cityHelp">Preview uses recordings or FM-1 samples. Add sound layers in Sound FX. Saved mixes stay on this device.</p></div></div>' +
       '<div class="row"><span class="label">' +
       catalog.routes.jaunts.length +
       ' jaunt versions · ' +
@@ -415,19 +578,46 @@ export async function chicago(modal, edit) {
       ' effects</span><button class="outline" id="files">Export catalog</button></div>',
     true,
   )
-  const mark = () =>
-    document
-      .querySelectorAll('[data-era]')
-      .forEach((b) => b.classList.toggle('selected', +b.dataset.era === year))
-  document.querySelectorAll('[data-era]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        $('year').value = b.dataset.era
-        $('year').dispatchEvent(new Event('change'))
-      }),
-  )
-  mark()
-  const key = 'fm1.citymix.1'
+
+  function switchTo(next) {
+    stopAll()
+    playingLabel()
+    renderLayers()
+    year = desk.current().era ?? 1
+    view = next || view
+    if (view === 'routes' && desk.current().era == null) view = 'plan'
+    if (view !== 'score') desk.cancel()
+    query = category = ''
+    sourceFilter = desk.current().era != null ? 'area' : catalog.mine.length ? 'mine' : 'all'
+    section()
+  }
+  desk = builder(catalog, eras, {
+    ...helpers,
+    edit,
+    stop() {
+      stopAll()
+      renderLayers()
+    },
+    follow() {
+      year = desk.current().era ?? 1
+      view = 'plan'
+      section()
+    },
+    play: (list, i) => routePlay(i, list),
+    view: switchTo,
+    refresh: () => {
+      if (view === 'plan') section()
+      if (view === 'score' && !$('findCue')?.matches(':focus')) showCards()
+    },
+  })
+  $('sectionMix').onclick = () => {
+    desk.setMix(readMix())
+    helpers.notice('Section mix saved. Play the section to hear it.')
+  }
+  $('removeSectionMix').onclick = () => desk.setMix(null)
+  view = 'plan'
+  year = desk.current().era ?? 1
+  const key = scoped('fm1.citymix.1')
   const mixes = () => JSON.parse(localStorage.getItem(key) || '[]')
   function savedMixes() {
     const list = mixes()
@@ -452,22 +642,10 @@ export async function chicago(modal, edit) {
         (b) =>
           (b.onclick = () => {
             const m = list[b.dataset.mix]
-            $('year').value = m.year
-            $('year').dispatchEvent(new Event('change'))
-            volume = m.volume
-            rate = m.rate
-            $('cueLevel').value = volume * 100
-            $('rate').value = Math.round((rate - 0.8) * 10)
+            stopAll()
+            if (m.year != null && desk.current().era !== m.year) desk.restore(m.year)
+            applyMix(m)
             if (m.cue) music(m.cue)
-            for (const [id, v, loop] of m.layers) {
-              const item = catalog.fx.find((a) => a.id === id)
-              if (item) {
-                startEffect(item)
-                layers.get(id).volume = v
-                layers.get(id).loop = loop
-              }
-            }
-            renderLayers()
           }),
       )
     $('mixes')
@@ -488,11 +666,11 @@ export async function chicago(modal, edit) {
       $('workStatus').textContent = 'Start a cue or add a sound effect to save a mix.'
       return
     }
-    const name = prompt('Name this Chicago 4D mix', eras[year])?.trim()
+    const name = prompt('Name this mix', desk.current().title)?.trim()
     if (!name) return
     const m = {
       name,
-      year,
+      year: desk.current().era ?? null,
       volume,
       rate,
       cue: player?.dataset.key,
@@ -507,19 +685,15 @@ export async function chicago(modal, edit) {
     $('citySeek').disabled = !d
     $('citySeek').value = d ? (t / d) * 1000 : 0
     $('citySeek').style.setProperty('--pct', (d ? (t / d) * 100 : 0) + '%')
-    $('cityTime').textContent = d ? time(t) + ' / ' + time(d) + ' · Recording' : 'No cue playing'
+    $('cityTime').textContent = d
+      ? time(t) + ' / ' + time(d) + ' · ' + player.dataset.source
+      : 'No cue playing'
   }, 220)
   $('workspace').addEventListener('close', () => clearInterval(timerId), { once: true })
   $('citySeek').oninput = (e) => {
     if (player?.duration) player.currentTime = (player.duration * e.target.value) / 1000
   }
-  $('year').onchange = (e) => {
-    stopAll()
-    year = +e.target.value
-    mark()
-    query = category = ''
-    section()
-  }
+  $('year').onchange = (e) => desk.restore(+e.target.value)
   $('cueStop').onclick = stopMusic
   $('hush').onclick = () => {
     stopAll()
@@ -531,11 +705,22 @@ export async function chicago(modal, edit) {
     if (player) fade(player, volume, 0.05)
   }
   $('rate').onchange = (e) => {
+    const prior = rate
     rate = 0.8 + 0.1 * Number(e.target.value)
+    if (clock) {
+      clearTimeout(timer)
+      scheduleStep(
+        clock.advance,
+        Math.max(0, clock.remaining - (performance.now() - clock.start) * prior),
+      )
+    }
     if (player) player.playbackRate = rate
   }
-  for (const k of ['routes', 'score', 'fx'])
+  for (const k of ['plan', 'routes', 'score', 'fx'])
     $('tab-' + k).onclick = () => {
+      if (k !== 'score') desk.cancel()
+      if (k === 'score')
+        sourceFilter = desk.current().era != null ? 'area' : catalog.mine.length ? 'mine' : 'all'
       view = k
       query = category = ''
       section()
@@ -546,6 +731,16 @@ export async function chicago(modal, edit) {
       JSON.stringify({ routes: catalog.routes, music: catalog.score, effects: catalog.fx }, null, 2),
       'application/json',
     )
-  $('workspace').addEventListener('close', stopAll, { once: true })
+  $('workspace').addEventListener(
+    'close',
+    () => {
+      stopAll()
+      for (const v of cache.values()) v.then((link) => URL.revokeObjectURL(link)).catch(() => {})
+      cache.clear()
+      desk = null
+    },
+    { once: true },
+  )
   section()
+  return desk
 }

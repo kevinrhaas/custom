@@ -8,7 +8,7 @@ import {
   materialize,
 } from './clips.mjs?v=canvas1'
 import { phrase } from './engine.mjs?v=canvas1'
-import * as cloud from './sync.mjs'
+import * as cloud from './sync.mjs?v=projects1'
 function preview(s) {
   const rows = materialize(s, phrase)
   return (
@@ -56,7 +56,7 @@ export function homePage({ scene, dirty, hasDraft, hw, open, library, hook, pane
  <h2>${text(resume.name)}</h2>
  <p>${keys[resume.key]} · ${resume.bpm} BPM · ${resume.bars ? resume.bars + ' bars' : '8 tracks'}${resume.fromPhone ? ' · iPhone' : ''}</p>
  <button class="primary" id="resume">${icon('pad')} ${hasDraft ? 'Continue composing' : 'Open in Compose'}</button></div></div>
- <div class="quickStart">${card('createSong', 'plus', 'New song', 'Blank or generated arrangement')}${card('cameraSong', 'camera', 'Camera composer', 'Record a piece from movement')}${card('citySong', 'city', 'Chicago 4D', 'Explore seven maps and 108 cues')}</div></div>
+ <div class="quickStart">${card('createSong', 'plus', 'New song', 'Blank or generated arrangement')}${card('cameraSong', 'camera', 'Camera composer', 'Record a piece from movement')}${card('citySong', 'city', 'Score projects', 'Build a score or explore Chicago 4D')}</div></div>
  ${local ? `<button class="moveLocal" id="importLocal">${icon('cloud')} Add ${local} local item${local === 1 ? '' : 's'} to this account ${icon('arrow')}</button>` : ''}
  <div class="homeLists"><section><div class="sectionHead"><h2>Recent songs</h2><button id="allSongs">Library ${icon('arrow')}</button></div>
  ${latest.map((s, i) => `<button class="libraryLine" data-recent="${i}">${art(s.id, true)}<span><b>${text(s.name)}</b><small>${s.fromPhone ? 'iPhone camera' : s.camera ? 'Camera' : 'Arrangement'} · ${keys[s.key]} · ${s.bpm} BPM</small></span><small>${age(s.savedAt)}</small>${icon('arrow')}</button>`).join('') || `<div class="noRecent">${icon('folder')}<b>Your songs will appear here</b><p>Save a song in Compose or link your iPhone to bring in camera recordings.</p><button id="seeExamples" class="outline">Browse examples</button></div>`}
@@ -78,7 +78,7 @@ export function homePage({ scene, dirty, hasDraft, hw, open, library, hook, pane
    )
    .join('')}
  </section></div>
- <div class="homeFoot">${card('linkPhone', 'mobile', phone.length ? 'iPhone camera songs' : 'Link iPhone', phone.length ? phone.length + ' in Library · Camera' : 'Bring scores from your phone to this Mac')}${card('setupHardware', 'usb', hw ? 'FM-1 connected' : 'Connect FM-1', hw ? 'Manage live playback' : 'Use USB for live sound and recording')}</div>`
+ <div class="homeFoot">${card('linkPhone', 'mobile', phone.length ? 'iPhone camera songs' : 'Link iPhone', phone.length ? phone.length + ' in Library · Camera' : 'Bring scores from your phone to this Mac')}${card('setupHardware', 'usb', hw ? 'FM-1 connected' : 'Connect FM-1', hw ? 'Manage or disconnect' : 'Use USB for live sound and recording')}</div>`
   $('resume').onclick = () => (resume === scene ? $('studio').click() : open(resume))
   $('createSong').onclick = () => $('new').click()
   $('cameraSong').onclick = () => $('camera').click()
@@ -103,13 +103,13 @@ export function cloudPanel({ modal, notice, close }) {
   modal(
     'Cloud sync',
     a
-      ? `<p>Signed in as <b>${text(a.email)}</b></p><p>${text(cloud.summary())} · ${cloud.songs().length} songs · ${cloud.hooks().length} hooks</p>
+      ? `<p>Signed in as <b>${text(a.email)}</b></p><p>${text(cloud.summary())} · ${cloud.songs().length} songs · ${cloud.hooks().length} hooks · ${cloud.projects().length} projects</p>
  <p>Save a song or hook to sync it. Drafts stay on this device until you save. Deleting a synced item removes it from your account.</p>
  ${n ? `<button id="bring" class="primary filled">Move ${n} device items to this account</button>` : ''}
  <h3>iPhone camera</h3><p>Link once to send saved scores here. Each link allows uploads only. Camera images stay on your phone.</p>
  <button id="pair" class="outline filled">${icon('mobile')} Link iPhone</button><div id="deviceList"></div>
  <button id="logout" class="outline">Sign out</button>`
-      : `<p>Sign in with the same Google account on each device. Saved songs and hooks will sync automatically. You can also link your iPhone camera app.</p>
+      : `<p>Sign in with the same Google account on each device. Saved songs, projects and hooks will sync automatically. You can also link your iPhone camera app.</p>
  <p>${n ? `You have ${n} local items. After sign-in, choose whether to move them to your account.` : 'Your current draft stays on this device.'}</p>
  <button class="primary filled" id="login">Continue with Google</button>`,
   )
@@ -131,7 +131,7 @@ export function cloudPanel({ modal, notice, close }) {
   }
   if (n)
     run('bring', async () => {
-      notice('Moving saved songs and hooks…')
+      notice('Moving saved songs, projects and hooks…')
       await cloud.importLocal()
       close()
       notice('Saved to cloud library')

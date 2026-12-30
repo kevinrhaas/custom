@@ -1,3 +1,4 @@
+import { movement } from './prairie.mjs'
 // The seven map scores supply the metres, keys and recurring figures.
 // Cues use independent parts. All pitch material is diatonic to the scene.
 import { scenes, chicagoYears } from '../site/fm1/engine.mjs'
@@ -32,6 +33,7 @@ function answer(motif, root, reverse) {
   return (steps.length === 3 ? [start, start + reach, end] : [start, end]).join('')
 }
 export function chapter(row, index) {
+  if (row.id.startsWith('lake-')) return movement(row.id)
   const year = chicagoYears.indexOf(row.year)
   const s = structuredClone(scenes[22 + (year < 0 ? shared[index] : year)])
   const id = s.id

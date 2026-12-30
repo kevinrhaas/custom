@@ -13,7 +13,7 @@ import {
 } from './clips.mjs?v=canvas1'
 import { phrase } from './engine.mjs?v=canvas1'
 const clone = structuredClone
-import { hooks as list, saveGroup } from './sync.mjs'
+import { hooks as list, saveGroup } from './sync.mjs?v=projects1'
 function miniature(events) {
   const n = events.map((e) => e.note),
     lo = Math.min(...n),

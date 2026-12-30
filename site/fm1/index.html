@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="style.css?v=canvas1" />
     <link rel="stylesheet" href="canvas.css?v=canvas1" />
     <link rel="stylesheet" href="home.css?v=1" />
+    <link rel="stylesheet" href="projects.css?v=1" />
   </head>
   <body>
     <header>
@@ -17,11 +18,12 @@
         <button id="home" data-icon="home">Home</button
         ><button id="studio" class="current" data-icon="pad">Compose</button>
         <button id="saved" data-icon="folder">Library</button>
-        <button id="chicago" data-icon="city">Chicago 4D</button>
+        <button id="chicago" data-icon="city">Projects</button>
         <button id="camera" data-icon="camera">Camera</button>
       </nav>
       <div class="actions">
         <button id="connect" class="outline" data-icon="usb">Connect FM-1</button
+        ><button id="disconnect" hidden class="outline">Disconnect</button
         ><button
           id="help"
           title="Hardware setup and guide"
@@ -155,6 +157,6 @@
       <div id="content"></div>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="app.mjs?v=home1"></script>
+    <script type="module" src="app.mjs?v=projects1"></script>
   </body>
 </html>

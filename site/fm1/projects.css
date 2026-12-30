@@ -1,0 +1,471 @@
+#workspace.chicago {
+  padding: 24px clamp(18px, 3.3vw, 56px) 68px;
+}
+.chicago .workTitle {
+  margin-bottom: 18px;
+}
+.chicago .workTitle h1 {
+  font-size: clamp(27px, 3vw, 37px);
+}
+#projectBar,
+.sectionLine,
+.endPlan,
+#sources,
+.cueRow,
+.cueTools,
+.camLinks,
+.camStorage {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#projectBar,
+.sectionLine,
+.endPlan,
+#sources,
+.camLinks,
+.camStorage {
+  flex-wrap: wrap;
+}
+#projectBar {
+  padding: 12px 15px;
+  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+#projectPick {
+  font-size: 17px;
+  font-weight: 600;
+  flex: 0 1 320px;
+  min-width: 0;
+  max-width: 100%;
+  height: 42px;
+}
+#workspace #projectStatus {
+  margin: 0 auto 0 3px;
+  font-size: 12px;
+}
+#workspace #eras {
+  display: flex;
+  overflow: auto;
+  gap: 9px;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+#eras button {
+  flex: 1 0 126px;
+  min-height: 79px;
+  max-width: 235px;
+  overflow-wrap: anywhere;
+  padding: 12px 13px;
+}
+#eras #addSection {
+  flex: 0 0 86px;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #525465;
+  background: none;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.chicago .cityGrid {
+  grid-template-columns: minmax(0, 1fr) minmax(302px, 26%);
+}
+.chicago .cityPanel {
+  min-width: 0;
+  padding: 18px 20px;
+  overflow: visible;
+}
+.cityTabs .switch {
+  max-width: 100%;
+}
+.cityTabs .switch button {
+  white-space: nowrap;
+}
+.sectionLine {
+  margin-top: 22px;
+}
+.sectionLine h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.sectionLine > div {
+  flex: 1;
+  min-width: 0;
+}
+#workspace .sectionLine small {
+  margin-top: 3px;
+  font-size: 13px;
+}
+#editSection,
+#renameProject,
+#deleteProject {
+  color: var(--quiet);
+  padding: 6px;
+}
+#cueRibbon {
+  display: flex;
+  gap: 4px;
+  margin: 18px 0 8px;
+  overflow: auto;
+  padding-bottom: 5px;
+}
+#cueRibbon button {
+  flex: 1 0 29px;
+  font-size: 11px;
+  border-radius: 5px;
+  min-height: 25px;
+  height: 25px;
+  padding: 0 5px;
+  background: hsl(calc(162deg + var(--i) * 35deg) 26% 24%);
+  color: hsl(calc(162deg + var(--i) * 35deg) 76% 82%);
+}
+#cueRibbon button:is(.active, :hover) {
+  background: var(--orange);
+  color: #1b1312;
+}
+.cueRow {
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 5px;
+}
+.cueRow.active,
+.cueRow.dragOver {
+  background: #ffa17a14;
+  box-shadow: inset 3px 0 var(--orange);
+}
+.cueRow .num {
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+  font-size: 12px;
+  cursor: grab;
+}
+.cueRow > [data-jump] {
+  background: #2a2b34;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.cueRow > [data-jump] svg {
+  width: 15px;
+}
+.cueRow.active > [data-jump],
+#sources .selected,
+#program button.assign {
+  color: var(--orange);
+  background: #ff996817;
+}
+button.cueDetails {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: block;
+  padding: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cueDetails strong {
+  font-weight: 550;
+  font-size: 15px;
+}
+#workspace .cueDetails small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+.cueTools {
+  gap: 1px;
+}
+.cueTools button,
+.endPlan button,
+#sources button {
+  font-size: 13px;
+  color: #c5c5d3;
+  padding: 7px 9px;
+}
+.cueTools button:is([data-up], [data-down]) {
+  font-size: 17px;
+}
+.cueTools button svg {
+  width: 15px;
+}
+#program button:is(.assign, .editSource) {
+  padding: 6px;
+}
+.endPlan {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.endPlan #playAll {
+  color: var(--orange);
+}
+.blankPlan {
+  text-align: center;
+  padding: 50px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.blankPlan > svg {
+  width: 38px;
+  height: 38px;
+  color: var(--mint);
+}
+.blankPlan button {
+  margin: 20px auto 0;
+}
+#sources {
+  margin: 16px 0 10px;
+  gap: 6px;
+}
+#workspace .gap,
+.danger,
+#disconnect {
+  color: #ffab97;
+}
+#projectForm .projectField {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 14px 0;
+  gap: 7px;
+}
+#projectForm input,
+#projectForm select {
+  width: 100%;
+}
+.camLinks {
+  margin-top: 10px;
+}
+.camStorage {
+  padding: 12px 0;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.camStorage #camWhere {
+  font-size: 12px;
+  flex: 1;
+  min-width: 145px;
+  margin: 0;
+}
+.camLinks button,
+.camStorage button {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+#camCloud {
+  color: var(--mint);
+}
+#disconnect {
+  padding: 8px;
+  font-size: 13px;
+}
+#workspace.chicago #program .audGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 342px), 1fr));
+}
+#workspace.chicago #program .audRow .itemLabel {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#projectBar button,
+#program .sectionLine button {
+  white-space: nowrap;
+}
+@media (max-width: 1110px) {
+  #projectPick {
+    flex: 1 1 210px;
+  }
+  #workspace #projectStatus {
+    order: 5;
+    width: 100%;
+  }
+  header:has(#connect.ready) .brand {
+    font-size: 0;
+    gap: 3px;
+  }
+  header:has(#connect.ready) .brand b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 890px) {
+  .chicago .cityGrid {
+    grid-template-columns: 100%;
+  }
+  .chicagoControls {
+    position: static;
+  }
+  .chicago .cityPanel {
+    padding: 15px;
+  }
+  #projectBar {
+    gap: 5px;
+  }
+  #eras button {
+    flex-basis: 130px;
+  }
+  .cueRow {
+    gap: 7px;
+  }
+}
+@media (max-width: 650px) {
+  #workspace.chicago {
+    padding: 19px 12px 44px;
+  }
+  .chicago .workTitle p {
+    max-width: 92%;
+  }
+  .chicago .workTitle button {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .chicago .cityPanel {
+    padding: 12px;
+  }
+  #projectBar {
+    padding: 10px;
+  }
+  #projectPick {
+    flex-basis: 100%;
+    font-size: 15px;
+  }
+  #projectBar button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  #addProject {
+    margin-left: auto;
+  }
+  #workspace #projectStatus {
+    margin-top: 5px;
+  }
+  #workspace #eras {
+    gap: 6px;
+  }
+  #eras button {
+    min-height: 65px;
+    padding: 9px;
+  }
+  #eras b {
+    font-size: 17px;
+  }
+  #eras span {
+    font-size: 11px;
+  }
+  .cityTabs .switch {
+    width: 100%;
+    gap: 1px;
+  }
+  .cityTabs .switch button {
+    font-size: 12px;
+    padding: 7px 4px;
+    flex: auto;
+  }
+  .sectionLine > div {
+    flex-basis: 100%;
+  }
+  .sectionLine {
+    margin-top: 15px;
+    gap: 6px;
+  }
+  .sectionLine h2 {
+    font-size: 19px;
+  }
+  .cueRow {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 0;
+  }
+  .cueRow .num {
+    display: none;
+  }
+  .cueTools {
+    margin-left: auto;
+  }
+  .cueTools button {
+    padding: 7px 6px;
+  }
+  .cueRow .cueDetails {
+    flex-basis: calc(100% - 44px);
+  }
+  .cueTools {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .cueTools button:first-child {
+    margin-left: 32px;
+  }
+  .cueTools button:nth-child(2) {
+    margin-right: auto;
+  }
+  #program .row {
+    flex-wrap: wrap;
+  }
+  #program .row > * {
+    max-width: 100%;
+  }
+  #program .audRow {
+    gap: 4px;
+    padding: 7px;
+  }
+  .camStorage button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  header:has(#connect.ready) .brand b {
+    display: none;
+  }
+  #connect.ready {
+    font-size: 11px;
+    padding: 7px;
+  }
+  #disconnect {
+    font-size: 12px;
+  }
+  #sources {
+    gap: 1px;
+  }
+  #sources button {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+#workspace .planHelp {
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+.sectionMix {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#workspace #mixNote {
+  font-size: 12px;
+  margin: 0;
+}
+.sectionMix button {
+  font-size: 13px;
+}
+#stopProject {
+  color: var(--orange);
+}
+.chicago .cityPanel {
+  max-height: none;
+}
+@media (max-width: 900px) {
+  #projectBar #addProject {
+    margin-left: 0;
+  }
+  .chicago .cityGrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .chicago .cityGrid > * {
+    width: 100%;
+  }
+}

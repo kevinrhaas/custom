@@ -150,6 +150,7 @@ function track(label, events, endBeat = 0) {
 export function midi(s, route = 2, fxCh = 1, seconds = 60) {
   const tempo = Math.round(60000000 / s.bpm),
     meta = [[0, 255, 81, 3, ...be(tempo).slice(1)]]
+  if (s.chamber && s.span === 3) meta.push([0, 255, 88, 4, 3, 2, 24, 8])
   const list = score(s, route, seconds)
   // Movement cues appear on the conductor track in MIDI editors.
   s.camera?.form?.forEach((part, i, form) => {

@@ -6,9 +6,9 @@ Create an arrangement with eight tracks and play it through recorded FM-1 sample
 
 ## Home and cloud sync
 
-**Home** opens the current device’s draft, recent songs, saved hooks, camera, Chicago 4D and hardware setup. Choose **Set up cloud sync** and sign in with Google. Use the same account in other browsers, including Safari on your phone. If you have existing device items, open **Cloud sync** and choose **Move device items** on each device that has local work. This moves the saved songs and hooks into the signed-in library after the server accepts them.
+**Home** opens the current device’s draft, recent songs, saved hooks, Camera, score projects and hardware setup. Choose **Set up cloud sync** and sign in with Google. Use the same account in other browsers, including Safari on your phone. If you have existing device items, open **Cloud sync** and choose **Move device items** on each device that has local work. This moves the saved songs, hooks and score projects into the signed-in library after the server accepts them.
 
-**Save** commits an arrangement. Hooks sync when generated or saved. An active editor keeps its own changes if another device saves a version. Saving an older version creates a separate song. Removing an item from the signed-in web library removes it across devices. Unsaved drafts, favorites, USB recordings and Chicago scene mixes stay local. While disconnected, keep the app open until Home says **Synced**. Use a trusted browser profile because the browser caches cloud data.
+**Save** commits an arrangement. Hooks sync when generated or saved. An active editor keeps its own changes if another device saves a version. Saving an older version creates a separate song. Removing an item from the signed-in web library removes it across devices. Unsaved drafts, favorites, USB recordings and standalone scene mixes stay local. A mix attached to a section syncs with its project. While disconnected, keep the app open until Home says **Synced**. Use a trusted browser profile because the browser caches cloud data.
 
 Choose **Home → Cloud → Link iPhone** to create a private QR code. In the native app open **Saved → Link this iPhone**, scan or paste the link and confirm **Link & sync scores**. Only pair with a code from your own account. Existing phone scores and new takes appear in **Recent songs** and **Library → Camera**. To stop uploads, revoke that link on Home and unlink the phone. Use **Sync now** in the iPhone app to retry. The phone connection sends score data only. It grants no download, edit or delete access to cloud songs.
 
@@ -63,20 +63,31 @@ The 20 one-minute takes and the Neon Keys performance were played through the ph
 
 The repository's existing GitHub Pages workflow serves the static files under site/fm1. No new hosting service or application installation is necessary.
 
-## Chicago 4D alternate score
+## Score projects
 
-[Chicago 4D library](https://custom.polecat.live/fm1/#chicago)
+[Open Projects](https://custom.polecat.live/fm1/#projects) and choose **New project**. Name your first section and optionally give it a year or period. Use **+ Section** to add chapters. Choose the pencil beside the section name to rename it, change its position or remove it.
 
-Choose a map, a jaunt and its reading level or a self-guided trek. Play the route or jump to a stop. Timing follows the route's nominal reading times. Layer sound effects, balance their levels and save a mix to recall later. These controls play recorded audio. Use the pencil on any of the 108 cues to open its actual score in Compose, including the triple-meter pieces. Editing a score leaves the route and original recording intact.
+1. Use **Add cue** to choose a saved song, camera composition, example or Chicago score. Drag cues or use the arrows to reorder them. Select the title to change its role or duration. If a linked song is deleted, use **Replace** to repair the assignment.
+2. Press play beside a cue to start there. Play the section or the entire project to follow the cue sheet. The clock uses the assigned durations and adjusts for pace. Recorded cues and previews rendered from FM-1 samples play in the browser. Open the pencil beside a cue to edit its notes in Compose or hear it through the connected FM-1. Use **Save → Save & assign** to return to the score.
+3. Add ambience in **Sound FX**. Set pace and volume, then choose **Attach mix to section** to recall those settings and layers at the section entrance. **Save mix** keeps a separate preset on this device.
+4. Projects save automatically. Sign in to sync them across browsers. The exported cue sheet is JSON with references to library items. It does not embed audio or song files.
+
+### Chicago 4D
+
+Choose **Chicago 4D** to explore the template. The first change makes a personal copy. Each of the seven maps has a starting sequence of 16 moods. The full music library includes alternate cues, openings, transitions and finales. Under **Jaunts**, choose a reading level or trek to play or add to the selected section. Jaunts use nominal reading times. Trek stop durations are estimates.
 
 - **Chamber** is the default routing for Portage and the seven map themes covering 1812, 1835, 1871, both 1893 maps, 1904 and 1933. Channel 1 carries the principal line with a custom voice. Channel 2 uses the string sound already selected on Voice 2. Select a sustained string voice there if needed. No notes go to channel 3. Other scenes keep their own routing. The eight-part version specifies string and woodwind programs for the standard bank.
 - These scores use upper melodies, moving inner parts and held cello notes. The only active effects are a low-pass filter and room reverb. The hardware previews combine a direct performance with separately recorded FM-1 bow and reed notes arranged into sections, with expressive swells, stereo placement and room ambience. Live playback is a smaller ensemble. The recordings are modern FM interpretations, not archival performances or recordings of acoustic instruments.
-- All 108 mood, route and transition cues use the chamber material. Looping cues carry their releases across the seam. Their note sources and the seven map performances come from the FM-1 over USB. The separate effects library and original ambient and neon selections are unchanged. The score generator is in fm1/score.mjs.
-- The route manifest uses Chicago 4D's data/music/jaunts.json (Git blob 2075af9288801d624776d59162e118d1d0a80501), jaunt reading times and 19 trek IDs. The 1893 and 1933 scenes have their own openings, beds and finales in place of the earlier 1904 assignments. The Fort Dearborn and Great Fire cue changes follow the project plan.
+- All 147 cues have editable scores. The 39 new interludes fill the missing year and mood combinations. Their original melodies use open intervals, long string lines and exchanges between reeds and strings, drawing on the orchestral color of Dvořák and Copland. The interludes are arranged from previously recorded FM-1 USB samples with releases carried across the loop. See fm1/score.mjs and fm1/prairie.mjs.
+- The route manifest covers 301 jaunt versions and 83 stops across 19 treks. Fifteen treks follow Chicago 4D goals. The Studio itineraries for 1812, 1835, 1893 Downtown and 1904 are creative additions. The two 1893 maps and 1933 now have distinct changes within their jaunts.
 - The [effects manifest](chicago/effects.json) lists each source, credit and license. There are 65 nonmusical library excerpts from the project's CC0 and public-domain collection. Level adjustment, clipping to the selected excerpt and short edge fades were applied. Six additional sound designs (early motorcar, sedan, wagon wheels, dog growl, winter wind and belt-driven shop) were generated with Sound. Year filters are suggested placements, not historical evidence or approval for the primary Chicago 4D site.
 - The exported catalog and source folders are designed for an independent audition. No changes are made to the Chicago 4D production site or its soundtrack.
 
 Run the scheduler and manifest checks with `node fm1/test.mjs` from the repository root.
+
+## Disconnecting the FM-1
+
+Use **Disconnect** in the header or **Disconnect FM-1** in Camera and review the warning. Cancel keeps the connection. **Restore & disconnect** stops playback, finishes any active USB recording as a WAV, restores the selected voice and shared effects and closes the ports. Wait for the unplug message. You may need to reselect other part programs. Finish your camera take before disconnecting.
 
 ## Camera composer
 
@@ -84,7 +95,7 @@ Choose **Camera** to audition [Coral and Aqua](coral-and-aqua.mp3), a 16-bar per
 
 1. Choose Weightless, Nocturne, Glass pulse or Film score and a key, tempo and length. On touch devices select Front or Rear before turning on the camera.
 2. Select **Turn on camera** and allow camera access. Each colored box has a matching four-note figure below the picture. These notes show its starting shape in the home key. The actual phrase adapts to the chord.
-3. **Compose from scene** turns recent changes into a repeatable score. **Record live & save** follows movement as you play. Select samples or connect the instrument in Compose before opening Camera. Watch the phrase indicator, let the song finish or choose **Stop & save now** to keep a shorter take.
+3. **Compose from scene** turns recent changes into a repeatable score. **Record live & save** follows movement as you play. Use **Connect FM-1** directly in Camera for hardware playback, or use samples. **Sign in for sync** connects the library. Without sign-in the take saves in this browser. Watch the phrase indicator, let the song finish or choose **Stop & save now** to keep a shorter take.
 4. Reopen the finished piece under **Library → Camera**. Replay with the camera off, change the notes or mix and export MIDI or WAV. Choose **Export → Two-bar hook** to save the opening melody as an eight-beat MIDI clip.
 
 The opening two-bar hook repeats immediately. A steady quarter-note pulse and a shared eighth-note grid keep the answers in time. New colors can take the next two-bar phrase, answer in a lower register or wait. The 16- and 32-bar forms bring the hook back after the contrasting section. The eight-bar sketch brings back its head before the final resolution.

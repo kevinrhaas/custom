@@ -166,9 +166,9 @@ export function openCamera(modal, save, hardware, route) {
     '<div class="cameraGrid"><div><div class="lens"><video id="lens" muted playsinline></video><canvas id="boxes"></canvas><div id="shade">' +
       icon('camera') +
       '<strong>Camera off</strong><button class="primary" id="startLens">Turn on camera</button></div></div><div id="subjects"></div><p id="camStatus">Each color carries a melody. New colors join every two bars.</p><div id="cameraDemo"><a href="coral-and-aqua.mid" download>Download MIDI</a><b>Coral and Aqua</b> · Example recording<audio id="cameraAudio" controls preload="none" aria-label="Coral and Aqua recorded on FM-1" src="coral-and-aqua.mp3"></audio></div></div>' +
-      '<div class="cameraPanel"><h2>Record a song</h2><p class="outputBadge">' +
+      '<div class="cameraPanel"><h2>Record a song</h2><p class="outputBadge" id="camOutput">' +
       (hardware.sampled ? 'FM-1 samples · Device untouched' : 'Live FM-1 · USB MIDI') +
-      '</p><label class="label">Title</label><input type="text" id="camName" maxlength="48" value="Camera study ' +
+      '</p><div class="camLinks"><button id="camLink" class="outline">Connect FM-1</button><button id="camSample" class="outline" hidden>Use samples</button></div><label class="label">Title</label><input type="text" id="camName" maxlength="48" value="Camera study ' +
       new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
       '"><label class="label">Style</label><select id="camStyle">' +
       options(
@@ -183,7 +183,7 @@ export function openCamera(modal, save, hardware, route) {
       (navigator.maxTouchPoints > 0
         ? '<div class="row"><label>Camera <select id="lensSide"><option value="user">Front</option><option value="environment">Rear</option></select></label></div>'
         : '') +
-      '<div id="camButtons"><button class="outline filled" hidden id="enableCamera">Turn on camera</button><button class="primary filled" id="compose" disabled>Compose from scene</button><button class="outline filled" id="perform" disabled>Record live & save</button><button class="outline filled" hidden id="endTake">Stop & save now</button><button id="cancelTake" hidden class="filled">Discard take</button><div id="beatRail" hidden><div id="phraseBars"></div><div id="beatLine"><span id="beatInfo"></span><div id="beats"><i></i><i></i><i></i><i></i></div></div></div><div id="barStatus"></div></div></div></div>' +
+      '<div class="camStorage"><button id="camCloud" class="outline">Sign in for sync</button><small id="camWhere"></small></div><div id="camButtons"><button class="outline filled" hidden id="enableCamera">Turn on camera</button><button class="primary filled" id="compose" disabled>Compose from scene</button><button class="outline filled" id="perform" disabled>Record live & save</button><button class="outline filled" hidden id="endTake">Stop & save now</button><button id="cancelTake" hidden class="filled">Discard take</button><div id="beatRail" hidden><div id="phraseBars"></div><div id="beatLine"><span id="beatInfo"></span><div id="beats"><i></i><i></i><i></i><i></i></div></div></div><div id="barStatus"></div></div></div></div>' +
       '<p>Record live to follow movement as it happens, or compose a whole song from the scene so far. Both save editable notes to Library → Camera. Video stays in this tab.</p>',
     true,
   )
@@ -430,6 +430,9 @@ export function openCamera(modal, save, hardware, route) {
     const performer = new Player(hardware)
     const selectors = [
       enable,
+      $('camLink'),
+      $('camCloud'),
+      $('camSample'),
       apply,
       perform,
       ...document.querySelectorAll('.cameraGrid input,.cameraGrid select:not(#lensSide)'),
@@ -526,5 +529,22 @@ export function openCamera(modal, save, hardware, route) {
     } catch (e) {
       status.textContent = e.message
     }
+  }
+  return {
+    get recording() {
+      return !!take
+    },
+    lost() {
+      if (take) take.finish(true)
+    },
+    setOutput(next, nextRoute) {
+      if (take || disposed) return false
+      hardware = next
+      route = nextRoute
+      $('camOutput').textContent = next.sampled
+        ? 'FM-1 samples · No hardware needed'
+        : 'Live FM-1 · USB MIDI'
+      return true
+    },
   }
 }

@@ -140,7 +140,7 @@
   "bpm": 72,
   "role": "Bed",
   "loop": true,
-  "seconds": 40.0,
+  "seconds": 40,
   "arrangement": "Chamber"
  },
  {
@@ -188,7 +188,7 @@
   "bpm": 80,
   "role": "Bed",
   "loop": true,
-  "seconds": 27.0,
+  "seconds": 27,
   "arrangement": "Chamber"
  },
  {
@@ -373,7 +373,7 @@
  },
  {
   "id": "overture-1812",
-  "title": "The river mouth \u00b7 Overture",
+  "title": "The river mouth · Overture",
   "year": "1812",
   "mood": "Arrival",
   "source": 23,
@@ -385,7 +385,7 @@
  },
  {
   "id": "finale-1812",
-  "title": "The river mouth \u00b7 Finale",
+  "title": "The river mouth · Finale",
   "year": "1812",
   "mood": "Farewell",
   "source": 23,
@@ -440,7 +440,7 @@
   "bpm": 60,
   "role": "Roam",
   "loop": true,
-  "seconds": 32.0,
+  "seconds": 32,
   "arrangement": "Chamber"
  },
  {
@@ -505,7 +505,7 @@
  },
  {
   "id": "overture-1835",
-  "title": "Wolf Point \u00b7 Overture",
+  "title": "Wolf Point · Overture",
   "year": "1835",
   "mood": "Arrival",
   "source": 24,
@@ -517,7 +517,7 @@
  },
  {
   "id": "finale-1835",
-  "title": "Wolf Point \u00b7 Finale",
+  "title": "Wolf Point · Finale",
   "year": "1835",
   "mood": "Farewell",
   "source": 24,
@@ -560,7 +560,7 @@
   "bpm": 72,
   "role": "Portal",
   "loop": true,
-  "seconds": 20.0,
+  "seconds": 20,
   "arrangement": "Chamber"
  },
  {
@@ -637,7 +637,7 @@
  },
  {
   "id": "overture-1871",
-  "title": "The wooden city \u00b7 Overture",
+  "title": "The wooden city · Overture",
   "year": "1871",
   "mood": "Arrival",
   "source": 25,
@@ -649,7 +649,7 @@
  },
  {
   "id": "finale-1871",
-  "title": "The wooden city \u00b7 Finale",
+  "title": "The wooden city · Finale",
   "year": "1871",
   "mood": "Farewell",
   "source": 25,
@@ -728,7 +728,7 @@
   "bpm": 60,
   "role": "Roam",
   "loop": true,
-  "seconds": 24.0,
+  "seconds": 24,
   "arrangement": "Chamber"
  },
  {
@@ -769,7 +769,7 @@
  },
  {
   "id": "overture-1893",
-  "title": "The White City \u00b7 Overture",
+  "title": "The White City · Overture",
   "year": "1893",
   "mood": "Arrival",
   "source": 26,
@@ -781,7 +781,7 @@
  },
  {
   "id": "finale-1893",
-  "title": "The White City \u00b7 Finale",
+  "title": "The White City · Finale",
   "year": "1893",
   "mood": "Farewell",
   "source": 26,
@@ -836,7 +836,7 @@
   "bpm": 90,
   "role": "Roam",
   "loop": true,
-  "seconds": 32.0,
+  "seconds": 32,
   "arrangement": "Chamber"
  },
  {
@@ -896,12 +896,12 @@
   "bpm": 60,
   "role": "Roam",
   "loop": true,
-  "seconds": 32.0,
+  "seconds": 32,
   "arrangement": "Chamber"
  },
  {
   "id": "overture-1893_downtown",
-  "title": "State Street \u00b7 Overture",
+  "title": "State Street · Overture",
   "year": "1893_downtown",
   "mood": "Arrival",
   "source": 27,
@@ -913,7 +913,7 @@
  },
  {
   "id": "finale-1893_downtown",
-  "title": "State Street \u00b7 Finale",
+  "title": "State Street · Finale",
   "year": "1893_downtown",
   "mood": "Farewell",
   "source": 27,
@@ -980,7 +980,7 @@
   "bpm": 90,
   "role": "Roam",
   "loop": true,
-  "seconds": 24.0,
+  "seconds": 24,
   "arrangement": "Chamber"
  },
  {
@@ -1028,12 +1028,12 @@
   "bpm": 60,
   "role": "Roam",
   "loop": true,
-  "seconds": 24.0,
+  "seconds": 24,
   "arrangement": "Chamber"
  },
  {
   "id": "overture-1904",
-  "title": "Prairie Avenue \u00b7 Overture",
+  "title": "Prairie Avenue · Overture",
   "year": "1904",
   "mood": "Arrival",
   "source": 28,
@@ -1045,7 +1045,7 @@
  },
  {
   "id": "finale-1904",
-  "title": "Prairie Avenue \u00b7 Finale",
+  "title": "Prairie Avenue · Finale",
   "year": "1904",
   "mood": "Farewell",
   "source": 28,
@@ -1076,7 +1076,7 @@
   "bpm": 60,
   "role": "Closing",
   "loop": false,
-  "seconds": 14.0,
+  "seconds": 14,
   "arrangement": "Chamber"
  },
  {
@@ -1165,7 +1165,7 @@
  },
  {
   "id": "overture-1933",
-  "title": "Century of Progress \u00b7 Overture",
+  "title": "Century of Progress · Overture",
   "year": "1933",
   "mood": "Arrival",
   "source": 29,
@@ -1177,7 +1177,7 @@
  },
  {
   "id": "finale-1933",
-  "title": "Century of Progress \u00b7 Finale",
+  "title": "Century of Progress · Finale",
   "year": "1933",
   "mood": "Farewell",
   "source": 29,
@@ -1244,7 +1244,7 @@
   "bpm": 90,
   "role": "Roam",
   "loop": true,
-  "seconds": 24.0,
+  "seconds": 24,
   "arrangement": "Chamber"
  },
  {
@@ -1293,6 +1293,474 @@
   "role": "Roam",
   "loop": true,
   "seconds": 24.83,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1812-reflective",
+  "title": "Wind off the dunes",
+  "year": "1812",
+  "mood": "Reflective",
+  "source": 23,
+  "bpm": 58,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 66.21,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1812-elegant",
+  "title": "Blue trade cloth",
+  "year": "1812",
+  "mood": "Elegant",
+  "source": 23,
+  "bpm": 74,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 51.89,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1812-warm",
+  "title": "Ashes of the hearth",
+  "year": "1812",
+  "mood": "Warm",
+  "source": 23,
+  "bpm": 65,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 59.08,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-reflective",
+  "title": "Cottonwood landing",
+  "year": "1835",
+  "mood": "Reflective",
+  "source": 24,
+  "bpm": 61,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 47.21,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-watchful",
+  "title": "The night ferry",
+  "year": "1835",
+  "mood": "Watchful",
+  "source": 24,
+  "bpm": 70,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 41.14,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-mystery",
+  "title": "Down the cut",
+  "year": "1835",
+  "mood": "Mystery",
+  "source": 24,
+  "bpm": 59,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 48.81,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-elegant",
+  "title": "Dance at the inn",
+  "year": "1835",
+  "mood": "Elegant",
+  "source": 24,
+  "bpm": 85,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 33.88,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-urgent",
+  "title": "Mail from the East",
+  "year": "1835",
+  "mood": "Urgent",
+  "source": 24,
+  "bpm": 99,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 29.09,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-peril",
+  "title": "Breaking the ice",
+  "year": "1835",
+  "mood": "Peril",
+  "source": 24,
+  "bpm": 87,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 33.1,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1835-warm",
+  "title": "A table for two",
+  "year": "1835",
+  "mood": "Warm",
+  "source": 24,
+  "bpm": 72,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 40,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1871-reflective",
+  "title": "Rain over the tracks",
+  "year": "1871",
+  "mood": "Reflective",
+  "source": 25,
+  "bpm": 56,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 51.43,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1871-watchful",
+  "title": "The bell keeper",
+  "year": "1871",
+  "mood": "Watchful",
+  "source": 25,
+  "bpm": 74,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 38.92,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1871-elegant",
+  "title": "Theatre lights",
+  "year": "1871",
+  "mood": "Elegant",
+  "source": 25,
+  "bpm": 80,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 36,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1871-urgent",
+  "title": "News across the bridge",
+  "year": "1871",
+  "mood": "Urgent",
+  "source": 25,
+  "bpm": 103,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 27.96,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1871-warm",
+  "title": "Soup kitchen windows",
+  "year": "1871",
+  "mood": "Warm",
+  "source": 25,
+  "bpm": 68,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 42.35,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-reflective",
+  "title": "Light on the basin",
+  "year": "1893",
+  "mood": "Reflective",
+  "source": 26,
+  "bpm": 64,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 60,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-watchful",
+  "title": "Keeper of the gate",
+  "year": "1893",
+  "mood": "Watchful",
+  "source": 26,
+  "bpm": 73,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 52.6,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-mystery",
+  "title": "Lanterns on Wooded Island",
+  "year": "1893",
+  "mood": "Mystery",
+  "source": 26,
+  "bpm": 62,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 61.94,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-elegant",
+  "title": "Court in white",
+  "year": "1893",
+  "mood": "Elegant",
+  "source": 26,
+  "bpm": 91,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 42.2,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-urgent",
+  "title": "Against the turnstile",
+  "year": "1893",
+  "mood": "Urgent",
+  "source": 26,
+  "bpm": 108,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 35.56,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-peril",
+  "title": "A gust at the summit",
+  "year": "1893",
+  "mood": "Peril",
+  "source": 26,
+  "bpm": 89,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 43.15,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893-warm",
+  "title": "A ribbon for home",
+  "year": "1893",
+  "mood": "Warm",
+  "source": 26,
+  "bpm": 76,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 50.53,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-reflective",
+  "title": "The last transfer",
+  "year": "1893_downtown",
+  "mood": "Reflective",
+  "source": 27,
+  "bpm": 61,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 47.21,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-watchful",
+  "title": "Through the viaduct",
+  "year": "1893_downtown",
+  "mood": "Watchful",
+  "source": 27,
+  "bpm": 80,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 36,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-mystery",
+  "title": "Under the clock",
+  "year": "1893_downtown",
+  "mood": "Mystery",
+  "source": 27,
+  "bpm": 69,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 41.74,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-elegant",
+  "title": "Gloves and parasols",
+  "year": "1893_downtown",
+  "mood": "Elegant",
+  "source": 27,
+  "bpm": 94,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 30.64,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-urgent",
+  "title": "Catch the cable car",
+  "year": "1893_downtown",
+  "mood": "Urgent",
+  "source": 27,
+  "bpm": 111,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 25.95,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-peril",
+  "title": "Sparks on the line",
+  "year": "1893_downtown",
+  "mood": "Peril",
+  "source": 27,
+  "bpm": 96,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 30,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1893_downtown-warm",
+  "title": "Southbound in sunlight",
+  "year": "1893_downtown",
+  "mood": "Warm",
+  "source": 27,
+  "bpm": 74,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 38.92,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1904-watchful",
+  "title": "Footsteps on marble",
+  "year": "1904",
+  "mood": "Watchful",
+  "source": 28,
+  "bpm": 72,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 40,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1904-urgent",
+  "title": "The telegram",
+  "year": "1904",
+  "mood": "Urgent",
+  "source": 28,
+  "bpm": 101,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 28.51,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1904-peril",
+  "title": "Storm shutters",
+  "year": "1904",
+  "mood": "Peril",
+  "source": 28,
+  "bpm": 86,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 33.49,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-reflective",
+  "title": "After the exhibition",
+  "year": "1933",
+  "mood": "Reflective",
+  "source": 29,
+  "bpm": 64,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 45,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-watchful",
+  "title": "Night watch at the pier",
+  "year": "1933",
+  "mood": "Watchful",
+  "source": 29,
+  "bpm": 78,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 36.92,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-mystery",
+  "title": "Blue glass at midnight",
+  "year": "1933",
+  "mood": "Mystery",
+  "source": 29,
+  "bpm": 66,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 43.64,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-elegant",
+  "title": "A silver invitation",
+  "year": "1933",
+  "mood": "Elegant",
+  "source": 29,
+  "bpm": 88,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 32.73,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-urgent",
+  "title": "Across the causeway",
+  "year": "1933",
+  "mood": "Urgent",
+  "source": 29,
+  "bpm": 107,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 26.92,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-peril",
+  "title": "Above the water",
+  "year": "1933",
+  "mood": "Peril",
+  "source": 29,
+  "bpm": 91,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 31.65,
+  "arrangement": "Chamber"
+ },
+ {
+  "id": "lake-1933-warm",
+  "title": "A kite by the lagoon",
+  "year": "1933",
+  "mood": "Warm",
+  "source": 29,
+  "bpm": 78,
+  "role": "Interlude",
+  "loop": true,
+  "seconds": 36.92,
   "arrangement": "Chamber"
  }
 ]
