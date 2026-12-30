@@ -36,6 +36,17 @@ test("Full editions survive loading, export and reopening", () => {
     const linked = new Set<string>();
     const original = s.scenes.filter((c) => !c.alternative);
     assert.equal(original.length, meta.cards);
+    const locations = new Set(
+      s.items.filter((p) => p.kind === "Locations").map((p) => p.id),
+    );
+    assert.ok(locations.size, key);
+    for (const c of s.scenes)
+      assert.equal(
+        c.refs.filter((id) => locations.has(id)).length,
+        c.narration ? 0 : 1,
+        key + " " + c.title,
+      );
+
     for (const c of original) {
       assert.ok(c.title && c.sceneType && c.source?.heading, key);
       const present = c.refs.filter((id) => people.has(id));
@@ -95,7 +106,8 @@ test("Full editions survive loading, export and reopening", () => {
         new Set(beats.map((c) => flow.byId.get(c.id)?.lane)).size,
         1,
       );
-      assert.equal(scenarioDraft(s, path, 25).scenes.at(-1)?.id, root);
+      const light = scenarioDraft(s, path, 25);
+      assert.equal(light.scenes.length, original.length);
       assert.ok(
         beats.every(
           (v, n) =>
@@ -110,13 +122,34 @@ test("Full editions survive loading, export and reopening", () => {
         [from.id, ...beats.map((v) => v.id)],
       );
       const draft = scenarioDraft(s, path);
-      assert.equal(draft.scenes.at(-1)?.id, beats[2].id);
+      const pivot = original.indexOf(from);
+      assert.equal(draft.scenes[pivot].id, root);
+      assert.equal(draft.scenes.length, original.length);
+      assert.ok(draft.scenes[pivot].text.includes(beats[0].text));
       assert.ok(
         draft.scenes.every(
-          (c) => !c.alternative && !c.choices && c.id !== from.id,
+          (c, i) =>
+            !c.alternative &&
+            c.id !== from.id &&
+            (c.ripple
+              ? (key === "The Intercept" || i >= pivot) &&
+                c.text !== original[i].text
+              : c.text === original[i].text),
         ),
       );
-      assert.equal(draft.edges.length, draft.scenes.length - 1);
+      assert.ok(
+        draft.scenes.filter((c) => c.ripple).length >=
+          light.scenes.filter((c) => c.ripple).length,
+      );
+      const ids = new Set(draft.scenes.map((c) => c.id));
+      assert.ok(draft.edges.every((e) => ids.has(e.from) && ids.has(e.to)));
+      if (key !== "The Intercept") {
+        assert.equal(draft.edges.length, draft.scenes.length - 1);
+        assert.ok(
+          draft.scenes[original.indexOf(target)].text.includes(beats[1].text),
+        );
+        assert.ok(draft.scenes.at(-1)!.text.includes(beats[2].text));
+      }
     }
     assert.ok(
       readJSON(output(scenarioDraft(s, paths[0]), "json")).scenes.length >= 3,

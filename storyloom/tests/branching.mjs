@@ -29,7 +29,13 @@ try {
   await click("Add scene");
   await card("The summit").locator(".flowFork").waitFor();
   assert.equal(await card("The summit").locator(".flowFork").innerText(), "3");
-  assert.equal(await p.locator(".flowConnections button").count(), 3);
+  assert.equal(
+    await p.locator(".flowConnections button[aria-pressed]").count(),
+    3,
+  );
+  await click("Reflow a choice");
+  await p.locator(".reflowTotal").waitFor();
+  await p.keyboard.press("Escape");
   await p.waitForTimeout(300);
   await p.reload();
   await click("Flow");

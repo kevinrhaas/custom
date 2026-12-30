@@ -12,6 +12,16 @@ To run locally on this Mac, open [localhost](http://localhost:5184/) or double-c
 - **New story** accepts a premise, theme, goal, object, setting and names. Review automatic name suggestions, which use capitalization and can mistake a place for a person. Add cast members ten at a time. Pick character depth, plot intensity and a writing style. Multiple chapters repeat the selected structure with variations. The offline engine supplies a starting outline or short draft passages. It does not generate a finished full-length manuscript.
 - **My stories** opens the home library. Duplicate, import or reopen work there. Edits in dialogs take effect when saved. The Script tab saves as you type. Keep JSON exports as backups.
 
+## Reflow a story
+
+In **Flow**, click **What if** or select an alternate at a fork in a full edition. In a custom story, select **Reflow a choice** on a scene with decisions. The map highlights proposed changes in teal. Long stories group markers. Use **All downstream** to inspect each reachable scene, compare it to the original, edit it, or override a keep or revise choice. Higher ripple strength broadens the match. The original remains available under **Versions**.
+
+Offline review uses the authored milestones, cast links, nearby scenes, objects, goals and shared words. Treat its short outlines as suggestions. It can miss indirect effects and flag unrelated scenes. To request a model review, choose a provider and click **Check continuity**. The writer receives groups of up to 24 downstream scene excerpts, the decision and story context, then proposes revised outlines. **Write this scene** and **Write next** request finished text from the original scene and nearby context. A batch runs up to ten paid requests. Check the results and save the alternate before closing or switching choices.
+
+**Settings** shows token usage by model for this tab, including the last reported provider rate window when available. Set an optional personal token budget for a remaining count. This reminder does not enforce an account spending limit. Unreported or interrupted calls may still be billed. Each device tracks its own usage.
+
+Flow cards show a setting and short synopsis or passage excerpt. Change **Scene setting** on the first tab of the editor, choose **Narration** for unplaced material, or add a location. **Elements** shows the current cast first. Search or expand the other characters to add them.
+
 ## From blank scenes to a draft
 
 Choose **New story → Blank canvas → Plan blank scenes**. Add up to 500 scenes per batch. Enter cast names separated by commas, optionally paste scene titles one per line, and toggle automatic connections. To add another batch use the layers button beside **Add scene**. Existing positions stay in place. Open a card to edit its beat, synopsis, elements and decisions. Use **Edit group** to attach characters to several cards.

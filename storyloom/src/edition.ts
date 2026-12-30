@@ -1,3 +1,4 @@
+import { stageEdition } from "./places";
 import { addAlternatives, type PathSpec } from "./alternatives";
 import catalog from "./editions.json";
 import {
@@ -244,5 +245,5 @@ export function buildEdition(key: string, data: EditionData): Story {
   if (s.scenes.length !== meta.graphSize)
     throw Error("Incomplete edition paths");
   arrange(s);
-  return s;
+  return stageEdition(s, true);
 }

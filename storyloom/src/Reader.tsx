@@ -232,6 +232,8 @@ export function Reader({
                 key={d.next}
                 onClick={() => {
                   const j = s.scenes.findIndex((v) => v.id === d.next);
+                  if (s.scenes[j]?.alternative?.step === 0)
+                    return open("scenarios", d.next);
                   if (j >= 0) {
                     filter(s.scenes[j].alternative ? "What if" : "");
                     go(j);

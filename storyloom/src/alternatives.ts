@@ -1,14 +1,13 @@
+import { turn, review, materialize } from "./reflow";
 import {
   act,
   arc,
-  arrange,
   edge,
   isBook,
   scene,
   words,
   type Scene,
   type Story,
-  uid,
 } from "./model";
 
 export type PathSpec = {
@@ -170,64 +169,7 @@ export function alternatives(s: Story) {
 }
 export type PathPreview = ReturnType<typeof alternatives>[number];
 
-// Keep the lead-in to the pivot. A whole source scene can already describe
-// the decision and its consequences, so replace it with the new premise.
-export function scenarioDraft(s: Story, path: PathPreview, strength = 100) {
-  const parents = new Map<string, string>();
-  const queue = [s.scenes[0].id];
-  parents.set(queue[0], "");
-  const links = new Map<string, string[]>();
-  for (const e of s.edges) {
-    const list = links.get(e.from) || [];
-    list.push(e.to);
-    links.set(e.from, list);
-  }
-  for (let k = 0; k < queue.length && !parents.has(path.from.id); k++) {
-    for (const child of links.get(queue[k]) || [])
-      if (!parents.has(child)) {
-        parents.set(child, queue[k]);
-        queue.push(child);
-      }
-  }
-  const byId = new Map(s.scenes.map((c) => [c.id, c]));
-  const prefix: Scene[] = [];
-  for (let id = parents.get(path.from.id); id; id = parents.get(id))
-    prefix.push(byId.get(id)!);
-  const scenes = structuredClone([
-    ...prefix.reverse(),
-    ...path.beats.slice(0, Math.max(1, Math.ceil((3 * strength) / 100))),
-  ]);
-  for (const c of scenes) {
-    delete c.choices;
-    delete c.alternative;
-  }
-  const first = scenes[prefix.length];
-  first.text =
-    (path.actor?.name || "Decision") + " · " + path.label + "\n\n" + first.text;
-  if (isBook(s)) first.minutes = words(first.text);
-  const draft: Story = {
-    ...s,
-    id: uid(),
-    updated: Date.now(),
-    title: s.title + " · " + path.label,
-    scenes,
-    threads: [],
-    edges: scenes.slice(1).map((c, i) => edge(scenes[i].id, c.id, c.arc)),
-    acts: s.acts
-      .filter((a) => scenes.some((c) => c.act === a.id))
-      .map((a) => ({ ...a })),
-    arcs: s.arcs
-      .filter((a) => scenes.some((c) => c.arc === a.id))
-      .map((a) => ({ ...a })),
-    items: structuredClone(s.items),
-    prompt:
-      s.prompt +
-      "\nAlternate outline from " +
-      path.from.title +
-      " · " +
-      path.label,
-  };
-  delete draft.edition;
-  arrange(draft);
-  return draft;
+export function scenarioDraft(s: Story, path: PathPreview, strength = 65) {
+  const t = turn(path);
+  return materialize(s, t, review(s, t, strength));
 }

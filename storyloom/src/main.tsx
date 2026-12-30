@@ -1,4 +1,6 @@
-import { alternatives } from "./alternatives";
+import { stageEdition, setting } from "./places";
+import { Meter } from "./Meter";
+import { ReflowPanel, type WriterOptions } from "./ReflowPanel";
 import { ScenarioBrowser } from "./Scenarios";
 import { DecisionMaker } from "./DecisionMaker";
 import { SceneType } from "./sceneTypes";
@@ -19,7 +21,7 @@ import { type Pack } from "./motifs";
 import { Canvas, Avatar } from "./Canvas";
 import { Field, Num, Choice, Create, Specs } from "./Create";
 import { heading, download, importText, readJSON } from "./files";
-import { trace, fork, choiceLabel, type Decision } from "./decisions";
+import { prepare, choiceLabel, type Decision } from "./decisions";
 import {
   example,
   blank,
@@ -230,6 +232,7 @@ function Studio({ user }: { user: User | null }) {
     load(user)
       .then(({ stories: list, synced, recovered }) => {
         if (!live) return;
+        list.forEach((s) => stageEdition(s));
         // A private link can select only a draft already in this account's library.
         const params = new URLSearchParams(location.hash.slice(1));
         const target = params.get("story");
@@ -908,7 +911,9 @@ function Studio({ user }: { user: User | null }) {
           <dialog
             open
             className={
-              ["create", "templates", "play", "scenarios"].includes(type)
+              ["create", "templates", "play", "scenarios", "decision"].includes(
+                type,
+              )
                 ? "large"
                 : ""
             }
@@ -966,7 +971,7 @@ function Studio({ user }: { user: User | null }) {
                             return;
                           }
                           create({
-                            ...draft,
+                            ...stageEdition(draft),
                             id: uid(),
                             updated: Date.now(),
                             version: undefined,
@@ -1106,7 +1111,17 @@ function Studio({ user }: { user: User | null }) {
                 />
               )}
               {type === "decision" && currentScene && (
-                <Decisions {...{ s, c: currentScene, version, change, open }} />
+                <Decisions
+                  {...{
+                    s,
+                    c: currentScene,
+                    version,
+                    change,
+                    open,
+                    chooseEngine,
+                  }}
+                  engine={{ provider, token, model }}
+                />
               )}
               {type === "settings" && (
                 <>
@@ -1131,6 +1146,7 @@ function Studio({ user }: { user: User | null }) {
                   ) : (
                     <>
                       <Field label="Model ID" value={model} set={setModel} />
+                      <Meter provider={provider} model={model} settings />
                       {local ? (
                         <label>
                           API key · optional when set on the server
@@ -1146,9 +1162,9 @@ function Studio({ user }: { user: User | null }) {
                         {local
                           ? "A key entered here stays in memory until reload."
                           : "The hosted writer uses owner-only keys stored on the server."}{" "}
-                        Generate and Co-writer send requested scenes, connected
-                        story context and your instructions to {provider}.
-                        Provider charges may apply.
+                        Generate, reflow and Co-writer send requested scenes,
+                        connected story context and your instructions to{" "}
+                        {provider}. Provider charges may apply.
                       </p>
                     </>
                   )}
@@ -1164,6 +1180,8 @@ function Studio({ user }: { user: User | null }) {
               )}
               {type === "scenarios" && (
                 <ScenarioBrowser
+                  engine={{ provider, token, model }}
+                  chooseEngine={chooseEngine}
                   s={s}
                   start={id}
                   visit={(v, read) => {
@@ -1308,14 +1326,31 @@ function SceneEdit({
   const [v, set] = useState(c),
     [tab, show] = useState("Story"),
     [q, search] = useState("");
+  const locations = s.items
+    .filter((p) => p.kind === "Locations")
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const [custom, newPlace] = useState<string | null>(null);
   function patch(p: Partial<Scene>) {
     set({ ...v, ...p });
   }
   function saveScene(next?: () => void) {
+    if (custom !== null && !custom.trim()) {
+      show("Story");
+      return;
+    }
     change((d) => {
       const idx = d.scenes.findIndex((a) => a.id === c.id);
-      if (idx < 0) d.scenes.push(v);
-      else d.scenes[idx] = v;
+      let edited = v;
+      if (custom?.trim()) {
+        const place =
+          locations.find(
+            (p) => p.name.toLowerCase() === custom.trim().toLowerCase(),
+          ) ?? item("Locations", custom.trim());
+        if (!locations.includes(place)) d.items.push(place);
+        edited = { ...v, refs: [...v.refs, place.id] };
+      }
+      if (idx < 0) d.scenes.push(edited);
+      else d.scenes[idx] = edited;
       order(d);
     });
     if (next) next();
@@ -1351,6 +1386,54 @@ function SceneEdit({
       </div>
       {tab === "Story" && (
         <>
+          <label>
+            Scene setting
+            <select
+              aria-label="Scene setting"
+              value={
+                custom !== null
+                  ? "new"
+                  : locations.find((p) => v.refs.includes(p.id))?.id ||
+                    (v.narration || v.text.trim() || v.summary.trim()
+                      ? "narration"
+                      : "")
+              }
+              onChange={(e) => {
+                const id = e.target.value;
+                newPlace(id === "new" ? "" : null);
+                patch({
+                  refs: [
+                    ...v.refs.filter((k) => !locations.some((p) => p.id === k)),
+                    ...(id && id !== "new" && id !== "narration" ? [id] : []),
+                  ],
+                  narration: id === "narration",
+                });
+              }}
+            >
+              <option disabled value="">
+                Choose a setting…
+              </option>
+              <option value="narration">Narration</option>
+              <option value="new">+ New location</option>
+              {locations.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {custom !== null && (
+            <input
+              autoFocus
+              aria-label="New location name"
+              placeholder="Enter a location name to save"
+              value={custom}
+              onChange={(e) => newPlace(e.target.value)}
+            />
+          )}
+          {locations.filter((p) => v.refs.includes(p.id)).length > 1 && (
+            <small>{setting(s, v)} · Edit multiple locations in Elements</small>
+          )}
           <div className="cols">
             <label>
               Section
@@ -1438,43 +1521,68 @@ function SceneEdit({
       {tab === "Elements" && (
         <>
           <input
+            type="search"
             placeholder="Filter story elements"
+            aria-label="Filter story elements"
             value={q}
             onChange={(e) => search(e.target.value)}
           />
-          {categories.map((k) => (
-            <div key={k}>
-              <h4>{k}</h4>
-              <div className="tags">
-                {s.items
-                  .filter(
-                    (p) =>
-                      p.kind === k &&
-                      p.name.toLowerCase().includes(q.toLowerCase()),
-                  )
-                  .map((p) => (
-                    <button
-                      key={p.id}
-                      className={v.refs.includes(p.id) ? "on" : ""}
-                      onClick={() =>
-                        patch({
-                          refs: v.refs.includes(p.id)
-                            ? v.refs.filter((id) => id !== p.id)
-                            : [...v.refs, p.id],
-                        })
-                      }
-                    >
-                      {k === "Characters" && <Avatar p={p} />}
-                      {p.name}
-                    </button>
-                  ))}
-                <button onClick={() => saveScene(() => open("item", k))}>
-                  <Plus />
-                  New
+          {categories.map((k) => {
+            const all = s.items.filter((p) => p.kind === k);
+            const current = all.filter((p) => v.refs.includes(p.id));
+            const rest = all.filter(
+              (p) =>
+                !v.refs.includes(p.id) &&
+                p.name.toLowerCase().includes(q.trim().toLowerCase()),
+            );
+            function tag(p: Item) {
+              const on = v.refs.includes(p.id);
+              return (
+                <button
+                  key={p.id}
+                  aria-pressed={on}
+                  className={on ? "on" : ""}
+                  onClick={() => {
+                    if (k === "Locations") newPlace(null);
+                    patch({
+                      refs: on
+                        ? v.refs.filter((id) => id !== p.id)
+                        : [...v.refs, p.id],
+                      ...(k === "Locations" ? { narration: false } : {}),
+                    });
+                  }}
+                >
+                  {k === "Characters" && <Avatar p={p} />}
+                  {p.name}
                 </button>
+              );
+            }
+            return (
+              <div key={k} className="elementGroup">
+                <h4>
+                  {k} · {current.length} in scene
+                </h4>
+                <div className="tags">
+                  {current.map(tag)}
+                  <button onClick={() => saveScene(() => open("item", k))}>
+                    <Plus />
+                    New
+                  </button>
+                </div>
+                {rest.length > 0 &&
+                  (q.trim() || rest.length <= 6 ? (
+                    <div className="tags available">{rest.map(tag)}</div>
+                  ) : (
+                    <details>
+                      <summary>
+                        Show {rest.length} other {k.toLowerCase()}
+                      </summary>
+                      <div className="tags available">{rest.map(tag)}</div>
+                    </details>
+                  ))}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </>
       )}
       {tab === "Links" && (
@@ -1562,7 +1670,9 @@ function Decisions({
   change,
   open,
   version,
-}: {
+  engine,
+  chooseEngine,
+}: WriterOptions & {
   s: Story;
   c: Scene;
   change: Change;
@@ -1580,12 +1690,8 @@ function Decisions({
         : [{ label: "New choice", next: "", outcome: "" }],
   );
   const [i, pick] = useState(0),
-    [strength, impact] = useState(65),
     cur = list[i];
-  const { affected, off } = trace(s, c.id, cur.next, strength);
-  const outline = alternatives(s).find(
-    (p) => p.from.id === c.id && p.root === cur.next,
-  );
+  const { base, decision, omitted } = prepare(s, c.id, cur);
   const patch = (p: Partial<Decision>) =>
     set(list.map((v, j) => (i === j ? { ...v, ...p } : v)));
   function applyDecisions(d: Story) {
@@ -1663,55 +1769,23 @@ function Decisions({
           Remove alternative
         </button>
       )}
-      <label>
-        Ripple strength · {strength}%
-        <input
-          type="range"
-          min={1}
-          max={100}
-          value={strength}
-          onChange={(e) => impact(+e.target.value)}
-        />
-      </label>
-      <p>
-        {outline ? (
-          <>
-            {Math.ceil((3 * strength) / 100)} of 3 alternate beats will follow
-            the lead-in in a separate draft. At 100% the draft includes the
-            alternate ending.
-          </>
-        ) : (
-          <>
-            {affected.size} scenes gain consequence notes. Strong effects also
-            add draft text. {off.size} scenes on other routes will be omitted
-            from this version.
-          </>
-        )}
-      </p>
-      <div className="waterfall">
-        {[...affected].map(([k, n]) => (
-          <div className="row" key={k}>
-            <span>+{n}</span>
-            {s.scenes.find((c) => c.id === k)?.title}
-          </div>
-        ))}
-      </div>
-      <div className="actions">
-        <button onClick={saveChoices}>Save choices</button>
-        <button
-          className="primary"
-          disabled={!cur.label.trim() || !cur.outcome.trim()}
-          onClick={() => {
-            const base = structuredClone(s);
-            applyDecisions(base);
-            change(applyDecisions);
-            version(fork(base, c.id, cur, strength), cur.label);
-          }}
-        >
-          <GitBranch />
-          Create version
-        </button>
-      </div>
+      {omitted > 0 && (
+        <small>
+          {omitted} scenes exclusive to other routes are omitted from this
+          version.
+        </small>
+      )}
+      <button onClick={saveChoices}>Save choices</button>
+      <ReflowPanel
+        key={JSON.stringify([i, cur])}
+        engine={engine}
+        chooseEngine={chooseEngine}
+        s={base}
+        t={decision}
+        disabled={!cur.label.trim() || !cur.outcome.trim()}
+        action="Create version"
+        save={(draft) => version(draft, cur.label)}
+      />
     </>
   );
 }
@@ -2327,6 +2401,7 @@ function Writer({
   }
   return (
     <>
+      <Meter provider={provider} model={model} />
       <label>
         Scene
         <select
@@ -2557,6 +2632,7 @@ function PlayStory({
     c.choices?.filter((d) => d.next && next.some((v) => v.id === d.next)) || [];
   const step = (id: string, text = "") => {
     const v = s.scenes.find((c) => c.id === id);
+    if (v?.alternative?.step === 0) return open("scenarios", v.id);
     if (v) {
       go([...path, v]);
       show(text);

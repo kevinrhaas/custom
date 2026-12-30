@@ -1,3 +1,4 @@
+import { stageEdition } from "./places";
 import { cleanFlow } from "./flowEdit";
 import { packs, subjects } from "./motifs";
 import { z } from "zod";
@@ -23,6 +24,7 @@ const str = z.string(),
 const schema = z.object({
   threads: z.array(z.object({ person: id, from: id, to: id })).optional(),
   iconPack: z.enum(packs).optional(),
+  staged: z.boolean().optional(),
   edition: str.optional(),
   sample: z.boolean().optional(),
   parent: str.optional(),
@@ -60,6 +62,7 @@ const schema = z.object({
   scenes: z.array(
     z.object({
       sceneType: str.optional(),
+      narration: z.boolean().optional(),
       alternative: z
         .object({
           from: id,
@@ -132,7 +135,7 @@ export function readJSON(raw: string): Story {
   )
     throw Error("Invalid references");
   cleanFlow(s);
-  return { ...s, id: uid(), updated: Date.now() };
+  return stageEdition({ ...s, id: uid(), updated: Date.now() });
 }
 function placeHeading(text: string) {
   return /^(INT\.?\/EXT\.|INT\.|EXT\.|I\/E\.|EST\.)\s/i.test(text);

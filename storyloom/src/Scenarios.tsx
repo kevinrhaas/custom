@@ -1,12 +1,8 @@
 import { useMemo, useState } from "react";
-import {
-  ArrowRight,
-  GitBranch,
-  ChevronLeft,
-  ChevronRight,
-  BookOpen,
-} from "lucide-react";
-import { alternatives, phases, scenarioDraft } from "./alternatives";
+import { ArrowRight, ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
+import { turn } from "./reflow";
+import { ReflowPanel, type WriterOptions } from "./ReflowPanel";
+import { alternatives, phases } from "./alternatives";
 import type { Story } from "./model";
 
 export function ScenarioBrowser({
@@ -14,7 +10,9 @@ export function ScenarioBrowser({
   start,
   visit,
   save,
-}: {
+  engine,
+  chooseEngine,
+}: WriterOptions & {
   s: Story;
   start: string;
   visit: (id: string, read?: boolean) => void;
@@ -170,25 +168,37 @@ export function ScenarioBrowser({
               <h3>{path.label}</h3>
             </div>
           </div>
-          <div className="pathSteps">
-            {path.beats.map((c, i) => (
-              <div key={c.id}>
-                <small>{phases[i]}</small>
-                <p>{c.text || c.summary}</p>
-                {i === 1 && path.target && (
-                  <button
-                    title="Compare with the source"
-                    onClick={() => visit(path.target!.id, true)}
-                  >
-                    Reimagines #{s.scenes.indexOf(path.target) + 1} ·{" "}
-                    {path.target.title} <ArrowRight />
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
+          <details className="revisit">
+            <summary>Story milestones</summary>
+            <div className="pathSteps">
+              {path.beats.map((c, i) => (
+                <div key={c.id}>
+                  <small>{phases[i]}</small>
+                  <p>{c.text || c.summary}</p>
+                  {i === 1 && path.target && (
+                    <button
+                      title="Compare with the source"
+                      onClick={() => visit(path.target!.id, true)}
+                    >
+                      Reimagines #{s.scenes.indexOf(path.target) + 1} ·{" "}
+                      {path.target.title} <ArrowRight />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </details>
+          <ReflowPanel
+            key={path.root}
+            s={s}
+            engine={engine}
+            chooseEngine={chooseEngine}
+            t={turn(path)}
+            action="Save alternate draft"
+            save={(draft) => save(draft, path.root, path.label)}
+          />
           {later.length > 0 && (
-            <details className="revisit" key={path.root}>
+            <details className="revisit" key={"related-" + path.root}>
               <summary>
                 {later.length} related{" "}
                 {later.length === 1 ? "decision" : "decisions"} to revisit
@@ -214,26 +224,9 @@ export function ScenarioBrowser({
               </div>
             </details>
           )}
-          <small>
-            These three beats are an alternate outline. A new draft keeps the
-            lead-in, replaces the decision passage and follows this ending.
-          </small>
-          <div className="row wrap">
-            <button onClick={() => visit(path.from.id)}>Show decision</button>
-            <button onClick={() => visit(path.root)}>
-              <GitBranch />
-              Preview in Flow
-            </button>
-            <div className="grow" />
-            <button
-              className="primary"
-              onClick={() =>
-                save(scenarioDraft(s, path), path.root, path.label)
-              }
-            >
-              Save alternate draft
-            </button>
-          </div>
+          <button onClick={() => visit(path.from.id)}>
+            Show decision in Flow
+          </button>
         </>
       )}
     </div>

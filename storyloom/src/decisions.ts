@@ -1,5 +1,6 @@
-import { alternatives, scenarioDraft } from "./alternatives";
-import { uid, arrange, type Story, removeScenes } from "./model";
+import { alternatives } from "./alternatives";
+import { turn, materialize, review, type Turn } from "./reflow";
+import { type Story, removeScenes } from "./model";
 export interface Decision {
   characterId?: string;
   label: string;
@@ -48,65 +49,60 @@ export function trace(s: Story, from: string, next: string, strength: number) {
     range,
   };
 }
+export function prepare(
+  s: Story,
+  from: string,
+  choice: Decision,
+): { base: Story; decision: Turn; omitted: number } {
+  const path = alternatives(s).find(
+    (p) => p.from.id === from && p.root === choice.next,
+  );
+  if (path) {
+    const t = turn(path);
+    const original = path.from.choices?.find((v) => v.next === choice.next);
+    if (
+      choice.label !== original?.label ||
+      !choice.label.startsWith("What if · ")
+    )
+      t.decision = choice.label;
+    if (choice.characterId) t.actor = choice.characterId;
+    t.now = choice.outcome;
+    return { base: s, decision: t, omitted: 0 };
+  }
+  const base = structuredClone(s);
+  const c = base.scenes.find((c) => c.id === from)!;
+  if (c.alternative) for (const scene of base.scenes) delete scene.alternative;
+  const { off } = trace(base, from, choice.next, 100);
+  if (choice.next) {
+    base.edges = base.edges.filter(
+      (e) => e.from !== from || e.to === choice.next,
+    );
+    delete c.choices;
+  }
+  const omitted = base.scenes.filter(
+    (c) => off.has(c.id) && !c.alternative,
+  ).length;
+  removeScenes(base, off);
+  const cast = choice.characterId ? [choice.characterId] : c.refs;
+  return {
+    base,
+    decision: {
+      from: c,
+      cast,
+      actor: choice.characterId,
+      decision: choice.label,
+      now: choice.outcome,
+    },
+    omitted,
+  };
+}
+
 export function fork(
   s: Story,
   from: string,
   choice: Decision,
   strength: number,
 ) {
-  const path = alternatives(s).find(
-    (p) => p.from.id === from && p.root === choice.next,
-  );
-  if (path) {
-    const draft = scenarioDraft(s, path, strength);
-    const first = draft.scenes.find((c) => c.id === path.root)!;
-    first.result = choiceLabel(s, choice);
-    first.summary = choice.outcome;
-    first.text = first.result + "\n\n" + choice.outcome;
-    return draft;
-  }
-  const d = structuredClone(s),
-    c = d.scenes.find((c) => c.id === from)!;
-  const { affected, off, range } = trace(s, from, choice.next, strength);
-  d.id = uid();
-  d.title += " · " + choice.label;
-  d.updated = Date.now();
-  c.result = choiceLabel(s, choice);
-  c.summary += "\nDecision — " + c.result + ". " + choice.outcome;
-  if (c.text) c.text += "\n\n" + choice.outcome;
-  if (choice.next)
-    d.edges = d.edges.filter((e) => e.from !== from || e.to === choice.next);
-  removeScenes(d, off);
-  for (const sc of d.scenes) {
-    const n = affected.get(sc.id);
-    if (!n) continue;
-    const person =
-      d.items.find((i) => i.kind === "Characters" && sc.refs.includes(i.id))
-        ?.name || "The group";
-    const goal = d.items.find(
-      (i) => i.kind === "Goals" && sc.refs.includes(i.id),
-    )?.name;
-    const context =
-      n === 1
-        ? choice.outcome
-        : n === range
-          ? "The price of “" + choice.label + "” comes due."
-          : "The consequences of “" + choice.label + "” spread.";
-    const action =
-      n === 1
-        ? person + " changes course" + (goal ? " to " + goal : "") + "."
-        : n === range
-          ? person + " must live with the result."
-          : person +
-            " risks losing " +
-            (goal ? "the chance to " + goal : "an ally") +
-            ".";
-    sc.summary = context + " " + action + "\n" + sc.summary;
-    const effect = ((strength / 100) * (range - n + 1)) / range;
-    if (sc.text && effect >= 0.25)
-      sc.text = context + " " + action + "\n\n" + sc.text;
-    sc.ripple = Math.round(effect * 100);
-  }
-  arrange(d);
-  return d;
+  const { base, decision } = prepare(s, from, choice);
+  return materialize(base, decision, review(base, decision, strength));
 }

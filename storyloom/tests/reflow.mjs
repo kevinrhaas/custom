@@ -1,0 +1,109 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const p = await browser.newPage({ viewport: { width: 1360, height: 940 } });
+  p.setDefaultTimeout(7000);
+  const errors = [],
+    requests = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  const click = (t) => p.getByText(t, { exact: true }).first().click();
+  const label = (t) => p.getByLabel(t, { exact: true });
+  const url = process.env.URL || "http://localhost:5184/";
+  await p.route("**/api/write", async (route) => {
+    const body = route.request().postDataJSON();
+    requests.push(body);
+    const text = body.prompt.startsWith("Edit a story")
+      ? JSON.stringify([
+          [
+            16,
+            "Terms of peace",
+            "Banquo sends Fleance to collect the signed agreement.",
+          ],
+        ])
+      : "The torches sputter. Banquo pulls a chair up to the council table.";
+    await route.fulfill({
+      json: {
+        text,
+        usage: { input: 320, output: 80 },
+        windows: [{ kind: "tokens", limit: 3500, remaining: 3100 }],
+      },
+    });
+  });
+  await p.goto(url);
+  await click("Templates");
+  await click("Full texts · 16");
+  await click("Pride and Prejudice");
+  await click("Open in Flow");
+  await p.locator(".flowNode.chosen .flowCopy").waitFor();
+  const chosen = p.locator(".flowNode.chosen .flowCopy");
+  assert.match(await chosen.innerText(), /Longbourn/);
+  assert.ok((await chosen.locator("span").last().innerText()).length > 12);
+  await p.getByTitle("Edit scene", { exact: true }).click();
+  assert.equal(
+    await label("Scene setting").locator("option:checked").innerText(),
+    "Longbourn",
+  );
+  await click("Elements");
+  const group = p.locator(".elementGroup").first();
+  assert.ok(await group.locator("button.on").count());
+  assert.equal(await group.locator("details[open]").count(), 0);
+  await label("Filter story elements").fill("Lady Catherine");
+  await group
+    .locator("button")
+    .filter({ hasText: "Lady Catherine de Bourgh" })
+    .click();
+  assert.ok(
+    await group
+      .locator("button.on")
+      .filter({ hasText: "Catherine de Bourgh" })
+      .count(),
+  );
+  await click("Story");
+  await label("Scene setting").selectOption("new");
+  await label("New location name").fill("Bennet library");
+  await click("Save scene");
+  await chosen.filter({ hasText: "Bennet library" }).waitFor();
+  await click("Canvas");
+  await click("Templates");
+  await click("Full texts · 16");
+  await click("Macbeth");
+  await click("Open in Flow");
+  await p.getByLabel("Jump to scene").selectOption({ index: 14 });
+  await p
+    .locator(".flowConnections button")
+    .filter({ hasText: "Buy Banquo" })
+    .click();
+  await p.locator(".reflowTotal").filter({ hasText: "31 total" }).waitFor();
+  if (url.includes("localhost")) {
+    await p.getByLabel("Write revised scenes").selectOption("OpenAI");
+    assert.equal(requests.length, 0);
+    await click("Check continuity · 1 request");
+    await p.getByText(/400 tokens used/).waitFor();
+    await click("Write this scene");
+    await p.getByText(/800 tokens used/).waitFor();
+    await p.getByText(/3,100 left/).waitFor();
+    assert.equal(requests.length, 2);
+    assert.ok(requests[1].prompt.includes("signed agreement"));
+    await p.screenshot({ path: "/tmp/sl-meter12.png" });
+  }
+  await click("Save alternate draft");
+  await p.getByText(/Version saved · Buy Banquo/).waitFor();
+  assert.equal(
+    await p.getByLabel("Jump to scene").locator("option").count(),
+    31,
+  );
+  if (requests.length)
+    await p
+      .locator(".flowNode.chosen")
+      .filter({ hasText: "torches sputter" })
+      .waitFor();
+  assert.deepEqual(errors, []);
+  console.log(
+    "Settings, cast filtering, alternate route, full version and " +
+      requests.length +
+      " simulated writer requests passed",
+  );
+} finally {
+  await browser.close();
+}

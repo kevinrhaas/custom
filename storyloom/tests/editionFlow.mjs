@@ -84,26 +84,29 @@ try {
     assert.equal(await decisions.locator("option").count(), m.decisions);
     await decisions.selectOption({ index: m.decisions - 1 });
     assert.equal(await p.locator(".pathSteps p").count(), 3);
-    const name = await p.locator(".pathSplit h3").last().innerText();
-    if (title === "Hamlet") await shot("compare6");
-    await click("Preview in Flow");
-    await p.locator(".flowTitle b").filter({ hasText: name }).waitFor();
-    await click("Main route");
-    await p.getByTitle("Play from this scene").click();
-    await p.locator("dialog h2").filter({ hasText: name }).waitFor();
-    await p.keyboard.press("Escape");
+    assert.match(
+      await p.locator(".reflowTotal").innerText(),
+      new RegExp(m.cards + " total"),
+    );
+    await p.getByLabel("Review scene").waitFor();
+    if (title === "Hamlet") await shot("compare12");
     if (title === "Macbeth") {
-      await p.locator(".flowGuide .whatIf").click();
       await p.getByLabel("Search decisions").fill("musket");
       await click("Clear filters");
       await p.getByLabel("Search decisions").fill("buy banquo");
+      const review = p.getByLabel("Review scene");
+      assert.ok((await review.locator("option").count()) > 3);
+      await p.getByLabel("Next passage", { exact: true }).click();
+      await click("Keep original");
+      await click("Use automatic choice");
       await click("Save alternate draft");
       await p.getByText(/Version saved · Buy Banquo/).waitFor();
       await p
         .locator(".flowTitle b")
         .filter({ hasText: "Buy Banquo" })
         .waitFor();
-    }
+      assert.equal(await jump.locator("option").count(), m.cards);
+    } else await p.keyboard.press("Escape");
     await click("Canvas");
     console.log(title, m.cards, "cards");
     count++;

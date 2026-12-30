@@ -63,3 +63,70 @@ test("writing feedback distinguishes credit exhaustion and throttling", async (t
     );
   }
 });
+test("writer meters cache, rate windows, truncated output and throttling without leaking headers", async (t) => {
+  const original = global.fetch;
+  t.after(() => {
+    global.fetch = original;
+  });
+  const { requestText } = await import("../writer/provider.js");
+  const usage = {
+    input_tokens: 21,
+    output_tokens: 11,
+    cache_read_input_tokens: 100,
+    cache_creation_input_tokens: 50,
+  };
+  const run = (provider, body, headers, status = 200) => {
+    global.fetch = async () =>
+      Response.json(body, {
+        status,
+        headers: { ...headers, secret: "never-echo" },
+      });
+    return requestText(
+      { provider, model: "fixture", key: "fixture", prompt: "test" },
+      (code, response) => {
+        assert.ok(!JSON.stringify(response).includes("never-echo"));
+        return { code, ...response };
+      },
+    );
+  };
+  const headers = {
+    "x-ratelimit-limit-tokens": "10000",
+    "x-ratelimit-remaining-tokens": "9980",
+    "x-ratelimit-reset-tokens": "1m5.5s",
+  };
+  const now = Date.now();
+  const open = await run(
+    "OpenAI",
+    { usage, output: [{ content: [{ text: "done" }] }] },
+    headers,
+  );
+  assert.deepEqual(open.usage, { input: 21, output: 11 });
+  assert.equal(open.windows[0].remaining, 9980);
+  assert.ok(
+    open.windows[0].resetAt >= now + 65500 &&
+      open.windows[0].resetAt <= Date.now() + 65500,
+  );
+  const claude = await run(
+    "Anthropic",
+    { usage, content: [{ text: "done" }] },
+    {
+      "anthropic-ratelimit-input-tokens-limit": "2000",
+      "anthropic-ratelimit-input-tokens-remaining": "0",
+      "anthropic-ratelimit-input-tokens-reset": "2030-01-01T00:00:00Z",
+    },
+  );
+  assert.deepEqual(claude.usage, { input: 171, output: 11 });
+  assert.equal(claude.windows[0].remaining, 0);
+  assert.equal(claude.windows[0].resetAt, Date.UTC(2030, 0, 1));
+  const partial = await run(
+    "Anthropic",
+    { usage, content: [{ text: "cut off" }], stop_reason: "max_tokens" },
+    {},
+  );
+  assert.equal(partial.code, 422);
+  assert.equal(partial.usage.output, 11);
+  assert.equal(partial.text, undefined);
+  const limited = await run("OpenAI", { error: {} }, headers, 429);
+  assert.equal(limited.windows[0].limit, 10000);
+  assert.equal(limited.usage, undefined);
+});

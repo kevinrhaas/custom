@@ -1,3 +1,4 @@
+import { Meter } from "./Meter";
 import { choiceLabel } from "./decisions";
 import { useState, useEffect, useRef } from "react";
 import { Num, Field, Choice } from "./Create";
@@ -193,6 +194,7 @@ export function Generate({
   }
   return (
     <>
+      <Meter provider={engine.provider} model={engine.model} />
       {!busy && !ready.length && (
         <>
           <div className="cols">

@@ -52,6 +52,7 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  narration?: boolean;
   alternative?: import("./alternatives").Alternative;
   source?: {
     unit: number;
@@ -86,6 +87,7 @@ export interface Scene {
 export interface Story {
   threads?: import("./flowEdit").Thread[];
   iconPack?: import("./motifs").Pack;
+  staged?: boolean;
   edition?: string;
   sample?: boolean;
   parent?: string;

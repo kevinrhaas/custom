@@ -1,3 +1,4 @@
+import { setting, describe } from "./places";
 import { sceneTypes } from "./sceneTypes";
 import { FlowTools, type Tool } from "./FlowTools";
 import { assign, connect, insert } from "./flowEdit";
@@ -126,11 +127,11 @@ export function Flow({
     [s],
   );
   const hasFork = g.nodes.some((n) => n.links.length > 1);
-  const width = compact ? 125 : 162,
+  const width = compact ? 146 : 194,
     step = width + (compact ? 58 : 78),
     pad = 30;
   const slot = compact ? 9 : 21,
-    first = compact ? 58 : 79;
+    first = compact ? 99 : 142;
   const prefix = useMemo(
     () => (n && !n.main ? viaScene(g, n.c.id) : {}),
     [g, n],
@@ -231,6 +232,7 @@ export function Flow({
     );
   }
   function setPath(dest: Scene) {
+    if (dest.alternative?.step === 0) return open("scenarios", dest.id);
     choose({ ...paths, ...prefix, [c.id]: dest.id });
     pending.current = dest.id;
     pick(dest.id);
@@ -886,7 +888,9 @@ export function Flow({
               </svg>
               {g.nodes.filter(onScreen).map((v) => {
                 const people = visible.get(v.c.id)!,
-                  all = g.casts.get(v.c.id)!;
+                  all = g.casts.get(v.c.id)!,
+                  place = setting(s, v.c),
+                  description = describe(v.c, s);
                 const count = all.length - people.length;
                 return (
                   <button
@@ -905,6 +909,8 @@ export function Flow({
                     title={[
                       v.c.title,
                       v.c.sceneType,
+                      place,
+                      description,
                       all.map((p) => p.name).join(", "),
                     ]
                       .filter(Boolean)
@@ -925,7 +931,11 @@ export function Flow({
                       over(v.c.id);
                     }}
                     onDrop={(e) => drop(e, v.c.id)}
-                    onClick={() => visit(v, false)}
+                    onClick={() =>
+                      v.c.alternative?.step === 0
+                        ? open("scenarios", v.c.id)
+                        : visit(v, false)
+                    }
                     onDoubleClick={() => open("scene", v.c.id)}
                   >
                     <span className="flowNumber">
@@ -944,6 +954,20 @@ export function Flow({
                       ) : null}
                     </span>
                     <strong>{v.c.title}</strong>
+                    {!narrow && (
+                      <span className="flowCopy">
+                        <span>
+                          {v.c.ripple ? "Revised · " : ""}
+                          {place || "Setting open"}
+                        </span>
+                        <span>
+                          {description === v.c.title ||
+                          description === v.c.title + "."
+                            ? v.c.beat
+                            : description}
+                        </span>
+                      </span>
+                    )}
                     {people.map((p, i) => (
                       <span
                         className={
@@ -1118,6 +1142,7 @@ export function Flow({
               {c.source && c.source.heading !== c.title && (
                 <b>{c.source.heading} · </b>
               )}
+              {setting(s, c) && <b>{setting(s, c)} · </b>}
               {c.sceneType && <b className="flowKind">{c.sceneType} · </b>}
               {c.summary ||
                 c.beat ||
@@ -1148,9 +1173,17 @@ export function Flow({
                   Compare outcomes
                 </button>
               )}
+            {!s.edition && c.choices?.length ? (
+              <button className="whatIf" onClick={() => open("decision", c.id)}>
+                <GitBranch />
+                Reflow a choice
+              </button>
+            ) : null}
             {!n.main && prefix && (
               <button
                 onClick={() => {
+                  if (c.alternative && c.alternative.step >= 0)
+                    return open("scenarios", c.id);
                   choose({ ...paths, ...prefix });
                   pending.current = c.id;
                 }}
