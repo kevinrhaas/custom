@@ -1,3 +1,6 @@
+import { Compare } from "./Compare";
+import { Desk, QuickFind, WritingRoom, deskScenes } from "./StudioTools";
+import { PanelsTopLeft, Feather, Search, Command } from "lucide-react";
 import { draftEstimate } from "./repair";
 import { estimateLabel } from "./pricing";
 import { stageEdition, setting } from "./places";
@@ -97,6 +100,7 @@ import {
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./flow.css";
+import "./studio.css";
 const icons = {
   Characters: Users,
   Locations: MapPin,
@@ -127,6 +131,19 @@ function Studio({ user }: { user: User | null }) {
     [go, jump] = useState({ id: "open" }),
     [notice, tell] = useState(""),
     [q, search] = useState("");
+  const [discard, askDiscard] = useState(false);
+  const [firstLook, welcome] = useState(false);
+  function dismiss() {
+    if (
+      modal.type === "scene" &&
+      document.querySelector("[data-unsaved=true]")
+    ) {
+      askDiscard((v) => !v);
+      return;
+    }
+    close();
+  }
+  const [sort, sortBy] = useState("Recent");
   const [newScene, stage] = useState<Scene>();
   const [connection, report] = useState("");
   const [provider, setProvider] = useState("Offline"),
@@ -159,12 +176,16 @@ function Studio({ user }: { user: User | null }) {
     timer.current = window.setTimeout(() => tell(""), 3600);
   }
   function close() {
+    askDiscard(false);
     stage(undefined);
     select([]);
     dialog({ type: "", id: "" });
     error("");
   }
   function open(type: string, id = "") {
+    askDiscard(false);
+    if (!modal.type && document.activeElement instanceof HTMLElement)
+      priorFocus.current = document.activeElement;
     error("");
     search("");
     dialog({ type, id });
@@ -183,6 +204,7 @@ function Studio({ user }: { user: User | null }) {
     if (innerWidth <= 940) sidebar(false);
   }
   function switchTo(s: Story, home = false) {
+    welcome(false);
     search("");
     tell("");
     passage.current = "";
@@ -245,6 +267,7 @@ function Studio({ user }: { user: User | null }) {
         if (!list.length) {
           const s = example();
           create(s);
+          welcome(true);
         } else {
           store(list);
           switchTo(
@@ -318,13 +341,17 @@ function Studio({ user }: { user: User | null }) {
   useEffect(() => {
     function keydown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        if (modal.type) {
+          dismiss();
+          return;
+        }
         close();
         select([]);
         return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        open("search");
+        if (!modal.type) open("search");
         return;
       }
       if (
@@ -332,6 +359,28 @@ function Studio({ user }: { user: User | null }) {
         !s
       )
         return;
+      if (
+        !modal.type &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        e.key === "/"
+      ) {
+        e.preventDefault();
+        open("search");
+        return;
+      }
+      if (
+        !modal.type &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        e.key === "?"
+      ) {
+        e.preventDefault();
+        open("desk");
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
         history(e.shiftKey);
@@ -352,6 +401,17 @@ function Studio({ user }: { user: User | null }) {
     mq.addEventListener("change", adapt);
     return () => mq.removeEventListener("change", adapt);
   }, []);
+  const priorFocus = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (!modal.type) {
+      priorFocus.current?.focus({ preventScroll: true });
+      priorFocus.current = null;
+      return;
+    }
+    const box = document.querySelector("dialog");
+    if (box && !box.contains(document.activeElement))
+      box.focus({ preventScroll: true });
+  }, [modal.type, modal.id]);
   if (!active)
     return (
       <div className="loading">
@@ -427,8 +487,11 @@ function Studio({ user }: { user: User | null }) {
     generate: "Generate from canvas",
     writer: "Co-writer",
     settings: "Writer settings",
-    search: "Find in story",
+    search: "Find anything",
+    desk: "Story desk",
+    writing: "Writing room",
     versions: "Drafts & versions",
+    compare: "Compare drafts",
     decision: "Explore a decision",
     scenarios: "What if?",
     repair: "Resolve continuity",
@@ -436,8 +499,41 @@ function Studio({ user }: { user: User | null }) {
     sections: "Story sections",
     length: "Length & pacing",
     item: "Story details",
+    guide: "Explore the sample",
     help: "Canvas controls",
   };
+  function visit(destination: string, target = "") {
+    if (destination === "locate")
+      destination = view === "Flow" ? "Flow" : "Canvas";
+    if (destination === "Canvas" && target) {
+      reveal(target);
+      return;
+    }
+    if (destination === "Flow") {
+      passage.current = target;
+      refreshPassage((n) => n + 1);
+      light("");
+    }
+    close();
+    show(destination);
+    if (innerWidth <= 940) sidebar(false);
+  }
+  const projects =
+    view === "Home"
+      ? stories
+          .filter((v) =>
+            (v.title + " " + (v.version || "") + " " + v.format)
+              .toLowerCase()
+              .includes(q.toLowerCase()),
+          )
+          .sort((a, b) =>
+            sort === "Title"
+              ? a.title.localeCompare(b.title)
+              : sort === "Scenes"
+                ? b.scenes.length - a.scenes.length
+                : b.updated - a.updated,
+          )
+      : [];
   const currentScene =
     s.scenes.find((c) => c.id === id) ||
     (newScene?.id === id ? newScene : undefined);
@@ -482,7 +578,7 @@ function Studio({ user }: { user: User | null }) {
   );
   return (
     <div className="app">
-      <header>
+      <header inert={!!type}>
         {!side && view !== "Home" && view !== "Flow" && (
           <button
             className="hamburger"
@@ -508,6 +604,11 @@ function Studio({ user }: { user: User | null }) {
                 <ChevronDown size={15} />
               </button>
               <span
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") open("account");
+                }}
                 title={status}
                 onClick={() => open("account")}
                 style={{ cursor: "pointer" }}
@@ -544,6 +645,21 @@ function Studio({ user }: { user: User | null }) {
               ))}
             </div>
             <div className="end">
+              <button
+                className="deskTrigger"
+                title="Story desk (?)"
+                onClick={() => open("desk")}
+              >
+                <PanelsTopLeft />
+                <span>Story desk</span>
+              </button>
+              <button
+                className="findTrigger"
+                title="Find anything (⌘K)"
+                onClick={() => open("search")}
+              >
+                <Search />
+              </button>
               <button
                 title="Undo"
                 disabled={!past.current.length}
@@ -582,7 +698,7 @@ function Studio({ user }: { user: User | null }) {
         )}
       </header>
       {view === "Home" ? (
-        <main className="home">
+        <main className="home" inert={!!type}>
           <div className="homebody">
             <div className="row wrap">
               <h1>My stories</h1>
@@ -600,23 +716,57 @@ function Studio({ user }: { user: User | null }) {
                 New story
               </button>
             </div>
-            <button
-              className="banner"
-              style={{
-                backgroundImage:
-                  "linear-gradient(90deg,#181333 10%,#251453ca 45%,transparent),url(./art/frames.webp)",
-              }}
-              onClick={() => open("templates")}
-            >
-              <div>
-                <small>STORY TEMPLATES</small>
-                <h2>Where will your story begin?</h2>Explore {library.length}{" "}
-                templates · {editions.size} full texts <ArrowRight />
+            <div className="welcomeGrid">
+              <button
+                className="banner"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg,#181333 10%,#251453ca 45%,transparent),url(./art/frames.webp)",
+                }}
+                onClick={() => open("templates")}
+              >
+                <div>
+                  <small>STORY TEMPLATES</small>
+                  <h2>Where will your story begin?</h2>Explore {library.length}{" "}
+                  templates · {editions.size} full texts <ArrowRight />
+                </div>
+              </button>
+              <div className="startList">
+                <button onClick={() => open("create", "quick")}>
+                  <Feather />
+                  <span>
+                    Start with an idea<small>Turn a premise into scenes</small>
+                  </span>
+                  <ArrowRight />
+                </button>
+                <button onClick={() => create(blank())}>
+                  <Waypoints />
+                  <span>
+                    Blank canvas<small>Build your own story map</small>
+                  </span>
+                  <ArrowRight />
+                </button>
+                <button onClick={() => open("desk")}>
+                  <PanelsTopLeft />
+                  <span>
+                    Story desk<small>{s.title}</small>
+                  </span>
+                  <ArrowRight />
+                </button>
               </div>
-            </button>
-            <div className="row">
+            </div>
+            <div className="row wrap sortBar">
               <h3>Projects & drafts</h3>
               <div className="grow" />
+              <select
+                aria-label="Sort stories"
+                value={sort}
+                onChange={(e) => sortBy(e.target.value)}
+              >
+                <option>Recent</option>
+                <option>Title</option>
+                <option>Scenes</option>
+              </select>
               <input
                 placeholder="Search stories"
                 value={q}
@@ -624,68 +774,80 @@ function Studio({ user }: { user: User | null }) {
               />
             </div>
             <div className="projects">
-              {stories
-                .filter((x) =>
-                  (x.title + " " + (x.version || ""))
-                    .toLowerCase()
-                    .includes(q.toLowerCase()),
-                )
-                .map((v) => (
-                  <article key={v.id}>
-                    <button onClick={() => switchTo(v)}>
-                      <SceneArt s={v} c={v.scenes[0]} />
-                      <h3>{v.title}</h3>
-                      <p>
-                        {v.version ||
-                          (v.edition
-                            ? "Full text copy"
-                            : v.sample
-                              ? "Sample remix"
-                              : v.format)}{" "}
-                        · {v.scenes.length} {v.edition ? "passages" : "scenes"}
-                      </p>
+              {!projects.length && (
+                <div className="noResults">
+                  No matching stories{" "}
+                  <button onClick={() => search("")}>Clear search</button>
+                </div>
+              )}
+              {projects.map((v) => (
+                <article key={v.id}>
+                  <button onClick={() => switchTo(v)}>
+                    <SceneArt s={v} c={v.scenes[0]} />
+                    <h3>{v.title}</h3>
+                    <p>
+                      {v.version ||
+                        (v.edition
+                          ? "Full text copy"
+                          : v.sample
+                            ? "Sample remix"
+                            : v.format)}{" "}
+                      · {deskScenes(v).length}{" "}
+                      {v.edition ? "passages" : "scenes"}
+                    </p>
+                  </button>
+                  <div
+                    className="projectProgress"
+                    title="Scenes with draft text"
+                  >
+                    <span
+                      style={{
+                        width:
+                          (100 *
+                            deskScenes(v).filter((c) => c.text.trim()).length) /
+                            Math.max(1, deskScenes(v).length) +
+                          "%",
+                      }}
+                    />
+                  </div>
+                  <footer>
+                    {new Date(v.updated).toLocaleDateString()}
+                    <div className="grow" />
+                    <button
+                      title="Open character flow"
+                      onClick={() => {
+                        switchTo(v);
+                        show("Flow");
+                      }}
+                    >
+                      <Route />
                     </button>
-                    <footer>
-                      {new Date(v.updated).toLocaleDateString()}
-                      <div className="grow" />
-                      <button
-                        title="Open character flow"
-                        onClick={() => {
-                          switchTo(v);
-                          show("Flow");
-                        }}
-                      >
-                        <Route />
-                      </button>
-                      <button
-                        title="Duplicate"
-                        onClick={() =>
-                          create({
-                            ...structuredClone(v),
-                            id: uid(),
-                            title: v.title + " copy",
-                            updated: Date.now(),
-                            version: undefined,
-                            parent: undefined,
-                          })
-                        }
-                      >
-                        <Copy />
-                      </button>
-                      <button
-                        title="Delete"
-                        onClick={() => open("delete", v.id)}
-                      >
-                        <Trash2 />
-                      </button>
-                    </footer>
-                  </article>
-                ))}
+                    <button
+                      title="Duplicate"
+                      onClick={() =>
+                        create({
+                          ...structuredClone(v),
+                          id: uid(),
+                          title: v.title + " copy",
+                          updated: Date.now(),
+                          version: undefined,
+                          parent: undefined,
+                        })
+                      }
+                    >
+                      <Copy />
+                    </button>
+                    <button title="Delete" onClick={() => open("delete", v.id)}>
+                      <Trash2 />
+                    </button>
+                  </footer>
+                </article>
+              ))}
             </div>
           </div>
         </main>
       ) : (
-        <div className="work">
+        <div className="work" inert={!!type}>
           {side && view !== "Flow" && (
             <>
               <div className="shade" onClick={() => sidebar(false)} />
@@ -703,6 +865,10 @@ function Studio({ user }: { user: User | null }) {
                   </button>
                 </div>
                 <div className="nav">
+                  <button className="deskNav" onClick={() => open("desk")}>
+                    <PanelsTopLeft />
+                    Story desk<small>?</small>
+                  </button>
                   <h4>Story bible</h4>
                   <button onClick={() => open("overview")}>
                     <BookOpen />
@@ -867,6 +1033,8 @@ function Studio({ user }: { user: User | null }) {
             />
           ) : view === "Canvas" ? (
             <Canvas
+              firstLook={firstLook && !type && s.scenes.length > 0}
+              dismissTip={() => welcome(false)}
               {...{
                 s,
                 change,
@@ -926,14 +1094,43 @@ function Studio({ user }: { user: User | null }) {
         <div
           className="overlay"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget) close();
+            if (e.target === e.currentTarget) dismiss();
           }}
         >
           <dialog
+            aria-modal="true"
+            aria-labelledby="window-title"
+            tabIndex={-1}
+            data-panel={type}
+            onKeyDown={(e) => {
+              if (e.key !== "Tab") return;
+              const buttons = Array.from(
+                e.currentTarget.querySelectorAll<HTMLElement>(
+                  'button:enabled,input:enabled,textarea:enabled,select:enabled,summary,a[href],[tabindex="0"]',
+                ),
+              ).filter((b) => b.getClientRects().length);
+              const first = buttons[0],
+                last = buttons.at(-1);
+              if (
+                e.shiftKey &&
+                (document.activeElement === first ||
+                  document.activeElement === e.currentTarget)
+              ) {
+                e.preventDefault();
+                last?.focus();
+              }
+              if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first?.focus();
+              }
+            }}
             open
             className={
               [
                 "create",
+                "desk",
+                "writing",
+                "compare",
                 "templates",
                 "mixer",
                 "play",
@@ -947,13 +1144,72 @@ function Studio({ user }: { user: User | null }) {
             key={type + id}
           >
             <div className="modalhead">
-              <h2>{fixTitle[type] || type}</h2>
-              <button title="Close" onClick={close}>
+              <h2 id="window-title">{fixTitle[type] || type}</h2>
+              {type === "desk" && (
+                <button className="keyHint" onClick={() => open("search")}>
+                  <Command /> K
+                </button>
+              )}
+              <button title="Close" onClick={dismiss}>
                 <X />
               </button>
             </div>
+            {discard && type === "scene" && (
+              <div className="discard" role="alert">
+                <b>Discard unsaved scene edits?</b>
+                <button onClick={() => askDiscard(false)}>Keep editing</button>
+                <button className="danger" onClick={close}>
+                  Discard edits
+                </button>
+              </div>
+            )}
             <div className="body">
               {err && <p className="warn">{err}</p>}
+              {type === "guide" && (
+                <div className="startList">
+                  <p>
+                    Follow the signal through the sample. You can undo edits or
+                    save a new draft in Versions.
+                  </p>
+                  <button onClick={() => open("scene", s.scenes[0].id)}>
+                    <BookOpen />
+                    <span>
+                      Open the first scene
+                      <small>Explore its setting, cast and dialogue</small>
+                    </span>
+                    <ArrowRight />
+                  </button>
+                  <button onClick={() => visit("Flow", s.scenes[0].id)}>
+                    <Route />
+                    <span>
+                      Follow a character
+                      <small>Pick a name to trace their appearances</small>
+                    </span>
+                    <ArrowRight />
+                  </button>
+                  <button onClick={() => open("play")}>
+                    <GitBranch />
+                    <span>
+                      Choose a path
+                      <small>See where a different decision leads</small>
+                    </span>
+                    <ArrowRight />
+                  </button>
+                  <button onClick={() => open("create", "quick")}>
+                    <Feather />
+                    <span>
+                      Start my own story
+                      <small>Turn a sentence into an outline</small>
+                    </span>
+                    <ArrowRight />
+                  </button>
+                </div>
+              )}
+              {type === "desk" && <Desk {...{ s, open, visit }} />}
+              {type === "search" && <QuickFind {...{ s, open, visit }} />}
+              {type === "writing" && (
+                <WritingRoom {...{ s, open, change, status, id }} />
+              )}
               {type === "mixer" && (
                 <Mixer
                   stories={stories}
@@ -968,6 +1224,7 @@ function Studio({ user }: { user: User | null }) {
                 <Create
                   mix={(ids) => open("mixer", ids.join(","))}
                   templates={type === "templates"}
+                  quick={id === "quick"}
                   preview={(v) => {
                     create(v);
                     if (v.edition)
@@ -1132,8 +1389,17 @@ function Studio({ user }: { user: User | null }) {
                   applyIcons={applyIcons}
                 />
               )}
+              {type === "compare" && <Compare {...{ s, versions, open }} />}
               {type === "versions" && (
-                <Versions {...{ s, versions, version, switchTo }} />
+                <>
+                  {versions.length > 1 && (
+                    <button onClick={() => open("compare")}>
+                      <Split />
+                      Compare drafts
+                    </button>
+                  )}
+                  <Versions {...{ s, versions, version, switchTo }} />
+                </>
               )}
               {type === "scene" && currentScene && (
                 <SceneEdit
@@ -1334,7 +1600,11 @@ function Studio({ user }: { user: User | null }) {
           </dialog>
         </div>
       )}
-      {notice && <div className="toast">{notice}</div>}
+      {notice && (
+        <div role="status" className="toast">
+          {notice}
+        </div>
+      )}
     </div>
   );
 }
@@ -1439,7 +1709,7 @@ function SceneEdit({
   const linked = s.edges.filter((e) => e.from === c.id || e.to === c.id);
   return (
     <>
-      <div className="row">
+      <div className="row" data-unsaved={v !== c || custom !== null}>
         <div className="thumb">
           <SceneArt s={s} c={v} />
         </div>
@@ -2026,36 +2296,6 @@ function Manage({
       </>
     );
   }
-  if (type === "search")
-    return (
-      <>
-        {filter}
-        {[...s.acts, ...s.arcs, ...s.items, ...s.scenes]
-          .filter((o) =>
-            matches(
-              "title" in o
-                ? [o.title, o.summary, o.beat, o.text].join(" ")
-                : o.name,
-            ),
-          )
-          .slice(0, 150)
-          .map((o) => (
-            <button key={o.id} className="entry" onClick={() => reveal(o.id)}>
-              <Focus />
-              {"title" in o ? String(o.title) : o.name}
-              <small>
-                {"kind" in o
-                  ? String(o.kind)
-                  : "title" in o
-                    ? "Scene"
-                    : "color" in o
-                      ? "Arc"
-                      : "Section"}
-              </small>
-            </button>
-          ))}
-      </>
-    );
   if (categories.includes(type as Kind))
     return (
       <>
@@ -2606,6 +2846,12 @@ function DocumentView({
       <div className="homebody">
         <div className="row wrap">
           <h1>{view}</h1>
+          {!!s.scenes.length && (
+            <button className="secondary" onClick={() => open("writing")}>
+              <Feather />
+              Writing room
+            </button>
+          )}
           <div className="grow" />
           <input
             placeholder="Find a scene"
@@ -2635,6 +2881,15 @@ function DocumentView({
                 .toLowerCase()
                 .includes(q.toLowerCase()) ? null : script ? (
                 <div key={c.id} className="sheet">
+                  {!c.alternative && (
+                    <button
+                      className="roomLink"
+                      title="Focus on this scene"
+                      onClick={() => open("writing", c.id)}
+                    >
+                      <Feather />
+                    </button>
+                  )}
                   <button onClick={() => open("scene", c.id)}>
                     {heading(s, c)}
                   </button>

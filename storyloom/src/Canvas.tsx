@@ -75,6 +75,8 @@ type Props = {
   add: (x: number, y: number, a: string) => void;
   toggle: () => void;
   compact: boolean;
+  firstLook: boolean;
+  dismissTip: () => void;
 };
 type Pt = { x: number; y: number };
 type Camera = Pt & { zoom: number; yaw: number; pitch: number };
@@ -113,6 +115,8 @@ export function Canvas({
   add,
   toggle,
   compact,
+  firstLook,
+  dismissTip,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, resize] = useState({ w: 0, h: 0 }),
@@ -604,6 +608,21 @@ export function Canvas({
           </select>
         )}
         <div className="grow" />
+        {firstLook && (
+          <div className="startHint">
+            <button
+              onClick={() => {
+                dismissTip();
+                open("guide");
+              }}
+            >
+              New here? Try the sample
+            </button>
+            <button title="Dismiss tip" onClick={dismissTip}>
+              ×
+            </button>
+          </div>
+        )}
         <button
           title="Play through the story"
           disabled={!s.scenes.length}
@@ -796,9 +815,23 @@ export function Canvas({
           {s.scenes.length ? (
             "All arcs hidden"
           ) : (
-            <button className="primary" onClick={() => open("blanks")}>
-              Plan blank scenes
-            </button>
+            <div className="starter">
+              <Layers3 />
+              <h2>Give your story a beginning</h2>
+              <p>
+                Start with a single scene or lay out a sequence. Drag between
+                the circles to connect scenes.
+              </p>
+              <div className="row wrap">
+                <button onClick={() => add(cam.x, cam.y, s.acts[0].id)}>
+                  <Plus />
+                  First scene
+                </button>
+                <button className="primary" onClick={() => open("blanks")}>
+                  Plan blank scenes
+                </button>
+              </div>
+            </div>
           )}
         </div>
       )}

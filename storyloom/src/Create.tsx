@@ -139,6 +139,7 @@ export function Specs({
 export function Create({
   mix,
   templates,
+  quick = false,
   create,
   preview,
   empty,
@@ -146,11 +147,13 @@ export function Create({
 }: {
   mix: (ids: number[]) => void;
   templates: boolean;
+  quick?: boolean;
   create: (s: Story) => void;
   preview: (s: Story) => void;
   empty: () => void;
   upload: () => void;
 }) {
+  const [simple, simplify] = useState(quick);
   const [o, update] = useState(settings),
     [list, show] = useState(templates),
     [q, search] = useState(""),
@@ -394,6 +397,20 @@ export function Create({
         <button onClick={upload}>Import</button>
         <button onClick={empty}>Blank canvas</button>
       </div>
+      <div className="tagSwitch" role="group" aria-label="Story setup">
+        <button aria-pressed={simple} onClick={() => simplify(true)}>
+          Quick start
+        </button>
+        <button aria-pressed={!simple} onClick={() => simplify(false)}>
+          All controls
+        </button>
+      </div>
+      {simple && (
+        <p>
+          Who wants what, and what stands in their way? Start with a sentence.
+          You can change the outline later.
+        </p>
+      )}
       {choices}
       {sample && (
         <p>
@@ -439,34 +456,38 @@ export function Create({
         }
         area
       />
-      <div className="cols">
-        <Field
-          label="Theme"
-          value={o.theme}
-          placeholder="What does freedom cost?"
-          set={(theme) => set({ theme })}
-        />
-        <Field
-          label="Overall goal"
-          value={o.goal}
-          set={(goal) => set({ goal })}
-          placeholder={selected[0]?.goal || "Rescue the queen"}
-        />
-      </div>
-      <div className="cols">
-        <Field
-          label="Setting"
-          value={o.place}
-          placeholder={selected[0]?.place || "A city under siege"}
-          set={(place) => set({ place })}
-        />
-        <Field
-          label="Key object"
-          value={o.prop}
-          placeholder={selected[0]?.prop || "A stolen map"}
-          set={(prop) => set({ prop })}
-        />
-      </div>
+      {!simple && (
+        <>
+          <div className="cols">
+            <Field
+              label="Theme"
+              value={o.theme}
+              placeholder="What does freedom cost?"
+              set={(theme) => set({ theme })}
+            />
+            <Field
+              label="Overall goal"
+              value={o.goal}
+              set={(goal) => set({ goal })}
+              placeholder={selected[0]?.goal || "Rescue the queen"}
+            />
+          </div>
+          <div className="cols">
+            <Field
+              label="Setting"
+              value={o.place}
+              placeholder={selected[0]?.place || "A city under siege"}
+              set={(place) => set({ place })}
+            />
+            <Field
+              label="Key object"
+              value={o.prop}
+              placeholder={selected[0]?.prop || "A stolen map"}
+              set={(prop) => set({ prop })}
+            />
+          </div>
+        </>
+      )}
       <Field
         label="Characters found · edit names separated by commas"
         value={o.cast}
@@ -476,49 +497,55 @@ export function Create({
         }}
         placeholder="Names are suggested as you type"
       />
-      <div className="row">
-        <button onClick={() => set({ extra: o.extra + 10 })}>
-          <Plus />
-          10 more characters
-        </button>
-        {o.extra > 0 && (
-          <button onClick={() => set({ extra: o.extra - 10 })}>
-            <Minus />
-            10
+      {!simple && (
+        <div className="row">
+          <button onClick={() => set({ extra: o.extra + 10 })}>
+            <Plus />
+            10 more characters
           </button>
-        )}
-        <small>{o.extra} extra</small>
-      </div>
+          {o.extra > 0 && (
+            <button onClick={() => set({ extra: o.extra - 10 })}>
+              <Minus />
+              10
+            </button>
+          )}
+          <small>{o.extra} extra</small>
+        </div>
+      )}
       <Specs o={o} set={set} />
-      <div className="cols">
-        <Choice
-          label="Structure"
-          value={o.structure}
-          values={Object.keys(structures)}
-          set={(v) => set({ structure: v as Options["structure"] })}
-        />
-        <Num
-          label="Chapters / episodes"
-          value={o.chapters}
-          max={100}
-          set={(chapters) => set({ chapters })}
-        />
-      </div>
-      <div className="cols">
-        {(["depth", "plot"] as const).map((k) => (
-          <label key={k}>
-            {k === "depth" ? "Character depth" : "Plot twists"} ·{" "}
-            {["Minimal", "Light", "Rich", "Intense"][o[k]]}
-            <input
-              type="range"
-              min="0"
-              max="3"
-              value={o[k]}
-              onChange={(e) => set({ [k]: +e.target.value })}
+      {!simple && (
+        <>
+          <div className="cols">
+            <Choice
+              label="Structure"
+              value={o.structure}
+              values={Object.keys(structures)}
+              set={(v) => set({ structure: v as Options["structure"] })}
             />
-          </label>
-        ))}
-      </div>
+            <Num
+              label="Chapters / episodes"
+              value={o.chapters}
+              max={100}
+              set={(chapters) => set({ chapters })}
+            />
+          </div>
+          <div className="cols">
+            {(["depth", "plot"] as const).map((k) => (
+              <label key={k}>
+                {k === "depth" ? "Character depth" : "Plot twists"} ·{" "}
+                {["Minimal", "Light", "Rich", "Intense"][o[k]]}
+                <input
+                  type="range"
+                  min="0"
+                  max="3"
+                  value={o[k]}
+                  onChange={(e) => set({ [k]: +e.target.value })}
+                />
+              </label>
+            ))}
+          </div>
+        </>
+      )}
       <div className="actions sticky">
         <small>
           {n} scenes · {duration(o.target, isBook(o))} planned

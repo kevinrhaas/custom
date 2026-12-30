@@ -4,6 +4,13 @@
 
 To run locally on this Mac, open [localhost](http://localhost:5184/) or double-click **Open Storyloom.command**. The launcher runs a localhost server for this login session. It uses the production site in [site/storyloom](../site/storyloom/). To stop it, run `launchctl remove live.polecat.storyloom`.
 
+## Find your way
+
+- **My stories** lets you start from an idea, build from blank scenes or return to a draft. **New story → All controls** reveals advanced options.
+- Press **?** outside a text field for **Story desk**. See section progress, filter for unwritten scenes, decisions, missing cast or disconnected scenes, and jump directly into Flow. The navigator excludes alternate outlines.
+- **⌘K** on Mac, **Ctrl+K** or **/** opens search. Type a command, part of a line or a scene number such as **#12**. Use the arrows and Enter.
+- **Writing room** keeps one scene in view. Switch scenes with **Alt+↑** and **Alt+↓**. Text autosaves and the current scene is remembered on this device. **Versions → Compare drafts** shows changes to scenes in related drafts. It excludes timing, canvas repositioning and reordering within a section.
+
 ## Try it
 
 - **Play** starts a read-through of *The Last Signal*. Follow the recording or search the wreck. Each choice counts only the time on that path.
@@ -28,11 +35,15 @@ Choose **Anthropic** or **OpenAI**, check the model and optionally give writing 
 
 The writer carries the full text of revised decision scenes and timing excerpts across the batch. A local check compares unambiguous changes to English month and day references against affected scenes, including some preceding-day references. The independent provider check looks for reversed roles, duplicate handoffs, obsolete dates and inconsistent elapsed time. It requires one verdict per requested scene. A failed or incomplete check blocks approval of that batch. Editing or deselecting a suggestion requires **Recheck**. Successful groups are reused if a later request fails while the panel remains open.
 
-Enable **Check all affected scenes** for a full-text check in groups, including the current text of locked scenes. **Check without rewriting** lets you inspect findings first. This can be much more expensive for a novel. The panel estimates validation tokens separately and includes them in the run total. **Select flagged scenes** queues up to ten eligible scenes with the reviewer’s feedback and returns to batch validation. Locked scenes remain protected. A clean check is a model judgment. Separate groups can miss indirect effects, and an unrelated date or a deliberately misleading character can trigger a false alarm.
+Enable **Check all affected scenes** to review groups, including locked scenes. **Focused** keeps key scenes, revisions and neighbors in full and selects relevant excerpts and timing evidence from more distant scenes. It can miss details. Choose **Full text** to include the entire text of every affected scene. **Check without rewriting** lets you inspect findings first. This can be much more expensive for a novel. The panel estimates validation tokens separately and includes them in the run total. **Select flagged scenes** queues up to ten eligible scenes with the reviewer’s feedback and returns to batch validation. Locked scenes remain protected. A clean check is a model judgment. Separate groups can miss indirect effects, and an unrelated date or a deliberately misleading character can trigger a false alarm.
 
 Expand a result to compare the original and proposed text. Edit suggestions or deselect them. A writer can keep compatible text or flag choices that need your decision. Later suggestions may depend on earlier ones. **Apply to plan** saves your selections as reviewed changes. Closing before applying discards the suggestions. Use **Automatic** on a reviewed card to unlock it for another pass. Open the writer again for the next batch.
 
 After applying suggestions, **Save only reviewed changes** is on by default. **Save combined draft** then preserves source text in other scenes on the resulting route. Turn the checkbox off to include automatic outlines. Off-route scenes remain excluded in either case. The source stays available through **Resume plan**.
+
+### Writing costs
+
+Anthropic and OpenAI previews estimate USD using the selected model. After a request the meter prices provider-reported input, cache usage and output. Continuity receipts include writing and validation. Check **Settings** for the rates in USD per million tokens, or set a local override for an unlisted model or a custom agreement. These figures are calculated from usage, before any credits, taxes or discounts. Use the provider billing dashboard for the final charge. The offline writer makes no model calls.
 
 ## Combine stories
 
