@@ -149,6 +149,25 @@ export function duration(n: number, book = false) {
       .join(" ") || "0 min"
   );
 }
+// Retain counts only while a scene is in use. Import and generation also
+// mutate scene text in place, so check text even when the object is unchanged.
+type Counts = { text: string; count: number; spoken?: number };
+const counts = new WeakMap<Scene, Counts>();
+function sceneCounts(c: Scene, timed: boolean) {
+  let metrics = counts.get(c);
+  if (!metrics || metrics.text !== c.text) {
+    metrics = { text: c.text, count: words(c.text) };
+    counts.set(c, metrics);
+  }
+  if (timed && metrics.spoken === undefined)
+    metrics.spoken = words(
+      c.text
+        .split("\n")
+        .filter((t) => !(t === t.toUpperCase() && t.length < 55))
+        .join(" "),
+    );
+  return metrics;
+}
 export function totals(
   s: Story,
   scenes = s.edition ? s.scenes.filter((c) => !c.alternative) : s.scenes,
@@ -158,15 +177,11 @@ export function totals(
     play = 0,
     spoken = 0;
   for (const c of scenes) {
-    count += words(c.text);
     plan += c.minutes;
     play += s.format === "Game" ? c.play : 0;
-    spoken += words(
-      c.text
-        .split("\n")
-        .filter((t) => !(t === t.toUpperCase() && t.length < 55))
-        .join(" "),
-    );
+    const metrics = sceneCounts(c, !isBook(s));
+    count += metrics.count;
+    spoken += metrics.spoken ?? 0;
   }
   const draft = isBook(s) ? count : spoken / 140 + play;
   return {

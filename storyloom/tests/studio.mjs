@@ -39,6 +39,18 @@ try {
   await p.getByTitle("Scene context").click();
   await shot("room");
   await draft.fill("A new line of dialogue.");
+  await keys("Escape");
+  await p.getByTitle("Undo", { exact: true }).click();
+  await keys("/");
+  await p.getByLabel("Find a command or scene").fill("writing room");
+  await keys("Enter");
+  assert.notEqual(await draft.inputValue(), "A new line of dialogue.");
+  await keys("Escape");
+  await p.getByTitle("Redo", { exact: true }).click();
+  await keys("/");
+  await p.getByLabel("Find a command or scene").fill("writing room");
+  await keys("Enter");
+  assert.equal(await draft.inputValue(), "A new line of dialogue.");
   await keys("Alt+ArrowDown");
   assert.equal(
     await p.getByLabel("Writing scene").evaluate((e) => e.selectedIndex),

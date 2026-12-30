@@ -96,3 +96,16 @@ test("location slugs are preserved in route screenplay exports", () => {
   place.name = "EXT. FOOTHILLS - SUNSET";
   assert.match(output(s, "fountain"), /^EXT\. FOOTHILLS - SUNSET$/m);
 });
+test("word and time counts follow changes to text and format", () => {
+  const s = example();
+  const c = s.scenes[0];
+  s.format = "Novel";
+  c.text = "MIRA\nThe last signal.";
+  assert.equal(totals(s, [c]).draft, 4);
+  s.format = "TV episode";
+  assert.equal(totals(s, [c]).draft, 3 / 140);
+  c.text = "ELIAS\nI hear it too.";
+  assert.equal(totals(s, [c]).draft, 4 / 140);
+  assert.equal(totals(s, [c]).count, 5);
+  assert.equal(totals(s, [{ ...c, text: "" }]).count, 0);
+});

@@ -490,11 +490,11 @@ export function WritingRoom({
   s,
   id,
   open,
-  change,
+  editText,
   status,
 }: Omit<Tools, "visit"> & {
   id: string;
-  change: (fn: (d: Story) => void, typing?: boolean) => void;
+  editText: (c: Scene, text: string) => void;
   status: string;
 }) {
   const rows = deskScenes(s);
@@ -580,13 +580,7 @@ export function WritingRoom({
         style={{ fontSize: size }}
         value={c.text}
         placeholder={c.summary || "What happens next?"}
-        onChange={(e) => {
-          const text = e.target.value;
-          change((d) => {
-            const v = d.scenes.find((x) => x.id === c.id)!;
-            v.text = text;
-          }, true);
-        }}
+        onChange={(e) => editText(c, e.target.value)}
         onKeyDown={(e) => {
           if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
             e.preventDefault();

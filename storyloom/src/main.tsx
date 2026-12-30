@@ -156,7 +156,8 @@ function Studio({ user }: { user: User | null }) {
     past = useRef<Story[]>([]),
     future = useRef<Story[]>([]),
     timer = useRef(0),
-    lastWrite = useRef(0);
+    lastWrite = useRef(0),
+    lastScene = useRef("");
   const key = "storyloom-current-" + (user?.uid || "guest");
   function chooseEngine(v: string) {
     if (v === provider) return;
@@ -208,6 +209,7 @@ function Studio({ user }: { user: User | null }) {
     search("");
     tell("");
     passage.current = "";
+    lastWrite.current = 0;
     past.current = [];
     future.current = [];
     set(s);
@@ -315,11 +317,28 @@ function Studio({ user }: { user: User | null }) {
     const d = structuredClone(s);
     fn(d);
     cleanFlow(d);
+    record(d, typing);
+  }
+  // A text edit leaves all graph and cast references intact. Preserve the
+  // other scenes for undo and reuse their word counts on each keystroke.
+  function editText(c: Scene, text: string) {
+    const scenes = s.scenes.slice();
+    const i = scenes.indexOf(c);
+    if (i < 0 || text === c.text) return;
+    scenes[i] = { ...c, text };
+    record({ ...s, scenes }, true, c.id);
+  }
+  function record(d: Story, typing: boolean, sceneId = "") {
     d.updated = Date.now();
-    if (!typing || d.updated - lastWrite.current > 750) {
+    if (
+      !typing ||
+      sceneId !== lastScene.current ||
+      d.updated - lastWrite.current > 750
+    ) {
       past.current.push(s);
       if (past.current.length > 30) past.current.shift();
     }
+    lastScene.current = sceneId;
     lastWrite.current = typing ? d.updated : 0;
     future.current = [];
     set(d);
@@ -330,6 +349,7 @@ function Studio({ user }: { user: User | null }) {
       b = redo ? past : future,
       v = a.current.pop();
     if (v) {
+      lastWrite.current = 0;
       b.current.push(s);
       const d = { ...v, updated: Date.now() };
       set(d);
@@ -1062,7 +1082,9 @@ function Studio({ user }: { user: User | null }) {
               {...{ s, open, reveal }}
             />
           ) : (
-            <DocumentView {...{ s, view, open, change, add, reveal }} />
+            <DocumentView
+              {...{ s, view, open, change, editText, add, reveal }}
+            />
           )}
         </div>
       )}
@@ -1208,7 +1230,7 @@ function Studio({ user }: { user: User | null }) {
               {type === "desk" && <Desk {...{ s, open, visit }} />}
               {type === "search" && <QuickFind {...{ s, open, visit }} />}
               {type === "writing" && (
-                <WritingRoom {...{ s, open, change, status, id }} />
+                <WritingRoom {...{ s, open, editText, status, id }} />
               )}
               {type === "mixer" && (
                 <Mixer
@@ -2820,12 +2842,14 @@ function DocumentView({
   view,
   open,
   change,
+  editText,
   add,
   reveal,
 }: {
   s: Story;
   view: string;
   open: Open;
+  editText: (c: Scene, text: string) => void;
   change: (fn: (d: Story) => void, typing?: boolean) => void;
   add: (x: number, y: number, a: string) => void;
   reveal: (id: string) => void;
@@ -2876,10 +2900,11 @@ function DocumentView({
             </div>
             {s.scenes.map((c, i) =>
               c.act !== a.id ||
-              ![c.title, c.summary, c.text]
-                .join(" ")
-                .toLowerCase()
-                .includes(q.toLowerCase()) ? null : script ? (
+              (q &&
+                ![c.title, c.summary, c.text]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(q.toLowerCase())) ? null : script ? (
                 <div key={c.id} className="sheet">
                   {!c.alternative && (
                     <button
@@ -2900,9 +2925,7 @@ function DocumentView({
                       40,
                       Math.max(6, c.text.split("\n").length + 3),
                     )}
-                    onChange={(e) =>
-                      change((d) => (d.scenes[i].text = e.target.value), true)
-                    }
+                    onChange={(e) => editText(c, e.target.value)}
                   />
                 </div>
               ) : (
