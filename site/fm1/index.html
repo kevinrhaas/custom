@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="canvas.css?v=canvas1" />
     <link rel="stylesheet" href="home.css?v=1" />
     <link rel="stylesheet" href="projects.css?v=1" />
+    <link rel="stylesheet" href="compose-polish.css" />
+    <link rel="stylesheet" href="hearth.css" />
+    <link rel="stylesheet" href="finish.css" />
   </head>
   <body>
     <header>
@@ -62,8 +65,8 @@
             <button
               id="loop"
               data-icon="infinity"
-              title="Loop"
-              aria-label="Loop"
+              title="Play continuously"
+              aria-label="Play continuously"
               aria-pressed="false"
             ></button>
             <button id="record" hidden data-icon="record" aria-label="Record USB audio"></button>
@@ -112,6 +115,16 @@
           <div id="arrHead">
             <h2>Arrangement</h2>
             <span id="description"></span>
+            <button
+              id="barLoop"
+              class="outline"
+              aria-haspopup="dialog"
+              aria-keyshortcuts="Shift+L"
+              title="Choose bars to repeat (Shift+L)"
+              hidden
+            >
+              Loop bars
+            </button>
             <div class="actions">
               <button class="outline" id="openPalette" data-icon="pad">Hooks</button>
               <button class="outline" id="lengthen">＋ 2 bars</button
@@ -157,6 +170,6 @@
       <div id="content"></div>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="app.mjs?v=projects1"></script>
+    <script type="module" src="app.mjs?v=walk1"></script>
   </body>
 </html>

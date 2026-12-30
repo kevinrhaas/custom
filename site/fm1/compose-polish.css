@@ -1,0 +1,599 @@
+/* Arrangement controls keep the same accent as their instrument. */
+#desk #arrHead {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#desk #showClipGuide {
+  color: var(--quiet);
+  border: 1px solid #484b59;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 14px;
+  padding: 0;
+  flex: none;
+}
+#showClipGuide:hover,
+#showClipGuide:focus-visible {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+#clipGuide .dialogTitle {
+  justify-content: space-between;
+}
+#clipGuide .introGuide,
+#clipGuide dl,
+#clipGuide h3 {
+  margin: 16px 20px;
+}
+#clipGuide p,
+#clipGuide dl {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d1d2dd;
+}
+#clipGuide p + p {
+  margin-top: 9px;
+}
+#clipGuide h3 {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+#clipGuide dl {
+  margin-top: 8px;
+}
+#clipGuide dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff12;
+  padding: 8px 0;
+}
+#clipGuide dd {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+#clipGuide kbd {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--ink);
+  padding: 3px 6px;
+  background: #24252d;
+  border: 1px solid #404251;
+  border-radius: 5px;
+}
+#roll {
+  scroll-padding-inline-start: var(--rail);
+}
+#sheet .ruler {
+  height: 32px;
+}
+#sheet .barClock {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline: 12px 6px;
+  background: #202129;
+  box-shadow: 1px 0 var(--line);
+}
+#barNumber {
+  font-size: 10px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  color: #bdbfcd;
+}
+#sheet #followGrid {
+  display: inline-flex;
+  width: auto;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 7px;
+  text-indent: 0;
+  line-height: 1;
+  gap: 5px;
+  color: var(--quiet);
+}
+#sheet #followGrid:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#sheet #followGrid[aria-pressed='true'] {
+  color: var(--mint);
+  background: #73dbc410;
+}
+#sheet #followGrid[aria-pressed='true']:before {
+  background: currentColor;
+}
+#sheet .selectedStart {
+  color: #f3f1f6;
+  background: #ffffff08;
+}
+#sheet .ruler .sounding {
+  color: var(--orange);
+  background: #ff9a711f;
+  box-shadow: inset 0 -2px var(--orange);
+}
+#sheet .ruler [data-time] small {
+  color: #b4b6c7;
+}
+#sheet .ruler .sounding small {
+  color: inherit;
+}
+#sheet .sounding.has {
+  background: color-mix(in srgb, var(--t) 30%, #14141a);
+  border-color: color-mix(in srgb, var(--t) 60%, #14141a);
+}
+#sheet .cell:not(.has):not(.focused):not(:hover):not(.over) {
+  color: #6f7184;
+}
+#sheet.placing .cell:not(.has):not(.focused):not(:hover):not(.over) {
+  border-style: dashed;
+  color: var(--t);
+  background: color-mix(in srgb, var(--t) 6%, #14141a);
+  border-color: color-mix(in srgb, var(--t) 38%, #14141a);
+}
+#sheet .cell:is(.over, .focused, :hover) {
+  border-color: var(--t);
+  color: var(--t);
+  background: color-mix(in srgb, var(--t) 31%, #14141a);
+}
+#sheet .cell.focused {
+  box-shadow: inset 0 0 0 1px var(--t);
+}
+#sheet .cell:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+}
+#sheet button {
+  scroll-margin-block-start: calc(var(--dock) + 30px);
+}
+#sheet .selectedLane .laneHead {
+  background: color-mix(in srgb, var(--t) 9%, #1c1d25);
+}
+#sheet .selectedLane .soundPick {
+  color: var(--t);
+}
+#sheet .laneHead {
+  padding-inline: 8px;
+  gap: 4px;
+}
+#sheet [data-ms] {
+  width: 26px;
+  height: 28px;
+  line-height: 1;
+  font-size: 11px;
+  flex: none;
+}
+#sheet .soundPick {
+  min-height: 32px;
+  gap: 6px;
+}
+#sheet .cell b {
+  font-size: 11px;
+}
+#inspector {
+  border-left: 3px solid var(--t);
+  padding: 6px 8px;
+}
+#inspector button {
+  min-height: 33px;
+}
+#inspector [data-edit='browse'],
+#inspector [data-edit='listen'] {
+  color: var(--t);
+}
+#inspector [data-edit='listen'].auditioning,
+#desk .listen.auditioning {
+  color: #191a21;
+  background: var(--t);
+  border-color: transparent;
+}
+#desk .auditioning svg {
+  width: 14px;
+  height: 14px;
+}
+#placementTip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in srgb, var(--t) 9%, #18181f);
+  padding: 4px 6px 4px 12px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--t) 24%, transparent);
+  color: var(--t);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#placementTip button {
+  color: var(--t);
+}
+#desk .listen {
+  width: 32px;
+  height: 32px;
+}
+#desk #undo,
+#desk #redo {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+}
+#desk #undo:enabled {
+  color: var(--orange);
+  background: #ffa17a0f;
+}
+#desk #redo:enabled {
+  color: var(--mint);
+}
+#desk .pick:focus-visible {
+  outline-offset: 1px;
+}
+#palette .forget {
+  width: 26px;
+  height: 30px;
+}
+@media (max-width: 1190px) {
+  #desk #sheet .laneHead {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  #sheet .soundPick {
+    gap: 3px;
+    font-size: 12px;
+  }
+  #sheet .soundPick svg {
+    width: 15px;
+  }
+}
+@media (max-width: 1020px) {
+  #sheet [data-ms] {
+    width: 30px;
+    height: 34px;
+  }
+  #desk #arrHead button:not(#showClipGuide),
+  #inspector button {
+    min-height: 36px;
+  }
+  #desk #palette .listen {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 680px) {
+  #sheet {
+    --rail: 139px;
+  }
+  #roll {
+    scroll-padding-inline-start: 139px;
+  }
+  #sheet .barClock {
+    padding-inline: 8px 4px;
+  }
+  #desk #arrHead {
+    gap: 4px 6px;
+  }
+  #desk #arrHead .actions button {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  #desk #undo,
+  #desk #redo {
+    width: 29px;
+    height: 32px;
+  }
+  #inspector button {
+    min-width: 36px;
+    font-size: 12px;
+  }
+  #inspector b {
+    max-width: 145px;
+  }
+  #sheet .lane {
+    height: 48px;
+  }
+  #desk #params {
+    scroll-margin-top: 115px;
+  }
+  #clipGuide dl,
+  #clipGuide p {
+    font-size: 13px;
+  }
+  #clipGuide .introGuide,
+  #clipGuide dl,
+  #clipGuide h3 {
+    margin-inline: 14px;
+  }
+}
+@media (max-width: 368px) {
+  #arrHead .actions button svg {
+    display: none;
+  }
+  #desk #undo,
+  #desk #redo {
+    width: 26px;
+  }
+  #desk .songline {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sheet .cell,
+  #sheet .laneHead,
+  #sheet .ruler button,
+  #palette .hook,
+  #inspector {
+    transition:
+      background 0.16s,
+      color 0.16s,
+      border-color 0.16s,
+      box-shadow 0.16s;
+  }
+  #sheet .cell.over {
+    transform: translateY(-1px);
+  }
+  #placementTip,
+  #clipGuide[open],
+  #piano:not([hidden]) {
+    animation: clipSlide 0.17s ease-out;
+  }
+  @keyframes clipSlide {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #desk *,
+  #desk *::before,
+  #desk *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+#desk .notehead {
+  gap: 8px;
+}
+#desk .notehead #clipName {
+  min-width: 0;
+  max-width: 360px;
+  flex: 1;
+}
+#desk .notehead label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+#noteVelocity {
+  width: 95px;
+}
+#desk .notehead output {
+  color: var(--orange);
+  width: 24px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#stepTip {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--quiet);
+  margin-top: 6px;
+  min-height: 20px;
+}
+#desk .steps {
+  background:
+    repeating-linear-gradient(90deg, #ffffff0c 0 1px, transparent 1px var(--step)),
+    repeating-linear-gradient(90deg, #ffffff14 0 1px, transparent 1px var(--beat));
+}
+#desk .steps:focus-visible {
+  outline: 1px solid var(--t);
+  outline-offset: -1px;
+}
+#desk .steps .keyCursor {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  height: 17px;
+  z-index: 1;
+  border: 2px solid var(--t);
+  background: color-mix(in srgb, var(--t) 23%, transparent);
+  border-radius: 3px;
+}
+#desk .steps:focus-visible .keyCursor {
+  display: block;
+}
+#desk .steps .keyCursor.covered {
+  border-color: white;
+  background: #ed33584d;
+}
+@media (max-width: 680px) {
+  #desk .notehead label {
+    order: 3;
+    width: 100%;
+  }
+  #noteVelocity {
+    width: auto;
+    flex: 1;
+  }
+  #desk #sheet .soundPick {
+    font-size: 11.5px;
+  }
+}
+#firstStep {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  background: #1d2128;
+  font-size: 13px;
+  color: #d4d9e2;
+  border: 1px solid #323945;
+  border-radius: 9px;
+  padding: 8px 12px;
+  line-height: 1.45;
+}
+#firstStep button {
+  flex: none;
+  padding: 7px 10px;
+  color: var(--orange);
+  font-size: 13px;
+}
+#desk .notehead #clipName,
+#desk .notehead select {
+  color: var(--ink);
+  font-size: 14px;
+  padding: 6px 9px;
+  height: 34px;
+  background-color: #12131a;
+  border-radius: 7px;
+  border: 1px solid #393a45;
+}
+#desk .notehead select {
+  font-size: 13px;
+  padding-right: 25px;
+}
+#desk:not([hidden]) ~ #toast {
+  font-size: 13px;
+  bottom: 9px;
+  padding: 8px 14px;
+  line-height: 1.35;
+}
+@media (max-width: 680px) {
+  #desk .notehead {
+    flex-wrap: wrap;
+  }
+  #desk .notehead label {
+    width: auto;
+  }
+  #desk .notehead label:last-of-type {
+    flex: 1;
+  }
+  #desk .notehead #clipName {
+    max-width: none;
+    flex-basis: calc(100% - 55px);
+  }
+  #noteVelocity {
+    min-width: 40px;
+    width: 0;
+  }
+  #firstStep {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+#desk #piano {
+  container-type: inline-size;
+}
+#notePages {
+  display: none;
+}
+@container (max-width:691px) {
+  #notePages {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    color: var(--quiet);
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  #notePages button {
+    background: #272833;
+    padding: 8px 18px;
+  }
+}
+/* Reserve both lines when a touch keyboard moves focus to the paging buttons. */
+#stepTip {
+  display: grid;
+}
+#stepTip::before,
+#stepTip > span {
+  grid-area: 1 / 1;
+}
+#stepTip::before {
+  content: attr(data-hint);
+  visibility: hidden;
+}
+
+/* A short mint rail marks individual bars, even in a two-bar clip. */
+#sheet .ruler button:is(.rangeStart, .rangeEnd) {
+  position: relative;
+}
+#sheet .ruler button:is(.rangeStart, .rangeEnd)::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--mint);
+}
+#sheet .ruler button.rangeStart:not(.rangeEnd)::after {
+  right: 50%;
+}
+#sheet .ruler button.rangeEnd:not(.rangeStart)::after {
+  left: 50%;
+}
+#desk #barLoop[aria-pressed='true'] {
+  color: var(--mint);
+  background: #163332;
+  border-color: #37655e;
+}
+.loopFields,
+.loopShortcuts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loopFields label {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+.loopFields select {
+  width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+}
+.loopShortcuts {
+  margin: 8px 0 20px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.loopShortcuts button {
+  color: var(--mint);
+  padding-inline: 4px;
+  font-size: 13px;
+}
+.loopShortcuts output {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--quiet);
+}
+@media (max-width: 365px) {
+  #desk #arrHead:has(#barLoop:not([hidden])) #description {
+    display: none;
+  }
+  #desk #barLoop {
+    margin-left: auto;
+  }
+}

@@ -1,4 +1,4 @@
-import { allocate } from './engine.mjs?v=canvas1'
+import { allocate } from './engine.mjs?v=walk1'
 import { delay } from './hardware.mjs?v=canvas1'
 export class Player {
   constructor(hw) {
@@ -12,12 +12,41 @@ export class Player {
     this.elapsed = 0
     this.next = 0
   }
+  // Half-open, zero-based bar indices. The virtual beat keeps increasing so
+  // the 140 ms scheduler looks straight through each return to the first bar.
+  range = null
+  get position() {
+    if (!this.range || !this.s) return this.beat
+    const { start, end } = this.range,
+      span = this.s.span
+    const offset = Math.max(0, this.beat - start * span)
+    return start * span + (offset % ((end - start) * span))
+  }
+  setRange(range) {
+    const position = this.position
+    this.range = range
+    if (this.paused) this.halt(false)
+    if (this.running) this.seek(range ? range.start * this.s.span : position)
+  }
+  planBar(from = -1) {
+    const k = this.next++
+    if (!this.range) return allocate(this.s, k, this.route, this.held, from)
+    const { start, end } = this.range
+    const source = start + ((k - start) % (end - start))
+    const cutoff = (k + end - source) * this.s.span
+    return allocate(this.s, k, this.route, this.held, from, source, cutoff, source === start)
+  }
   async start(s, route, continuous) {
     this.s = s
     this.route = route
     this.continuous = continuous
-    if (!this.paused) await this.hw.setup(s, route)
-    else {
+    if (!this.paused) {
+      if (this.range) {
+        this.next = this.range.start
+        this.beat = this.next * s.span
+      }
+      await this.hw.setup(s, route)
+    } else {
       for (const e of this.suspended || [])
         if (e.off > this.beat && this.enabled(e.track)) {
           this.hw.send([144 + e.ch, e.note, e.vel])
@@ -48,7 +77,7 @@ export class Player {
             ? (this.s.duration * [70, 116][this.s.id - 20]) / this.s.bpm
             : this.s.duration || 60
     if (this.s.arr || this.s.camera) this.elapsed = (this.beat * 60) / this.s.bpm
-    if (!this.continuous && this.elapsed >= limit) {
+    if (!this.range && !this.continuous && this.elapsed >= limit) {
       this.onend?.()
       return
     }
@@ -62,9 +91,10 @@ export class Player {
           this.next >= this.s.roots.length
         )
           break
-        if ((this.s.arr || this.s.camera) && !this.continuous && this.next >= this.s.bars) break
+        if ((this.s.arr || this.s.camera) && !this.range && !this.continuous && this.next >= this.s.bars)
+          break
         this.beforeBar?.(this.next)
-        this.queue.push(...allocate(this.s, this.next++, this.route, this.held))
+        this.queue.push(...this.planBar())
       }
       this.active = this.active.filter((e) => {
         if (e.off > horizon) return true
@@ -98,16 +128,17 @@ export class Player {
     this.last = performance.now() + 30
     this.held.clear()
     this.next = Math.floor(beat / this.s.span)
-    this.queue = allocate(this.s, this.next++, this.route, this.held, beat - 0.0001)
+    this.queue = this.planBar(beat - 0.0001)
   }
   replan() {
     if (!this.running && !this.paused) return
     // Keep already-started notes and rebuild the unheard portion of the phrase.
     this.silence(false)
     this.held.clear()
-    for (const e of this.active) this.held.set(e.ch * 128 + e.note, { until: e.off + 0.25 })
+    for (const e of this.active)
+      this.held.set(e.ch * 128 + e.note, { until: e.off + (this.range ? 0 : 0.25) })
     this.next = Math.floor(this.beat / this.s.span)
-    this.queue = allocate(this.s, this.next++, this.route, this.held, this.beat)
+    this.queue = this.planBar(this.beat)
   }
   silence(all = true) {
     if (this.hw.ready) {

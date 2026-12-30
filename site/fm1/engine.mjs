@@ -289,20 +289,33 @@ export const routes = [
   [0, 1, 2, 3, 4, 5, 6, 7],
   [0, 1, 1, 1, 0, 1, 1, 0], // Chicago chamber grouping. Ch 3 stays silent.
 ]
-export function allocate(s, k, route, held, from = -1) {
+// k is a scheduling bar. A practice loop can revisit a different source bar
+// without rewinding the clock or abandoning pending note-offs.
+export function allocate(s, k, route, held, from = -1, source = k, end = Infinity, carry = false) {
   const output = [],
     solo = s.tracks.some((t) => t.solo)
-  for (const a of phrase(s, k)) {
+  const events = phrase(s, source)
+  if (carry && source > 0) {
+    // A selection may begin halfway through a sustained string or pad note.
+    for (let bar = source - 1; bar >= 0; bar--) {
+      for (const a of phrase(s, bar)) {
+        const remainder = a.at + a.beats - (source - bar) * s.span
+        if (remainder > 0.001) events.push({ ...a, at: 0, beats: remainder })
+      }
+    }
+    events.sort((a, b) => a.at - b.at)
+  }
+  for (const a of events) {
     const t = s.tracks[a.track],
       ch = routes[route][a.track]
     if (t.mute || (solo && !t.solo) || !t.vol || !s.intensity) continue
     const at = k * s.span + a.at
-    if (at <= from) continue
+    if (at <= from || at >= end) continue
     for (const [key, x] of held) if (x.until <= at) held.delete(key)
     const key = ch * 128 + a.note
     if (held.size >= 18 || held.has(key)) continue
     let vel = Math.round(a.vel * (t.vol / 80) ** 0.64 * (s.intensity / 65) ** 0.65)
-    const off = at + a.beats
+    const off = Math.min(end, at + a.beats)
     held.set(key, { until: off + (s.bars || s.chamber ? 0 : (1.55 * s.bpm) / 60) })
     output.push({ ...a, at, off, ch, vel: Math.min(118, Math.max(1, vel)) })
   }

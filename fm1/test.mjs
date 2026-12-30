@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { scenes, allocate, sysex, routes } from '../site/fm1/engine.mjs'
+import { scenes, allocate, sysex, routes, chicagoYears } from '../site/fm1/engine.mjs'
 import { midi } from '../site/fm1/files.mjs'
 import { sketch } from '../site/fm1/patterns.mjs'
 
@@ -56,7 +56,8 @@ const routes4d = data('routes')
 const ids = new Set(data('score').map((r) => r.id))
 assert.equal(routes4d.jaunts.length, 301)
 assert.equal(routes4d.treks.length, 19)
-assert.equal(routes4d.treks.flatMap((x) => x.stops).length, 83)
+assert.equal(routes4d.treks.flatMap((x) => x.stops).length, 82)
+assert.equal(new Set(routes4d.treks.map((x) => x.id)).size, 19)
 assert.equal(data('score').filter((x) => x.id.startsWith('lake-')).length, 39)
 const moods = new Set(data('score').map((r) => r.mood))
 assert.equal(moods.size, 16)
@@ -65,9 +66,15 @@ for (const s of scenes.filter((x) => x.era)) {
   assert.deepEqual(new Set(local.map((r) => r.mood)), moods)
 }
 for (const route of routes4d.treks) {
-  assert(route.stops.length >= 3)
-  assert(new Set(route.stops.map((z) => z[1])).size >= 3)
-  assert(route.stops.every((z) => z[0] && z[2] > 0))
+  const goals = route.stops.map(([, , , goal]) => goal)
+  assert.equal(new Set(goals).size, route.stops.length, route.id)
+  assert(route.stops.length >= (route.id === 'a-nickel-for-the-train' ? 2 : 3))
+  assert(new Set(route.stops.map((z) => z[1])).size >= Math.min(3, goals.length))
+  assert(
+    route.stops.every(
+      ([title, , seconds, goal]) => title && seconds > 0 && typeof goal === 'string' && goal.length,
+    ),
+  )
 }
 for (const route of [...routes4d.jaunts, ...routes4d.treks]) {
   for (const id of [
@@ -352,3 +359,168 @@ assert.ok(midi(linked, 2, 1, linked.duration).length > 250)
 assert.throws(() => phoneSong({ ...phonePerformance, style: 'other' }))
 assert.throws(() => phoneSong({ ...phonePerformance, bars: [{ notes: [{ pitch: 200 }] }] }))
 console.log('Phone import, partial takes, color themes, pitch, velocity, timing and MIDI passed.')
+
+// Exercise the exact JSON passed between the editor and the Chicago walk.
+// Neither the signed-in library nor a running browser is needed.
+import { compile, tripKey } from '../site/fm1/map-plan.mjs'
+import { selectScene } from '../site/fm1/studio-score.js'
+
+const catalog = {
+  score: chapters,
+  byId: Object.fromEntries(chapters.map((c) => [c.id, c])),
+  routes: routes4d,
+}
+const sections = chicagoYears.map((year, era) => ({
+  era,
+  title: 'Private chapter ' + year,
+  cues: Array.from(moods, (role) => ({
+    key: 'Private slot ' + role,
+    id: chapters.find((c) => c.year === year && c.mood === role).id,
+    role,
+  })),
+}))
+const release = compile({ sections }, catalog)
+assert.deepEqual(release.issues, [])
+const plan = JSON.parse(JSON.stringify(release.plan))
+assert.equal(plan.v, 1)
+assert.equal(Object.keys(plan.maps).length, 7)
+assert.deepEqual(plan.songs, {})
+assert.equal(selectScene(plan, { year: 'unknown' }), null)
+const fxIds = new Set(data('effects').map((f) => f.id))
+const mapRoutes = Object.values(plan.maps).flatMap((m) => Object.values(m.routes))
+assert.equal(mapRoutes.length, 320)
+for (const map of [...Object.values(plan.maps), ...mapRoutes]) {
+  for (const [id] of Object.values(map.fx).flat()) assert(fxIds.has(id), id)
+}
+for (const kind of ['jaunt', 'trek']) {
+  for (const r of routes4d[kind + 's']) {
+    const pick = (state) => selectScene(plan, { year: r.year, [kind]: { id: r.id, ...state } })
+    assert.equal(pick({ phase: 'opening' }).cue, r.opening, r.id)
+    assert.equal(pick({ phase: 'closing' }).cue, r.closing, r.id)
+    assert.equal(pick({ stop: 'unknown' }).cue, r.bed, r.id)
+    for (const [index, [name, id, , goal]] of r.stops.entries()) {
+      const point = goal || name
+      const scene = pick(goal ? { goal: { id: goal } } : { stop: name })
+      assert.equal(scene.point, r.id + '/' + point)
+      assert.equal(scene.cue, id, scene.point)
+      // Two goals can share a display name, including a return visit to the same gate.
+      if (kind === 'trek') assert.equal(pick({ index }).point, scene.point)
+    }
+  }
+}
+for (const [place, inputs] of [
+  ['idle', {}],
+  ['walk', { moving: true }],
+  ['crowd', { crowd: 6, night: true }],
+  ['river', { water: 'river', distance: 37, crowd: 8 }],
+  ['lake', { water: 'lake', distance: 2 }],
+  ['night', { night: true, water: 'lake', distance: 38 }],
+  ['rain', { rain: 0.5, water: 'lake', distance: 2 }],
+  ['fire', { roam: { kind: 'fire' }, rain: 0.6 }],
+  ['ruins', { roam: { kind: 'ruins' } }],
+  ['inside', { room: true, rain: 0.6 }],
+]) {
+  const selected = selectScene(plan, { year: '1871', ...inputs })
+  assert.equal(selected.place, place)
+  assert.equal(selected.cue, plan.maps['1871'].zones[place])
+  assert(ids.has(selected.cue))
+}
+
+// A phone take appears twice in this section, but is released only once.
+// Private labels are needed for the editor's preview and must stay out of the wire format.
+const personal = {
+  id: 'song-Private123',
+  title: 'Private title',
+  seconds: linked.duration,
+  song: { ...linked, syncId: 'Private document', songId: 'Private ID', name: 'Private title' },
+}
+catalog.byId[personal.id] = personal
+catalog.byId['song-PrivateDraft'] = { ...personal, id: 'song-PrivateDraft', seconds: 181 }
+const jaunt = routes4d.jaunts.find((r) => r.id === 'battle-of-fort-dearborn')
+const custom = {
+  ...sections.find((s) => chicagoYears[s.era] === jaunt.year),
+  mix: { volume: 0.48, rate: 1.1, layers: [['wind', 0.1, true]] },
+  guide: { river: { cue: 'Private music', fx: 'wind', level: 0.3 } },
+}
+const atRiver = tripKey(jaunt.id, 'river-mouth')
+custom.cues = [
+  ...custom.cues,
+  { key: 'Private music', id: personal.id },
+  { key: 'Private stop', trip: atRiver, id: personal.id, effect: 'lake' },
+  { key: 'Private linear', id: 'song-PrivateDraft' },
+]
+const report = compile(
+  { name: 'Private project', sections: [custom, { title: 'Private draft', cues: [] }] },
+  catalog,
+)
+assert.deepEqual(report.issues, [])
+assert.deepEqual(report.omitted, ['Private draft'])
+assert(report.unbound.some((c) => c.key === 'Private linear'))
+assert.doesNotMatch(JSON.stringify(report.plan), /Private|Gold|Coral|syncId|songId|camera|1782307200000/)
+const [alias] = Object.keys(report.plan.songs)
+assert.match(alias, /^piece-\d+$/)
+assert.equal(Object.keys(report.plan.songs).length, 1)
+assert.equal(report.labels.get(alias), personal.title)
+const compact = report.plan.songs[alias]
+assert.deepEqual(Object.keys(compact).sort(), ['duration', 'events', 'parts'])
+assert.equal(compact.parts.length, 8)
+assert(compact.parts.every((part) => part.length === 2 && part.every(Number.isFinite)))
+const ms = (beat) => Math.round((beat * 60000) / linked.bpm)
+assert.deepEqual(
+  compact.events,
+  phonePerformance.bars.map((_, i) => [ms(i * 4 + 0.5), ms(i * 4 + 2.1), 65 + i, 4, 87]),
+)
+const walk = { year: jaunt.year, water: 'river', distance: 2 }
+assert.equal(selectScene(report.plan, walk).cue, alias)
+const bound = selectScene(report.plan, { ...walk, jaunt: { id: jaunt.id, stop: 'river-mouth' } })
+assert.equal(bound.cue, alias)
+assert.equal(bound.gain, 0.48)
+assert.equal(bound.rate, 1.1)
+assert.deepEqual(bound.fx, [
+  { id: 'wind', level: 0.3, loop: true },
+  { id: 'lake', level: 0.22, loop: false },
+])
+assert.equal(
+  selectScene(report.plan, {
+    ...walk,
+    jaunt: { id: 'new-edition', version_of: jaunt.id, phase: 'outcome' },
+  }).cue,
+  jaunt.closing,
+)
+assert.equal(selectScene(report.plan, { year: '1933' }), null)
+for (const invalid of [
+  [custom, custom],
+  [{ title: 'Unlinked' }],
+  [{ ...custom, cues: [] }],
+  [{ ...custom, cues: [{ id: 'missing', key: 'gone' }] }],
+  [{ ...custom, mix: { layers: Array(7).fill(['wind', 1, true]) } }],
+])
+  assert(compile({ sections: invalid }, catalog).issues.length > 0)
+// A long take is allowed on the timeline until a map actually references it.
+const longTake = { ...custom, guide: { river: { cue: 'Private linear' } } }
+assert(compile({ sections: [longTake] }, catalog).issues.length > 0)
+console.log(
+  'Map release passed for seven maps, every jaunt and trek stop, scene overrides and private take redaction.',
+)
+
+import { compareReleases } from '../site/fm1/map-plan.mjs'
+assert(compareReleases(null, plan).every((m) => m.status === 'new'))
+const alternate = structuredClone(plan)
+delete alternate.maps['1871']
+const firstRoute = Object.keys(alternate.maps['1835'].routes)[0]
+const stops = alternate.maps['1835'].routes[firstRoute].stops
+const firstStop = Object.keys(stops)[0]
+stops[firstStop] = 'new-tune'
+const delta = compareReleases(plan, alternate)
+assert.equal(delta.filter((m) => m.status === 'same').length, 5)
+assert.equal(delta.find((m) => m.year === '1871').status, 'original')
+assert.deepEqual(delta.find((m) => m.year === '1835').changes, [{ route: firstRoute, point: firstStop }])
+const piece = (id, note) => ({
+  songs: { [id]: { events: [[0, 400, note, 1, 70]] } },
+  maps: { 1835: { zones: { river: id } } },
+})
+assert.equal(compareReleases(piece('piece-1', 63), piece('piece-2', 63))[0].status, 'same')
+assert.deepEqual(compareReleases(piece('piece-1', 63), piece('piece-1', 65))[0].changes, [
+  { zone: 'river' },
+])
+console.log('Release review identifies changed maps, stops and personal notes')

@@ -1,4 +1,4 @@
-import { Player } from './player.mjs?v=canvas1'
+import { Player } from './player.mjs?v=walk1'
 import { $, options, icon, keys } from './ui.mjs?v=canvas1'
 import { scenes } from './engine.mjs?v=canvas1'
 
@@ -168,9 +168,9 @@ export function openCamera(modal, save, hardware, route) {
       '<strong>Camera off</strong><button class="primary" id="startLens">Turn on camera</button></div></div><div id="subjects"></div><p id="camStatus">Each color carries a melody. New colors join every two bars.</p><div id="cameraDemo"><a href="coral-and-aqua.mid" download>Download MIDI</a><b>Coral and Aqua</b> · Example recording<audio id="cameraAudio" controls preload="none" aria-label="Coral and Aqua recorded on FM-1" src="coral-and-aqua.mp3"></audio></div></div>' +
       '<div class="cameraPanel"><h2>Record a song</h2><p class="outputBadge" id="camOutput">' +
       (hardware.sampled ? 'FM-1 samples · Device untouched' : 'Live FM-1 · USB MIDI') +
-      '</p><div class="camLinks"><button id="camLink" class="outline">Connect FM-1</button><button id="camSample" class="outline" hidden>Use samples</button></div><label class="label">Title</label><input type="text" id="camName" maxlength="48" value="Camera study ' +
+      '</p><div class="camLinks"><button id="camLink" class="outline">Connect FM-1</button><button id="camSample" class="outline" hidden>Use samples</button></div><label class="label" for="camName">Title</label><input type="text" id="camName" maxlength="48" value="Camera study ' +
       new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
-      '"><label class="label">Style</label><select id="camStyle">' +
+      '"><label class="label" for="camStyle">Style</label><select id="camStyle">' +
       options(
         styles.map((s) => s.name),
         0,
@@ -179,7 +179,7 @@ export function openCamera(modal, save, hardware, route) {
       '<div class="row"><label>Key <select id="camKey">' +
       options(keys, 2) +
       '</select></label><label>BPM <input type="number" id="camBpm" value="84" min="38" max="140"></label></div>' +
-      '<label class="label">Form</label><select id="camBars"><option value="8">8 bars · Sketch</option><option selected value="16">16 bars · Four sections</option><option value="32">32 bars · Extended</option></select>' +
+      '<label class="label" for="camBars">Form</label><select id="camBars"><option value="8">8 bars · Sketch</option><option selected value="16">16 bars · Four sections</option><option value="32">32 bars · Extended</option></select>' +
       (navigator.maxTouchPoints > 0
         ? '<div class="row"><label>Camera <select id="lensSide"><option value="user">Front</option><option value="environment">Rear</option></select></label></div>'
         : '') +
@@ -201,6 +201,14 @@ export function openCamera(modal, save, hardware, route) {
   const demo = $('cameraAudio'),
     side = $('lensSide')
   const perform = $('perform')
+  const actions = $('camButtons'),
+    owner = actions.parentElement,
+    narrow = matchMedia('(max-width:720px)')
+  function placeActions() {
+    if (started && narrow.matches) lens.parentElement.after(actions)
+    else owner.append(actions)
+  }
+  narrow.addEventListener('change', placeActions)
   if (!hardware.ready)
     $('barStatus').textContent = navigator.requestMIDIAccess
       ? 'Connect MIDI before opening Camera to perform live.'
@@ -247,6 +255,7 @@ export function openCamera(modal, save, hardware, route) {
     detector?.close()
     detector = null
     if (disposed) return
+    placeActions()
     $('startLens').disabled = false
     $('startLens').textContent = 'Turn on camera'
     $('shade').hidden = false
@@ -264,6 +273,7 @@ export function openCamera(modal, save, hardware, route) {
     'close',
     () => {
       disposed = true
+      narrow.removeEventListener('change', placeActions)
       end()
     },
     { once: true },
@@ -398,11 +408,15 @@ export function openCamera(modal, save, hardware, route) {
         return
       }
       started = true
+      placeActions()
       enable.disabled = false
       enable.hidden = false
       enable.textContent = 'Turn off camera'
       stream.getVideoTracks()[0].onended = () => {
-        if (!disposed) end()
+        if (!disposed) {
+          if (take) take.finish(true)
+          end()
+        }
       }
       frame()
     } catch (e) {
@@ -437,7 +451,9 @@ export function openCamera(modal, save, hardware, route) {
       perform,
       ...document.querySelectorAll('.cameraGrid input,.cameraGrid select:not(#lensSide)'),
     ]
-    $('camButtons').classList.add('inTake')
+    actions.dataset.route = '● REC · ' + $('camOutput').textContent
+    actions.classList.add('inTake')
+    if (narrow.matches) lens.parentElement.scrollIntoView({ block: 'start' })
     selectors.forEach((el) => (el.disabled = true))
     const readout = $('barStatus')
     readout.textContent = hardware.sampled ? 'Loading samples…' : 'Preparing the FM-1…'

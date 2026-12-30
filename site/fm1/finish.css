@@ -1,0 +1,816 @@
+/* Studio controls */
+:root {
+  --mint: #7cdfcc;
+  --curve: cubic-bezier(0.2, 0.72, 0.23, 1);
+}
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+#workspace [hidden] {
+  display: none !important;
+}
+#openWalk {
+  color: var(--mint);
+  border-color: #375f5b;
+}
+#openWalk.on {
+  background: #20473e;
+}
+#backStep,
+#nextStep {
+  font-size: 22px;
+  line-height: 1;
+  padding: 6px 8px;
+}
+.planActions,
+.walkTitle,
+.routePicker,
+.conditions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.planActions {
+  margin-top: 12px;
+}
+.planActions button {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.planActions button:first-child {
+  color: var(--mint);
+  padding-left: 3px;
+}
+#projectMixJump,
+#backScore {
+  display: none;
+}
+#workspace #smallNow {
+  position: sticky;
+  top: 8px;
+  z-index: 6;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 6px 10px 6px 15px;
+  border: 1px solid #345852;
+  border-radius: 12px;
+  background: #17342ff2;
+  display: none;
+  color: var(--mint);
+  font-size: 14px;
+  backdrop-filter: blur(15px);
+}
+#smallNow b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#smallNow button {
+  white-space: nowrap;
+}
+#walkSide {
+  padding: 20px;
+  background: var(--panel);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  align-self: start;
+  min-width: 0;
+  position: sticky;
+  top: 16px;
+}
+#walkSide p,
+.walkRoom p,
+#releaseState,
+#releaseTools {
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  margin: 10px 0 14px;
+}
+#walkSide :is(a, summary) {
+  color: var(--mint);
+  cursor: pointer;
+  font-size: 14px;
+}
+#walkSide h2,
+.walkRoom h2 {
+  font-size: clamp(20px, 2vw, 25px);
+  margin: 4px 0;
+}
+#walkSide h2 {
+  margin-bottom: 12px;
+}
+#workspace :is(#walkSide, .walkTitle) small {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--mint);
+  font-weight: 700;
+}
+.walkTitle {
+  justify-content: space-between;
+  margin: 22px 0 10px;
+}
+.walkTitle button {
+  font-size: 13px;
+}
+.walkMap {
+  border-radius: 13px;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  height: clamp(215px, 19vw, 290px);
+  border: 1px solid #43564f;
+  box-shadow: inset 0 0 60px #0004;
+}
+.walkMap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+#workspace .walkMap button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #171924f2;
+  border-radius: 25px;
+  box-shadow: 0 3px 12px #10111480;
+  border: 1px solid #93988580;
+  gap: 5px;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.walkMap button:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--mint);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #78d5c71f;
+}
+#workspace .walkRoom button[aria-pressed='true'],
+#workspace .walkMap button:hover {
+  color: #1c130f;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.walkMap button[aria-pressed='true']:before {
+  background: #301a11;
+}
+.conditions {
+  margin-top: 12px;
+}
+.conditions button,
+#walkStops button {
+  font-size: 13px;
+  padding: 8px 11px;
+}
+#walkStops button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  max-width: 220px;
+  min-width: max-content;
+}
+#walkStop {
+  margin-left: auto;
+}
+#walkNow {
+  font-size: 14px;
+  line-height: 1.6;
+  border-left: 2px solid var(--mint);
+  color: var(--mint);
+  background: #17372f52;
+  padding: 9px 13px;
+  margin: 14px 0;
+}
+.routePicker label {
+  flex: 1;
+  min-width: 125px;
+  display: grid;
+  gap: 7px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.routePicker select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+.routePicker {
+  align-items: flex-end;
+}
+#walkStops {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  padding: 10px 2px 13px;
+  margin-bottom: 16px;
+}
+.guideRow {
+  align-items: center;
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(75px, 1fr) 1.65fr 1fr 16px;
+  gap: 12px;
+  justify-content: start;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  width: 100%;
+  font-size: 13px;
+  padding: 13px 5px;
+}
+.guideRow span:last-of-type {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.guideRow span:first-child {
+  color: var(--mint);
+}
+#releaseTools button {
+  font-size: 13px;
+  text-align: left;
+}
+#releaseState {
+  margin: 12px 0 0;
+}
+#walkSide details p {
+  max-height: 90px;
+  overflow: auto;
+}
+#workspace .chicagoControls {
+  scroll-margin-top: 78px;
+}
+@media (min-width: 901px) {
+  .chicagoControls {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+  }
+}
+@media (max-width: 900px) {
+  #workspace #smallNow {
+    display: flex;
+  }
+  #backScore,
+  #projectMixJump {
+    display: inline-flex;
+  }
+  #walkSide {
+    position: static;
+    order: 0;
+  }
+  .chicago .cityGrid:has(#walkSide:not([hidden])) .cityPanel {
+    order: 1;
+  }
+  #workspace #projectStatus {
+    order: 4;
+    width: 100%;
+  }
+  #projectBar #openWalk {
+    margin-left: auto;
+  }
+  #projectBar:is(#projectBar) :is(#backStep, #nextStep) {
+    font-size: 21px;
+    padding: 4px 7px;
+  }
+  .planActions button {
+    font-size: 12px;
+  }
+  #workspace .walkMap button {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 33px;
+  }
+  .walkMap button:before {
+    width: 5px;
+    height: 5px;
+  }
+  .guideRow {
+    grid-template-columns: 80px 1fr 16px;
+    gap: 4px 8px;
+  }
+  .guideRow span:last-of-type {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .guideRow svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 720px) {
+  .cameraGrid:has(.lens video) #cameraDemo {
+    margin-top: 12px;
+  }
+  .cameraGrid > div:first-child:has(#shade[hidden]) #cameraDemo {
+    display: none;
+  }
+  #camButtons {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+  #camButtons button {
+    flex: 1;
+    min-width: 110px;
+    width: auto;
+    font-size: 13px;
+    padding: 10px;
+  }
+  #camButtons :is(#beatRail, #barStatus) {
+    flex-basis: 100%;
+  }
+  #workspace .cameraGrid {
+    gap: 12px;
+  }
+  .cameraGrid > div:first-child {
+    min-width: 0;
+  }
+  .cameraGrid .lens {
+    max-height: 36vh;
+  }
+  #workspace .camLinks {
+    margin: 6px 0;
+  }
+  #workspace .camStorage {
+    margin: 5px 0 10px;
+  }
+  #workspace .cameraPanel {
+    padding: 14px;
+  }
+  .cameraPanel .label {
+    margin-top: 10px;
+  }
+  .camStorage small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  #workspace.chicago {
+    padding-top: 14px;
+  }
+  #workspace.chicago .workTitle p {
+    display: none;
+  }
+  #workspace.chicago .workTitle h1 {
+    font-size: 22px;
+  }
+  #workspace.chicago .workTitle {
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  #workspace.chicago .workTitle button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  #projectBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px 34px;
+    gap: 7px 5px;
+    margin-bottom: 9px;
+  }
+  #projectBar #projectPick {
+    grid-column: 1 / 3;
+    width: 100%;
+    height: 38px;
+  }
+  #projectBar:has(#renameProject[hidden]) #projectPick {
+    grid-column: 1 / -1;
+  }
+  #projectBar button {
+    min-height: 34px;
+  }
+  #projectBar #addProject {
+    grid-area: 2 / 1;
+  }
+  #projectBar #copyProject {
+    grid-area: 2 / 2;
+  }
+  #projectBar #backStep {
+    grid-area: 2 / 3;
+  }
+  #projectBar #nextStep {
+    grid-area: 2 / 4;
+  }
+  #projectBar #openWalk {
+    grid-area: 3 / 2 / 4 / -1;
+  }
+  #workspace #projectStatus {
+    grid-area: 3 / 1 / 4 / 3;
+    max-width: calc(100% - 56px);
+    font-size: 11px;
+    margin: 0;
+  }
+  @media (max-width: 355px) {
+    #projectBar :is(#addProject, #copyProject) svg {
+      display: none;
+    }
+  }
+  #workspace .walkMap button {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  .walkMap button:before {
+    display: none;
+  }
+  .conditions {
+    gap: 5px;
+  }
+  .conditions button {
+    padding: 6px 8px;
+  }
+  #workspace .cueRow .cueTools button {
+    min-height: 34px;
+    min-width: 32px;
+  }
+  .planActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .planActions button {
+    justify-content: flex-start;
+    min-height: 35px;
+  }
+  .planActions button:first-child {
+    padding-left: 7px;
+  }
+  .planActions button {
+    padding: 7px;
+  }
+  #workspace #eras {
+    margin-bottom: 4px;
+  }
+  .walkMap {
+    height: 245px;
+  }
+  .walkTitle {
+    margin-top: 12px;
+  }
+  .walkTitle button {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #workspace :is(.walkRoom, #walkSide, #program > .sectionLine, #landing, .cameraGrid, #shelves),
+  dialog[open] {
+    animation: arrive 0.23s var(--curve) both;
+  }
+  button,
+  select {
+    transition:
+      background-color 0.18s var(--curve),
+      box-shadow 0.18s,
+      color 0.15s,
+      border-color 0.18s;
+  }
+  .inserted {
+    animation: flashIn 1.6s var(--curve) both;
+  }
+  #workspace .walkMap button[aria-pressed='true'] {
+    animation: soundWave 2.5s infinite;
+  }
+  #cueRibbon button,
+  .cueRow {
+    transition:
+      background-color 0.28s,
+      color 0.2s;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes flashIn {
+    0%,
+    36% {
+      background-color: #21524999;
+    }
+  }
+  @keyframes soundWave {
+    from {
+      box-shadow: 0 0 0 0 #ffad7d77;
+    }
+    85%,
+    to {
+      box-shadow: 0 0 0 18px #ffad7d00;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+#workspace button.guideRow,
+#workspace button.guideRow > * {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.guideRow b {
+  text-align: left;
+}
+#walkSide {
+  height: fit-content;
+}
+#workspace
+  .cameraGrid:has(.inTake)
+  .cameraPanel
+  > :is(.camLinks, .camStorage, .label, input, select, .row) {
+  display: none;
+}
+#workspace .cameraGrid:has(.inTake) .cameraPanel h2 {
+  display: none;
+}
+#workspace .cameraGrid:has(.inTake) #camOutput {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 10px;
+}
+#workspace .cameraGrid:has(.inTake) #camOutput:before {
+  content: '● REC';
+  color: #ff936c;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+#workspace #endTake {
+  background: var(--orange);
+  color: #211a16;
+  font-weight: 650;
+}
+#camButtons #cancelTake {
+  color: var(--quiet);
+}
+#workspace #camButtons button:enabled {
+  min-height: 42px;
+}
+#workspace #camButtons #enableCamera {
+  order: 4;
+}
+#camButtons:has(#perform:not(:disabled)) #barStatus:empty {
+  display: none;
+}
+#camButtons #barStatus:not(:empty) {
+  width: 100%;
+}
+#workspace #camButtons {
+  gap: 7px;
+}
+#workspace #camButtons button {
+  margin: 0;
+}
+#workspace .cameraGrid:has(#shade[hidden]) .lens {
+  border-color: #588474;
+}
+@media (max-width: 720px) {
+  #workspace .cameraGrid:has(.inTake) .cameraPanel {
+    padding: 6px 14px 0;
+  }
+  #workspace .cameraGrid:has(#shade[hidden]) #camButtons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  #workspace .cameraGrid:not(:has(#shade[hidden])) #camButtons:has(#enableCamera[hidden]) {
+    display: none;
+  }
+  #workspace .cameraGrid:has(.inTake) .cameraPanel {
+    display: none;
+  }
+  #workspace .cameraGrid:has(.inTake) #beatRail {
+    order: -2;
+    padding-top: 5px;
+  }
+  #workspace .cameraGrid:has(.inTake) #camButtons:before {
+    content: attr(data-route);
+    font-size: 12px;
+    color: var(--orange);
+    width: 100%;
+    order: -3;
+  }
+  #workspace #camButtons #enableCamera {
+    flex: 1 0 100%;
+    min-height: 35px;
+    padding: 4px;
+  }
+  #workspace .walkTitle {
+    scroll-margin-top: 15px;
+  }
+  #workspace #walkSide {
+    padding: 15px;
+  }
+  #workspace .walkRoom ~ #walkSide {
+    margin: 0;
+  }
+  #workspace #walkSide p {
+    font-size: 13px;
+    margin: 7px 0;
+  }
+}
+#libraryLayout {
+  font-size: 13px;
+  min-width: 54px;
+}
+#shelves {
+  flex-wrap: wrap;
+}
+#shelf.rowsView {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+#shelf.rowsView .songcard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding: 9px 15px;
+  gap: 14px;
+}
+#shelf.rowsView .sleeve {
+  width: 100px;
+  height: 65px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+#shelf.rowsView .sleeve .listen {
+  width: 34px;
+  height: 34px;
+  right: 8px;
+  bottom: 14px;
+  left: auto;
+  top: auto;
+  transform: none;
+}
+#shelf.rowsView .sleeve .star {
+  width: 30px;
+  height: 30px;
+  top: 17px;
+  left: 7px;
+}
+#shelf.rowsView .cardinfo {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px;
+}
+#shelf.rowsView .actions {
+  grid-column: 2;
+  grid-row: 1/4;
+}
+#shelf.rowsView .cardinfo :is(h2, small, p, .actions) {
+  margin: 0;
+  line-height: 1.3;
+  min-height: 0;
+}
+#shelf.rowsView .cardinfo h2 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+#shelf .actions button {
+  padding: 7px;
+  min-width: 32px;
+}
+#shelf .actions .addToProject {
+  color: var(--mint);
+}
+#shelf .actions {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#shelf .empty p {
+  max-width: 400px;
+  margin: 0 auto 18px;
+}
+#shelf .empty .row {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@media (max-width: 670px) {
+  #shelf.rowsView .cardinfo {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+  }
+  #shelf.rowsView .songcard {
+    gap: 9px;
+    padding: 8px;
+  }
+  #shelf.rowsView .cardinfo .actions {
+    display: flex;
+    gap: 4px;
+  }
+  #shelf.rowsView .actions button {
+    font-size: 12px;
+    min-width: 29px;
+    padding: 6px;
+  }
+  #shelf.rowsView .sleeve {
+    width: 67px;
+    height: 104px;
+  }
+  #shelf.rowsView .sleeve .listen {
+    bottom: 9px;
+    right: 16px;
+  }
+  #shelf.rowsView .sleeve .star {
+    top: 10px;
+    left: 18px;
+  }
+  #workspace #shelves #filterLibrary {
+    min-width: 95px;
+    flex: 1;
+  }
+}
+.autoBeds {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--quiet);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.autoBeds input {
+  width: 16px;
+  accent-color: var(--mint);
+}
+#playerCheck {
+  margin: 14px 0;
+  line-height: 1.6;
+  font-size: 13px;
+  color: var(--mint);
+}
+.releaseDiff {
+  border: 1px solid #383a44;
+  border-radius: 12px;
+  overflow: auto;
+  max-height: min(33dvh, 290px);
+  margin: 12px 0;
+  padding: 6px 13px;
+}
+.releaseDiff > * {
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.releaseDiff summary {
+  cursor: pointer;
+  color: var(--mint);
+}
+.releaseDiff ul {
+  margin: 5px 0;
+  padding-left: 20px;
+  color: #c6c6d4;
+}
+.releaseDiff .returnOriginal {
+  color: #ffb79c;
+  font-weight: 600;
+}
+
+#content .reviewButtons {
+  position: sticky;
+  bottom: 0;
+  background: #1b1b22;
+  border-top: 1px solid #383a44;
+  padding: 13px 0;
+  justify-content: flex-end;
+  margin-bottom: -10px;
+}
+#reviewSupport {
+  color: var(--mint);
+}
+@media (max-width: 440px) {
+  #content .reviewButtons {
+    gap: 5px;
+  }
+  .reviewButtons button {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}

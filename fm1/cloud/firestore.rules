@@ -5,6 +5,21 @@ service cloud.firestore {
       return database == 'fm1-studio' && request.auth != null &&
         request.auth.uid == uid && request.auth.token.email_verified == true;
     }
+    // Only the project administrator can provision a publisher grant.
+    function publisher() {
+      return request.auth != null && owner(request.auth.uid) &&
+        exists(/databases/$(database)/documents/publishers/$(request.auth.uid));
+    }
+    match /publishers/{uid} {
+      allow get: if owner(uid);
+    }
+    match /soundtracks/{slot} {
+      allow get: if database == 'fm1-studio' && (slot == 'chicago' ||
+        (slot == 'previous' && publisher()));
+      allow create, update: if slot in ['chicago','previous'] && publisher() &&
+        request.resource.data.keys().hasOnly(['body']) &&
+        request.resource.data.body is string && request.resource.data.body.size() <= 870000;
+    }
     match /users/{uid}/devices/{key} {
       allow read, delete: if owner(uid);
       allow create: if owner(uid) && key.matches('[a-f0-9]{64}') &&

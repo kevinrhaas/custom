@@ -9,3 +9,11 @@ Score projects use the sproject- document prefix within the existing owner-only 
 Each phone gets a revocable upload capability. Only the account holder can create or list these grants. The Swift app sends the capability inside an HTTPS commit and stores it in the device-only Keychain. The database permits a new phone score or an identical retry. QR images and commit payloads are private. Never log them. The web client validates the incoming notes before converting a phone take to an editable score.
 
 For isolated tests start the Firebase Auth and Firestore emulators with `firebase emulators:start --only auth,firestore --project demo-fm1`. Serve site/fm1 on 127.0.0.1 port 8460. That exact origin uses emulators. Other origins use the production project. Run `node fm1/test.mjs` from the repository root for note import and scheduler tests.
+
+## Publishing to Chicago 4D
+
+The public player reads only the named database document `soundtracks/chicago`. Its single `body` field contains a versioned JSON string. The initial value `{"v":1,"revision":"original","maps":{},"songs":{}}` delegates all maps to the built-in score. The previous release is stored in `soundtracks/previous`.
+
+Grant a verified publisher by creating `publishers/{uid}` with administrator access. The grant depends on document existence. Delete it to revoke publishing. Clients cannot grant themselves access. Only publishers can read the previous version or update either release slot. The editor uses a Firestore REST commit to atomically replace the public document and save its predecessor. The current document update time prevents a stale review from overwriting a newer score. No access to a publisher's ordinary account data is needed for playback.
+
+Use the emulators to test release, withdrawal, rollback, stale reviews and denied writes. Avoid real library material. The live and preview compatibility indicators check for the deployed walk mixer import. They indicate support, not a particular visitor's audio state. The studio and Chicago 4D repositories share the same studio-score.js module. Keep the files identical when changing the release format. The Chicago development gate and owner release process apply to changes to the player.

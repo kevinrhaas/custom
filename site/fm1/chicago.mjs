@@ -1,7 +1,8 @@
-import { scoped } from './sync.mjs?v=projects1'
+import { stopWalk } from './map-room.mjs'
+import { scoped } from './sync.mjs?v=walk1'
 import { $, icon, text, options, time } from './ui.mjs?v=canvas1'
 import { chicagoYears } from './engine.mjs?v=canvas1'
-import { builder } from './projects.mjs'
+import { builder } from './projects.mjs?v=walk1'
 import { renderMix } from './sample.mjs?v=canvas1'
 import { download, wav, score as events } from './files.mjs?v=canvas1'
 let sectionPlaying,
@@ -499,7 +500,7 @@ function showRoutes() {
         .map((id) => (catalog.byId[id] ? card(catalog.byId[id]) : ''))
         .join('') +
       '</div>'
-    $('addRoute').onclick = () => desk.addRoute(playlist)
+    $('addRoute').onclick = () => desk.addRoute(playlist, r)
     $('runRoute').onclick = () => routePlay()
     document
       .querySelectorAll('.segment')
@@ -533,6 +534,12 @@ function showRoutes() {
 function section() {
   for (const key of ['plan', 'routes', 'score', 'fx'])
     $('tab-' + key).classList.toggle('on', key === view)
+  stopWalk()
+  const walk = view === 'walk'
+  $('walkSide').hidden = !walk
+  document.querySelector('.chicagoControls').hidden = walk
+  $('openWalk').classList.toggle('on', walk)
+  if (walk) return desk.walk()
   if (view === 'plan') {
     desk.plan()
     markActive()
@@ -544,14 +551,14 @@ export async function chicago(modal, open, helpers) {
   if (!catalog) {
     const [routes, score, fx, parts] = await Promise.all(
       ['routes', 'score', 'effects', 'parts'].map(async (name) =>
-        (await fetch('chicago/' + name + '.json?v=projects1')).json(),
+        (await fetch('chicago/' + name + '.json?v=walk1')).json(),
       ),
     )
     catalog = { routes, score, fx, parts, byId: Object.fromEntries(score.map((x) => [x.id, x])) }
   }
   modal(
     'Chicago 4D · Sound library',
-    '<div id="projectBar"></div><div id="eras"></div>' +
+    '<div id="projectBar"></div><div id="eras"></div><div id="smallNow" hidden><b></b><button>Stop all</button></div>' +
       '<div class="cityGrid"><section class="cityPanel"><div class="cityTabs"><select id="year"  aria-label="Chicago year">' +
       options(eras, year) +
       '</select><div class="switch"><button id="tab-plan">Score</button><button id="tab-score">Music library</button><button id="tab-routes">Jaunts</button><button id="tab-fx">Sound FX</button></div></div>' +
@@ -566,7 +573,7 @@ export async function chicago(modal, open, helpers) {
         ['Slow · 0.8×', 'Easy · 0.9×', 'Original · 1×', 'Brisk · 1.1×', 'Fast · 1.2×'],
         Math.round((rate - 0.8) * 10),
       ) +
-      '</select></label></div><input type="range" id="citySeek" aria-label="Cue position" min="0" max="1000" value="0"><small id="cityTime">No cue playing</small><h3>Sound layers</h3><div id="layers"></div><div class="row"><button class="outline" id="hush">Stop all</button><button id="mixSave" class="primary">Save mix</button></div><div id="mixes"></div><div class="sectionMix"><button id="sectionMix" class="outline">Attach mix to section</button><button id="removeSectionMix" hidden aria-label="Remove section mix">Remove</button><small id="mixNote"></small></div><p id="cityHelp">Preview uses recordings or FM-1 samples. Add sound layers in Sound FX. Saved mixes stay on this device.</p></div></div>' +
+      '</select></label></div><input type="range" id="citySeek" aria-label="Cue position" min="0" max="1000" value="0"><small id="cityTime">No cue playing</small><h3>Sound layers</h3><div id="layers"></div><div class="row"><button class="outline" id="hush">Stop all</button><button id="mixSave" class="primary">Save mix</button></div><div id="mixes"></div><div class="sectionMix"><button id="sectionMix" class="outline">Attach mix to section</button><button id="removeSectionMix" hidden aria-label="Remove section mix">Remove</button><small id="mixNote"></small></div><p id="cityHelp">Preview uses recordings or FM-1 samples. Add sound layers in Sound FX. Saved mixes stay on this device.</p><button id="backScore" class="outline">Back to score ↑</button></div><aside id="walkSide" hidden></aside></div>' +
       '<div class="row"><span class="label">' +
       catalog.routes.jaunts.length +
       ' jaunt versions · ' +
@@ -679,7 +686,19 @@ export async function chicago(modal, open, helpers) {
     localStorage.setItem(key, JSON.stringify([m, ...mixes()]))
     savedMixes()
   }
+  $('backScore').onclick = () => {
+    view = 'plan'
+    section()
+    $('projectBar').scrollIntoView({ block: 'start' })
+  }
+  $('smallNow').querySelector('button').onclick = () => $('hush').click()
   const timerId = setInterval(() => {
+    $('smallNow').hidden = !player && !layers.size
+    const summary = player
+      ? player.dataset.title + ' · ' + player.dataset.source
+      : layers.size + ' effects'
+    const label = $('smallNow').querySelector('b')
+    if (label.textContent !== summary) label.textContent = summary
     const d = player?.duration || 0,
       t = player?.currentTime || 0
     $('citySeek').disabled = !d
@@ -734,6 +753,7 @@ export async function chicago(modal, open, helpers) {
   $('workspace').addEventListener(
     'close',
     () => {
+      stopWalk()
       stopAll()
       for (const v of cache.values()) v.then((link) => URL.revokeObjectURL(link)).catch(() => {})
       cache.clear()

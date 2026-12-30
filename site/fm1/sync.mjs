@@ -186,6 +186,34 @@ export function saveGroup(i, next) {
   batch.commit().catch(fail)
   notify(false)
 }
+// Recovery is append-only. A failed batch must never leave a score pointing
+// to half a library. The caller has already shown the destination and count.
+export async function restoreProject({ project, songs }) {
+  if (!uid) {
+    const previous = localStorage.getItem(guest[0])
+    const next = JSON.stringify([project, ...read(2)])
+    if (songs.length) localStorage.setItem(guest[0], JSON.stringify([...songs, ...read(0)]))
+    try {
+      localStorage.setItem(guest[2], next)
+    } catch (e) {
+      if (songs.length) {
+        if (previous === null) localStorage.removeItem(guest[0])
+        else localStorage.setItem(guest[0], previous)
+      }
+      throw e
+    }
+    return
+  }
+  if (!ready || !navigator.onLine || auth.currentUser?.uid !== uid)
+    throw Error('Reconnect and wait for your cloud library to load.')
+  const batch = writeBatch(db)
+  for (const entry of [...songs, project]) {
+    const id = prefix[entry === project ? 2 : 0] + crypto.randomUUID()
+    batch.set(doc(items, id), { body: JSON.stringify(entry) })
+  }
+  await batch.commit()
+}
+
 export function localCount() {
   return read(0).length + read(1).length + read(2).length
 }

@@ -20,6 +20,8 @@ Choose **Home → Cloud → Link iPhone** to create a private QR code. In the na
 - **Mix & FX** opens the track and shared effects controls. **FM-1 samples** plays your current notes, levels, pan and effects in the browser. It leaves your instrument alone. These sampled timbres and effects approximate the instrument. To hear changes to individual FM operators or device presets, use **Live FM-1**.
 - **Library → My songs** holds your work. Star favorites, duplicate a song or open it for editing. **Examples** plays the original recordings. Use **Match position** to compare takes, or **Edit copy** to bring the score into Compose. Editing a clip in a generative piece fixes the displayed passage into a repeatable arrangement.
 
+Press **?** in Compose for the shortcut guide. Move with the arrow keys and use Enter to edit. Shift-Space starts at the selected column. **Follow** keeps the playhead in view. To rehearse the selected clip across all tracks, press **L**. Use **Loop bars** or **Shift-L** to set the first and last bars. Press **L** again to clear the range. This rehearsal setting leaves exported scores and the saved arrangement unchanged. Duplicate skips occupied slots. In Library, press **/** to search, try compact view, or add a saved song to a project.
+
 ## Connect the hardware
 
 1. Save your work and stop any recording before connecting.
@@ -72,6 +74,8 @@ The repository's existing GitHub Pages workflow serves the static files under si
 3. Add ambience in **Sound FX**. Set pace and volume, then choose **Attach mix to section** to recall those settings and layers at the section entrance. **Save mix** keeps a separate preset on this device.
 4. Projects save automatically. Sign in to sync them across browsers. The exported cue sheet is JSON with references to library items. It does not embed audio or song files.
 
+Choose **Backup & restore → Download backup** for a portable project. The JSON file includes referenced personal scores, section mixes, map settings and cue assignments. Keep it private. Built-in cues and effects still require the studio catalog. **Choose backup** previews the contents and destination. Restoring makes new copies on this device or in the signed-in library. Backups may include up to 400 songs, 900 KB per stored item and 8 MB in total.
+
 ### Chicago 4D
 
 Choose **Chicago 4D** to explore the template. The first change makes a personal copy. Each of the seven maps has a starting sequence of 16 moods. The full music library includes alternate cues, openings, transitions and finales. Under **Jaunts**, choose a reading level or trek to play or add to the selected section. Jaunts use nominal reading times. Trek stop durations are estimates.
@@ -79,11 +83,23 @@ Choose **Chicago 4D** to explore the template. The first change makes a personal
 - **Chamber** is the default routing for Portage and the seven map themes covering 1812, 1835, 1871, both 1893 maps, 1904 and 1933. Channel 1 carries the principal line with a custom voice. Channel 2 uses the string sound already selected on Voice 2. Select a sustained string voice there if needed. No notes go to channel 3. Other scenes keep their own routing. The eight-part version specifies string and woodwind programs for the standard bank.
 - These scores use upper melodies, moving inner parts and held cello notes. The only active effects are a low-pass filter and room reverb. The hardware previews combine a direct performance with separately recorded FM-1 bow and reed notes arranged into sections, with expressive swells, stereo placement and room ambience. Live playback is a smaller ensemble. The recordings are modern FM interpretations, not archival performances or recordings of acoustic instruments.
 - All 147 cues have editable scores. The 39 new interludes fill the missing year and mood combinations. Their original melodies use open intervals, long string lines and exchanges between reeds and strings, drawing on the orchestral color of Dvořák and Copland. The interludes are arranged from previously recorded FM-1 USB samples with releases carried across the loop. See fm1/score.mjs and fm1/prairie.mjs.
-- The route manifest covers 301 jaunt versions and 83 stops across 19 treks. Fifteen treks follow Chicago 4D goals. The Studio itineraries for 1812, 1835, 1893 Downtown and 1904 are creative additions. The two 1893 maps and 1933 now have distinct changes within their jaunts.
+- The route manifest follows 1,695 stops in 301 jaunt versions and 82 goals across all 19 Chicago 4D treks. Each trek cue carries the goal ID so visits to the same place can have different music. The two 1893 maps and 1933 now have distinct changes within their jaunts.
 - The [effects manifest](chicago/effects.json) lists each source, credit and license. There are 65 nonmusical library excerpts from the project's CC0 and public-domain collection. Level adjustment, clipping to the selected excerpt and short edge fades were applied. Six additional sound designs (early motorcar, sedan, wagon wheels, dog growl, winter wind and belt-driven shop) were generated with Sound. Year filters are suggested placements, not historical evidence or approval for the primary Chicago 4D site.
-- The exported catalog and source folders are designed for an independent audition. No changes are made to the Chicago 4D production site or its soundtrack.
+- Exporting a cue sheet or playing a draft leaves the public score unchanged.
 
-Run the scheduler and manifest checks with `node fm1/test.mjs` from the repository root.
+### Publish a score from Projects
+
+1. Choose **Chicago 4D** or link a section of your own project to a map in **Edit section**. One section can supply each map. In **Map & publish**, select a place, then weather or an interior. Hear the changes before publishing. Try a jaunt or trek and step through it.
+2. Choose the music, background sound and level for each setting. Add a route to the section to edit its opening, individual stops and closing. Quiet suggested ambience at named stops can be disabled. Add up to six background layers via **Attach mix to section**. The walk also keeps its ordinary local sounds.
+3. Check for missing assignments. Unlinked sections stay private. Cues listed as timeline-only need a place or route assignment to be heard during a walk. The walk follows visitor movement and route progress. Timer settings belong to the linear score.
+4. Sign in with the designated publisher account. **Review & publish** lists maps and changed stops, including maps that will return to their original music. Check the preview and live player status. **Publish score** replaces the entire public Chicago release. If a player update is pending, that player keeps its original sound until updated. Releasing music does not deploy player code.
+5. **Restore previous** reverses the most recent release. **Use original score** withdraws the public soundtrack. These operations also require confirmation. A newer release from another tab must be reviewed before replacement.
+
+Only publish music you can share. Anyone can read published notes and mix settings. The release omits private song names, camera footage, account data and unrelated pieces. Personal pieces use a sampled FM-1 arrangement with note timing, velocity and pan. Hardware patches and the complete effects chain require the instrument. The walk changes playback speed and pitch together when a section pace differs from 100%. A personal piece may run up to three minutes and contain up to 6,500 audible notes. The full score must fit in 850,000 bytes.
+
+On compatible Chicago players, enable sound and enter town. Music fades over three seconds. A brief pause before a district change avoids repeated switches near a boundary. Jaunt and trek changes respond faster. In maps without shoreline classification, named route stops can still add water sounds. Active walks check for changes every two minutes of audio time. A missing release or unavailable music cue leaves the built-in score available. The editor auditions changes immediately.
+
+From the repository root, run `node fm1/test.mjs` for the score and map checks, `node fm1/test-loops.mjs` for rehearsal timing and `node fm1/test-project-archive.mjs` for backup and restore.
 
 ## Disconnecting the FM-1
 

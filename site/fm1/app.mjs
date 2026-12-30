@@ -1,10 +1,10 @@
-import { assignEdit } from './projects.mjs'
-import * as cloud from './sync.mjs?v=projects1'
-import { homePage, cloudPanel } from './home.mjs?v=projects1'
+import { assignEdit, songRef, addFromLibrary } from './projects.mjs?v=walk1'
+import * as cloud from './sync.mjs?v=walk1'
+import { homePage, cloudPanel } from './home.mjs?v=walk1'
 import { sketch } from './patterns.mjs?v=canvas1'
 import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=canvas1'
 import { Hardware, delay, programFor } from './hardware.mjs?v=canvas1'
-import { Player } from './player.mjs?v=canvas1'
+import { Player } from './player.mjs?v=walk1'
 import { wav, midi, download, USB, score, portableMidi } from './files.mjs?v=projects1'
 import {
   $,
@@ -22,9 +22,9 @@ import {
 } from './ui.mjs?v=home1'
 import { Samples, timbres, voiceIndex, renderMix } from './sample.mjs?v=canvas1'
 import { fresh, board, notes, rowsFrom, meter } from './clips.mjs?v=canvas1'
-import { canvasEditor } from './canvas.mjs?v=projects1'
-import { chicago } from './chicago.mjs?v=projects1'
-import { openCamera } from './camera.mjs?v=projects1'
+import { canvasEditor } from './canvas.mjs?v=walk1'
+import { chicago } from './chicago.mjs?v=walk1'
+import { openCamera } from './camera.mjs?v=walk1'
 icons()
 const hw = new Hardware(),
   usb = new USB(),
@@ -109,6 +109,7 @@ const grid = canvasEditor({
   seek: jump,
   notify: notice,
   preset: instrument,
+  loopRange: () => player.range,
 })
 $('hidePalette').onclick = () => $('palette').classList.remove('expanded')
 function snapshot() {
@@ -142,6 +143,12 @@ function state() {
   $('connect').classList.toggle('ready', !!hw.ready)
   $('connect').innerHTML = icon('usb') + (hw.ready ? 'FM-1 · V16' : 'Connect FM-1')
   $('loop').setAttribute('aria-pressed', loop)
+  const range = player.range
+  $('barLoop').hidden = !scene.arr
+  $('barLoop').disabled = busy || usb.recording
+  $('barLoop').setAttribute('aria-pressed', !!range)
+  $('barLoop').textContent = range ? rangeLabel(range) : 'Loop bars'
+
   $('routing').innerHTML = icon('route') + routeNames[route]
   $('hint').textContent = live
     ? playing
@@ -197,6 +204,7 @@ function changed(replan = true) {
   dirty = true
   lastSnapshot = snapshot()
   if (replan) {
+    fitRange()
     player.replan()
     if (!scene.arr) grid.draw()
   }
@@ -234,6 +242,7 @@ $('sceneTitle').onchange = (e) => {
   changed(false)
 }
 function render() {
+  fitRange()
   $('sceneTitle').value = scene.name
   describe()
   setupParameters()
@@ -248,6 +257,7 @@ async function play() {
   if (scene.arr && !scene.arr.some((row) => row.some((c) => c?.notes.length)))
     return notice('Add a hook to an empty slot before playing.')
   player.hw = live ? hw : sampler
+  if (player.range) $('toast').hidden = true
   const paused = player.paused
   await player.start(scene, live ? route : 2, loop)
   if (!paused && playFrom) {
@@ -278,6 +288,13 @@ function jump(beat) {
   if (usb.recording) return notice('Finish the recording before moving the playhead.')
   if (busy) return
   beat = Math.max(0, Math.min((displayDuration() * scene.bpm) / 60 - 0.05, beat))
+  const range = player.range
+  if (range && (beat < range.start * scene.span || beat >= range.end * scene.span)) {
+    player.setRange(null)
+    grid.showRange()
+    state()
+    notice('Bar loop off · playing outside the selection.')
+  }
   if (playing) player.seek(beat)
   else {
     if (player.paused) player.halt(false)
@@ -294,6 +311,7 @@ async function choose(next) {
   route = scene.route ?? (scene.chamber ? chamberRoute : studioRoute)
   dirty = false
   loop = false
+  player.setRange(null)
   baseSong = structuredClone(scene)
   resetHistory()
   render()
@@ -313,7 +331,76 @@ $('previewMode').onclick = () => guard(() => setMode(false))
 $('liveMode').onclick = () => guard(() => setMode(true))
 $('play').onclick = () => guard(() => (playing ? pause() : play()))
 $('stop').onclick = () => guard(() => stop())
+function rangeLabel({ start, end }) {
+  return 'Loop ' + (start + 1) + (end === start + 1 ? '' : '–' + end)
+}
+function fitRange() {
+  if (player.range && (!scene.arr || player.range.end > scene.bars)) {
+    player.setRange(null)
+    notice('Bar loop off · the selected bars no longer fit.')
+  }
+}
+function selection() {
+  const start = grid.selectedBar()
+  return { start, end: start + 2 }
+}
+function useRange(range) {
+  if (usb.recording || busy || !scene.arr) return
+  player.continuous = loop = false
+  player.setRange(range)
+  grid.showRange()
+  state()
+  if (range && !playing) notice(rangeLabel(range) + ' · Press Play to rehearse.')
+}
+$('barLoop').onclick = () => {
+  const range = player.range || selection()
+  const labels = Array.from({ length: scene.bars }, (_, i) => i + 1)
+  modal(
+    'Loop bars',
+    `<p>Repeat a passage on all tracks. Exports keep the full song.</p>
+    <form id="rangeForm"><div class="loopFields">
+    <label>First bar<select id="rangeFirst">${options(labels, range.start + 1, 1)}</select></label>
+    <label>Last bar<select id="rangeLast">${options(labels, range.end, 1)}</select></label>
+    </div><div class="loopShortcuts"><button type="button" id="loopClip">Selected clip</button>
+    <button type="button" id="loopFull">Whole song</button><output id="rangeLength"></output></div>
+    <div class="dialogActions"><button type="submit" id="applyRange" class="primary">Set loop</button>
+    ${player.range ? '<button type="button" id="clearRange" class="outline">Turn off loop</button>' : ''}</div></form>
+    <p>Press L to loop the selected two bars or turn off a loop. Shift + L opens this panel.</p>`,
+  )
+  const first = $('rangeFirst'),
+    last = $('rangeLast')
+  const update = (start, end) => {
+    first.value = start
+    last.value = end
+    const count = end - start + 1
+    const seconds = (count * scene.span * 60) / scene.bpm
+    $('rangeLength').value =
+      count +
+      (count === 1 ? ' bar' : ' bars') +
+      ' · ' +
+      (seconds < 10 ? seconds.toFixed(1) + 's' : time(seconds))
+  }
+  first.onchange = () => update(+first.value, Math.max(+first.value, +last.value))
+  last.onchange = () => update(Math.min(+first.value, +last.value), +last.value)
+  $('loopClip').onclick = () => update(selection().start + 1, selection().end)
+  $('loopFull').onclick = () => update(1, scene.bars)
+  $('rangeForm').onsubmit = (e) => {
+    e.preventDefault()
+    close()
+    useRange({ start: +first.value - 1, end: +last.value })
+  }
+  if ($('clearRange'))
+    $('clearRange').onclick = () => {
+      close()
+      useRange(null)
+    }
+  update(range.start + 1, range.end)
+}
 $('loop').onclick = () => {
+  if (player.range) {
+    player.setRange(null)
+    grid.showRange()
+  }
   player.continuous = loop = !loop
   state()
 }
@@ -365,8 +452,22 @@ window.onkeydown = (e) => {
     if ($('palette').classList.contains('expanded')) return $('palette').classList.remove('expanded')
     $('stop').click()
   }
+  if (page === 'chicago' && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault()
+    $(e.shiftKey ? 'nextStep' : 'backStep')?.click()
+  }
+  if (page === 'saved' && e.key === '/') {
+    e.preventDefault()
+    $('filterLibrary').focus()
+  }
   if (page !== 'studio') return
   const cmd = e.metaKey || e.ctrlKey
+  if (!cmd && !e.altKey && e.key.toLowerCase() === 'l' && scene.arr && !e.repeat) {
+    e.preventDefault()
+    if (usb.recording) return notice('Finish the USB take before looping bars.')
+    if (e.shiftKey) return $('barLoop').click()
+    return useRange(player.range ? null : selection())
+  }
   if (cmd && ['s', 'z', 'c', 'v', 'd'].includes(e.key.toLowerCase())) {
     e.preventDefault()
     const key = e.key.toLowerCase()
@@ -1165,9 +1266,9 @@ $('save').onclick = () => {
   const exists = scene.savedAt && list().some((x) => sameSong(x, scene))
   modal(
     'Save song',
-    `${assignment ? '<p>This cue belongs to a project. Save and assign to update the score and return.</p>' : ''}<p>Keep the arrangement, hooks, mix, sound settings and routing ${cloud.account ? 'in your cloud library.' : 'on this device. Turn on sync from Home to share across devices.'}</p>
+    `${assignment ? '<p>Save and assign to update just this cue and return to the project. Saving changes to an existing song updates every use of it.</p>' : ''}<p>Keep the arrangement, hooks, mix, sound settings and routing ${cloud.account ? 'in your cloud library.' : 'on this device. Turn on sync from Home to share across devices.'}</p>
  <input class="filled" type="text" maxlength="55" id="saveName" aria-label="Song name" value="${text(scene.name)}">
- <div class="dialogActions">${assignment ? '<button class="primary" id="saveAssign">Save & assign</button>' : ''}<button class="primary" id="commit">${exists ? 'Save changes' : 'Save to library'}</button>${exists ? '<button class="outline" id="copySong">Save a copy</button>' : ''}</div>`,
+ <div class="dialogActions">${assignment ? '<button class="primary" id="saveAssign">' + (exists ? 'Save a copy & assign' : 'Save & assign') + '</button>' : ''}<button class="primary" id="commit">${exists ? 'Save changes' : 'Save to library'}</button>${exists ? '<button class="outline" id="copySong">Save a copy</button>' : ''}</div>`,
   )
   const save = (replace, goBack = false) =>
     guard(() => {
@@ -1188,11 +1289,15 @@ $('save').onclick = () => {
         else notice('Saved to Library. The original cue changed. Reassign it in Projects.')
       } else notice('Saved to Library · My songs')
     })
-  if (assignment) $('saveAssign').onclick = () => save(!!exists, true)
-  $('commit').onclick = () => save(!!exists)
+  if (assignment) $('saveAssign').onclick = () => save(false, true)
+  $('commit').onclick = () => save(!!exists, !!assignment && !!exists)
   if (exists) $('copySong').onclick = () => save(false)
   $('saveName').onkeydown = (e) => {
-    if (e.key === 'Enter') $('commit').click()
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault()
+      e.stopPropagation()
+      $(assignment ? 'saveAssign' : 'commit').click()
+    }
   }
   $('saveName').select()
 }
@@ -1286,6 +1391,7 @@ function showPage(id, title, intro, html) {
   history.replaceState(null, '', '#' + (id === 'chicago' ? 'projects' : id))
   window.scrollTo(0, 0)
 }
+let rowsView = localStorage.getItem('fm1.library.view') === 'list'
 function library() {
   showPage(
     'saved',
@@ -1294,9 +1400,20 @@ function library() {
       '. Examples open as editable copies.',
     `
  <div id="shelves"><div class="switch"><button data-shelf="mine">My songs · ${list().length}</button><button data-shelf="camera">Camera</button><button data-shelf="stars">Favorites</button><button data-shelf="examples">Examples · ${scenes.length}</button></div>
- <input type="search" id="filterLibrary" aria-label="Search library" placeholder="Search by song or key" value="${text(filter)}"><select id="orderLibrary" aria-label="Sort library"><option value="recent">Recent first</option><option value="name">Name</option><option value="tempo">Tempo</option></select></div>
+ <input type="search" id="filterLibrary" aria-label="Search library" placeholder="Search songs, keys, tempo…" value="${text(filter)}"><select id="orderLibrary" aria-label="Sort library"><option value="recent">Recent first</option><option value="name">Name</option><option value="tempo">Tempo</option></select><button class="outline" id="libraryLayout" aria-label="Toggle list view"></button></div>
  <div id="reviewSource"></div><div id="shelf"></div>`,
   )
+  const paintLayout = () => {
+    $('shelf').classList.toggle('rowsView', rowsView)
+    $('libraryLayout').textContent = rowsView ? 'Grid' : 'List'
+    $('libraryLayout').setAttribute('aria-pressed', String(rowsView))
+  }
+  $('libraryLayout').onclick = () => {
+    rowsView = !rowsView
+    localStorage.setItem('fm1.library.view', rowsView ? 'list' : 'grid')
+    paintLayout()
+  }
+  paintLayout()
   $('orderLibrary').value = ordering
   $('orderLibrary').onchange = (e) => {
     ordering = e.target.value
@@ -1333,7 +1450,17 @@ function cards() {
           ? [...mine, ...scenes].filter((s) => stars.includes(key(s)))
           : mine
   ).filter((s) =>
-    (s.name + ' ' + keys[s.key] + ' ' + (s.era || ''))
+    (
+      s.name +
+      ' ' +
+      keys[s.key] +
+      ' ' +
+      (s.era || '') +
+      ' ' +
+      s.bpm +
+      ' bpm ' +
+      (s.camera ? 'camera' : '')
+    )
       .toLowerCase()
       .includes(filter.trim().toLowerCase()),
   )
@@ -1373,8 +1500,13 @@ function cards() {
     }
   if (!songs.length) {
     $('shelf').innerHTML =
-      `<div class="empty">${icon('folder')}<h2>${filter ? 'No matches' : libraryTab === 'mine' ? 'Your songs will appear here' : libraryTab === 'camera' ? 'No camera pieces yet' : 'Star a song to find it here'}</h2><button class="primary" id="returnCreate">${libraryTab === 'camera' ? 'Open camera' : 'Continue composing'}</button><button id="jumpExamples">Browse examples</button></div>`
+      `<div class="empty">${icon('folder')}<h2>${filter ? 'No matches' : libraryTab === 'mine' ? 'Your songs will appear here' : libraryTab === 'camera' ? 'No camera pieces yet' : 'Star a song to find it here'}</h2><p>${filter ? 'Try a title, tempo or musical key.' : libraryTab === 'mine' ? 'Create a song from a hook or let your camera start one. Save it in Compose and it will appear here.' : libraryTab === 'camera' ? 'Keep the music and leave the video on your device.' : 'Use the star on a song or example.'}</p><div class="row"><button class="primary" id="returnCreate">${filter ? 'Clear search' : libraryTab === 'camera' ? 'Open camera' : 'Continue composing'}</button><button id="jumpExamples">Browse examples</button></div></div>`
     $('returnCreate').onclick = () => $(libraryTab === 'camera' ? 'camera' : 'studio').click()
+    if (filter)
+      $('returnCreate').onclick = () => {
+        filter = $('filterLibrary').value = ''
+        cards()
+      }
     $('jumpExamples').onclick = () => workspace.querySelector('[data-shelf="examples"]').click()
     return
   }
@@ -1383,7 +1515,7 @@ function cards() {
       (s) => `<article class="songcard">
  <div class="sleeve">${art(s.id)}<button class="star" aria-label="Favorite ${text(s.name)}" aria-pressed="${stars.includes(key(s))}">${icon('star')}</button><button class="listen" aria-label="Listen to ${text(s.name)}">${icon(auditionId === key(s) ? 'stop' : 'play')}</button></div>
  <div class="cardinfo"><small>${s.savedAt ? (s.fromPhone ? 'iPhone · ' : s.camera ? 'Camera · ' : 'Song · ') + new Date(s.savedAt).toLocaleDateString() : 'Example · Recording'}</small><h2>${text(s.name)}</h2><p>${keys[s.key]} · ${s.bpm} BPM · ${s.bars ? s.bars + ' bars' : time(s.duration || 60)}</p>
- <div class="actions"><button class="open outline">${s.savedAt ? 'Open' : 'Edit copy'}</button>${s.savedAt ? '<button title="Duplicate" aria-label="Duplicate" class="dup">' + icon('copy') + '</button><button title="Delete" aria-label="Delete" class="del">' + icon('trash') + '</button>' : '<button class="originalWav" title="Download original recording as WAV" aria-label="Download original recording as WAV">' + icon('download') + ' WAV</button>'}</div></div></article>`,
+ <div class="actions"><button class="open outline">${s.savedAt ? 'Open' : 'Edit copy'}</button><button class="addToProject" aria-label="Add to score" title="Add to score">${icon('city')}</button>${s.savedAt ? '<button title="Duplicate" aria-label="Duplicate" class="dup">' + icon('copy') + '</button><button title="Delete" aria-label="Delete" class="del">' + icon('trash') + '</button>' : '<button class="originalWav" title="Download original recording as WAV" aria-label="Download original recording as WAV">' + icon('download') + ' WAV</button>'}</div></div></article>`,
     )
     .join('')
   for (const [i, el] of [...$('shelf').children].entries()) {
@@ -1394,6 +1526,7 @@ function cards() {
         archive()
         await choose(s)
       })
+    el.querySelector('.addToProject').onclick = () => addFromLibrary(s, { modal, notice, close })
     el.querySelector('.star').onclick = () => {
       localStorage.setItem(
         favKey,
@@ -1434,7 +1567,23 @@ function cards() {
         library()
       }
       el.querySelector('.del').onclick = () => {
-        if (!confirm('Delete “' + s.name + '” from this browser?')) return
+        const links = cloud
+          .projects()
+          .filter((p) => p.sections.some((section) => section.cues.some((c) => c.id === songRef(s))))
+        if (links.length)
+          return notice(
+            'Replace this song in ' + links.map((p) => p.name).join(', ') + ' before deleting it.',
+          )
+        if (
+          !confirm(
+            'Delete “' +
+              s.name +
+              '” from ' +
+              (cloud.account ? 'your synced library on all devices' : 'this browser') +
+              '?',
+          )
+        )
+          return
         if (auditionId === id) stopReview()
         storeSongs(list().filter((x) => !sameSong(x, s)))
         if (sameSong(scene, s)) {
@@ -1502,7 +1651,7 @@ function navigate(id) {
               : 'Opened the Chicago cue as an editable copy.',
           )
         },
-        { modal, close, notice },
+        { modal, close, notice, connect: () => cloudPanel({ modal, close, notice }) },
       ))
     const cameraRoute = live ? (studioRoute === 1 ? 3 : studioRoute) : 2
     cameraSession = openCamera(
@@ -1533,10 +1682,10 @@ for (const id of ['home', 'studio', 'saved', 'chicago', 'camera']) $(id).onclick
 async function finishRecording() {
   clearTimeout(recordTimer)
   const chunks = await usb.stop()
-  if (chunks.some((a) => a.some((v) => Math.abs(v) > 0.00002)))
+  if (chunks.some((a) => a.some((v) => Math.abs(v) > 0.00002))) {
     download(scene.name + ' - FM1 USB.wav', wav(chunks, usb.ctx.sampleRate))
-  else notice('No signal from FM-1 Audio. Check the instrument level and USB connection.')
-  notice('USB recording finished.')
+    notice('USB recording finished.')
+  } else notice('No signal from FM-1 Audio. Check the instrument level and USB connection.')
   state()
 }
 async function record() {
@@ -1544,6 +1693,10 @@ async function record() {
   if (!hw.ready || !live) return device()
   if (!usb.ready) await usb.connect()
   await usb.ctx.resume()
+  if (player.range) {
+    player.setRange(null)
+    grid.showRange()
+  }
   usb.start()
   recordTimer = setTimeout(() => {
     if (usb.recording) finishRecording()
@@ -1712,7 +1865,8 @@ function seek(f) {
 }
 canvas.onclick = (e) => seek(e.offsetX / canvas.clientWidth)
 canvas.onkeydown = (e) => {
-  if (['ArrowLeft', 'ArrowRight'].includes(e.key)) jump(player.beat + (e.key === 'ArrowRight' ? 4 : -4))
+  if (['ArrowLeft', 'ArrowRight'].includes(e.key))
+    jump(player.position + (e.key === 'ArrowRight' ? scene.span : -scene.span))
 }
 let captionSource, captionBar
 function cameraCaption(k = -1) {
@@ -1742,8 +1896,10 @@ function paint(now) {
   if (now - lastFrame < 40) return
   lastFrame = now
   if (page !== 'studio') return
-  grid.tick(player.beat)
-  const t = player.elapsed,
+  const position =
+    player.range && !playing && !player.paused ? player.range.start * scene.span : player.position
+  grid.tick(position, !!playing)
+  const t = player.range ? (position * 60) / scene.bpm : player.elapsed,
     d = displayDuration()
   $('time').textContent = time(t)
   if (scene.camera?.form && !scene.arr)
