@@ -8,7 +8,9 @@ import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { auth, login, load, save, local, retry, redirectResult } from "./store";
 import { type User } from "firebase/auth";
-import { Canvas, Avatar, Art } from "./Canvas";
+import { SceneArt, ImageChooser, Styles } from "./SceneArt";
+import { type Pack } from "./motifs";
+import { Canvas, Avatar } from "./Canvas";
 import { Field, Num, Choice, Create, Specs } from "./Create";
 import { heading, download, importText, readJSON } from "./files";
 import { trace, fork, type Decision } from "./decisions";
@@ -372,7 +374,13 @@ function Studio({ user }: { user: User | null }) {
   const versions = stories.filter(
     (v) => (v.parent || v.id) === (s.parent || s.id),
   );
+  function applyIcons(pack: Pack) {
+    change((d) => {
+      d.iconPack = pack;
+    });
+  }
   const fixTitle: Record<string, string> = {
+    icons: "Scene icons",
     play: "Play through",
     create: "New story",
     templates: "Story templates",
@@ -591,7 +599,7 @@ function Studio({ user }: { user: User | null }) {
                 .map((v) => (
                   <article key={v.id}>
                     <button onClick={() => switchTo(v)}>
-                      <Art n={v.scenes[0]?.art ?? -1} />
+                      <SceneArt s={v} c={v.scenes[0]} />
                       <h3>{v.title}</h3>
                       <p>
                         {v.version ||
@@ -993,7 +1001,20 @@ function Studio({ user }: { user: User | null }) {
                   </button>
                 </>
               )}
-              {type === "play" && <PlayStory s={s} open={open} />}
+              {type === "icons" && (
+                <Styles
+                  s={s}
+                  start={currentScene}
+                  cancel={close}
+                  apply={(v) => {
+                    applyIcons(v);
+                    close();
+                  }}
+                />
+              )}
+              {type === "play" && (
+                <PlayStory s={s} open={open} applyIcons={applyIcons} />
+              )}
               {type === "versions" && (
                 <Versions {...{ s, versions, version, switchTo }} />
               )}
@@ -1057,6 +1078,7 @@ function Studio({ user }: { user: User | null }) {
                       </p>
                     </>
                   )}
+                  <button onClick={() => open("icons")}>Scene icons</button>
                   <button onClick={() => open("help")}>Canvas controls</button>
                   <button onClick={() => open("account")}>
                     {user?.displayName || "Sign in with Google"}
@@ -1205,7 +1227,7 @@ function SceneEdit({
     <>
       <div className="row">
         <div className="thumb">
-          <Art n={v.art} />
+          <SceneArt s={s} c={v} />
         </div>
         <Field
           label="Scene title"
@@ -1305,19 +1327,7 @@ function SceneEdit({
           </div>
         </>
       )}
-      {tab === "Image" && (
-        <div className="artlist">
-          {Array.from({ length: 17 }, (_, i) => (
-            <button
-              key={i}
-              onClick={() => patch({ art: i - 1 })}
-              className={v.art === i - 1 ? "picked" : ""}
-            >
-              <Art n={i - 1} />
-            </button>
-          ))}
-        </div>
-      )}
+      {tab === "Image" && <ImageChooser s={s} c={v} patch={patch} />}
       {tab === "Elements" && (
         <>
           <input
@@ -2356,7 +2366,7 @@ function DocumentView({
                 <div key={c.id} className="row outline">
                   <button className="entry" onClick={() => open("scene", c.id)}>
                     <div className="thumb">
-                      <Art n={c.art} />
+                      <SceneArt s={s} c={c} />
                     </div>
                     <div>
                       <small>
@@ -2394,7 +2404,16 @@ function DocumentView({
 }
 createRoot(document.getElementById("root")!).render(<Root />);
 
-function PlayStory({ s, open }: { s: Story; open: Open }) {
+function PlayStory({
+  s,
+  open,
+  applyIcons,
+}: {
+  s: Story;
+  open: Open;
+  applyIcons: (pack: Pack) => void;
+}) {
+  const [styles, showStyles] = useState(false);
   const [path, go] = useState([s.scenes[0]]),
     [result, show] = useState("");
   const c = path.at(-1)!;
@@ -2417,7 +2436,19 @@ function PlayStory({ s, open }: { s: Story; open: Open }) {
   const top = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     top.current?.closest("dialog")?.scrollTo(0, 0);
-  }, [path]);
+  }, [path, styles]);
+  if (styles)
+    return (
+      <Styles
+        s={s}
+        start={c}
+        cancel={() => showStyles(false)}
+        apply={(v) => {
+          applyIcons(v);
+          showStyles(false);
+        }}
+      />
+    );
   return (
     <>
       <div className="row wrap" ref={top}>
@@ -2425,6 +2456,9 @@ function PlayStory({ s, open }: { s: Story; open: Open }) {
           {path.length} visited · {duration(cost.plan, isBook(s))}
         </small>
         <div className="grow" />
+        <button title="Scene icons" onClick={() => showStyles(true)}>
+          Icons
+        </button>
         <button
           disabled={path.length < 2}
           onClick={() => {
@@ -2445,7 +2479,7 @@ function PlayStory({ s, open }: { s: Story; open: Open }) {
         </button>
       </div>
       <div className="playart">
-        <Art n={c.art} />
+        <SceneArt s={s} c={c} />
       </div>
       <h2>{c.title}</h2>
       {location && <small>{location.name}</small>}

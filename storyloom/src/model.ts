@@ -52,6 +52,8 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  symbol?: string;
+  showFrame?: boolean;
   choices?: import("./decisions").Decision[];
   result?: string;
   ripple?: number;
@@ -71,6 +73,7 @@ export interface Scene {
   z: number;
 }
 export interface Story {
+  iconPack?: import("./motifs").Pack;
   edition?: string;
   sample?: boolean;
   parent?: string;

@@ -1581,3 +1581,300 @@ article footer {
   letter-spacing: 0.095em;
   margin-bottom: 2px;
 }
+
+/* Scene symbols inherit the color of their narrative arc. */
+.art.symbolArt {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 110%,
+      color-mix(in srgb, var(--tint) 40%, #19142a),
+      transparent 75%
+    ),
+    linear-gradient(130deg, #20182e, #171b33);
+  color: color-mix(in srgb, var(--tint) 74%, white);
+  container-type: size;
+}
+.art.symbolArt:before,
+.symbolArt:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  width: auto;
+  height: auto;
+}
+.art.symbolArt:before {
+  background: none;
+}
+.style-ph.symbolArt:before {
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 43cqh,
+    color-mix(in srgb, var(--tint) 25%, transparent) 43.5cqh 44cqh,
+    transparent 44.4cqh 55cqh
+  );
+  mask-image: linear-gradient(125deg, transparent, black, transparent);
+}
+.style-ph:after {
+  background: radial-gradient(
+      circle at center,
+      #ffffff48 0 1px,
+      transparent 1.2px
+    )
+    center/16px 16px;
+  mask-image: linear-gradient(
+    90deg,
+    #0008,
+    transparent 32%,
+    transparent 68%,
+    #0008
+  );
+}
+.sceneGlyph {
+  width: 70%;
+  height: 64%;
+  position: absolute;
+  left: 15%;
+  top: 18%;
+  filter: drop-shadow(0 4px 7px #0a061848);
+  pointer-events: none;
+}
+.art.style-lucide {
+  background: linear-gradient(130deg, #092941, #124664 50%, #122c52);
+  color: #beffff;
+}
+.art.style-lucide:before {
+  background:
+    linear-gradient(90deg, #7ce4ff21 1px, transparent 1px) center/16px 16px,
+    linear-gradient(#7ce4ff21 1px, transparent 1px) center/16px 16px;
+}
+.art.style-lucide:after {
+  inset: 11% auto 11% 50%;
+  width: 78cqh;
+  transform: translateX(-50%);
+  border: 1px dashed #a6e7ff59;
+  border-radius: 100%;
+}
+.art.style-mdi {
+  background: color-mix(in srgb, var(--tint) 75%, #4b172c);
+  color: #171429;
+}
+.art.style-mdi:before {
+  transform: skew(-32deg);
+  left: 16%;
+  width: 68%;
+  background: linear-gradient(
+    90deg,
+    #ffffff23 5%,
+    transparent 5% 8%,
+    #ffffff45 8% 92%,
+    transparent 92% 95%,
+    #ffffff23 95%
+  );
+}
+.style-mdi .sceneGlyph {
+  filter: drop-shadow(2px 2px 0 #ffffff66);
+}
+.art.style-fluent-emoji-flat {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--tint) 35%, white),
+    color-mix(in srgb, var(--tint) 80%, white)
+  );
+}
+.art.style-fluent-emoji-flat:before {
+  background: radial-gradient(circle, #ffffff80 0 1.3px, transparent 1.5px)
+    center/12px 12px;
+  mask-image: radial-gradient(ellipse, transparent 28%, black);
+}
+.style-fluent-emoji-flat .sceneGlyph {
+  filter: drop-shadow(1.5px 0 white) drop-shadow(-1.5px 0 white)
+    drop-shadow(0 -1.5px white) drop-shadow(0 1.5px white)
+    drop-shadow(0 4px 3px #4110544a);
+  transform: rotate(-7deg);
+  height: 72%;
+  top: 14%;
+}
+.art.style-pixelarticons {
+  color: #ffe68a;
+  background: linear-gradient(#171436, #422064 74%, #ce5186 100%);
+}
+.art.style-pixelarticons:before {
+  background: linear-gradient(#0002 50%, transparent 50%) 0 0/100% 4px;
+}
+.art.style-pixelarticons:after {
+  background:
+    radial-gradient(circle at 7px 14px, #ffb3ff 1px, transparent 1.2px) 0 0/36px
+      35px,
+    radial-gradient(circle at 3px 6px, #fff9 1px, transparent 1.2px) 0 0/63px
+      29px;
+  mask-image: linear-gradient(90deg, black, transparent 40% 60%, black);
+}
+.style-pixelarticons .sceneGlyph {
+  filter: drop-shadow(2px 3px 0 #ca4388);
+}
+.tiny {
+  overflow: hidden;
+  border-width: 5px;
+}
+.tiny .sceneGlyph {
+  width: 88%;
+  left: 6%;
+  height: 88%;
+  top: 6%;
+  filter: none;
+}
+.tiny .art.symbolArt:before,
+.tiny .symbolArt:after {
+  display: none;
+}
+.styleChooser {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stylePreview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  height: clamp(102px, 22vh, 190px);
+}
+.stylePreview button {
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 18px);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+.stylePreview button:last-child {
+  left: auto;
+  right: 10px;
+}
+.styleCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.styleCaption b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.styleCaption span {
+  font-size: 12px;
+  color: var(--purple);
+  flex: none;
+}
+.styleChooser p {
+  margin: 0;
+  font-size: 13px;
+}
+.styleChooser a {
+  margin-right: auto;
+  font-size: 12px;
+  color: #c4adff;
+}
+.styleShelf,
+.symbolGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.styleShelf button,
+.symbolGrid button {
+  position: relative;
+  display: block;
+  font-size: 12px;
+  overflow: hidden;
+  padding: 0;
+  white-space: normal;
+  min-width: 0;
+}
+.styleShelf .symbolArt,
+.symbolGrid .symbolArt {
+  height: 60px;
+}
+.styleShelf button > svg {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 3px;
+  right: 3px;
+  background: #703acc;
+  border-radius: 50%;
+  padding: 2px;
+}
+.styleShelf strong,
+.symbolGrid span {
+  display: block;
+  padding: 8px 1px;
+  font-size: 12px;
+}
+.symbolGrid {
+  max-height: 33vh;
+  overflow: auto;
+  padding: 3px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.body details summary {
+  cursor: pointer;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+@media (max-width: 1170px) {
+  .canvas-top .wide {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .styleShelf,
+  .symbolGrid {
+    gap: 6px;
+  }
+  .styleShelf strong,
+  .symbolGrid span {
+    font-size: 10.5px;
+  }
+  .symbolGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .styleShelf .symbolArt {
+    height: 51px;
+  }
+  .styleCaption {
+    flex-wrap: wrap;
+  }
+  .styleChooser .actions {
+    gap: 7px;
+  }
+  .styleChooser .actions button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .styleChooser a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .styleShelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .canvas-top button {
+    padding: 5px;
+  }
+}
+@media (min-width: 721px) {
+  .canvas .hint {
+    top: auto;
+    bottom: 83px;
+    max-width: calc(100% - 60px);
+  }
+}

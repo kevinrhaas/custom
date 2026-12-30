@@ -1,3 +1,4 @@
+import { packs, subjects } from "./motifs";
 import { z } from "zod";
 import {
   blank,
@@ -19,6 +20,7 @@ const str = z.string(),
   num = z.number(),
   pos = num.nonnegative();
 const schema = z.object({
+  iconPack: z.enum(packs).optional(),
   edition: str.optional(),
   sample: z.boolean().optional(),
   parent: str.optional(),
@@ -55,6 +57,8 @@ const schema = z.object({
   ),
   scenes: z.array(
     z.object({
+      symbol: str.refine((name) => subjects.includes(name)).optional(),
+      showFrame: z.boolean().optional(),
       choices: z
         .array(z.object({ label: str, next: str, outcome: str }))
         .optional(),

@@ -1,3 +1,4 @@
+import { SceneArt } from "./SceneArt";
 import {
   useState,
   useRef,
@@ -7,6 +8,7 @@ import {
   type PointerEvent as PE,
 } from "react";
 import {
+  Palette,
   Plus,
   Minus,
   Maximize,
@@ -37,27 +39,6 @@ import {
   duration,
   isBook,
 } from "./model";
-export function Art({ n }: { n: number }) {
-  if (n < 0)
-    return (
-      <div className="art abstract">
-        <Layers3 size={35} />
-      </div>
-    );
-  return (
-    <div
-      className="art"
-      style={{
-        backgroundImage: "url(./art/" + (n < 12 ? "frames" : "cast") + ".webp)",
-        backgroundSize: n < 12 ? "300% 400%" : "200% 400%",
-        backgroundPosition:
-          n < 12
-            ? (n % 3) * 50 + "% " + (Math.floor(n / 3) * 100) / 3 + "%"
-            : (n % 2) * 100 + "% " + (n < 14 ? "66.667%" : "100%"),
-      }}
-    />
-  );
-}
 export function Avatar({ p }: { p: Item }) {
   return (
     <span
@@ -598,6 +579,13 @@ export function Canvas({
           <Network />
           <span className="wide">Organize</span>
         </button>
+        <button
+          title="Scene icons"
+          onClick={() => open("icons", selected[0] || focus)}
+        >
+          <Palette />
+          <span className="wide">Icons</span>
+        </button>
         {sections.length > 5 && (
           <select
             className="jumpto"
@@ -752,10 +740,12 @@ export function Canvas({
               } as React.CSSProperties
             }
           >
-            {p.scale >= 0.32 && (
+            {p.scale < 0.32 ? (
+              <SceneArt s={s} c={c} small />
+            ) : (
               <>
                 <div className="frame">
-                  <Art n={c.art} />
+                  <SceneArt s={s} c={c} />
                   <b>{String(indices.get(c.id)).padStart(2, "0")}</b>
                   <Ellipsis />
                 </div>

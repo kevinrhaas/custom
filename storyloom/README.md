@@ -18,6 +18,14 @@ Choose **New story → Blank canvas → Plan blank scenes**. Add up to 500 scene
 
 Select **Generate** to preview every empty scene, selected cards, or one route. Pick an outcome at each fork. A route stops on revisiting a card. The all-scenes pass works from incoming links and breaks cycles in outline order. Merged paths provide alternative contexts. Offline exercises use fixed language and scene details. The hosted writer uses up to ten calls per batch, one per empty scene. You can stop the batch, review partial results, edit each preview and then fill the empty cards or save a separate version. Closing the preview discards unsaved text. For a single scene, including rewriting existing text, use **Co-writer** from the card editor.
 
+## Scene icons
+
+Use **Icons** on the canvas or inside Play. Preview a scene in Duotone, Blueprint, Poster, Stickers or Arcade. Choose **Apply to story** to save the style in the project. The automatic symbol uses the title, decisions, beat, synopsis, linked items and a short excerpt of the draft. Matching is local and uses English keywords. An empty scene gets a clapperboard.
+
+Open **Scene editor → Image** to pin an individual symbol or restore automatic matching. Pinned subjects follow the chosen library. The **Original artwork** section lets you opt an individual card back into an illustration. Zoomed-out tiles always use symbols.
+
+The [build script](scripts/sprite.mjs) puts all 415 selected SVGs in the page so they need no extra requests. [Credits and license notices](public/scene-icon-licenses.txt) cover Phosphor, Lucide, Material Design Icons, Fluent Emoji Flat and Pixelarticons.
+
 ## Reading the library
 
 Select **Templates → Full texts**, choose one title and use **Open full text**. Storyloom verifies the edition and makes an editable copy. Use **Read** to page through it, **Show on canvas** to find that passage, or **Export → Plain text** to get the joined text. The **Samples** filter contains outline-based starters. Remixing one or more templates uses the short plot and cast summaries. [Edition notes](editions/README.md) list sources, scope and limitations.

@@ -21,7 +21,7 @@ import {
   type Story,
   type Options,
 } from "./model";
-import { Art } from "./Canvas";
+import { Art } from "./SceneArt";
 export function Field({
   label,
   value,
