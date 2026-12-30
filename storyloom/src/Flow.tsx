@@ -601,7 +601,7 @@ export function Flow({
             )}
             <div className="flowNote">
               {s.edition && s.scenes[0]?.source
-                ? "Cast links are estimates. Read shows other mentions."
+                ? "Counts exclude What if outlines. See Read for other mentions."
                 : s.edition
                   ? "Links include indexed mentions."
                   : "Counts reflect scene assignments."}{" "}
@@ -1149,6 +1149,9 @@ export function Flow({
                 c.text.slice(0, 185) ||
                 "Add a synopsis or assign characters in the scene editor."}
             </p>
+            {c.alternative && cast.length > 0 && (
+              <small>Affected characters</small>
+            )}
             <div className="flowChips">
               {cast.map((p) => (
                 <button

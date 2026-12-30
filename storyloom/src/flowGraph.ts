@@ -129,7 +129,8 @@ export function graph(s: Story, choices: RouteMap, mainOnly: boolean) {
       const list = [...new Set(c.refs)].flatMap((id) => {
         const p = person.get(id);
         if (!p) return [];
-        p.count++;
+        // What-if beats list affected roles, not published appearances.
+        if (!c.alternative) p.count++;
         return [p];
       });
       return [c.id, list];
@@ -157,7 +158,8 @@ export type Graph = ReturnType<typeof graph>;
 export type FlowNode = Graph["nodes"][number];
 export function interactionPairs(g: Graph) {
   const pairs = new Map<Person, Map<Person, number>>();
-  for (const cast of g.casts.values()) {
+  for (const [id, cast] of g.casts) {
+    if (g.byId.get(id)?.c.alternative) continue;
     for (let i = 0; i < cast.length - 1; i++) {
       const map = pairs.get(cast[i]) ?? new Map<Person, number>();
       for (let j = i + 1; j < cast.length; j++)

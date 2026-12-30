@@ -207,11 +207,9 @@
       "start": 0,
       "title": "The woman",
       "kind": "Reflection",
-      "cast": [
-        0,
-        1
-      ],
+      "cast": [],
       "mentions": [
+        0,
         2
       ],
       "locations": [
@@ -309,10 +307,11 @@
       "cast": [
         0,
         1,
-        2,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "attributions": {
         "Holmes": 0
       },
@@ -439,12 +438,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
+        4,
+        8,
         12
       ],
       "mentions": [
         2,
-        4,
-        8,
         11
       ],
       "locations": [
@@ -499,11 +498,10 @@
         0,
         2,
         4,
-        9
-      ],
-      "mentions": [
+        9,
         11
       ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -568,7 +566,6 @@
       "cast": [
         0,
         1,
-        2,
         14
       ],
       "mentions": [
@@ -636,12 +633,11 @@
         0,
         1,
         2,
+        8,
+        12,
         14
       ],
-      "mentions": [
-        8,
-        12
-      ],
+      "mentions": [],
       "locations": [
         "Edgeware Road"
       ],
@@ -808,11 +804,12 @@
       "title": "Irene’s letter",
       "kind": "Letter",
       "cast": [
-        2
+        0,
+        1,
+        3
       ],
       "mentions": [
-        0,
-        3,
+        2,
         4,
         9
       ],
@@ -881,9 +878,7 @@
       "start": 0,
       "title": "An enduring defeat",
       "kind": "Reflection",
-      "cast": [
-        1
-      ],
+      "cast": [],
       "mentions": [
         0,
         2

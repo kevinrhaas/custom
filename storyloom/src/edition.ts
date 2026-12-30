@@ -43,7 +43,7 @@ export type EditionData = {
 export async function fetchEdition(key: string, signal: AbortSignal) {
   const meta = editions.get(key)!;
   const res = await fetch(
-    "./editions/" + meta.slug + ".json?cast=2&paths=" + meta.graphSize,
+    "./editions/" + meta.slug + ".json?cast=3&paths=" + meta.graphSize,
     { signal },
   );
   if (!res.ok) throw Error();

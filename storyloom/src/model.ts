@@ -88,6 +88,7 @@ export interface Story {
   threads?: import("./flowEdit").Thread[];
   iconPack?: import("./motifs").Pack;
   staged?: boolean;
+  castReviewed?: boolean;
   edition?: string;
   sample?: boolean;
   parent?: string;

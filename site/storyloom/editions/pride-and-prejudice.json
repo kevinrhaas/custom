@@ -1751,16 +1751,23 @@
       "title": "The Meryton assembly",
       "kind": "Scene",
       "cast": [
+        0,
+        1,
+        2,
         3,
         4,
         5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
         20,
         21
       ],
-      "mentions": [
-        1,
-        14
-      ],
+      "mentions": [],
       "attributions": {
         "Mrs. Bennet": 5,
         "Mr. Bennet": 4
@@ -1778,14 +1785,22 @@
       "cast": [
         0,
         1,
-        3
-      ],
-      "mentions": [
         2,
+        3,
         5,
+        6,
+        7,
+        8,
+        11,
         12,
-        13
+        13,
+        14,
+        20,
+        21,
+        22,
+        29
       ],
+      "mentions": [],
       "attributions": {
         "Bingley": 3
       },
@@ -1818,14 +1833,15 @@
       "cast": [
         0,
         2,
-        3,
         4,
         5,
         6,
+        7,
         8
       ],
       "mentions": [
         1,
+        3,
         12,
         13,
         22,
@@ -1847,10 +1863,10 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        2
       ],
       "mentions": [
-        2,
+        3,
         12
       ],
       "attributions": {
@@ -1868,12 +1884,13 @@
       "kind": "Scene",
       "cast": [
         1,
-        2,
         3,
         12,
         13
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "locations": [
         "Netherfield",
         "Meryton"
@@ -1887,18 +1904,21 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
         5,
+        6,
         11,
+        22,
+        23
+      ],
+      "mentions": [
+        1,
+        3,
         12,
         20,
         21,
         29,
         49
-      ],
-      "mentions": [
-        3
       ],
       "attributions": {
         "Mrs. Bennet": 5,
@@ -1919,12 +1939,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        5
+        2,
+        5,
+        6,
+        11,
+        22,
+        23
       ],
       "mentions": [
         1,
-        6,
-        23,
         29
       ],
       "attributions": {
@@ -1942,12 +1965,11 @@
         0,
         2,
         3,
-        11
-      ],
-      "mentions": [
+        11,
         12,
         13
       ],
+      "mentions": [],
       "attributions": {
         "Charlotte": 11,
         "Elizabeth": 0
@@ -1983,15 +2005,15 @@
       "cast": [
         0,
         1,
-        11,
-        32
-      ],
-      "mentions": [
         2,
         3,
         6,
-        20
+        11,
+        12,
+        20,
+        32
       ],
+      "mentions": [],
       "attributions": {
         "Charlotte": 11
       },
@@ -2031,18 +2053,22 @@
       "title": "Jane rides into the rain",
       "kind": "Scene",
       "cast": [
+        0,
+        2,
         4,
         5,
+        6,
+        7,
         8,
-        25,
-        27,
-        32,
-        35
+        28
       ],
       "mentions": [
         3,
         20,
-        28,
+        25,
+        27,
+        32,
+        35,
         47
       ],
       "attributions": {
@@ -2079,13 +2105,15 @@
       "cast": [
         0,
         2,
-        3,
         4,
         5,
-        8,
-        12
+        6,
+        7,
+        8
       ],
       "mentions": [
+        3,
+        12,
         13,
         25,
         55
@@ -2112,13 +2140,17 @@
         0,
         1,
         2,
+        3,
+        4,
+        5,
+        6,
+        7,
         8,
-        12
+        12,
+        13,
+        14
       ],
       "mentions": [
-        6,
-        13,
-        14,
         35
       ],
       "attributions": {
@@ -2158,11 +2190,10 @@
         2,
         3,
         12,
-        13
-      ],
-      "mentions": [
+        13,
         14
       ],
+      "mentions": [],
       "attributions": {
         "Bingley": 3,
         "Miss Bingley": 12,
@@ -2183,6 +2214,7 @@
         1,
         3,
         12,
+        13,
         14
       ],
       "mentions": [],
@@ -2204,15 +2236,15 @@
       "cast": [
         0,
         1,
+        2,
         3,
         12,
-        14,
-        55
+        13,
+        14
       ],
       "mentions": [
-        2,
-        13,
-        15
+        15,
+        55
       ],
       "attributions": {
         "Miss Bingley": 12,
@@ -2235,6 +2267,8 @@
         2,
         3,
         5,
+        7,
+        8,
         12,
         55
       ],
@@ -2260,12 +2294,16 @@
       "cast": [
         0,
         1,
-        2,
         3,
         5,
-        11
+        7,
+        8,
+        12,
+        13
       ],
       "mentions": [
+        2,
+        11,
         20,
         21
       ],
@@ -2287,14 +2325,16 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        8
-      ],
-      "mentions": [
         1,
+        2,
         3,
         5,
+        7,
+        8,
         12,
+        13
+      ],
+      "mentions": [
         32,
         35
       ],
@@ -2311,12 +2351,12 @@
       "cast": [
         0,
         1,
+        3,
         12,
-        13
+        13,
+        14
       ],
       "mentions": [
-        3,
-        14,
         15
       ],
       "objects": [
@@ -2333,7 +2373,9 @@
         0,
         1,
         3,
-        12
+        12,
+        13,
+        14
       ],
       "mentions": [
         5,
@@ -2361,11 +2403,14 @@
       "cast": [
         0,
         1,
-        2,
         3,
-        12
+        12,
+        13,
+        14
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "attributions": {
         "Bingley": 3,
         "Elizabeth": 0
@@ -2385,8 +2430,10 @@
         0,
         1,
         2,
+        3,
         12,
-        13
+        13,
+        14
       ],
       "mentions": [],
       "attributions": {
@@ -2407,12 +2454,12 @@
         0,
         1,
         2,
+        3,
         12,
+        13,
         14
       ],
       "mentions": [
-        3,
-        13,
         45
       ],
       "locations": [
@@ -2428,12 +2475,13 @@
       "cast": [
         0,
         1,
-        12
-      ],
-      "mentions": [
+        2,
+        3,
+        12,
         13,
         14
       ],
+      "mentions": [],
       "attributions": {
         "Elizabeth": 0,
         "Miss Bingley": 12,
@@ -2451,16 +2499,20 @@
       "kind": "Scene",
       "cast": [
         0,
+        1,
         2,
         3,
+        4,
         5,
+        6,
+        7,
         8,
         12,
-        32
+        13,
+        14
       ],
       "mentions": [
-        1,
-        6
+        32
       ],
       "locations": [
         "Netherfield",
@@ -2474,15 +2526,17 @@
       "title": "The heir to Longbourn",
       "kind": "Scene",
       "cast": [
+        0,
         2,
-        3,
         4,
         5,
-        10
+        6,
+        7,
+        8
       ],
       "mentions": [
-        0,
-        8,
+        3,
+        10,
         11,
         41
       ],
@@ -2520,13 +2574,17 @@
       "title": "The disagreement subsisting between yourself…",
       "kind": "Scene",
       "cast": [
+        0,
         2,
         4,
-        16
+        5,
+        6,
+        7,
+        8
       ],
       "mentions": [
-        5,
         10,
+        16,
         18
       ],
       "attributions": {
@@ -2548,13 +2606,15 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
+        4,
         5,
         6,
+        7,
+        8,
         10
       ],
       "mentions": [
-        4,
-        8,
         16
       ],
       "attributions": {
@@ -2571,12 +2631,17 @@
       "title": "Collins reads aloud",
       "kind": "Scene",
       "cast": [
+        0,
+        2,
         4,
         5,
-        10,
-        16
+        6,
+        7,
+        8,
+        10
       ],
       "mentions": [
+        16,
         17
       ],
       "attributions": {
@@ -2594,17 +2659,19 @@
       "title": "Mr. Bennet’s expectations were fully answered",
       "kind": "Scene",
       "cast": [
+        0,
+        2,
         4,
+        5,
+        6,
+        7,
         8,
-        10,
-        34
+        10
       ],
       "mentions": [
-        0,
-        5,
-        7,
         24,
-        32
+        32,
+        34
       ],
       "locations": [
         "Meryton"
@@ -2621,11 +2688,12 @@
         2,
         4,
         5,
+        6,
+        7,
+        8,
         10
       ],
       "mentions": [
-        6,
-        8,
         16
       ],
       "locations": [
@@ -2643,14 +2711,15 @@
       "cast": [
         0,
         1,
+        2,
         3,
+        7,
         8,
         9,
+        10,
         34
       ],
       "mentions": [
-        2,
-        7,
         27,
         28
       ],
@@ -2682,19 +2751,19 @@
       "title": "Mrs. Philips was always glad to see her…",
       "kind": "Scene",
       "cast": [
+        0,
         2,
+        7,
+        8,
         9,
         10,
         28,
-        34,
-        54
+        34
       ],
       "mentions": [
-        0,
         5,
-        7,
-        8,
         16,
+        54,
         55
       ],
       "locations": [
@@ -2710,15 +2779,18 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
+        2,
+        7,
         8,
         9,
         10,
-        16,
+        27,
         28
       ],
       "mentions": [
-        5
+        1,
+        5,
+        16
       ],
       "attributions": {
         "Elizabeth": 0
@@ -2737,12 +2809,13 @@
       "kind": "Anecdote",
       "cast": [
         0,
+        9
+      ],
+      "mentions": [
         1,
         2,
-        9,
         37
       ],
-      "mentions": [],
       "attributions": {
         "Wickham": 9,
         "Elizabeth": 0
@@ -2776,12 +2849,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        1,
-        9,
-        37
+        9
       ],
       "mentions": [
-        34
+        1,
+        34,
+        37
       ],
       "attributions": {
         "Elizabeth": 0,
@@ -2800,11 +2873,11 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        1,
-        3,
         9
       ],
       "mentions": [
+        1,
+        3,
         15,
         27,
         37
@@ -2825,15 +2898,18 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
+        7,
         8,
         9,
         10,
-        16,
+        27,
         28
       ],
       "mentions": [
         1,
         12,
+        16,
         17,
         36
       ],
@@ -2853,13 +2929,16 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
         3,
         5,
+        12,
+        13
+      ],
+      "mentions": [
+        1,
         9
       ],
-      "mentions": [],
       "locations": [
         "Netherfield"
       ],
@@ -2873,16 +2952,16 @@
       "cast": [
         0,
         2,
-        3,
+        5,
         6,
+        7,
         8,
-        9,
         10
       ],
       "mentions": [
         1,
-        5,
-        7,
+        3,
+        9,
         16
       ],
       "locations": [
@@ -2901,14 +2980,16 @@
       "cast": [
         0,
         1,
+        2,
+        3,
+        7,
         8,
-        9,
-        11
+        10,
+        11,
+        34
       ],
       "mentions": [
-        3,
-        10,
-        34
+        9
       ],
       "locations": [
         "Netherfield"
@@ -2939,10 +3020,11 @@
       "cast": [
         0,
         1,
-        9,
         11
       ],
-      "mentions": [],
+      "mentions": [
+        9
+      ],
       "attributions": {
         "Elizabeth": 0
       },
@@ -2957,14 +3039,13 @@
       "title": "Darcy made no answer, and seemed desirous of…",
       "kind": "Scene",
       "cast": [
+        0,
         1,
         2,
         3,
         20
       ],
-      "mentions": [
-        0
-      ],
+      "mentions": [],
       "type": "Confrontation"
     },
     {
@@ -2977,10 +3058,10 @@
         1,
         2,
         3,
-        9,
         12
       ],
       "mentions": [
+        9,
         37,
         38
       ],
@@ -3002,12 +3083,12 @@
       "cast": [
         0,
         1,
+        2,
         3,
-        10,
-        16
+        10
       ],
       "mentions": [
-        2,
+        16,
         17
       ],
       "locations": [
@@ -3040,15 +3121,14 @@
         0,
         1,
         2,
+        3,
+        4,
         5,
         6,
         10,
         21
       ],
-      "mentions": [
-        3,
-        4
-      ],
+      "mentions": [],
       "attributions": {
         "Mr. Collins": 10
       },
@@ -3062,17 +3142,20 @@
       "cast": [
         0,
         1,
+        2,
         3,
+        4,
         5,
+        6,
+        7,
         8,
         10,
-        13
+        12,
+        13,
+        14
       ],
       "mentions": [
-        2,
-        4,
-        9,
-        12
+        9
       ],
       "locations": [
         "Netherfield",
@@ -3119,13 +3202,13 @@
       "title": "The idea of Mr. Collins, with all his solemn…",
       "kind": "Scene",
       "cast": [
-        10,
-        31
+        0,
+        10
       ],
       "mentions": [
-        0,
         16,
-        17
+        17,
+        31
       ],
       "locations": [
         "Longbourn",
@@ -3140,10 +3223,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        10,
+        10
+      ],
+      "mentions": [
         16
       ],
-      "mentions": [],
       "attributions": {
         "Mr. Collins": 10,
         "Elizabeth": 0
@@ -3212,13 +3296,13 @@
         0,
         2,
         5,
+        7,
+        8,
         10,
         11
       ],
       "mentions": [
-        4,
-        7,
-        8
+        4
       ],
       "attributions": {
         "Mrs. Bennet": 5
@@ -3231,16 +3315,16 @@
       "title": "Elizabeth passed quietly out of the room, Jane…",
       "kind": "Scene",
       "cast": [
-        8,
-        10
-      ],
-      "mentions": [
         0,
         2,
-        4,
         5,
         7,
+        8,
+        10,
         11
+      ],
+      "mentions": [
+        4
       ],
       "type": "Suspense"
     },
@@ -3252,8 +3336,11 @@
       "cast": [
         0,
         2,
+        7,
+        8,
         9,
-        10
+        10,
+        11
       ],
       "mentions": [
         1,
@@ -3277,15 +3364,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        3,
-        12,
-        14,
-        15
+        2
       ],
       "mentions": [
         1,
-        13
+        3,
+        12,
+        13,
+        14,
+        15
       ],
       "attributions": {
         "Jane": 2
@@ -3318,14 +3405,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        3,
-        12,
-        15
+        2
       ],
       "mentions": [
         1,
+        3,
         5,
+        12,
+        15,
         17
       ],
       "attributions": {
@@ -3346,7 +3433,9 @@
       "cast": [
         0,
         10,
-        11
+        11,
+        20,
+        21
       ],
       "mentions": [],
       "locations": [
@@ -3376,15 +3465,15 @@
       "title": "Sir William and Lady Lucas were speedily…",
       "kind": "Scene",
       "cast": [
-        0,
         4,
+        5,
         10,
         11,
         20,
         21
       ],
       "mentions": [
-        5
+        0
       ],
       "locations": [
         "Longbourn"
@@ -3398,13 +3487,16 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
         10,
         11
       ],
       "mentions": [
-        4,
-        5,
-        6,
         16
       ],
       "attributions": {
@@ -3424,17 +3516,17 @@
       "cast": [
         0,
         2,
-        3,
+        4,
         5,
+        7,
         8,
-        10,
         11,
-        20,
-        21
+        20
       ],
       "mentions": [
-        4,
-        7
+        3,
+        10,
+        21
       ],
       "locations": [
         "Longbourn",
@@ -3451,11 +3543,11 @@
       "cast": [
         0,
         2,
-        3,
         5,
         10
       ],
       "mentions": [
+        3,
         11,
         12,
         15,
@@ -3477,10 +3569,12 @@
       "title": "Mrs. Bennet was really in a most pitiable state",
       "kind": "Scene",
       "cast": [
+        0,
         4,
         5,
         10,
-        11
+        11,
+        21
       ],
       "mentions": [],
       "attributions": {
@@ -3497,14 +3591,14 @@
       "title": "Jane loses hope",
       "kind": "Scene",
       "cast": [
-        2,
-        12,
-        15
+        0,
+        2
       ],
       "mentions": [
-        0,
         1,
-        3
+        3,
+        12,
+        15
       ],
       "objects": [
         "letter"
@@ -3518,12 +3612,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        10,
-        11
+        2
       ],
       "mentions": [
-        5
+        5,
+        10,
+        11
       ],
       "attributions": {
         "Jane": 2,
@@ -3542,10 +3636,10 @@
       "cast": [
         0,
         2,
-        3,
         5
       ],
       "mentions": [
+        3,
         15
       ],
       "attributions": {
@@ -3561,12 +3655,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
         4,
         9
       ],
-      "mentions": [],
+      "mentions": [
+        1
+      ],
       "attributions": {
         "Mr. Bennet": 4
       },
@@ -3584,17 +3679,18 @@
       "cast": [
         0,
         2,
-        3,
+        4,
         5,
         10,
         24,
-        25,
-        28,
-        54
+        25
       ],
       "mentions": [
+        3,
         11,
-        21
+        21,
+        28,
+        54
       ],
       "attributions": {
         "Elizabeth": 0
@@ -3615,14 +3711,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
-        3,
-        5,
         9,
+        24,
         25
       ],
       "mentions": [
+        1,
+        3,
+        5,
         12,
         37
       ],
@@ -3642,11 +3739,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        9
+        25
       ],
       "mentions": [
         1,
-        25
+        9
       ],
       "attributions": {
         "Elizabeth": 0
@@ -3663,14 +3760,16 @@
         2,
         10,
         11,
-        12,
-        15,
-        16
+        24,
+        25
       ],
       "mentions": [
         1,
         5,
+        12,
         13,
+        15,
+        16,
         22
       ],
       "attributions": {
@@ -3692,12 +3791,12 @@
       "title": "Elizabeth shook her head over this letter",
       "kind": "Scene",
       "cast": [
-        0,
-        2,
-        12
+        0
       ],
       "mentions": [
+        2,
         3,
+        12,
         15,
         20,
         22
@@ -3718,15 +3817,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        25
+        9
       ],
       "mentions": [
         1,
+        2,
         7,
         8,
-        9,
         11,
+        25,
         30
       ],
       "objects": [
@@ -3757,15 +3856,17 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
         9,
-        11,
-        20
+        20,
+        22,
+        24,
+        25
       ],
       "mentions": [
-        2,
         10,
-        16,
-        22
+        11,
+        16
       ],
       "locations": [
         "Longbourn",
@@ -3785,13 +3886,15 @@
       "cast": [
         0,
         2,
-        25,
-        30
+        20,
+        22,
+        24,
+        25
       ],
       "mentions": [
         9,
         12,
-        24
+        30
       ],
       "attributions": {
         "Elizabeth": 0,
@@ -3807,7 +3910,9 @@
       "cast": [
         0,
         10,
-        11
+        11,
+        20,
+        22
       ],
       "mentions": [],
       "locations": [
@@ -3825,13 +3930,13 @@
         0,
         10,
         11,
-        16,
         17,
         20,
-        22
+        22,
+        31
       ],
       "mentions": [
-        31
+        16
       ],
       "attributions": {
         "Charlotte": 11,
@@ -3851,12 +3956,15 @@
       "cast": [
         0,
         10,
+        11,
         16,
-        20
+        17,
+        20,
+        22,
+        31
       ],
       "mentions": [
-        18,
-        22
+        18
       ],
       "attributions": {
         "Sir William": 20
@@ -3894,15 +4002,16 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         11,
-        16
-      ],
-      "mentions": [
-        10,
-        18,
+        16,
+        17,
         22,
         31
+      ],
+      "mentions": [
+        2,
+        10,
+        18
       ],
       "attributions": {
         "Elizabeth": 0
@@ -3921,6 +4030,7 @@
         16,
         17,
         20,
+        22,
         31
       ],
       "mentions": [],
@@ -3939,11 +4049,11 @@
         10,
         11,
         16,
-        20
+        17,
+        20,
+        22
       ],
-      "mentions": [
-        17
-      ],
+      "mentions": [],
       "locations": [
         "Rosings",
         "Hunsford"
@@ -3958,13 +4068,14 @@
       "cast": [
         0,
         1,
-        2,
         10,
         11,
         16,
-        19
+        19,
+        22
       ],
       "mentions": [
+        2,
         12
       ],
       "locations": [
@@ -3981,15 +4092,17 @@
       "cast": [
         0,
         1,
-        2,
+        10,
         11,
         16,
-        19
+        17,
+        19,
+        22,
+        31
       ],
       "mentions": [
-        15,
-        17,
-        31
+        2,
+        15
       ],
       "attributions": {
         "Lady Catherine": 16
@@ -4010,11 +4123,15 @@
       "cast": [
         0,
         1,
-        19
+        10,
+        11,
+        16,
+        17,
+        19,
+        22,
+        31
       ],
-      "mentions": [
-        16
-      ],
+      "mentions": [],
       "attributions": {
         "Colonel Fitzwilliam": 19,
         "Darcy": 1,
@@ -4033,8 +4150,13 @@
       "cast": [
         0,
         1,
+        10,
+        11,
         16,
-        17
+        17,
+        19,
+        22,
+        31
       ],
       "mentions": [
         2,
@@ -4049,20 +4171,19 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        3,
-        10,
-        11,
-        16
+        1
       ],
       "mentions": [
         2,
+        3,
+        10,
+        11,
+        16,
         22
       ],
       "attributions": {
         "Darcy": 1,
-        "Elizabeth": 0,
-        "Mrs. Collins": 11
+        "Elizabeth": 0
       },
       "locations": [
         "Netherfield",
@@ -4083,11 +4204,12 @@
       "cast": [
         0,
         1,
-        2,
         11,
-        19
+        19,
+        22
       ],
       "mentions": [
+        2,
         9,
         16
       ],
@@ -4110,10 +4232,10 @@
       "cast": [
         0,
         1,
-        2,
         19
       ],
       "mentions": [
+        2,
         11
       ],
       "attributions": {
@@ -4151,14 +4273,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        3,
-        15,
         19
       ],
       "mentions": [
+        1,
+        3,
         12,
-        13
+        13,
+        15
       ],
       "attributions": {
         "Colonel Fitzwilliam": 19,
@@ -4172,16 +4294,17 @@
       "title": "This was spoken jestingly, but it appeared to…",
       "kind": "Scene",
       "cast": [
+        0,
+        10,
+        11,
+        19
+      ],
+      "mentions": [
         1,
         2,
         3,
-        10
-      ],
-      "mentions": [
-        11,
         12,
-        16,
-        19
+        16
       ],
       "locations": [
         "Rosings"
@@ -4195,11 +4318,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
+        1
+      ],
+      "mentions": [
         2,
         19
       ],
-      "mentions": [],
       "locations": [
         "Rosings"
       ],
@@ -4227,11 +4351,10 @@
       "title": "In spite of her deeply-rooted dislike, she…",
       "kind": "Scene",
       "cast": [
+        0,
         1
       ],
-      "mentions": [
-        0
-      ],
+      "mentions": [],
       "type": "Confrontation"
     },
     {
@@ -4258,10 +4381,10 @@
       "title": "Again his astonishment was obvious",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        1
       ],
       "mentions": [
-        1,
         2,
         9,
         11,
@@ -4309,18 +4432,18 @@
       "title": "Darcy’s letter",
       "kind": "Letter",
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
         1,
         2,
         3,
         9,
+        12,
         15,
         19,
+        20,
         39
-      ],
-      "mentions": [
-        12,
-        20
       ],
       "locations": [
         "Netherfield",
@@ -4353,11 +4476,11 @@
       "title": "Elizabeth rereads the evidence",
       "kind": "Reflection",
       "cast": [
-        1,
-        9
+        0
       ],
       "mentions": [
-        0,
+        1,
+        9,
         37
       ],
       "locations": [
@@ -4375,12 +4498,13 @@
       "title": "The extravagance and general profligacy which…",
       "kind": "Reflection",
       "cast": [
-        1,
-        9,
-        19
+        0
       ],
       "mentions": [
+        1,
+        9,
         15,
+        19,
         27
       ],
       "locations": [
@@ -4395,14 +4519,15 @@
       "kind": "Reflection",
       "cast": [
         0,
+        10,
+        11
+      ],
+      "mentions": [
         1,
         2,
         3,
         9,
-        19
-      ],
-      "mentions": [
-        11,
+        19,
         30
       ],
       "locations": [
@@ -4437,14 +4562,17 @@
       "kind": "Scene",
       "cast": [
         0,
-        5,
         10,
         11,
-        16
+        16,
+        17,
+        22,
+        31
       ],
       "mentions": [
         1,
         2,
+        5,
         44
       ],
       "attributions": {
@@ -4463,19 +4591,21 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        2,
-        8,
+        10,
         11,
-        15,
         16,
+        17,
         22,
-        36
+        31
       ],
       "mentions": [
+        1,
+        2,
         3,
+        8,
         9,
-        17
+        15,
+        36
       ],
       "locations": [
         "Longbourn",
@@ -4497,10 +4627,11 @@
       "cast": [
         0,
         10,
-        11,
+        11
+      ],
+      "mentions": [
         16
       ],
-      "mentions": [],
       "locations": [
         "Rosings",
         "Hunsford"
@@ -4515,14 +4646,15 @@
       "cast": [
         0,
         2,
-        22
+        10,
+        11,
+        22,
+        24,
+        25
       ],
       "mentions": [
         1,
-        3,
-        10,
-        24,
-        25
+        3
       ],
       "attributions": {
         "Maria": 22
@@ -4542,13 +4674,14 @@
       "cast": [
         0,
         2,
+        7,
         8,
-        9,
-        30
+        22
       ],
       "mentions": [
         4,
-        7
+        9,
+        30
       ],
       "attributions": {
         "Lydia": 8,
@@ -4569,19 +4702,19 @@
       "cast": [
         0,
         2,
+        4,
         5,
+        6,
         7,
         8,
-        9,
-        22,
-        33
+        22
       ],
       "mentions": [
-        4,
-        6,
+        9,
         10,
         25,
         32,
+        33,
         34,
         51,
         52
@@ -4601,7 +4734,10 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
+        5,
         6,
+        7,
         8
       ],
       "mentions": [
@@ -4620,11 +4756,12 @@
       "kind": "Scene",
       "cast": [
         0,
+        2
+      ],
+      "mentions": [
         1,
-        2,
         9
       ],
-      "mentions": [],
       "attributions": {
         "Elizabeth": 0
       },
@@ -4656,12 +4793,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        2,
-        9
+        2
       ],
       "mentions": [
-        3
+        1,
+        3,
+        9
       ],
       "locations": [
         "Meryton"
@@ -4728,12 +4865,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        4,
-        8
+        4
       ],
       "mentions": [
+        2,
         7,
+        8,
         32,
         33
       ],
@@ -4769,11 +4906,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        8,
         9
       ],
       "mentions": [
+        1,
+        8,
         19
       ],
       "attributions": {
@@ -4796,15 +4933,16 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
         5,
         7,
-        8
+        8,
+        9,
+        33
       ],
       "mentions": [
         1,
-        9,
-        17,
-        33
+        17
       ],
       "locations": [
         "Meryton"
@@ -4834,15 +4972,16 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
         5,
         7,
-        8,
+        24,
         25,
-        33
+        26
       ],
       "mentions": [
-        2,
-        24
+        8,
+        33
       ],
       "locations": [
         "Longbourn",
@@ -4861,12 +5000,12 @@
       "kind": "Scene",
       "cast": [
         0,
+        24,
         25
       ],
       "mentions": [
         1,
-        9,
-        24
+        9
       ],
       "locations": [
         "Longbourn",
@@ -4881,7 +5020,9 @@
       "kind": "Scene",
       "cast": [
         0,
-        24
+        24,
+        25,
+        40
       ],
       "mentions": [],
       "locations": [
@@ -4913,14 +5054,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        9,
-        15,
         24,
         25,
         40
       ],
       "mentions": [
-        1
+        1,
+        9,
+        15
       ],
       "attributions": {
         "Mrs. Reynolds": 40,
@@ -4939,13 +5080,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        15,
+        24,
         25,
         40
       ],
       "mentions": [
-        24
+        1,
+        15
       ],
       "attributions": {
         "Mrs. Gardiner": 25,
@@ -4963,6 +5104,8 @@
       "kind": "Scene",
       "cast": [
         0,
+        24,
+        25,
         40
       ],
       "mentions": [
@@ -4979,11 +5122,12 @@
       "title": "At length, every idea seemed to fail him",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        1,
+        24,
+        25
       ],
-      "mentions": [
-        1
-      ],
+      "mentions": [],
       "locations": [
         "Pemberley",
         "Rosings"
@@ -5000,12 +5144,11 @@
       "kind": "Scene",
       "cast": [
         0,
+        1,
         24,
         25
       ],
-      "mentions": [
-        1
-      ],
+      "mentions": [],
       "locations": [
         "Pemberley"
       ],
@@ -5019,12 +5162,12 @@
       "cast": [
         0,
         1,
-        3,
+        24,
         25
       ],
       "mentions": [
-        15,
-        24
+        3,
+        15
       ],
       "locations": [
         "Hunsford"
@@ -5039,10 +5182,12 @@
       "cast": [
         0,
         1,
-        9,
+        24,
         25
       ],
-      "mentions": [],
+      "mentions": [
+        9
+      ],
       "attributions": {
         "Mrs. Gardiner": 25
       },
@@ -5056,7 +5201,9 @@
       "cast": [
         0,
         1,
-        15
+        15,
+        24,
+        25
       ],
       "mentions": [],
       "locations": [
@@ -5088,12 +5235,13 @@
       "cast": [
         0,
         1,
-        2,
         3,
-        15
+        15,
+        24,
+        25
       ],
       "mentions": [
-        25
+        2
       ],
       "locations": [
         "Netherfield",
@@ -5110,11 +5258,12 @@
         0,
         1,
         3,
+        15,
+        24,
         25
       ],
       "mentions": [
-        2,
-        15
+        2
       ],
       "locations": [
         "Netherfield",
@@ -5131,10 +5280,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        24
+        24,
+        25
       ],
       "mentions": [
+        1,
         9,
         15
       ],
@@ -5172,13 +5322,16 @@
       "cast": [
         0,
         1,
-        9,
         12,
-        15
+        13,
+        15,
+        25,
+        48
       ],
       "mentions": [
         2,
         3,
+        9,
         24
       ],
       "locations": [
@@ -5195,12 +5348,12 @@
         0,
         1,
         12,
+        13,
         15,
-        25
+        25,
+        48
       ],
-      "mentions": [
-        13
-      ],
+      "mentions": [],
       "attributions": {
         "Darcy": 1
       },
@@ -5215,10 +5368,11 @@
       "title": "News of the elopement",
       "kind": "Scene",
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
         2
       ],
-      "mentions": [],
       "objects": [
         "letter"
       ],
@@ -5231,14 +5385,14 @@
       "kind": "Letter",
       "cast": [
         0,
+        1
+      ],
+      "mentions": [
         7,
         8,
         9,
         24,
-        32
-      ],
-      "mentions": [
-        1,
+        32,
         34
       ],
       "attributions": {
@@ -5276,10 +5430,10 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        2
+        1
       ],
       "mentions": [
+        2,
         9,
         24,
         25
@@ -5319,11 +5473,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        8,
-        9
+        1
       ],
       "mentions": [
+        2,
+        8,
+        9,
         15
       ],
       "locations": [
@@ -5341,13 +5496,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        8,
         24,
         25
       ],
       "mentions": [
-        2
+        1,
+        2,
+        8
       ],
       "attributions": {
         "Mrs. Gardiner": 25
@@ -5365,13 +5520,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        8,
-        9,
         24,
         25
       ],
       "mentions": [
         2,
+        8,
+        9,
         32
       ],
       "attributions": {
@@ -5388,13 +5543,14 @@
       "kind": "Scene",
       "cast": [
         0,
+        24,
+        25
+      ],
+      "mentions": [
         1,
         2,
         8,
         9,
-        25
-      ],
-      "mentions": [
         15,
         19,
         33
@@ -5418,13 +5574,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        2
+        2,
+        24,
+        25,
+        26
       ],
       "mentions": [
         6,
-        7,
-        25,
-        26
+        7
       ],
       "attributions": {
         "Jane": 2,
@@ -5443,13 +5600,14 @@
       "cast": [
         0,
         2,
-        4,
         5,
-        8,
-        9
+        24,
+        25
       ],
       "mentions": [
-        24
+        4,
+        8,
+        9
       ],
       "attributions": {
         "Mrs. Bennet": 5
@@ -5472,11 +5630,12 @@
         2,
         6,
         7,
-        8,
-        32
+        24,
+        25
       ],
       "mentions": [
-        24
+        8,
+        32
       ],
       "type": "Aftermath"
     },
@@ -5487,14 +5646,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        8,
-        9,
-        32,
-        34
+        2
       ],
       "mentions": [
         7,
+        8,
+        9,
+        32,
+        34,
         43,
         51
       ],
@@ -5539,15 +5698,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        4,
-        9,
-        24,
-        32
-      ],
-      "mentions": [
         2,
         5,
-        25,
+        24,
+        25
+      ],
+      "mentions": [
+        4,
+        9,
+        32,
         54
       ],
       "locations": [
@@ -5566,13 +5725,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        11,
-        16
+        2
       ],
       "mentions": [
         5,
         10,
+        11,
+        16,
         24
       ],
       "locations": [
@@ -5590,17 +5749,17 @@
       "kind": "Scene",
       "cast": [
         0,
-        4,
+        2,
         5,
-        8,
-        9,
-        24,
-        25,
-        32
+        25
       ],
       "mentions": [
         1,
-        2
+        4,
+        8,
+        9,
+        24,
+        32
       ],
       "locations": [
         "Longbourn",
@@ -5619,12 +5778,13 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
+        4,
         7,
-        8
+        25
       ],
       "mentions": [
-        2,
-        4
+        8
       ],
       "attributions": {
         "Elizabeth": 0,
@@ -5643,11 +5803,11 @@
       "cast": [
         0,
         2,
-        24,
+        4,
         41
       ],
       "mentions": [
-        4
+        24
       ],
       "attributions": {
         "Mrs. Hill": 41
@@ -5681,11 +5841,12 @@
       "cast": [
         0,
         2,
-        9,
-        24
+        4
       ],
       "mentions": [
         8,
+        9,
+        24,
         56
       ],
       "attributions": {
@@ -5710,15 +5871,15 @@
         2,
         4,
         5,
+        6,
         7,
-        8,
-        9,
-        24
+        41
       ],
       "mentions": [
-        6,
-        25,
-        41
+        8,
+        9,
+        24,
+        25
       ],
       "attributions": {
         "Elizabeth": 0,
@@ -5735,13 +5896,14 @@
       "title": "Her eldest daughter endeavoured to give some…",
       "kind": "Scene",
       "cast": [
+        0,
         2,
-        8,
+        5,
         41
       ],
       "mentions": [
-        0,
         7,
+        8,
         9,
         21,
         24,
@@ -5759,10 +5921,10 @@
       "kind": "Scene",
       "cast": [
         4,
-        5,
-        8
+        5
       ],
       "mentions": [
+        8,
         9
       ],
       "locations": [
@@ -5780,14 +5942,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
         4,
-        5,
+        5
+      ],
+      "mentions": [
+        1,
         8,
         9
       ],
-      "mentions": [],
       "locations": [
         "Longbourn"
       ],
@@ -5801,13 +5964,13 @@
       "cast": [
         0,
         4,
-        5,
-        8,
-        9,
-        24
+        5
       ],
       "mentions": [
         2,
+        8,
+        9,
+        24,
         25,
         32,
         33,
@@ -5831,12 +5994,14 @@
       "cast": [
         0,
         2,
+        4,
+        5,
+        6,
+        7,
         8,
         9
       ],
       "mentions": [
-        4,
-        5,
         46
       ],
       "type": "Romance",
@@ -5864,11 +6029,12 @@
       "kind": "Scene",
       "cast": [
         0,
+        2,
+        5,
         8,
         9
       ],
       "mentions": [
-        5,
         28,
         41
       ],
@@ -5887,13 +6053,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
-        8,
-        9,
-        24
+        8
       ],
       "mentions": [
+        1,
+        9,
+        24,
         25
       ],
       "attributions": {
@@ -5926,18 +6092,17 @@
       "title": "How Darcy found the couple",
       "kind": "Letter",
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
         1,
         2,
         4,
         8,
         9,
+        15,
         24,
-        25,
         39
-      ],
-      "mentions": [
-        15
       ],
       "locations": [
         "Longbourn",
@@ -5970,12 +6135,12 @@
       "title": "Elizabeth faces Wickham",
       "kind": "Scene",
       "cast": [
-        1,
-        9
+        0
       ],
       "mentions": [
-        0,
-        8
+        1,
+        8,
+        9
       ],
       "objects": [
         "letter"
@@ -5989,10 +6154,10 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         9
       ],
       "mentions": [
+        1,
         5,
         8,
         17
@@ -6018,13 +6183,13 @@
         5,
         8,
         9,
-        25,
-        45
+        28
       ],
       "mentions": [
         3,
         20,
-        28
+        25,
+        45
       ],
       "attributions": {
         "Mr. Bennet": 4,
@@ -6073,10 +6238,11 @@
         1,
         2,
         3,
-        25
+        5,
+        7
       ],
       "mentions": [
-        5
+        25
       ],
       "locations": [
         "Netherfield",
@@ -6098,10 +6264,13 @@
         1,
         2,
         3,
-        5
+        4,
+        5,
+        6,
+        7,
+        29
       ],
       "mentions": [
-        4,
         8,
         9
       ],
@@ -6120,11 +6289,11 @@
       "title": "Dinner at Longbourn",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        2
       ],
       "mentions": [
         1,
-        2,
         24
       ],
       "attributions": {
@@ -6141,10 +6310,11 @@
         0,
         1,
         2,
-        3
+        3,
+        5,
+        29
       ],
       "mentions": [
-        5,
         48
       ],
       "locations": [
@@ -6160,13 +6330,13 @@
       "kind": "Scene",
       "cast": [
         0,
+        1,
         2,
+        3,
         5,
         29
       ],
       "mentions": [
-        1,
-        3,
         54
       ],
       "attributions": {
@@ -6184,16 +6354,16 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2,
         3,
+        4,
         5,
         6,
-        7
+        7,
+        42
       ],
       "mentions": [
-        4,
-        42
+        1
       ],
       "attributions": {
         "Jane": 2
@@ -6224,13 +6394,12 @@
       "cast": [
         0,
         2,
-        3
-      ],
-      "mentions": [
+        3,
         4,
         5,
         7
       ],
+      "mentions": [],
       "objects": [
         "letter"
       ],
@@ -6247,10 +6416,10 @@
         3,
         4,
         5,
+        6,
         7
       ],
       "mentions": [
-        6,
         8,
         9,
         12
@@ -6272,10 +6441,11 @@
       "cast": [
         0,
         2,
-        5,
-        8
+        3,
+        5
       ],
       "mentions": [
+        8,
         10,
         28
       ],
@@ -6298,11 +6468,11 @@
         2,
         3,
         5,
-        11,
+        7,
         16
       ],
       "mentions": [
-        7,
+        11,
         20
       ],
       "attributions": {
@@ -6324,11 +6494,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        2,
         16
       ],
-      "mentions": [],
+      "mentions": [
+        1,
+        2
+      ],
       "attributions": {
         "Elizabeth": 0
       },
@@ -6344,12 +6515,12 @@
       "kind": "Scene",
       "cast": [
         0,
+        16
+      ],
+      "mentions": [
         1,
         2,
         17
-      ],
-      "mentions": [
-        16
       ],
       "attributions": {
         "Elizabeth": 0
@@ -6363,11 +6534,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        2,
+        5,
         16
       ],
-      "mentions": [],
+      "mentions": [
+        1,
+        2
+      ],
       "attributions": {
         "Elizabeth": 0
       },
@@ -6416,10 +6589,11 @@
         0,
         2,
         3,
-        16
+        4
       ],
       "mentions": [
-        1
+        1,
+        16
       ],
       "locations": [
         "Netherfield",
@@ -6434,13 +6608,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        10,
-        16
+        4
       ],
       "mentions": [
+        1,
         5,
-        11
+        10,
+        11,
+        16
       ],
       "objects": [
         "letter"
@@ -6454,18 +6629,18 @@
       "kind": "Scene",
       "cast": [
         0,
-        10,
-        16
+        4
       ],
       "mentions": [
         1,
         8,
         9,
-        11
+        10,
+        11,
+        16
       ],
       "attributions": {
-        "Elizabeth": 0,
-        "Lady Catherine": 16
+        "Elizabeth": 0
       },
       "locations": [
         "Longbourn"
@@ -6486,14 +6661,14 @@
         2,
         3,
         5,
-        6,
-        7,
-        25
+        7
       ],
       "mentions": [
+        6,
         8,
         16,
-        22
+        22,
+        25
       ],
       "attributions": {
         "Darcy": 1
@@ -6528,10 +6703,10 @@
       "title": "They walked on, without knowing in what…",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        1
       ],
       "mentions": [
-        1,
         16
       ],
       "attributions": {
@@ -6551,10 +6726,10 @@
       "title": "When I wrote that letter,",
       "kind": "Scene",
       "cast": [
+        0,
         1
       ],
       "mentions": [
-        0,
         15
       ],
       "attributions": {
@@ -6575,11 +6750,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        3
+        1
       ],
       "mentions": [
-        2
+        2,
+        3
       ],
       "attributions": {
         "Elizabeth": 0
@@ -6616,14 +6791,13 @@
       "cast": [
         0,
         1,
+        2,
         3,
         4,
         5,
         7
       ],
-      "mentions": [
-        2
-      ],
+      "mentions": [],
       "attributions": {
         "Mrs. Bennet": 5,
         "Mr. Bingley": 3
@@ -6654,11 +6828,12 @@
       "cast": [
         0,
         1,
+        2,
+        3,
+        4,
         7
       ],
       "mentions": [
-        2,
-        4,
         6,
         8,
         10
@@ -6680,10 +6855,10 @@
         0,
         1,
         2,
+        4,
         5
       ],
       "mentions": [
-        4,
         9
       ],
       "type": "Negotiation"
@@ -6695,13 +6870,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
-        8,
-        16
+        1
       ],
       "mentions": [
-        1,
-        3
+        2,
+        3,
+        8,
+        16
       ],
       "locations": [
         "Netherfield",
@@ -6721,22 +6896,20 @@
         0,
         1,
         2,
+        3,
+        4,
+        5,
         10,
-        16,
+        11,
         20,
-        25,
         28
       ],
       "mentions": [
-        3,
-        4,
-        11,
         12,
-        15
+        15,
+        16,
+        25
       ],
-      "attributions": {
-        "Mrs. Gardiner": 25
-      },
       "locations": [
         "Longbourn",
         "Pemberley"
@@ -6751,19 +6924,18 @@
       "start": 0,
       "title": "Life after the weddings",
       "kind": "Scene",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0,
         1,
         2,
         3,
+        4,
         5,
         6,
+        7,
         8,
         9
-      ],
-      "mentions": [
-        4,
-        7
       ],
       "locations": [
         "Netherfield",
@@ -6780,17 +6952,16 @@
       "start": 10,
       "title": "As it happened that Elizabeth had much rather…",
       "kind": "Scene",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0,
         1,
+        2,
+        3,
         8,
         12,
         15,
         16
-      ],
-      "mentions": [
-        2,
-        3
       ],
       "locations": [
         "Pemberley"

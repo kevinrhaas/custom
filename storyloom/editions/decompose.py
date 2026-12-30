@@ -3,7 +3,6 @@
 import hashlib
 import json
 import re
-from collections import Counter
 from pathlib import Path
 from landmarks import *
 from branches import compile_paths
@@ -28,10 +27,6 @@ media = {GIRL, REWARD, ENGLISH, INK, *stage_types}
 kinds = {"*": "Anecdote", "+": "Letter", "~": "Reflection"}
 time_shift = re.compile(
     r"^(?:Meanwhile|Afterwards?|On the (?:next|following)|By (?:the time|this time|morning)|In the (?:morning|evening|meantime)|Next (?:day|morning)|The (?:next|following|same) (?:day|morning|evening)|An? (?:hour|week|day|month|few)|At (?:last|length|that moment|dawn|night|this moment)|When (?:the|he|she|I|they)|It was (?:now|a|the)|Early |Later |That (?:evening|night)|As soon as|Before (?:the|he|she)|When [A-Z])"
-)
-agent = re.compile(
-    r"^\s*(?:[,’'—\s]*)(?:said|cried|spoke|asked|exclaimed|answered|laughed|replied|continued|remarked|added|returned|shouted|whispered|muttered|looked|walked|went|came|was|had|took|turned|saw|stood|entered|left|seized|began|made|felt|called|rose|opened|shook|thought|drew|put|gave|reached|stepped|ran|could|sat|told|spake|says|speaks|goes|comes|turns|enters|looks|takes)\b",
-    re.I,
 )
 speaking = re.compile(
     r"(?:said|cried|asked|exclaimed|answered|laughed|replied|continued|remarked|added|returned|shouted|whispered|muttered|spake)\s+(?:the )?$",
@@ -191,10 +186,24 @@ def matcher(cast):
     return alias, token
 
 
-def link(slug, j, idx, text, kind, people, u, start):
+def presence(slug, cast):
+    rows = (root / "editions" / "presence" / (slug + ".txt")).read_text().splitlines()
+    result = []
+    for number, row in enumerate(rows, 1):
+        index, actors = row.split()
+        ids = [] if actors == "-" else list(map(int, actors.split(",")))
+        if int(index) != number or ids != sorted(set(ids)) or any(
+            n < 0 or n >= len(cast) for n in ids
+        ):
+            raise ValueError(f"{slug} passage {number}: invalid cast row {row}")
+        result.append(set(ids))
+    return result
+
+
+def link(slug, j, text, kind, people, u, active):
+    # Only the passage roster establishes presence. Name matches index references.
     alias, token = people
-    found = Counter()
-    active = set()
+    found = set()
     cues = {}
     stage = slug in stage_types
     if slug == ODYSSEY and text.startswith("Book "):
@@ -217,145 +226,55 @@ def link(slug, j, idx, text, kind, people, u, start):
             and text[m.end() :].startswith("’s")
         ):
             continue
-        found[i] += 1
-        if agent.match(text[m.end() :]) or speaking.search(
-            text[max(0, m.start() - 32) : m.start()]
-        ):
-            active.add(i)
+        # Common aliases also describe other people in the same book.
+        if slug == GATSBY and i in (24, 110) and i not in active:
+            continue
+        if slug == FRANK and ((i == 6 and j < 8) or (i == 28 and j != 23)):
+            continue
+        if slug == COUNT:
+            if (i == 20 and j in (33, 34, 35)) or (i == 83 and j != 106):
+                # Andrea Rondolo is not Benedetto. Prisoners denotes La Force.
+                continue
+            if i == 57 and text[m.end():].startswith("’s attorney"):
+                i = 4
+            if i == 30 and j in (76, 85) and "Tepelini" in text:
+                i = 31
+            if i == 79 and j == 74:
+                # The president in the signed statement is Noirtier.
+                i = 15
+        found.add(i)
     if kind == "Front matter":
-        return (
-            set(),
-            set(alias.values()) if stage or slug in (GIRL, REWARD) else set(u["cast"]),
-            {},
-        )
-    if stage or slug == ENGLISH:
-        active.clear()
+        if active:
+            raise ValueError(f"{slug}: front matter cannot have a cast")
+        if stage or slug in (GIRL, REWARD):
+            found.update(alias.values())
+        else:
+            found.update(u["cast"])
+    elif stage or slug == ENGLISH:
         for p in text.split("\n\n" if stage else "\n"):
             cue = p.strip() if stage else p.partition(":")[0]
-            if cue in alias:
-                cues[cue] = alias[cue]
-                active.add(alias[cue])
-            if stage and re.match(
-                r"^(?:.{0,36}\b)?(?:Enter|Re-enter|Exit|Exeunt|Reenter|Enters|They fight)\b",
-                p,
-            ):
-                active.update(alias[m[0]] for m in token.finditer(p))
-        # Silent onlookers and abbreviated cues carried across a scene split.
-        if slug == ROMEO and j == 5:
-            active.update([5, 6, 7])
-        if slug == MACBETH and j == 3:
-            active.update([38, 44, 48])
-        if slug == MACBETH and j == 2:
-            active.update([0, 1, 2, 6])
-        if slug == HAMLET and j == 7 and start:
-            active.update([1, 2, 16])
-        if slug == HAMLET and j == 5 and start == 21:
-            active.update([1, 30])
-        if slug == ROMEO and j in [1, 7]:
-            active.add(33)
-    elif slug == HOLMES:
-        active = set(holmes_cast[idx])
-    elif slug in (GIRL, REWARD):
-        active = set(u["cast"])
-        if slug == GIRL:
-            if j in [73, 75, 77, 79, 81, 83, 87, 88, 89, 95, 96, 97]:
-                active.add(7)
-            if j in [87, 119, 120, 122]:
-                active.add(8)
-            if j in [76, 87, 91]:
-                active.add(9)
-            if j in [124, 126, 127, 128]:
-                active.add(10)
-            if j in [124, 126, 128]:
-                active.add(11)
-        if slug == REWARD and j in [9, 17]:
-            active.add(2)
-    else:
-        active.update(i for i, n in found.items() if n >= 2)
-        if slug in narrators and re.search(r"\b(I|me|my|we)\b", text):
-            active.add(narrators[slug])
-        if slug == ALICE:
-            active.add(0)
-            active.difference_update([3, 15, 42, 43])
-            if j == 4 and start == 38:
-                active.add(16)
-            if j == 7 and start == 71:
-                active.update([39, 40, 41])
-            if j == 10 and start == 25:
-                active.update([52, 53])
-            if j == 12 and start == 65:
-                active = {0, 1}
-            if j == 6 and start == 0:
-                active = {0, 19, 20}
-            if j == 6 and start == 51:
-                active = {0, 23}
-            if j == 8 and start == 0:
-                active = {0, 31, 32, 33, 34}
-
-        if slug == FRANK:
-            active.discard(0)
-            active.add(
-                2
-                if j < 8 or j == 32 or kind == "Letter" and j == 31
-                else 1 if 18 <= j <= 23 else 0
-            )
-            if j in (17, 24, 32):
-                active.add(1)
-            if kind == "Letter" and j in (13, 14, 29):
-                active.add(6 if j == 14 else 4)
-        if slug == WHALE and (not active or j == 11):
-            active.add(0)
-        if slug == WHALE and j == 11:
-            active.add(11)
-        if slug == ODYSSEY and "Ino Leucothea" in text:
-            active.add(115)
-        if slug == ODYSSEY and 9 <= j <= 12:
-            active.add(0)
-        if slug == OZ and j != 24 and "Dorothy" in text:
-            active.add(0)
-        if slug == OZ:
-            if j == 4 and kind == "Anecdote":
-                active.update([0, 2])
-            if j == 11 and start in (26, 53, 67, 80):
-                active = {5, {26: 0, 53: 2, 67: 3, 80: 4}[start]}
-            if j == 15 and kind == "Anecdote":
-                active.update([0, 2, 3, 4, 5])
-            if j == 20 and "Princess" in text:
-                active.add(32)
-            if j == 24:
-                active.add(1)
-
-        if slug == INK and re.search(r"\byoung man\b", text, re.I):
-            found[5] += 1
-        # Bingley and Mrs Long are discussed in the Bennets’ sitting room.
-        if slug == PRIDE and j == 0:
-            active = {4, 5}
-        if slug == PRIDE and j == 1:
-            active = {0, 2, 4, 5, 6, 7, 8}
-        if slug == PRIDE and j in (15, 34):
-            active.update([0, 9 if j == 15 else 1])
-        if slug == PRIDE and j == 53 and kind == "Letter":
-            active.add(alias["Mrs. Gardiner"])
-        if slug == COUNT and kind == "Anecdote":
-            active.add(
-                alias[
-                    {
-                        17: "Faria",
-                        26: "Caderousse",
-                        32: "Pastrini",
-                        43: "Bertuccio",
-                        44: "Bertuccio",
-                        76: "Haydée",
-                    }[j]
-                ]
-            )
-        if slug == COUNT and not active and j == 50:
-            active.update([9, 12])
-        if slug == COUNT and j == 106 and not start:
-            active.add(alias["Prisoners"])
-        if not active and found:
-            active.add(found.most_common(1)[0][0])
-    return active, set(found) - active, cues
+            if cue not in alias:
+                continue
+            actor = alias[cue]
+            if slug == MACBETH and cue == "Doctor":
+                # The English and Scottish doctors share a printed cue.
+                found.discard(actor)
+                actor = 16 if 16 in active else 17
+            if actor not in active:
+                raise ValueError(f"{slug} unit {j}: missing speaker {cue}")
+            cues[cue] = actor
+    elif slug == ALICE:
+        # Both names are lower case in the Mock Turtle's song.
+        if re.search(r"\bsnail\b", text):
+            found.add(52)
+        if re.search(r"\bwhiting\b", text):
+            found.add(53)
+    elif slug == ODYSSEY and "Ino Leucothea" in text:
+        # The catalogue also indexes the goddess by her epithet.
+        found.add(115)
+    elif slug == INK and re.search(r"\byoung man\b", text, re.I):
+        found.add(5)
+    return found - active, cues
 
 
 def run(meta):
@@ -396,6 +315,7 @@ def run(meta):
         for unit in units:
             unit["cast"] = [keep[i] for i in unit["cast"] if i in keep]
     people = matcher(cast)
+    roster = presence(slug, cast)
     cards = []
     for j, u in enumerate(units):
         ch = (
@@ -426,9 +346,8 @@ def run(meta):
                 if slug == GIRL and j in (12, 93):
                     kind = "Insert"
 
-            active, mentions, cues = link(
-                slug, j, len(cards), passage, kind, people, u, start
-            )
+            active = roster[len(cards)]
+            mentions, cues = link(slug, j, passage, kind, people, u, active)
             card = dict(unit=j, start=start, title=topic, kind=kind)
             if not title:
                 # An extract anchors an inferred beat to a distinctive source line.
@@ -446,7 +365,7 @@ def run(meta):
                 card["title"] = excerpt or topic + " · " + str(part + 1)
 
             card["cast"] = sorted(active)
-            card["mentions"] = sorted(mentions - active)
+            card["mentions"] = sorted(mentions)
             if cues:
                 card["speakers"] = cues
             if slug not in media:
@@ -475,6 +394,8 @@ def run(meta):
             else:
                 card["type"] = classify(passage, topic, kind, slug)
             cards.append(card)
+    if len(cards) != len(roster):
+        raise ValueError(f"{slug}: cast rows do not match scene count")
     assert set(range(len(cast))) == {
         i for c in cards for i in c["cast"] + c["mentions"]
     }, slug

@@ -25,6 +25,7 @@ const schema = z.object({
   threads: z.array(z.object({ person: id, from: id, to: id })).optional(),
   iconPack: z.enum(packs).optional(),
   staged: z.boolean().optional(),
+  castReviewed: z.boolean().optional(),
   edition: str.optional(),
   sample: z.boolean().optional(),
   parent: str.optional(),

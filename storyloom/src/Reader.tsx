@@ -111,7 +111,7 @@ export function Reader({
               ? "End of published route."
               : "Editorial what-if outline · Separate from the source text."
             : c.source
-              ? "Scene breaks, types and cast links are editorial estimates."
+              ? "Cast includes speakers and silent participants. Other mentions are indexed separately."
               : "This copy uses the earlier passage index. Open a new copy from Templates for the scene map."}{" "}
           {meta.slug === "the-intercept" &&
             "Ink source. Links show possible jumps. Play does not evaluate Ink conditions."}

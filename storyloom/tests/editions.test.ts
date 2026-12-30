@@ -47,11 +47,22 @@ test("Full editions survive loading, export and reopening", () => {
         key + " " + c.title,
       );
 
-    for (const c of original) {
+    const roster = readFileSync(
+      "editions/presence/" + meta.slug + ".txt",
+      "utf8",
+    )
+      .trim()
+      .split("\n");
+    assert.equal(roster.length, original.length);
+    const ids = [...people];
+    for (const [i, c] of original.entries()) {
       assert.ok(c.title && c.sceneType && c.source?.heading, key);
       const present = c.refs.filter((id) => people.has(id));
-      if (!["Front matter", "Insert"].includes(c.source.kind))
-        assert.ok(present.length, key + " · " + c.title);
+      const [index, actors] = roster[i].split(" ");
+      assert.equal(Number(index), i + 1);
+      const expected =
+        actors === "-" ? [] : actors.split(",").map((k) => ids[Number(k)]);
+      assert.deepEqual(present, expected, key + " · " + c.title);
       if (c.source.kind === "Insert") assert.ok(c.refs.length);
       for (const id of c.source.mentions) {
         assert.ok(people.has(id) && !present.includes(id));
@@ -80,6 +91,11 @@ test("Full editions survive loading, export and reopening", () => {
     assert.equal(new Set(original.map((c) => c.source?.unit)).size, meta.count);
     const flow = graph(s, {}, false);
     assert.equal(flow.nodes.length, meta.graphSize);
+    for (const p of flow.people)
+      assert.equal(
+        p.count,
+        original.filter((c) => c.refs.includes(p.id)).length,
+      );
     const paths = alternatives(s);
     assert.equal(paths.length, meta.decisions, key);
     assert.ok(
@@ -226,4 +242,75 @@ test("500 blanks can be connected without changing previous placements", () => {
   assert.deepEqual(first, old);
   assert.equal(sequence(s).length, 502);
   assert.equal(readJSON(output(s, "json")).edges.length, 500);
+});
+
+test("References in songs, letters, guest lists and reported speech stay offstage", () => {
+  for (const [slug, number, expected, offstage] of [
+    [
+      "alices-adventures-in-wonderland",
+      41,
+      ["Alice", "Gryphon", "Mock Turtle"],
+      ["Snail", "Whiting"],
+    ],
+    ["frankenstein", 5, ["Robert Walton"], ["Margaret Saville"]],
+    [
+      "pride-and-prejudice",
+      1,
+      ["Mr. Bennet", "Mrs. Bennet"],
+      ["Charles Bingley", "Mrs. Long"],
+    ],
+    [
+      "pride-and-prejudice",
+      100,
+      ["Elizabeth Bennet"],
+      ["Fitzwilliam Darcy", "George Wickham"],
+    ],
+    [
+      "the-count-of-monte-cristo",
+      97,
+      ["Edmond Dantès", "Abbé Faria"],
+      ["Baron Danglars", "Fernand Mondego"],
+    ],
+    ["the-great-gatsby", 29, [], ["Beluga", "Clarence Endive"]],
+    ["moby-dick", 30, ["Ishmael", "Queequeg", "Father Mapple"], ["Jonah"]],
+  ] as const) {
+    const data = JSON.parse(
+      readFileSync("public/editions/" + slug + ".json", "utf8"),
+    );
+    const card = data.cards[number - 1];
+    const name = (k: number) => data.cast[k].name;
+    assert.deepEqual(card.cast.map(name), expected);
+    for (const ref of offstage)
+      assert.ok(card.mentions.map(name).includes(ref), ref);
+  }
+});
+
+test("Old editions upgrade once without overriding a writer’s edits or manual connections", () => {
+  const data = JSON.parse(
+    readFileSync("public/editions/the-count-of-monte-cristo.json", "utf8"),
+  );
+  const s = buildEdition("The Count of Monte Cristo", data);
+  const c = s.scenes[96];
+  const [edmond, , , danglars, , , faria] = s.items;
+  // The old name-frequency index included Danglars and Leclère.
+  c.refs = [
+    ...[0, 3, 47].map((k) => s.items[k].id),
+    ...c.refs.filter(
+      (id) => !s.items.some((p) => p.kind === "Characters" && p.id === id),
+    ),
+  ];
+  delete s.castReviewed;
+  const reopen = () => readJSON(output(s, "json")).scenes[96];
+  const corrected = reopen();
+  assert.ok(corrected.refs.includes(faria.id));
+  assert.ok(corrected.source?.mentions.includes(danglars.id));
+  assert.equal(corrected.refs.includes(danglars.id), false);
+  c.text += " My rewrite.";
+  assert.deepEqual(reopen().refs, c.refs);
+  c.text = corrected.text;
+  s.threads = [{ person: edmond.id, from: s.scenes[93].id, to: c.id }];
+  assert.deepEqual(reopen().refs, c.refs);
+  delete s.threads;
+  c.refs.push(s.items[9].id);
+  assert.deepEqual(reopen().refs, c.refs);
 });

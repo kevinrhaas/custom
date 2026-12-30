@@ -455,10 +455,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         4
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "locations": [
         "office"
       ],
@@ -526,7 +527,8 @@
       "kind": "Scene",
       "cast": [
         0,
-        1
+        1,
+        4
       ],
       "mentions": [],
       "locations": [
@@ -840,9 +842,11 @@
       "kind": "Scene",
       "cast": [
         3,
+        8
+      ],
+      "mentions": [
         7
       ],
-      "mentions": [],
       "type": "Chase",
       "paths": [
         {
@@ -880,7 +884,6 @@
       "cast": [
         3,
         4,
-        5,
         7,
         8
       ],
@@ -917,12 +920,12 @@
       "cast": [
         0,
         1,
-        2,
-        3,
-        4,
-        5
+        4
       ],
-      "mentions": [],
+      "mentions": [
+        2,
+        3
+      ],
       "locations": [
         "ranch"
       ],
@@ -954,14 +957,15 @@
       "kind": "Scene",
       "cast": [
         0,
-        3,
         4,
         5,
         6,
         7,
         8
       ],
-      "mentions": [],
+      "mentions": [
+        3
+      ],
       "locations": [
         "office"
       ],
@@ -1024,8 +1028,7 @@
       "title": "25 · Rear of sheriff's office, showing corner of building and side",
       "kind": "Scene",
       "cast": [
-        3,
-        5
+        3
       ],
       "mentions": [],
       "locations": [
@@ -1100,7 +1103,6 @@
       "title": "29 · Bust of Jess's right hand holding photograph, showing back, on",
       "kind": "Scene",
       "cast": [
-        0,
         1
       ],
       "mentions": [],
@@ -1113,6 +1115,7 @@
       "kind": "Scene",
       "cast": [
         1,
+        2,
         3
       ],
       "mentions": [],
@@ -1157,10 +1160,11 @@
       "cast": [
         0,
         1,
-        2,
+        2
+      ],
+      "mentions": [
         3
       ],
-      "mentions": [],
       "type": "Meeting"
     }
   ]

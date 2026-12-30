@@ -241,30 +241,6 @@ marks = {
         }
     },
 }
-holmes_cast = [
-    [0, 1],
-    [0, 1],
-    [0, 1],
-    [0, 1, 3],
-    [0, 1, 3, 2],
-    [0, 1, 3],
-    [0, 1, 3],
-    [0, 1],
-    [0, 12],
-    [0, 2, 4, 11],
-    [0, 2, 4, 9],
-    [0, 1],
-    [0, 1, 2, 14],
-    [0, 1, 2, 14],
-    [0, 1, 2, 14],
-    [0, 1],
-    [0, 1, 2],
-    [0, 1, 3],
-    [0, 1, 3, 15],
-    [2],
-    [0, 1, 3],
-    [1],
-]
 marks[ODYSSEY].update(
     {
         3: {
@@ -337,7 +313,6 @@ marks[WHALE] = {
     }
 }
 # Names in first-person chapters are frequently implicit.
-narrators = {FRANK: 0, WHALE: 0, GATSBY: 0, HOLMES: 1, INK: 0}
 settings = {
     ALICE: ("rabbit-hole|garden|court|kitchen", "golden key|fan|gloves|mushroom|tarts"),
     FRANK: ("Geneva|Ingolstadt|Montanvert|Orkneys|Ireland", "journal|portrait|sledge"),

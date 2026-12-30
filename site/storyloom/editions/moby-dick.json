@@ -2197,10 +2197,10 @@
       "start": 0,
       "title": "Loomings",
       "kind": "Reflection",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0
       ],
-      "mentions": [],
       "objects": [
         "coffin"
       ],
@@ -2227,11 +2227,10 @@
       "start": 7,
       "title": "But here is an artist",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         21
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -2239,10 +2238,9 @@
       "start": 9,
       "title": "No, when I go to sea, I go as a simple sailor…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
+        0,
         36
       ],
       "type": "Reflection"
@@ -2252,9 +2250,7 @@
       "start": 16,
       "title": "Though I cannot tell why it was exactly that…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -2282,10 +2278,11 @@
       "title": "Such dreary streets",
       "kind": "Scene",
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
         12
       ],
-      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -2334,9 +2331,10 @@
       "kind": "Scene",
       "cast": [
         0,
-        53
+        12
       ],
       "mentions": [
+        53,
         62
       ],
       "type": "Indoor discussion"
@@ -2348,12 +2346,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        17,
-        53,
-        62
+        12,
+        17
       ],
       "mentions": [
-        52
+        52,
+        53,
+        62
       ],
       "type": "Aftermath"
     },
@@ -2364,10 +2363,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        53
+        12
       ],
       "mentions": [
-        24
+        24,
+        53
       ],
       "type": "Negotiation"
     },
@@ -2378,9 +2378,11 @@
       "kind": "Scene",
       "cast": [
         0,
+        12
+      ],
+      "mentions": [
         53
       ],
-      "mentions": [],
       "type": "Investigation"
     },
     {
@@ -2390,9 +2392,11 @@
       "kind": "Scene",
       "cast": [
         0,
+        12
+      ],
+      "mentions": [
         53
       ],
-      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -2405,9 +2409,11 @@
       "kind": "Scene",
       "cast": [
         0,
+        3
+      ],
+      "mentions": [
         53
       ],
-      "mentions": [],
       "type": "Action"
     },
     {
@@ -2416,7 +2422,8 @@
       "title": "Meanwhile, he continued the business of…",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        3
       ],
       "mentions": [],
       "type": "Escape"
@@ -2429,10 +2436,11 @@
       "cast": [
         0,
         3,
-        12,
+        12
+      ],
+      "mentions": [
         53
       ],
-      "mentions": [],
       "objects": [
         "coffin"
       ],
@@ -2484,7 +2492,8 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        3,
+        12
       ],
       "mentions": [
         53
@@ -2517,11 +2526,10 @@
       "title": "The Chapel",
       "kind": "Scene",
       "cast": [
-        0
-      ],
-      "mentions": [
+        0,
         3
       ],
+      "mentions": [],
       "locations": [
         "New Bedford"
       ],
@@ -2533,7 +2541,8 @@
       "title": "In what census of living creatures, the dead…",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        3
       ],
       "mentions": [],
       "locations": [
@@ -2548,6 +2557,7 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
         11
       ],
       "mentions": [
@@ -2561,7 +2571,9 @@
       "title": "But the side ladder was not the only strange…",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        3,
+        11
       ],
       "mentions": [],
       "type": "Action"
@@ -2573,6 +2585,7 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
         11
       ],
       "mentions": [],
@@ -2585,10 +2598,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        11,
+        3,
+        11
+      ],
+      "mentions": [
         62
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -2598,10 +2613,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        11,
+        3,
+        11
+      ],
+      "mentions": [
         62
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -2611,10 +2628,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        11,
+        3,
+        11
+      ],
+      "mentions": [
         62
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -2624,10 +2643,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        11,
+        3,
+        11
+      ],
+      "mentions": [
         62
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -2637,10 +2658,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        11,
+        3,
+        11
+      ],
+      "mentions": [
         41
       ],
-      "mentions": [],
       "type": "Action"
     },
     {
@@ -2705,11 +2728,12 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        3,
+        3
+      ],
+      "mentions": [
         53,
         64
       ],
-      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -2722,10 +2746,10 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        3,
+        12
       ],
       "mentions": [
-        12,
         64
       ],
       "attributions": {
@@ -2778,9 +2802,7 @@
       "start": 0,
       "title": "Nantucket",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "locations": [
         "Nantucket"
@@ -2795,11 +2817,12 @@
       "cast": [
         0,
         3,
+        18
+      ],
+      "mentions": [
         12,
-        18,
         19
       ],
-      "mentions": [],
       "locations": [
         "Nantucket",
         "Spouter-Inn"
@@ -2817,10 +2840,11 @@
       "cast": [
         0,
         3,
-        18,
+        18
+      ],
+      "mentions": [
         19
       ],
-      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -2880,10 +2904,10 @@
       "kind": "Scene",
       "cast": [
         0,
-        1
+        13
       ],
       "mentions": [
-        13,
+        1,
         14,
         52,
         61
@@ -2901,10 +2925,11 @@
       "cast": [
         0,
         13,
-        14,
+        14
+      ],
+      "mentions": [
         61
       ],
-      "mentions": [],
       "attributions": {
         "Peleg": 13
       },
@@ -2925,11 +2950,11 @@
       "cast": [
         0,
         13,
-        14,
-        61
+        14
       ],
       "mentions": [
-        53
+        53,
+        61
       ],
       "locations": [
         "Nantucket"
@@ -2944,11 +2969,11 @@
       "cast": [
         0,
         13,
-        14,
-        61
+        14
       ],
       "mentions": [
-        52
+        52,
+        61
       ],
       "attributions": {
         "Peleg": 13,
@@ -2987,11 +3012,11 @@
       "cast": [
         0,
         13,
-        14,
-        20
+        14
       ],
       "mentions": [
-        3
+        3,
+        20
       ],
       "attributions": {
         "Bildad": 14,
@@ -3009,11 +3034,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         13,
         14
       ],
       "mentions": [
+        1,
         29,
         52
       ],
@@ -3033,11 +3058,10 @@
       "cast": [
         0,
         3,
-        18
-      ],
-      "mentions": [
+        18,
         20
       ],
+      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -3050,12 +3074,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
-      ],
-      "mentions": [
+        3,
         18,
         20
       ],
+      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -3068,7 +3091,8 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        3,
+        20
       ],
       "mentions": [],
       "type": "Journey"
@@ -3144,14 +3168,14 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         3,
         13,
-        14,
-        53
+        14
       ],
       "mentions": [
-        52
+        1,
+        52,
+        53
       ],
       "attributions": {
         "Peleg": 13,
@@ -3170,10 +3194,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
-        3
+        3,
+        16
       ],
       "mentions": [
+        1,
         52
       ],
       "locations": [
@@ -3206,11 +3231,11 @@
       "cast": [
         0,
         3,
-        13,
         16
       ],
       "mentions": [
-        1
+        1,
+        13
       ],
       "locations": [
         "Pequod"
@@ -3225,11 +3250,11 @@
       "cast": [
         0,
         3,
+        13,
         14,
         15
       ],
       "mentions": [
-        13,
         22
       ],
       "locations": [
@@ -3261,7 +3286,8 @@
       "cast": [
         0,
         3,
-        16
+        16,
+        65
       ],
       "mentions": [],
       "attributions": {
@@ -3277,12 +3303,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         3,
+        4,
         52
       ],
       "mentions": [
-        4,
+        1,
         16
       ],
       "attributions": {
@@ -3300,17 +3326,17 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
+        3,
         4,
         13,
         14,
-        15
+        15,
+        52
       ],
       "mentions": [
-        3,
+        1,
         5,
-        22,
-        52
+        22
       ],
       "attributions": {
         "Bildad": 14
@@ -3344,11 +3370,13 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
         4,
         5,
         6,
         13,
-        14
+        14,
+        52
       ],
       "mentions": [
         1,
@@ -3380,9 +3408,7 @@
       "start": 0,
       "title": "The Advocate",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         3,
         53
@@ -3397,9 +3423,7 @@
       "start": 9,
       "title": "I freely assert, that the cosmopolite…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "locations": [
         "Nantucket"
@@ -3411,12 +3435,10 @@
       "start": 13,
       "title": "The whale has no famous author, and whaling no…",
       "kind": "Reflection",
-      "cast": [
-        0,
-        30
-      ],
+      "cast": [],
       "mentions": [
         3,
+        30,
         53
       ],
       "locations": [
@@ -3429,9 +3451,7 @@
       "start": 0,
       "title": "Postscript",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -3441,7 +3461,6 @@
       "title": "Knights and Squires",
       "kind": "Reflection",
       "cast": [
-        0,
         4,
         5
       ],
@@ -3464,7 +3483,6 @@
       "title": "Starbuck was no crusader after perils",
       "kind": "Reflection",
       "cast": [
-        0,
         4
       ],
       "mentions": [],
@@ -3476,7 +3494,6 @@
       "title": "Knights and Squires",
       "kind": "Reflection",
       "cast": [
-        0,
         5,
         6
       ],
@@ -3495,16 +3512,15 @@
       "title": "Now these three mates—Starbuck, Stubb, and…",
       "kind": "Reflection",
       "cast": [
-        0,
         3,
         4,
         5,
-        7,
-        53
+        7
       ],
       "mentions": [
         1,
-        6
+        6,
+        53
       ],
       "locations": [
         "Nantucket",
@@ -3521,16 +3537,15 @@
       "title": "Third among the harpooneers was Daggoo, a…",
       "kind": "Reflection",
       "cast": [
-        0,
+        6,
         8,
-        51,
-        53
+        10
       ],
       "mentions": [
         1,
-        6,
-        10,
-        52
+        51,
+        52,
+        53
       ],
       "locations": [
         "Nantucket",
@@ -3545,11 +3560,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1
+        1,
+        52
       ],
       "mentions": [
         16,
-        52,
         53
       ],
       "locations": [
@@ -3565,11 +3580,11 @@
       "cast": [
         0,
         1,
-        25
+        25,
+        52
       ],
       "mentions": [
-        7,
-        52
+        7
       ],
       "locations": [
         "Nantucket",
@@ -3583,12 +3598,10 @@
       "title": "Ere long, from his first visit in the air, he…",
       "kind": "Scene",
       "cast": [
-        0,
-        1
-      ],
-      "mentions": [
+        1,
         52
       ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -3600,7 +3613,6 @@
       "title": "Enter Ahab; To Him, Stubb",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         5
       ],
@@ -3619,12 +3631,12 @@
       "title": "Starting at the unforseen concluding…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        5,
+        5
+      ],
+      "mentions": [
         22
       ],
-      "mentions": [],
       "attributions": {
         "Stubb": 5
       },
@@ -3636,11 +3648,11 @@
       "title": "The Pipe",
       "kind": "Scene",
       "cast": [
-        0,
-        1,
+        1
+      ],
+      "mentions": [
         5
       ],
-      "mentions": [],
       "type": "Journey",
       "paths": [
         {
@@ -3665,7 +3677,6 @@
       "title": "Queen Mab",
       "kind": "Anecdote",
       "cast": [
-        0,
         1,
         5,
         6
@@ -3678,9 +3689,7 @@
       "start": 0,
       "title": "Cetology · 1",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         12,
         53
@@ -3698,9 +3707,7 @@
       "start": 9,
       "title": "There are only two books in being which at all…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         12,
         37,
@@ -3719,9 +3726,7 @@
       "start": 15,
       "title": "Next: how shall we define the whale, by his…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -3730,9 +3735,7 @@
       "start": 22,
       "title": "Book I (Folio), chapter II (Right Whale).—In…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -3741,9 +3744,7 @@
       "start": 25,
       "title": "In connection with this appellative of…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -3752,11 +3753,10 @@
       "start": 30,
       "title": "Thus ends Book I (“Folio",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         12
       ],
-      "mentions": [],
       "objects": [
         "coffin"
       ],
@@ -3767,9 +3767,7 @@
       "start": 35,
       "title": "The Narwhale has a very picturesque…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -3778,9 +3776,7 @@
       "start": 0,
       "title": "Cetology · 2",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -3789,11 +3785,11 @@
       "start": 0,
       "title": "The Specksnyder",
       "kind": "Reflection",
-      "cast": [
+      "cast": [],
+      "mentions": [
         1,
         53
       ],
-      "mentions": [],
       "locations": [
         "Nantucket",
         "Pequod"
@@ -3805,11 +3801,10 @@
       "start": 7,
       "title": "Nor, perhaps, will it fail to be eventually…",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         1
       ],
-      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -3823,12 +3818,11 @@
       "cast": [
         1,
         4,
+        5,
         6,
         22
       ],
-      "mentions": [
-        5
-      ],
+      "mentions": [],
       "type": "Indoor discussion"
     },
     {
@@ -3837,11 +3831,11 @@
       "title": "Over his ivory-inlaid table, Ahab presided…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4,
         5,
-        6
+        6,
+        22
       ],
       "mentions": [
         29
@@ -3858,13 +3852,16 @@
       "kind": "Scene",
       "cast": [
         1,
+        3,
+        4,
+        5,
+        6,
         7,
         8,
-        22,
-        53
+        22
       ],
       "mentions": [
-        3
+        53
       ],
       "locations": [
         "Pequod"
@@ -3880,14 +3877,14 @@
       "title": "It was a sight to see Queequeg seated over…",
       "kind": "Scene",
       "cast": [
-        1,
         3,
         7,
-        22,
-        53
+        8,
+        22
       ],
       "mentions": [
-        8
+        1,
+        53
       ],
       "locations": [
         "Pequod"
@@ -3910,9 +3907,7 @@
       "start": 5,
       "title": "It may seem unwarrantable to couple in any…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "locations": [
         "Nantucket"
@@ -3924,9 +3919,7 @@
       "start": 7,
       "title": "Concerning all this, it is much to be deplored…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         52
       ],
@@ -3937,9 +3930,7 @@
       "start": 8,
       "title": "But if we Southern whale-fishers are not so…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         3,
         53
@@ -3955,14 +3946,14 @@
       "title": "The Quarterdeck",
       "kind": "Scene",
       "cast": [
+        0,
         1,
-        5,
-        6
-      ],
-      "mentions": [
         4,
+        5,
+        6,
         52
       ],
+      "mentions": [],
       "attributions": {
         "Stubb": 5,
         "Ahab": 1
@@ -3977,16 +3968,17 @@
       "cast": [
         0,
         1,
-        2,
         3,
         4,
+        5,
         6,
         7,
         8,
+        52,
         53
       ],
       "mentions": [
-        5
+        2
       ],
       "attributions": {
         "Tashtego": 7,
@@ -4025,8 +4017,12 @@
       "cast": [
         0,
         1,
+        3,
         4,
         5,
+        6,
+        7,
+        8,
         52
       ],
       "mentions": [
@@ -4065,14 +4061,18 @@
       "cast": [
         0,
         1,
-        2,
+        3,
         4,
         5,
         6,
-        52,
+        7,
+        8,
+        52
+      ],
+      "mentions": [
+        2,
         53
       ],
-      "mentions": [],
       "attributions": {
         "Ahab": 1
       },
@@ -4103,7 +4103,6 @@
       "title": "Sunset",
       "kind": "Scene",
       "cast": [
-        0,
         1
       ],
       "mentions": [
@@ -4117,11 +4116,10 @@
       "title": "Dusk",
       "kind": "Scene",
       "cast": [
-        0
+        4
       ],
       "mentions": [
         1,
-        4,
         52
       ],
       "type": "Fight"
@@ -4132,11 +4130,10 @@
       "title": "First Night-Watch",
       "kind": "Scene",
       "cast": [
-        0,
-        4,
         5
       ],
       "mentions": [
+        4,
         53
       ],
       "type": "Romance"
@@ -4147,16 +4144,17 @@
       "title": "Midnight, Forecastle",
       "kind": "Scene",
       "cast": [
-        0,
-        10,
-        60
-      ],
-      "mentions": [
         7,
+        10,
+        25,
+        52,
+        53,
         55,
         57,
-        58
+        58,
+        60
       ],
+      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -4168,17 +4166,17 @@
       "title": "I wonder whether those jolly lads bethink them…",
       "kind": "Scene",
       "cast": [
-        0,
-        8
-      ],
-      "mentions": [
-        1,
         7,
+        8,
+        25,
         52,
         53,
         55,
         56,
         59
+      ],
+      "mentions": [
+        1
       ],
       "locations": [
         "Nantucket"
@@ -4191,14 +4189,14 @@
       "title": "5th Nantucket sailor",
       "kind": "Scene",
       "cast": [
-        0,
+        7,
         8,
         10,
+        52,
+        53,
         59
       ],
-      "mentions": [
-        7
-      ],
+      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -4212,10 +4210,10 @@
       "cast": [
         0,
         1,
-        2
+        52
       ],
       "mentions": [
-        52
+        2
       ],
       "type": "Anecdote"
     },
@@ -4224,11 +4222,10 @@
       "start": 5,
       "title": "Nor did wild rumors of all sorts fail to…",
       "kind": "Anecdote",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         2
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -4236,10 +4233,10 @@
       "start": 9,
       "title": "So that overawed by the rumors and portents…",
       "kind": "Anecdote",
-      "cast": [
+      "cast": [],
+      "mentions": [
         2
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -4260,8 +4257,8 @@
       "title": "It is not probable that this monomania in him…",
       "kind": "Anecdote",
       "cast": [
-        0,
-        1
+        1,
+        52
       ],
       "mentions": [],
       "type": "Anecdote"
@@ -4271,16 +4268,15 @@
       "start": 23,
       "title": "Now, in his heart, Ahab had some glimpse of…",
       "kind": "Anecdote",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0,
         1,
         2,
-        52
-      ],
-      "mentions": [
         4,
         5,
-        6
+        6,
+        52
       ],
       "locations": [
         "Pequod"
@@ -4292,9 +4288,7 @@
       "start": 0,
       "title": "The Whiteness of the Whale",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         1,
         2
@@ -4306,9 +4300,7 @@
       "start": 5,
       "title": "This elusive quality it is, which causes the…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         39
       ],
@@ -4319,9 +4311,7 @@
       "start": 11,
       "title": "Nor, in some things, does the common…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -4330,10 +4320,10 @@
       "start": 17,
       "title": "Nor is it, altogether, the remembrance of her…",
       "kind": "Reflection",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -4341,10 +4331,10 @@
       "start": 22,
       "title": "Tell me, why this strong young colt, foaled in…",
       "kind": "Reflection",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -4353,7 +4343,6 @@
       "title": "Hark!",
       "kind": "Scene",
       "cast": [
-        0,
         26,
         27
       ],
@@ -4385,10 +4374,11 @@
       "title": "There was a circumstance which at first sight…",
       "kind": "Reflection",
       "cast": [
-        1,
+        1
+      ],
+      "mentions": [
         2
       ],
-      "mentions": [],
       "locations": [
         "Nantucket",
         "Pequod"
@@ -4401,7 +4391,6 @@
       "title": "But granting all this",
       "kind": "Reflection",
       "cast": [
-        0,
         1
       ],
       "mentions": [
@@ -4414,9 +4403,7 @@
       "start": 0,
       "title": "The Affidavit",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "objects": [
         "harpoon"
@@ -4428,12 +4415,10 @@
       "start": 6,
       "title": "But not only did each of these famous whales…",
       "kind": "Reflection",
-      "cast": [
-        0,
-        2,
-        49
-      ],
+      "cast": [],
       "mentions": [
+        2,
+        49,
         52
       ],
       "type": "Reflection"
@@ -4443,11 +4428,10 @@
       "start": 10,
       "title": "Secondly: People ashore have indeed some…",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         52
       ],
-      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -4458,9 +4442,7 @@
       "start": 15,
       "title": "I will now refer you to Langsdorff’s Voyages…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -4469,9 +4451,7 @@
       "start": 20,
       "title": "I might proceed with several more examples…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -4480,13 +4460,13 @@
       "start": 0,
       "title": "Surmises",
       "kind": "Reflection",
-      "cast": [
+      "cast": [],
+      "mentions": [
         1,
         2,
         4,
         52
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -4494,13 +4474,12 @@
       "start": 4,
       "title": "Nor was Ahab unmindful of another thing",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         1,
         2,
         52
       ],
-      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -4526,10 +4505,13 @@
       "cast": [
         0,
         1,
+        3,
         7,
+        52
+      ],
+      "mentions": [
         22
       ],
-      "mentions": [],
       "attributions": {
         "Ahab": 1
       },
@@ -4543,13 +4525,17 @@
       "cast": [
         0,
         1,
+        3,
         4,
         5,
         6,
+        7,
+        8,
         9,
         26,
         27,
-        52
+        52,
+        65
       ],
       "mentions": [],
       "attributions": {
@@ -4583,12 +4569,18 @@
       "cast": [
         0,
         1,
-        2,
+        3,
         4,
         5,
-        52
+        6,
+        7,
+        8,
+        9,
+        52,
+        65
       ],
       "mentions": [
+        2,
         16,
         22,
         26
@@ -4610,15 +4602,18 @@
       "cast": [
         0,
         1,
-        2,
+        3,
         4,
+        5,
         6,
+        7,
         8,
-        52
+        9,
+        52,
+        65
       ],
       "mentions": [
-        3,
-        9,
+        2,
         53
       ],
       "attributions": {
@@ -4634,13 +4629,17 @@
       "cast": [
         0,
         1,
+        3,
         4,
         5,
         6,
-        52
+        7,
+        8,
+        9,
+        52,
+        65
       ],
       "mentions": [
-        7,
         53
       ],
       "attributions": {
@@ -4656,10 +4655,10 @@
       "cast": [
         0,
         3,
-        4
+        4,
+        52
       ],
       "mentions": [
-        52,
         53
       ],
       "attributions": {
@@ -4680,11 +4679,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        3,
+        4,
+        52
       ],
-      "mentions": [
-        4
-      ],
+      "mentions": [],
       "type": "Action"
     },
     {
@@ -4694,13 +4693,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3,
         4,
         5,
         6
       ],
       "mentions": [
+        2,
         52
       ],
       "attributions": {
@@ -4736,15 +4735,13 @@
       "start": 0,
       "title": "Ahab’s Boat and Crew. Fedallah · 2",
       "kind": "Scene",
-      "cast": [
-        0,
-        1,
-        52
-      ],
+      "cast": [],
       "mentions": [
+        1,
         2,
         24,
-        27
+        27,
+        52
       ],
       "locations": [
         "Pequod"
@@ -4757,10 +4754,11 @@
       "title": "But be all this as it may, certain it is that…",
       "kind": "Scene",
       "cast": [
-        9
+        1,
+        9,
+        65
       ],
       "mentions": [
-        1,
         52
       ],
       "type": "Narration"
@@ -4771,12 +4769,11 @@
       "title": "The Spirit-Spout",
       "kind": "Scene",
       "cast": [
-        1
-      ],
-      "mentions": [
+        1,
         9,
         52
       ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -4812,10 +4809,12 @@
       "cast": [
         0,
         1,
-        2,
-        39
+        39,
+        52
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "locations": [
         "Pequod"
       ],
@@ -4826,9 +4825,7 @@
       "start": 0,
       "title": "The Gam",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         1
       ],
@@ -4839,9 +4836,7 @@
       "start": 6,
       "title": "So, then, we see that of all ships separately…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -4850,9 +4845,7 @@
       "start": 10,
       "title": "There is another little item about Gamming…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         52,
         53
@@ -4866,14 +4859,14 @@
       "kind": "Anecdote",
       "cast": [
         0,
-        2,
         7,
-        46
+        46,
+        47,
+        48
       ],
       "mentions": [
         1,
-        47,
-        48
+        2
       ],
       "locations": [
         "Nantucket",
@@ -4911,7 +4904,6 @@
       "title": "It was not more than a day or two at the…",
       "kind": "Anecdote",
       "cast": [
-        0,
         44,
         45,
         46
@@ -4925,7 +4917,6 @@
       "title": "Aye, aye, my merry lads, it’s a lively leak this",
       "kind": "Anecdote",
       "cast": [
-        0,
         44,
         45
       ],
@@ -4947,6 +4938,7 @@
         44,
         45,
         47,
+        48,
         54
       ],
       "mentions": [],
@@ -4982,12 +4974,14 @@
       "cast": [
         0,
         44,
-        47
+        46,
+        47,
+        48,
+        54
       ],
       "mentions": [
         22,
-        53,
-        54
+        53
       ],
       "attributions": {
         "Don Pedro": 47,
@@ -5002,8 +4996,9 @@
       "title": "Steelkilt glanced round him a moment, and then…",
       "kind": "Anecdote",
       "cast": [
-        0,
-        44
+        44,
+        46,
+        54
       ],
       "mentions": [
         22
@@ -5019,12 +5014,12 @@
       "title": "It was at this point, gentlemen, that enraged…",
       "kind": "Anecdote",
       "cast": [
-        0,
-        44
+        44,
+        46,
+        54
       ],
       "mentions": [
-        53,
-        54
+        53
       ],
       "type": "Anecdote"
     },
@@ -5034,12 +5029,12 @@
       "title": "My wrist is sprained with ye",
       "kind": "Anecdote",
       "cast": [
-        0,
         44,
-        45
+        45,
+        46,
+        54
       ],
       "mentions": [
-        46,
         52
       ],
       "type": "Anecdote"
@@ -5071,15 +5066,15 @@
       "title": "No need, gentlemen",
       "kind": "Anecdote",
       "cast": [
-        0,
         2,
         44,
         45,
-        46,
+        46
+      ],
+      "mentions": [
         52,
         53
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -5090,12 +5085,14 @@
       "cast": [
         0,
         44,
-        48,
-        52,
-        56
+        46,
+        47,
+        48
       ],
       "mentions": [
-        45
+        45,
+        52,
+        56
       ],
       "attributions": {
         "Lakeman": 44,
@@ -5113,6 +5110,7 @@
       "kind": "Anecdote",
       "cast": [
         0,
+        47,
         48
       ],
       "mentions": [
@@ -5130,9 +5128,7 @@
       "start": 0,
       "title": "Of the Monstrous Pictures of Whales",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         62
       ],
@@ -5143,9 +5139,7 @@
       "start": 6,
       "title": "In the vignettes and other embellishments of…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         62
       ],
@@ -5159,9 +5153,7 @@
       "start": 12,
       "title": "As for the sign-painters’ whales seen in the…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         5
       ],
@@ -5172,9 +5164,7 @@
       "start": 0,
       "title": "Of the Less Erroneous Pictures of Whales, and the True Pictures of Whaling Scenes",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         52
       ],
@@ -5185,9 +5175,7 @@
       "start": 7,
       "title": "Who Garnery the painter is, or was, I know not",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5196,9 +5184,7 @@
       "start": 0,
       "title": "Of Whales in Paint; in Teeth; in Wood; in Sheet-Iron; in Stone; in Mountains; in Stars",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "locations": [
         "Nantucket",
@@ -5211,9 +5197,7 @@
       "start": 9,
       "title": "In bony, ribby regions of the earth, where at…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5223,7 +5207,8 @@
       "title": "Brit",
       "kind": "Reflection",
       "cast": [
-        0
+        0,
+        52
       ],
       "mentions": [],
       "locations": [
@@ -5236,9 +5221,7 @@
       "start": 9,
       "title": "Wherein differ the sea and the land, that a…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         56
       ],
@@ -5252,12 +5235,14 @@
       "cast": [
         0,
         1,
-        2,
+        4,
+        5,
         6,
-        8
+        8,
+        52
       ],
       "mentions": [
-        4
+        2
       ],
       "attributions": {
         "Flask": 6
@@ -5272,9 +5257,7 @@
       "start": 12,
       "title": "Whatever superstitions the sperm whalemen in…",
       "kind": "Scene",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Chase"
     },
@@ -5283,12 +5266,10 @@
       "start": 0,
       "title": "The Line",
       "kind": "Reflection",
-      "cast": [
-        0,
-        65
-      ],
+      "cast": [],
       "mentions": [
-        53
+        53,
+        65
       ],
       "type": "Reflection"
     },
@@ -5297,9 +5278,7 @@
       "start": 7,
       "title": "Both ends of the line are exposed",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         52
       ],
@@ -5316,13 +5295,12 @@
       "cast": [
         0,
         1,
+        3,
+        4,
         5,
         52
       ],
-      "mentions": [
-        3,
-        4
-      ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1
       },
@@ -5342,7 +5320,8 @@
       "cast": [
         0,
         5,
-        7
+        7,
+        52
       ],
       "mentions": [
         3,
@@ -5364,7 +5343,9 @@
       "kind": "Scene",
       "cast": [
         5,
-        8
+        7,
+        8,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -5377,11 +5358,10 @@
       "start": 0,
       "title": "The Dart",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         53
       ],
-      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -5392,9 +5372,7 @@
       "start": 0,
       "title": "The Crotch",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         53
       ],
@@ -5411,11 +5389,12 @@
       "cast": [
         0,
         1,
-        2,
-        5
+        4,
+        5,
+        52
       ],
       "mentions": [
-        4,
+        2,
         8
       ],
       "locations": [
@@ -5443,7 +5422,6 @@
       "title": "The old black, not in any very high glee at…",
       "kind": "Scene",
       "cast": [
-        0,
         5,
         21
       ],
@@ -5459,7 +5437,6 @@
       "title": "Once more the sermon proceeded",
       "kind": "Scene",
       "cast": [
-        0,
         5,
         21
       ],
@@ -5476,7 +5453,6 @@
       "title": "Faintly smacking his withered lips over it for…",
       "kind": "Scene",
       "cast": [
-        0,
         5,
         21
       ],
@@ -5494,11 +5470,9 @@
       "start": 0,
       "title": "The Whale as a Dish",
       "kind": "Reflection",
-      "cast": [
-        0,
-        5
-      ],
+      "cast": [],
       "mentions": [
+        5,
         21
       ],
       "type": "Reflection"
@@ -5508,9 +5482,7 @@
       "start": 7,
       "title": "It is not, perhaps, entirely because the whale…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         5
       ],
@@ -5522,11 +5494,11 @@
       "title": "The Shark Massacre",
       "kind": "Scene",
       "cast": [
-        3
+        3,
+        52
       ],
       "mentions": [
-        5,
-        52
+        5
       ],
       "locations": [
         "Nantucket",
@@ -5542,12 +5514,11 @@
       "cast": [
         0,
         4,
-        5
-      ],
-      "mentions": [
+        5,
         52,
         53
       ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -5558,9 +5529,7 @@
       "start": 0,
       "title": "The Blanket",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5569,9 +5538,7 @@
       "start": 6,
       "title": "In life, the visible surface of the Sperm…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5581,7 +5548,7 @@
       "title": "The Funeral",
       "kind": "Scene",
       "cast": [
-        0
+        52
       ],
       "mentions": [],
       "type": "Aftermath"
@@ -5592,9 +5559,9 @@
       "title": "The Sphynx",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        5
+        5,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -5611,13 +5578,15 @@
       "title": "The Jeroboam’s Story",
       "kind": "Anecdote",
       "cast": [
+        1,
+        4,
         5,
-        46,
+        35,
+        36,
         52
       ],
       "mentions": [
-        4,
-        35
+        46
       ],
       "locations": [
         "Nantucket",
@@ -5631,14 +5600,12 @@
       "title": "He had been originally nurtured among the…",
       "kind": "Anecdote",
       "cast": [
-        0,
         1,
+        35,
         36,
         52
       ],
-      "mentions": [
-        35
-      ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1
       },
@@ -5654,15 +5621,13 @@
       "title": "But now Gabriel started to his feet",
       "kind": "Anecdote",
       "cast": [
-        0,
+        1,
         2,
         35,
         36,
         37
       ],
-      "mentions": [
-        1
-      ],
+      "mentions": [],
       "attributions": {
         "Captain Mayhew": 35
       },
@@ -5674,16 +5639,15 @@
       "title": "The whole calamity, with the falling form of…",
       "kind": "Anecdote",
       "cast": [
-        0,
         1,
         4,
         35,
         36,
-        37
+        52
       ],
       "mentions": [
         2,
-        52
+        37
       ],
       "attributions": {
         "Ahab": 1,
@@ -5718,10 +5682,10 @@
       "cast": [
         0,
         3,
-        53
+        52
       ],
       "mentions": [
-        52
+        53
       ],
       "type": "Action",
       "paths": [
@@ -5748,11 +5712,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        3,
+        7,
+        8
       ],
       "mentions": [
-        7,
-        8,
         20
       ],
       "type": "Escape"
@@ -5767,11 +5731,12 @@
         3,
         4,
         5,
+        22
+      ],
+      "mentions": [
         15,
-        22,
         53
       ],
-      "mentions": [],
       "attributions": {
         "Stubb": 5,
         "Starbuck": 4,
@@ -5785,9 +5750,9 @@
       "title": "Stubb and Flask Kill a Right Whale; and Then Have a Talk Over Him",
       "kind": "Scene",
       "cast": [
-        0,
         5,
-        6
+        6,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -5804,13 +5769,14 @@
       "title": "At last his spout grew thick, and with a…",
       "kind": "Scene",
       "cast": [
-        0,
-        2,
         5,
         6,
+        52
+      ],
+      "mentions": [
+        2,
         9
       ],
-      "mentions": [],
       "attributions": {
         "Stubb": 5,
         "Flask": 6
@@ -5826,15 +5792,13 @@
       "title": "Am I the same man that helped kill this whale",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         5,
         6,
-        9
-      ],
-      "mentions": [
+        9,
         52
       ],
+      "mentions": [],
       "attributions": {
         "Flask": 6
       },
@@ -5848,9 +5812,7 @@
       "start": 0,
       "title": "The Sperm Whale’s Head—Contrasted View",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "locations": [
         "Pequod"
@@ -5862,9 +5824,7 @@
       "start": 8,
       "title": "A curious and most puzzling question might be…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5874,12 +5834,11 @@
       "title": "But come out now, and look at this portentous…",
       "kind": "Reflection",
       "cast": [
-        3
-      ],
-      "mentions": [
+        3,
         7,
         8
       ],
+      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -5887,12 +5846,10 @@
       "start": 0,
       "title": "The Right Whale’s Head—Contrasted View",
       "kind": "Reflection",
-      "cast": [
-        0,
-        62
-      ],
+      "cast": [],
       "mentions": [
-        24
+        24,
+        62
       ],
       "type": "Reflection"
     },
@@ -5901,9 +5858,7 @@
       "start": 6,
       "title": "In old times, there seem to have prevailed the…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5912,9 +5867,7 @@
       "start": 0,
       "title": "The Battering-Ram",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "objects": [
         "harpoon"
@@ -5926,9 +5879,7 @@
       "start": 0,
       "title": "The Great Heidelburgh Tun",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -5940,7 +5891,8 @@
       "cast": [
         0,
         7,
-        8
+        8,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -5961,7 +5913,8 @@
         3,
         5,
         7,
-        8
+        8,
+        52
       ],
       "mentions": [
         53
@@ -5996,7 +5949,8 @@
       "cast": [
         0,
         3,
-        7
+        7,
+        52
       ],
       "mentions": [],
       "type": "Reveal"
@@ -6006,9 +5960,7 @@
       "start": 0,
       "title": "The Prairie",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6017,10 +5969,10 @@
       "start": 6,
       "title": "But how? Genius in the Sperm Whale? Has the…",
       "kind": "Reflection",
-      "cast": [
+      "cast": [],
+      "mentions": [
         0
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -6028,9 +5980,7 @@
       "start": 0,
       "title": "The Nut",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6039,9 +5989,7 @@
       "start": 7,
       "title": "Apply this spinal branch of phrenology to the…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6052,13 +6000,14 @@
       "kind": "Scene",
       "cast": [
         0,
+        1,
         4,
         5,
         6,
-        38
+        38,
+        52
       ],
       "mentions": [
-        1,
         2
       ],
       "attributions": {
@@ -6078,15 +6027,16 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
         4,
         5,
         6,
-        38
-      ],
-      "mentions": [
         7,
+        8,
+        38,
         52
       ],
+      "mentions": [],
       "attributions": {
         "Starbuck": 4,
         "Stubb": 5,
@@ -6104,14 +6054,17 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
+        4,
         5,
+        6,
+        7,
+        8,
         38,
-        53
+        52
       ],
       "mentions": [
-        3,
-        7,
-        8
+        53
       ],
       "attributions": {
         "Stubb": 5
@@ -6128,7 +6081,14 @@
       "title": "As the three boats lay there on that gently…",
       "kind": "Scene",
       "cast": [
-        4
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -6149,8 +6109,13 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
         4,
-        6
+        5,
+        6,
+        7,
+        8,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -6170,12 +6135,16 @@
       "cast": [
         0,
         3,
-        5
+        4,
+        5,
+        6,
+        7,
+        8,
+        38,
+        52
       ],
       "mentions": [
-        4,
-        24,
-        38
+        24
       ],
       "attributions": {
         "Stubb": 5,
@@ -6191,12 +6160,10 @@
       "start": 0,
       "title": "The Honor and Glory of Whaling",
       "kind": "Reflection",
-      "cast": [
-        0,
-        53
-      ],
+      "cast": [],
       "mentions": [
         12,
+        53,
         62
       ],
       "locations": [
@@ -6212,11 +6179,10 @@
       "start": 7,
       "title": "Whether to admit Hercules among us or not…",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         62
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -6224,11 +6190,10 @@
       "start": 0,
       "title": "Jonah Historically Regarded",
       "kind": "Anecdote",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         62
       ],
-      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -6237,7 +6202,6 @@
       "title": "Pitchpoling",
       "kind": "Scene",
       "cast": [
-        0,
         5,
         7
       ],
@@ -6257,9 +6221,7 @@
       "start": 0,
       "title": "The Fountain",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6268,9 +6230,7 @@
       "start": 5,
       "title": "In man, breathing is incessantly going on—one…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6279,9 +6239,7 @@
       "start": 10,
       "title": "The central body of it is hidden in the snowy…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6290,9 +6248,7 @@
       "start": 0,
       "title": "The Tail",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6301,9 +6257,7 @@
       "start": 8,
       "title": "Five great motions are peculiar to it",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6312,9 +6266,7 @@
       "start": 13,
       "title": "Fifth: As in the ordinary floating posture of…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6325,7 +6277,8 @@
       "kind": "Scene",
       "cast": [
         0,
-        1
+        1,
+        52
       ],
       "mentions": [
         2
@@ -6359,12 +6312,17 @@
       "cast": [
         0,
         1,
+        3,
+        4,
+        5,
+        6,
         7,
-        53
+        8,
+        52
       ],
       "mentions": [
         2,
-        52
+        53
       ],
       "locations": [
         "Pequod"
@@ -6377,11 +6335,11 @@
       "title": "Stripped to our shirts and drawers, we sprang…",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        3,
+        4
       ],
-      "mentions": [
-        3
-      ],
+      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -6394,11 +6352,10 @@
       "kind": "Scene",
       "cast": [
         0,
+        3,
         4
       ],
-      "mentions": [
-        3
-      ],
+      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -6413,12 +6370,11 @@
       "title": "It had been next to impossible to dart these…",
       "kind": "Scene",
       "cast": [
-        0
-      ],
-      "mentions": [
+        0,
         3,
         4
       ],
+      "mentions": [],
       "objects": [
         "harpoon"
       ],
@@ -6450,7 +6406,8 @@
         0,
         3,
         4,
-        6
+        6,
+        52
       ],
       "mentions": [],
       "locations": [
@@ -6466,9 +6423,7 @@
       "start": 0,
       "title": "Schools and Schoolmasters",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6477,9 +6432,7 @@
       "start": 7,
       "title": "But supposing the invader of domestic bliss to…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6488,9 +6441,7 @@
       "start": 0,
       "title": "Fast-Fish and Loose-Fish",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         52
       ],
@@ -6504,9 +6455,7 @@
       "start": 11,
       "title": "Mr. Erskine was counsel for the defendants",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         53
       ],
@@ -6520,9 +6469,7 @@
       "start": 0,
       "title": "Heads or Tails",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6531,9 +6478,7 @@
       "start": 19,
       "title": "In a word, the whale was seized and sold, and…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6543,12 +6488,11 @@
       "title": "The Pequod Meets the Rose-Bud",
       "kind": "Scene",
       "cast": [
-        0,
-        5
+        5,
+        42,
+        43
       ],
-      "mentions": [
-        42
-      ],
+      "mentions": [],
       "attributions": {
         "Stubb": 5
       },
@@ -6563,14 +6507,13 @@
       "title": "By this time the faint air had become a…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2,
         5,
+        42,
         43
       ],
       "mentions": [
-        42,
+        2,
         52
       ],
       "attributions": {
@@ -6604,8 +6547,8 @@
       "title": "Stubb was struck by a shower of outcries and…",
       "kind": "Scene",
       "cast": [
-        0,
         5,
+        42,
         43
       ],
       "mentions": [
@@ -6623,14 +6566,12 @@
       "title": "By this time Stubb was over the side, and…",
       "kind": "Scene",
       "cast": [
-        0,
-        5
-      ],
-      "mentions": [
         1,
+        5,
         43,
         52
       ],
+      "mentions": [],
       "attributions": {
         "Stubb": 5
       },
@@ -6644,12 +6585,11 @@
       "start": 0,
       "title": "Ambergris",
       "kind": "Reflection",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         5,
         12
       ],
-      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -6663,9 +6603,7 @@
       "start": 8,
       "title": "I partly surmise also, that this wicked charge…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -6675,13 +6613,11 @@
       "title": "The Castaway",
       "kind": "Anecdote",
       "cast": [
-        0,
         10,
-        22
-      ],
-      "mentions": [
+        22,
         52
       ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -6693,14 +6629,12 @@
       "title": "It came to pass, that in the ambergris affair…",
       "kind": "Anecdote",
       "cast": [
-        0,
         5,
         7,
-        10
-      ],
-      "mentions": [
+        10,
         52
       ],
+      "mentions": [],
       "type": "Anecdote",
       "paths": [
         {
@@ -6726,11 +6660,11 @@
       "kind": "Anecdote",
       "cast": [
         5,
-        10
-      ],
-      "mentions": [
+        7,
+        10,
         52
       ],
+      "mentions": [],
       "type": "Anecdote"
     },
     {
@@ -6739,7 +6673,8 @@
       "title": "A Squeeze of the Hand · 1",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        52
       ],
       "mentions": [
         5
@@ -6754,9 +6689,7 @@
       "start": 0,
       "title": "A Squeeze of the Hand · 2",
       "kind": "Scene",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Suspense"
     },
@@ -6765,9 +6698,7 @@
       "start": 0,
       "title": "The Cassock",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         3,
         20
@@ -6813,12 +6744,14 @@
       "title": "It was about nine o’clock at night that the…",
       "kind": "Scene",
       "cast": [
-        24,
+        0,
+        52,
         53
       ],
       "mentions": [
         5,
-        21
+        21,
+        24
       ],
       "locations": [
         "Pequod"
@@ -6841,9 +6774,7 @@
       "start": 0,
       "title": "The Lamp",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "locations": [
         "Pequod"
@@ -6856,7 +6787,8 @@
       "title": "Stowing Down and Clearing Up",
       "kind": "Reflection",
       "cast": [
-        0
+        0,
+        52
       ],
       "mentions": [],
       "type": "Reflection"
@@ -6867,11 +6799,10 @@
       "title": "At length, when the last pint is casked, and…",
       "kind": "Reflection",
       "cast": [
-        0
-      ],
-      "mentions": [
+        0,
         52
       ],
+      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -6899,12 +6830,11 @@
       "title": "Before this equatorial coin, Ahab, not…",
       "kind": "Scene",
       "cast": [
-        0,
-        1
+        1,
+        4,
+        5
       ],
-      "mentions": [
-        4
-      ],
+      "mentions": [],
       "type": "Reveal"
     },
     {
@@ -6913,13 +6843,12 @@
       "title": "There now’s the old Mogul,",
       "kind": "Scene",
       "cast": [
-        0,
-        5
-      ],
-      "mentions": [
+        1,
         4,
+        5,
         6
       ],
+      "mentions": [],
       "objects": [
         "doubloon"
       ],
@@ -6931,18 +6860,17 @@
       "title": "I see nothing here, but a round thing made of…",
       "kind": "Scene",
       "cast": [
-        0,
-        2,
-        10,
-        21
-      ],
-      "mentions": [
-        1,
         3,
         5,
         6,
         9,
+        10,
         25
+      ],
+      "mentions": [
+        1,
+        2,
+        21
       ],
       "objects": [
         "doubloon"
@@ -6955,12 +6883,12 @@
       "title": "Leg and Arm",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2
+        32,
+        52
       ],
       "mentions": [
-        52
+        2
       ],
       "attributions": {
         "Ahab": 1
@@ -6993,13 +6921,13 @@
       "title": "It was the first time in my life that I ever…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        33,
-        52
+        32,
+        33
       ],
       "mentions": [
-        2
+        2,
+        52
       ],
       "attributions": {
         "Ahab": 1
@@ -7015,13 +6943,12 @@
       "title": "It was a shocking bad wound,",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2,
         32,
         33
       ],
       "mentions": [
+        2,
         24
       ],
       "attributions": {
@@ -7035,15 +6962,14 @@
       "title": "Didn’t want to try to",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2,
         9,
-        33
+        32,
+        33,
+        65
       ],
       "mentions": [
-        32,
-        65
+        2
       ],
       "attributions": {
         "Bunger": 33
@@ -7058,9 +6984,7 @@
       "start": 0,
       "title": "The Decanter",
       "kind": "Anecdote",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         1,
         12
@@ -7079,9 +7003,7 @@
       "start": 6,
       "title": "The beef was fine—tough, but with body in it",
       "kind": "Anecdote",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         21,
         52
@@ -7093,11 +7015,10 @@
       "start": 30,
       "title": "Most statistical tables are parchingly dry in…",
       "kind": "Anecdote",
-      "cast": [
-        0,
+      "cast": [],
+      "mentions": [
         53
       ],
-      "mentions": [],
       "locations": [
         "Nantucket",
         "New Bedford"
@@ -7111,12 +7032,12 @@
       "kind": "Reflection",
       "cast": [
         0,
-        50,
-        62
+        50
       ],
       "mentions": [
         5,
-        21
+        21,
+        62
       ],
       "type": "Reflection"
     },
@@ -7139,10 +7060,11 @@
       "title": "These admeasurements I now propose to set…",
       "kind": "Reflection",
       "cast": [
-        0,
+        0
+      ],
+      "mentions": [
         50
       ],
-      "mentions": [],
       "type": "Reflection"
     },
     {
@@ -7150,9 +7072,7 @@
       "start": 0,
       "title": "Measurement of the Whale’s Skeleton",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -7161,9 +7081,7 @@
       "start": 10,
       "title": "How vain and foolish, then, thought I, for…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -7172,9 +7090,7 @@
       "start": 0,
       "title": "The Fossil Whale",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -7183,9 +7099,7 @@
       "start": 8,
       "title": "When I stand among these mighty Leviathan…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [
         1
       ],
@@ -7199,9 +7113,7 @@
       "start": 0,
       "title": "Does the Whale’s Magnitude Diminish?—Will He Perish?",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -7210,9 +7122,7 @@
       "start": 9,
       "title": "Comparing the humped herds of whales with the…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -7221,9 +7131,7 @@
       "start": 14,
       "title": "Natural as it is to be somewhat incredulous…",
       "kind": "Reflection",
-      "cast": [
-        0
-      ],
+      "cast": [],
       "mentions": [],
       "type": "Reflection"
     },
@@ -7233,7 +7141,6 @@
       "title": "Ahab’s Leg",
       "kind": "Scene",
       "cast": [
-        0,
         1
       ],
       "mentions": [],
@@ -7283,7 +7190,6 @@
       "title": "Thus, this carpenter was prepared at all…",
       "kind": "Scene",
       "cast": [
-        0,
         24
       ],
       "mentions": [],
@@ -7295,7 +7201,6 @@
       "title": "Ahab and the Carpenter",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         23,
         24
@@ -7309,13 +7214,12 @@
       "title": "Now, what’s he speaking about, and who’s he…",
       "kind": "Scene",
       "cast": [
-        0,
-        5,
+        1,
         24
       ],
       "mentions": [
-        1,
-        4
+        4,
+        5
       ],
       "type": "Aftermath"
     },
@@ -7325,7 +7229,6 @@
       "title": "Ahab and Starbuck in the Cabin",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4
       ],
@@ -7362,10 +7265,11 @@
       "cast": [
         0,
         3,
-        53
+        52
       ],
       "mentions": [
-        12
+        12,
+        53
       ],
       "objects": [
         "coffin"
@@ -7379,11 +7283,10 @@
       "kind": "Scene",
       "cast": [
         3,
-        24
-      ],
-      "mentions": [
+        24,
         52
       ],
+      "mentions": [],
       "locations": [
         "Nantucket"
       ],
@@ -7416,11 +7319,12 @@
       "cast": [
         0,
         3,
+        4,
         10,
-        20
+        52
       ],
       "mentions": [
-        4
+        20
       ],
       "objects": [
         "harpoon",
@@ -7435,11 +7339,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        3
+        3,
+        24
       ],
       "mentions": [
-        1,
-        24
+        1
       ],
       "objects": [
         "harpoon",
@@ -7454,10 +7358,11 @@
       "kind": "Reflection",
       "cast": [
         0,
-        2
+        1,
+        52
       ],
       "mentions": [
-        1
+        2
       ],
       "type": "Reflection"
     },
@@ -7481,7 +7386,6 @@
       "title": "Oh, woe on woe! Oh, Death, why canst thou not…",
       "kind": "Anecdote",
       "cast": [
-        0,
         23
       ],
       "mentions": [],
@@ -7493,7 +7397,6 @@
       "title": "The Forge",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         5,
         9,
@@ -7532,16 +7435,15 @@
       "title": "At last the shank, in one complete rod…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2,
-        23
-      ],
-      "mentions": [
         3,
         7,
         8,
-        10
+        10,
+        23
+      ],
+      "mentions": [
+        2
       ],
       "objects": [
         "harpoon"
@@ -7554,13 +7456,11 @@
       "title": "The Gilder",
       "kind": "Scene",
       "cast": [
-        0,
+        1,
+        4,
         5
       ],
-      "mentions": [
-        1,
-        4
-      ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -7572,14 +7472,14 @@
       "title": "The Pequod Meets the Bachelor",
       "kind": "Scene",
       "cast": [
-        21,
-        22,
-        40,
-        53
+        40
       ],
       "mentions": [
         1,
-        52
+        21,
+        22,
+        52,
+        53
       ],
       "locations": [
         "Nantucket",
@@ -7596,13 +7496,12 @@
       "title": "And Ahab, he too was standing on his…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        40
+        40,
+        52
       ],
       "mentions": [
-        2,
-        52
+        2
       ],
       "attributions": {
         "Ahab": 1
@@ -7619,12 +7518,13 @@
       "title": "The Dying Whale",
       "kind": "Scene",
       "cast": [
-        0,
-        1
+        1,
+        9,
+        52,
+        65
       ],
       "mentions": [
-        40,
-        65
+        40
       ],
       "locations": [
         "Pequod"
@@ -7637,7 +7537,6 @@
       "title": "The Whale Watch",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         9,
         52
@@ -7660,11 +7559,11 @@
       "title": "The Quadrant",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4,
         5,
-        9
+        9,
+        52
       ],
       "mentions": [
         2
@@ -7703,14 +7602,14 @@
       "title": "The Candles",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4,
-        5
+        5,
+        6,
+        52
       ],
       "mentions": [
-        2,
-        6
+        2
       ],
       "attributions": {
         "Stubb": 5,
@@ -7728,17 +7627,16 @@
       "title": "At that moment in one of the intervals of…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
+        3,
         4,
         5,
+        6,
+        7,
+        8,
         52
       ],
-      "mentions": [
-        3,
-        7,
-        8
-      ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1,
         "Starbuck": 4,
@@ -7755,11 +7653,11 @@
       "title": "At that moment Starbuck caught sight of…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4,
         5,
-        9
+        9,
+        52
       ],
       "mentions": [
         2
@@ -7780,14 +7678,15 @@
       "title": "Ahab’s harpoon, the one forged at Perth’s…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        4
+        4,
+        5,
+        9,
+        52
       ],
       "mentions": [
         2,
-        23,
-        52
+        23
       ],
       "objects": [
         "harpoon"
@@ -7800,12 +7699,10 @@
       "title": "The Deck Towards the End of the First Night Watch",
       "kind": "Scene",
       "cast": [
-        0
-      ],
-      "mentions": [
         1,
         4
       ],
+      "mentions": [],
       "type": "Conversation"
     },
     {
@@ -7814,12 +7711,12 @@
       "title": "Midnight.—The Forecastle Bulwarks",
       "kind": "Scene",
       "cast": [
-        0,
-        1,
         5,
         6
       ],
-      "mentions": [],
+      "mentions": [
+        1
+      ],
       "type": "Fight"
     },
     {
@@ -7828,11 +7725,9 @@
       "title": "Midnight Aloft.—Thunder and Lightning",
       "kind": "Scene",
       "cast": [
-        0
-      ],
-      "mentions": [
         7
       ],
+      "mentions": [],
       "type": "Conversation"
     },
     {
@@ -7841,12 +7736,12 @@
       "title": "The Musket",
       "kind": "Scene",
       "cast": [
-        4
-      ],
-      "mentions": [
-        1,
+        4,
         5,
         52
+      ],
+      "mentions": [
+        1
       ],
       "locations": [
         "Pequod"
@@ -7875,15 +7770,14 @@
       "title": "Ere knocking at his stateroom, he…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2,
-        4,
-        30,
-        52
+        4
       ],
       "mentions": [
-        5
+        2,
+        5,
+        30,
+        52
       ],
       "objects": [
         "quadrant"
@@ -7896,13 +7790,11 @@
       "title": "The Needle",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        4
-      ],
-      "mentions": [
+        4,
         52
       ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -7914,16 +7806,14 @@
       "title": "Meanwhile, whatever were his own secret…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4,
-        52
-      ],
-      "mentions": [
         5,
         6,
+        52,
         53
       ],
+      "mentions": [],
       "objects": [
         "quadrant"
       ],
@@ -7935,7 +7825,6 @@
       "title": "The Log and Line",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         25
       ],
@@ -7956,16 +7845,15 @@
       "title": "Snap! the overstrained line sagged down in one…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         10,
-        25,
-        56
+        25
       ],
       "mentions": [
         5,
         23,
-        24
+        24,
+        56
       ],
       "attributions": {
         "Manxman": 25,
@@ -7983,12 +7871,12 @@
       "kind": "Scene",
       "cast": [
         1,
-        2,
         6,
         25,
         52
       ],
       "mentions": [
+        2,
         53
       ],
       "locations": [
@@ -8002,7 +7890,6 @@
       "title": "The lost life-buoy was now to be replaced",
       "kind": "Scene",
       "cast": [
-        0,
         3,
         4,
         5,
@@ -8044,9 +7931,9 @@
       "title": "The Deck",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        10
+        10,
+        24
       ],
       "mentions": [
         3,
@@ -8064,11 +7951,12 @@
       "kind": "Scene",
       "cast": [
         1,
-        2
+        25,
+        34,
+        52
       ],
       "mentions": [
-        25,
-        52
+        2
       ],
       "attributions": {
         "Ahab": 1
@@ -8084,16 +7972,14 @@
       "title": "The story told, the stranger Captain…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
+        4,
         5,
         6,
-        34
-      ],
-      "mentions": [
-        4,
+        34,
         52
       ],
+      "mentions": [],
       "attributions": {
         "Stubb": 5,
         "Ahab": 1
@@ -8126,12 +8012,12 @@
       "title": "The Cabin",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        5,
         10
       ],
-      "mentions": [],
+      "mentions": [
+        5
+      ],
       "type": "Meeting",
       "paths": [
         {
@@ -8175,16 +8061,16 @@
       "cast": [
         0,
         1,
-        4,
-        9,
-        52
-      ],
-      "mentions": [
         3,
+        4,
         5,
         6,
         7,
         8,
+        9,
+        52
+      ],
+      "mentions": [
         53
       ],
       "objects": [
@@ -8198,12 +8084,11 @@
       "title": "When in working with his hands at some lofty…",
       "kind": "Scene",
       "cast": [
-        1
-      ],
-      "mentions": [
+        1,
         4,
         52
       ],
+      "mentions": [],
       "type": "Action"
     },
     {
@@ -8212,14 +8097,13 @@
       "title": "The Pequod Meets the Delight",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        2,
-        41
+        41,
+        52
       ],
       "mentions": [
-        23,
-        52
+        2,
+        23
       ],
       "attributions": {
         "Ahab": 1
@@ -8239,7 +8123,6 @@
       "title": "The Symphony",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4
       ],
@@ -8252,15 +8135,14 @@
       "title": "Ahab turned. Starbuck! Sir. Oh, Starbuck! it…",
       "kind": "Scene",
       "cast": [
-        0,
         1,
-        4,
-        30
+        4
       ],
       "mentions": [
         2,
         28,
         29,
+        30,
         31,
         53,
         64
@@ -8292,7 +8174,6 @@
       "title": "But Ahab’s glance was averted",
       "kind": "Scene",
       "cast": [
-        0,
         1,
         4,
         9
@@ -8311,11 +8192,11 @@
         2,
         4,
         5,
-        7
+        7,
+        8,
+        52
       ],
-      "mentions": [
-        8
-      ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1,
         "Tashtego": 7,
@@ -8332,13 +8213,14 @@
       "title": "Soon all the boats but Starbuck’s were dropped",
       "kind": "Scene",
       "cast": [
-        2
-      ],
-      "mentions": [
+        0,
         1,
+        2,
         4,
-        9
+        9,
+        52
       ],
+      "mentions": [],
       "type": "Chase"
     },
     {
@@ -8347,6 +8229,7 @@
       "title": "An hour, said Ahab, standing rooted in his…",
       "kind": "Scene",
       "cast": [
+        0,
         1,
         2,
         7,
@@ -8371,14 +8254,14 @@
       "title": "At that preluding moment, ere the boat was yet…",
       "kind": "Scene",
       "cast": [
+        0,
         1,
         2,
         5,
+        9,
         52
       ],
-      "mentions": [
-        9
-      ],
+      "mentions": [],
       "locations": [
         "Pequod"
       ],
@@ -8392,12 +8275,11 @@
       "cast": [
         0,
         1,
+        2,
         5,
         52
       ],
-      "mentions": [
-        2
-      ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1,
         "Stubb": 5
@@ -8418,13 +8300,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        4,
-        5
-      ],
-      "mentions": [
         1,
-        2
+        2,
+        4,
+        5,
+        52
       ],
+      "mentions": [],
       "attributions": {
         "Starbuck": 4
       },
@@ -8441,7 +8323,11 @@
       "cast": [
         0,
         1,
-        5
+        4,
+        5,
+        6,
+        9,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -8478,11 +8364,12 @@
         0,
         1,
         2,
+        5,
+        6,
+        9,
         52
       ],
-      "mentions": [
-        5
-      ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1
       },
@@ -8497,14 +8384,16 @@
       "title": "Unmindful of the tedious rope-ladders of the…",
       "kind": "Scene",
       "cast": [
+        0,
         1,
-        2
-      ],
-      "mentions": [
+        2,
         4,
         5,
-        6
+        6,
+        9,
+        52
       ],
+      "mentions": [],
       "type": "Chase"
     },
     {
@@ -8517,11 +8406,12 @@
         1,
         4,
         5,
-        24
+        6,
+        24,
+        52
       ],
       "mentions": [
         2,
-        6,
         9
       ],
       "attributions": {
@@ -8540,11 +8430,12 @@
         1,
         4,
         5,
-        9,
-        24
+        24,
+        52
       ],
       "mentions": [
         2,
+        9,
         53
       ],
       "attributions": {
@@ -8564,7 +8455,8 @@
       "kind": "Scene",
       "cast": [
         0,
-        1
+        1,
+        52
       ],
       "mentions": [],
       "attributions": {
@@ -8583,7 +8475,8 @@
       "cast": [
         0,
         1,
-        4
+        4,
+        52
       ],
       "mentions": [
         2,
@@ -8634,13 +8527,13 @@
         0,
         1,
         2,
-        4,
-        9
-      ],
-      "mentions": [
         3,
-        8
+        4,
+        8,
+        9,
+        52
       ],
+      "mentions": [],
       "attributions": {
         "Ahab": 1,
         "Starbuck": 4
@@ -8658,16 +8551,16 @@
       "cast": [
         0,
         1,
-        7
-      ],
-      "mentions": [
         2,
         3,
         4,
         5,
         6,
-        8
+        7,
+        8,
+        52
       ],
+      "mentions": [],
       "type": "Chase"
     },
     {
@@ -8692,12 +8585,15 @@
       "cast": [
         0,
         1,
+        2,
         4,
         5,
-        7
+        6,
+        7,
+        8,
+        52
       ],
       "mentions": [
-        6,
         53
       ],
       "attributions": {
@@ -8727,11 +8623,13 @@
       "title": "The harpoon was darted",
       "kind": "Scene",
       "cast": [
+        0,
         1,
+        2,
+        7,
         52
       ],
       "mentions": [
-        7,
         53
       ],
       "locations": [

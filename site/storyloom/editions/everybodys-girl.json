@@ -1635,10 +1635,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
+        2
+      ],
+      "mentions": [
         6
       ],
-      "mentions": [],
       "objects": [
         "whisk-broom"
       ],
@@ -1691,7 +1692,6 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2
       ],
       "mentions": [],
@@ -1727,10 +1727,11 @@
       "title": "17 · Close-up of Oldport.",
       "kind": "Scene",
       "cast": [
-        1,
         5
       ],
-      "mentions": [],
+      "mentions": [
+        1
+      ],
       "type": "Action"
     },
     {
@@ -1751,10 +1752,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
         2
       ],
-      "mentions": [],
+      "mentions": [
+        1
+      ],
       "type": "Meeting"
     },
     {
@@ -1804,10 +1806,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         4
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Action"
     },
     {
@@ -1828,10 +1831,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        4,
+        4
+      ],
+      "mentions": [
         6
       ],
-      "mentions": [],
       "type": "Reveal"
     },
     {
@@ -1974,8 +1978,7 @@
       "title": "35 · Street corner.",
       "kind": "Scene",
       "cast": [
-        0,
-        1
+        0
       ],
       "mentions": [],
       "type": "Action"
@@ -2170,6 +2173,7 @@
       "title": "48 · Wider-angle view.",
       "kind": "Scene",
       "cast": [
+        0,
         1
       ],
       "mentions": [],
@@ -2209,7 +2213,8 @@
       "title": "50 · Same scene, different angle.",
       "kind": "Scene",
       "cast": [
-        0
+        0,
+        1
       ],
       "mentions": [],
       "locations": [
@@ -2322,10 +2327,11 @@
       "title": "59 · Another horse--parallel.",
       "kind": "Scene",
       "cast": [
-        0,
         1
       ],
-      "mentions": [],
+      "mentions": [
+        0
+      ],
       "type": "Action"
     },
     {
@@ -2495,7 +2501,8 @@
       "title": "72 · Front of \"Brickdust Row.\" Night.",
       "kind": "Scene",
       "cast": [
-        3
+        3,
+        9
       ],
       "mentions": [],
       "locations": [
@@ -2607,7 +2614,9 @@
       "title": "79 · Front row. Night.",
       "kind": "Scene",
       "cast": [
-        7
+        7,
+        8,
+        9
       ],
       "mentions": [],
       "type": "Action"
@@ -2619,10 +2628,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Action"
     },
     {
@@ -2631,7 +2641,8 @@
       "title": "81 · \"Cops\" before \"Brickdust Row.\" Night.",
       "kind": "Scene",
       "cast": [
-        7
+        7,
+        9
       ],
       "mentions": [],
       "locations": [
@@ -2646,10 +2657,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Reveal"
     },
     {
@@ -2670,10 +2682,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Suspense"
     },
     {
@@ -2682,9 +2695,11 @@
       "title": "85 · Outside the door of Ella's room. Gas light in room; dimmer light",
       "kind": "Scene",
       "cast": [
+        7
+      ],
+      "mentions": [
         2
       ],
-      "mentions": [],
       "type": "Action"
     },
     {
@@ -2694,11 +2709,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3,
         7
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Action",
       "paths": [
         {
@@ -2737,11 +2753,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3,
         7
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Escape",
       "paths": [
         {
@@ -2781,10 +2798,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Action"
     },
     {
@@ -2794,10 +2812,13 @@
       "kind": "Scene",
       "cast": [
         0,
-        6,
+        7,
+        8,
         9
       ],
-      "mentions": [],
+      "mentions": [
+        6
+      ],
       "type": "Action"
     },
     {
@@ -2807,10 +2828,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "objects": [
         "cartridge",
         "revolver"
@@ -2863,10 +2885,11 @@
       "title": "95 · Roof of house. Night.",
       "kind": "Scene",
       "cast": [
-        6,
         7
       ],
-      "mentions": [],
+      "mentions": [
+        6
+      ],
       "locations": [
         "roof"
       ],
@@ -2879,11 +2902,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3,
         7
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Suspense"
     },
     {
@@ -2893,11 +2917,12 @@
       "kind": "Scene",
       "cast": [
         0,
-        2,
         3,
         7
       ],
-      "mentions": [],
+      "mentions": [
+        2
+      ],
       "type": "Romance",
       "paths": [
         {
@@ -3019,7 +3044,8 @@
       "cast": [
         0,
         1,
-        3
+        3,
+        8
       ],
       "mentions": [],
       "type": "Action"
@@ -3388,7 +3414,8 @@
       "kind": "Scene",
       "cast": [
         0,
-        1
+        1,
+        10
       ],
       "mentions": [],
       "type": "Fight"
@@ -3401,7 +3428,8 @@
       "cast": [
         0,
         1,
-        3
+        3,
+        10
       ],
       "mentions": [],
       "type": "Fight"
@@ -3414,7 +3442,8 @@
       "cast": [
         0,
         1,
-        3
+        3,
+        10
       ],
       "mentions": [],
       "type": "Fight",
@@ -3467,7 +3496,8 @@
       "kind": "Scene",
       "cast": [
         1,
-        3
+        3,
+        10
       ],
       "mentions": [],
       "type": "Action"
@@ -3526,8 +3556,7 @@
       "kind": "Scene",
       "cast": [
         1,
-        5,
-        6
+        5
       ],
       "mentions": [],
       "locations": [
@@ -3579,10 +3608,11 @@
       "title": "143 · Close-up of Bill.",
       "kind": "Scene",
       "cast": [
-        1,
         3
       ],
-      "mentions": [],
+      "mentions": [
+        1
+      ],
       "type": "Action"
     },
     {
@@ -3734,10 +3764,11 @@
       "cast": [
         0,
         1,
-        2,
+        2
+      ],
+      "mentions": [
         3
       ],
-      "mentions": [],
       "type": "Aftermath"
     },
     {
@@ -3775,10 +3806,11 @@
       "kind": "Scene",
       "cast": [
         0,
-        1,
+        1
+      ],
+      "mentions": [
         2
       ],
-      "mentions": [],
       "type": "Action"
     }
   ]
