@@ -13,8 +13,8 @@ try {
   });
   const click = async (t) => p.getByText(t, { exact: true }).first().click();
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await click("Templates");
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("Templates", { exact: true }).click();
   await click("Samples · 24");
   assert.equal(await p.locator(".library button").count(), 24);
   await click("Full texts · 16");
@@ -32,21 +32,19 @@ try {
     /When shall we three meet again/i,
   );
   await p.screenshot({ path: "/tmp/sl-reader.png" });
-  await click("Show in Freeform");
-  await p.getByTitle("Fit all scenes (F)").click();
+  await click("Show in Flow");
+  await p.getByTitle("Fit flow").click();
   await p
-    .locator(".node")
+    .locator(".flowNode")
     .nth(macbeth.graphSize - 1)
     .waitFor();
-  assert.equal(await p.locator(".node").count(), macbeth.graphSize);
-  await p.getByLabel("Flow layout").selectOption("Flow");
+  assert.equal(await p.locator(".flowNode").count(), macbeth.graphSize);
   assert.equal(
     await p.getByLabel("Jump to scene").locator("option").count(),
     macbeth.graphSize,
   );
-  await p.getByTitle("Flow", { exact: true }).click();
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await click("New story");
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("New story", { exact: true }).click();
   await click("Blank canvas");
   await click("Plan blank scenes");
   await p.getByLabel("Number of scenes").fill("4");
@@ -55,8 +53,11 @@ try {
     .getByLabel("Optional scene titles")
     .fill("Midnight\nDoor opens\nTest\nReturn");
   await click("Add 4 blank scenes");
-  assert.equal(await p.locator(".node").count(), 4);
-  await click("Midnight");
+  assert.equal(await p.locator(".flowNode").count(), 4);
+  await p
+    .locator(".flowNode")
+    .getByText("Midnight", { exact: true })
+    .dblclick();
   await p
     .getByText(/^Decisions/)
     .first()
@@ -67,8 +68,7 @@ try {
   await click("Script");
   await p.locator("textarea").last().fill("Keep this.");
   await p.getByTitle("Flow", { exact: true }).click();
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await p.getByTitle("Generate from canvas").click();
+  await p.getByTitle("Draft this scene or a sequence").click();
   await p.getByLabel("Draft scope").selectOption("One route");
   await p.getByLabel("Writing style").selectOption("Dialogue");
   await click("Preview 3 scenes");
@@ -88,11 +88,10 @@ try {
   assert.equal(await p.locator("textarea").first().inputValue(), "");
   await p.setViewportSize({ width: 390, height: 844 });
   await p.getByTitle("Flow", { exact: true }).click();
-  await p.getByLabel("Flow layout").selectOption("Canvas");
   await p.screenshot({ path: "/tmp/sl-mobile.png" });
   await p.getByTitle("Add blank scenes").click();
   await p.keyboard.press("Escape");
-  await p.getByTitle("Generate from canvas").click();
+  await p.getByTitle("Draft this scene or a sequence").click();
   await p.keyboard.press("Escape");
   assert.deepEqual(errors, []);
   console.log(

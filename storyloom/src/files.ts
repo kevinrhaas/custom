@@ -1,4 +1,5 @@
 import { stageEdition } from "./places";
+import { migrateLayout } from "./legacyLayout";
 import { cleanFlow } from "./flowEdit";
 import { packs, subjects } from "./motifs";
 import { z } from "zod";
@@ -24,6 +25,7 @@ const str = z.string(),
   coordinate = num.min(-pathCoordinateLimit).max(pathCoordinateLimit),
   pos = num.nonnegative();
 const schema = z.object({
+  flowLayoutReady: z.boolean().optional(),
   planSource: id.optional(),
   simulation: z
     .object({
@@ -129,6 +131,16 @@ const schema = z.object({
       y: num,
       z: num,
       pathPosition: z.object({ x: coordinate, y: coordinate }).optional(),
+      journey: z
+        .array(
+          z.object({
+            person: id,
+            goal: str,
+            shift: str,
+            value: num.int().min(-2).max(2),
+          }),
+        )
+        .optional(),
       minutes: pos,
       play: pos,
     }),
@@ -155,7 +167,7 @@ export function readJSON(raw: string): Story {
   )
     throw Error("Invalid references");
   cleanFlow(s);
-  return stageEdition({ ...s, id: uid(), updated: Date.now() });
+  return migrateLayout(stageEdition({ ...s, id: uid(), updated: Date.now() }));
 }
 function placeHeading(text: string) {
   return /^(INT\.?\/EXT\.|INT\.|EXT\.|I\/E\.|EST\.)\s/i.test(text);

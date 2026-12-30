@@ -7,13 +7,11 @@ export function Reader({
   start,
   flow,
   open,
-  reveal,
 }: {
   s: Story;
   start: string;
   flow: (id: string) => void;
   open: (type: string, id: string) => void;
-  reveal: (id: string) => void;
 }) {
   const [index, set] = useState(() =>
       Math.max(
@@ -192,7 +190,6 @@ export function Reader({
         )}
         <div className="row wrap">
           <button onClick={() => flow(c.id)}>Show in Flow</button>
-          <button onClick={() => reveal(c.id)}>Show in Freeform</button>
           <button onClick={() => open("scene", c.id)}>Edit passage</button>
         </div>
         <div className="tags">

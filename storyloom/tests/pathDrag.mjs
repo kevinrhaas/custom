@@ -195,7 +195,7 @@ try {
   assert.equal(await mobile.locator(".flowNode.placed").count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "Paths title drag, character and branch endpoints, history, reload, pan, keyboard, icons and choice navigation passed.",
+    "Flow title drag, character and branch endpoints, history, reload, pan, keyboard, icons and choice navigation passed.",
   );
 } finally {
   await browser.close();

@@ -10,7 +10,6 @@ try {
   const label = (name) => p.getByLabel(name, { exact: true });
   const card = (name) => p.locator(".flowNode").filter({ hasText: name });
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.getByLabel("Flow layout").selectOption("Flow");
   await click("Scenes");
   await click("Meeting");
   assert.equal(await label("Include a decision").isChecked(), false);
@@ -38,7 +37,6 @@ try {
   await p.keyboard.press("Escape");
   await p.waitForTimeout(300);
   await p.reload();
-  await p.getByLabel("Flow layout").selectOption("Flow");
   await card("The summit").click();
   await p.waitForTimeout(250);
   await p.screenshot({ path: "/tmp/sl-three.png" });
@@ -62,9 +60,8 @@ try {
   await click("Decision");
   assert.equal(await label("Include a decision").isChecked(), true);
   await click("Cancel");
-  await p.getByTitle("Flow", { exact: true }).click();
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await p.getByText("Play", { exact: true }).first().click();
+  await label("Jump to scene").selectOption({ index: 0 });
+  await p.getByTitle("Play from this scene").click();
   await click("Mira Chen · Decode the signal");
   await click("Ren Ito · Break the seal");
   await p.getByText("An alarm sounds.", { exact: true }).waitFor();

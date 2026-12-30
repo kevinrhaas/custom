@@ -2,7 +2,20 @@ import type { Graph, FlowNode } from "./flowGraph";
 import { pathCoordinateLimit, type Scene } from "./model";
 
 export type Point = NonNullable<Scene["pathPosition"]>;
-export type PathMove = Point & { id: string };
+export type PathMove = Point & {
+  id: string;
+  group?: ReadonlyMap<string, Point>;
+};
+export type PathOrbit = Point & { yaw: number; pitch: number };
+
+// Commit a whole gesture in one history entry. Never store projected
+// coordinates, and never change plot order or the character assignments.
+export function applyPathMove(scenes: Scene[], layout: Layout, move: PathMove) {
+  for (const scene of scenes) {
+    const point = move.id === scene.id ? move : move.group?.get(scene.id);
+    if (point) scene.pathPosition = layout.saved(point);
+  }
+}
 
 // Saved coordinates are measured at the usual card size. Zoom, negative
 // coordinates and Compact are display transforms, never edits to the story.
@@ -11,6 +24,7 @@ export function pathLayout(
   compact: boolean,
   slots: number,
   move?: PathMove,
+  orbit?: PathOrbit,
 ) {
   const width = compact ? 146 : 194;
   const step = compact ? 204 : 272;
@@ -21,19 +35,19 @@ export function pathLayout(
   const pad = 42;
   const sx = step / 272,
     sy = row / (202 + 21 * slots);
-  const manual = (v: FlowNode) => v.c.id === move?.id || !!v.c.pathPosition;
+  const moving = (v: FlowNode) =>
+    move?.id === v.c.id ? move : move?.group?.get(v.c.id);
+  const manual = (v: FlowNode) => !!moving(v) || !!v.c.pathPosition;
   const px = (v: FlowNode) =>
-    move?.id === v.c.id
-      ? move.x
-      : v.c.pathPosition
-        ? pad + (v.c.pathPosition.x - pad) * sx
-        : pad + v.col * step;
+    moving(v)?.x ??
+    (v.c.pathPosition
+      ? pad + (v.c.pathPosition.x - pad) * sx
+      : pad + v.col * step);
   const py = (v: FlowNode) =>
-    move?.id === v.c.id
-      ? move.y
-      : v.c.pathPosition
-        ? top + (v.c.pathPosition.y - top) * sy
-        : top + v.lane * row;
+    moving(v)?.y ??
+    (v.c.pathPosition
+      ? top + (v.c.pathPosition.y - top) * sy
+      : top + v.lane * row);
   function saved(point: Point) {
     const bound = (n: number) =>
       Math.max(-pathCoordinateLimit, Math.min(pathCoordinateLimit, n));
@@ -42,28 +56,82 @@ export function pathLayout(
       y: bound(top + (point.y - top) / sy),
     };
   }
-  let minX = Infinity,
-    maxX = -Infinity,
-    minY = Infinity,
-    maxY = -Infinity;
+  // Rotate scene centres in 3D, keeping the cards parallel to the screen
+  // so text and character ports stay the same size and remain connected.
+  const cy = Math.cos(orbit?.yaw ?? 0),
+    syaw = Math.sin(orbit?.yaw ?? 0),
+    cp = Math.cos(orbit?.pitch ?? 0),
+    sp = Math.sin(orbit?.pitch ?? 0);
+  const projected = new Map<FlowNode, Point & { depth: number }>();
+  let minX = pad,
+    minY = top,
+    maxX = pad,
+    maxY = top;
   for (const v of g.nodes) {
     const a = px(v),
       b = py(v);
-    minX = Math.min(minX, a);
-    maxX = Math.max(maxX, a);
-    minY = Math.min(minY, b);
-    maxY = Math.max(maxY, b);
+    let tx = a,
+      ty = b;
+    if (orbit && (orbit.yaw || orbit.pitch)) {
+      const u = a + width / 2 - orbit.x,
+        w = b + row / 2 - orbit.y;
+      const depth = v.c.z * cy - u * syaw;
+      tx = a + u * (cy - 1) + v.c.z * syaw;
+      ty = b + w * (cp - 1) - depth * sp;
+      projected.set(v, { x: tx, y: ty, depth: depth * cp + w * sp });
+    }
+    // Keep the unrotated extent, even when the rotated view contracts.
+    // Extra space goes to the left/top only for negative coordinates.
+    minX = Math.min(minX, a, tx);
+    minY = Math.min(minY, b, ty);
+    maxX = Math.max(maxX, a, tx);
+    maxY = Math.max(maxY, b, ty);
   }
-  if (!g.nodes.length) {
-    minX = maxX = pad;
-    minY = maxY = top;
+  const originX = minX - pad,
+    originY = minY - top;
+  const x = (v: FlowNode) => (projected.get(v)?.x ?? px(v)) - originX;
+  const y = (v: FlowNode) => (projected.get(v)?.y ?? py(v)) - originY;
+  const depth = (v: FlowNode) => projected.get(v)?.depth ?? 0;
+  const worldW = maxX - originX + width + pad,
+    worldH = maxY - originY + row - 8;
+  // Snapshot the selected positions once at pointer-down. Each frame uses
+  // the total pointer displacement, never a delta from the last preview.
+  function drag(node: FlowNode, selected: string[] = []) {
+    const id = node.c.id;
+    const group = new Map<string, Point>();
+    group.set(id, { x: px(node), y: py(node) });
+    if (selected.includes(id))
+      for (const key of selected) {
+        const v = g.byId.get(key);
+        if (v) group.set(key, { x: px(v), y: py(v) });
+      }
+    // Clamp the entire selection together at the JSON coordinate limits.
+    let left = -Infinity,
+      right = Infinity,
+      up = -Infinity,
+      down = Infinity;
+    for (const pt of group.values()) {
+      const start = saved(pt);
+      left = Math.max(left, (-pathCoordinateLimit - start.x) * sx);
+      right = Math.min(right, (pathCoordinateLimit - start.x) * sx);
+      up = Math.max(up, (-pathCoordinateLimit - start.y) * sy);
+      down = Math.min(down, (pathCoordinateLimit - start.y) * sy);
+    }
+    return (dx: number, dy: number): PathMove => {
+      // Invert the two rotations in the plane at constant scene depth.
+      // Orbit controls limit each angle to less than a quarter turn.
+      const a = Math.max(left, Math.min(right, dx / cy));
+      const b = Math.max(up, Math.min(down, (dy - a * syaw * sp) / cp));
+      const point = (p: Point) => ({ x: p.x + a, y: p.y + b });
+      const move: PathMove = { id, ...point(group.get(id)!) };
+      if (group.size > 1) {
+        const positions = new Map<string, Point>();
+        for (const [key, pt] of group) positions.set(key, point(pt));
+        move.group = positions;
+      }
+      return move;
+    };
   }
-  const originX = Math.min(0, minX - pad),
-    originY = Math.min(0, minY - top);
-  const x = (v: FlowNode) => px(v) - originX;
-  const y = (v: FlowNode) => py(v) - originY;
-  const worldW = Math.max(maxX, pad) - originX + width + pad,
-    worldH = Math.max(maxY, top) - originY + row - 8;
   // When a card is pulled past another column, carry the whole bundle
   // through a clear horizontal lane instead of hiding it behind the text.
   function detour(start: number, end: number, ay: number, by: number) {
@@ -116,6 +184,10 @@ export function pathLayout(
     px,
     py,
     saved,
+    drag,
+    depth,
+    orbitOffsetX: -originX,
+    orbitOffsetY: -originY,
     worldW,
     worldH,
     originX,

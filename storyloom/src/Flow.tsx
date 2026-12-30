@@ -1,4 +1,13 @@
-import { pathLayout, connection, type PathMove } from "./pathLayout";
+import { useBoard, type BoardProps } from "./Board";
+import { arcLayout, assignArc } from "./arcLayout";
+import { duration, isBook } from "./model";
+import { Avatar } from "./Avatar";
+import {
+  pathLayout,
+  connection,
+  type PathOrbit,
+  type PathMove,
+} from "./pathLayout";
 import { usePathDrag } from "./usePathDrag";
 import { PlanBar, ImpactDetail } from "./Impact";
 import {
@@ -19,6 +28,10 @@ import type { DragEvent } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   RotateCcw,
+  Eye,
+  EyeOff,
+  Footprints,
+  Layers,
   ArrowRight,
   Sparkles,
   UserPlus,
@@ -50,7 +63,7 @@ import {
 } from "./flowGraph";
 import type { Story, Scene } from "./model";
 
-type Props = {
+type Props = BoardProps & {
   remember: (id: string) => void;
   guide?: () => void;
   resume?: () => void;
@@ -60,8 +73,11 @@ type Props = {
   toast: (message: string) => void;
   s: Story;
   open: (type: string, id?: string) => void;
-  reveal: (id: string) => void;
-  initial?: string;
+  follow: (id: string) => void;
+  track: (route: RouteMap) => void;
+  route: RouteMap;
+  toggleArc: (id: string) => void;
+  light: (id: string) => void;
   start?: string;
   readPassage: (id: string) => void;
 };
@@ -78,8 +94,21 @@ export function Flow({
   savePlan,
   s,
   open,
-  reveal,
-  initial,
+  follow,
+  track,
+  route,
+  selected,
+  select,
+  hidden,
+  focus: spotlight,
+  clearFocus,
+  showAll,
+  go,
+  handled,
+  journey,
+  add,
+  toggleArc,
+  light,
   start: startScene,
   readPassage,
   change,
@@ -88,7 +117,8 @@ export function Flow({
 }: Props) {
   const [palette, types] = useState(false),
     [preset, preselect] = useState(""),
-    [tile, dragType] = useState("");
+    [tile, dragType] = useState(""),
+    [arcTile, dragArc] = useState("");
   function addType(name = "") {
     preselect(name);
     toggle(false);
@@ -99,12 +129,13 @@ export function Flow({
   const [hover, over] = useState("");
   const [paths, choose] = useState<RouteMap>(() => {
       const branch = s.scenes.find((c) => c.id === startScene)?.alternative;
-      if (!branch || branch.step < 0) return {};
+      if (!branch || branch.step < 0) return route;
       const prefix = viaScene(graph(s, {}, false), branch.from);
       return { ...prefix, [branch.from]: branch.root };
     }),
     [mainOnly, only] = useState(false),
     [compact, condense] = useState(false);
+  useLayoutEffect(() => track(paths), [paths]);
   const [planning, preview] = useState(!!s.simulation?.picks.length);
   const options = useMemo(() => optionsFor(s), [s]);
   const result = useMemo(
@@ -113,11 +144,31 @@ export function Flow({
   );
   const g = useMemo(
     () =>
-      result
-        ? graph(result.graph, Object.fromEntries(result.route), false)
-        : graph(s, paths, mainOnly),
-    [s, paths, mainOnly, result],
+      arcLayout(
+        result?.graph ?? s,
+        result
+          ? graph(result.graph, Object.fromEntries(result.route), false)
+          : graph(s, paths, mainOnly),
+        hidden,
+      ),
+    [s, paths, mainOnly, result, hidden],
   );
+  const strands = s.arcs;
+  const arcs = useMemo(
+    () =>
+      new Map(
+        strands.map((a, i) => [
+          a.id,
+          { ...a, code: i < 26 ? String.fromCharCode(65 + i) : String(i + 1) },
+        ]),
+      ),
+    [strands],
+  );
+  const initial = g.person.has(spotlight) ? spotlight : "";
+  const marked = initial ? "" : spotlight;
+  const litName =
+    s.items.find((p) => p.id === marked)?.name ??
+    [...s.arcs, ...s.acts].find((a) => a.id === marked)?.name;
   function updatePlan(plan: Simulation) {
     change((d) => {
       if (plan.picks.length) d.simulation = plan;
@@ -144,7 +195,12 @@ export function Flow({
     return p ? [p] : [];
   });
   const active = focus.map((p) => p.id);
-  const match = (v: FlowNode) => active.every((id) => v.c.refs.includes(id));
+  const match = (v: FlowNode) =>
+    (!marked ||
+      v.c.arc === marked ||
+      v.c.act === marked ||
+      v.c.refs.includes(marked)) &&
+    active.every((id) => v.c.refs.includes(id));
   const matches = g.nodes
     .filter(match)
     .sort((a, b) => a.col - b.col || a.lane - b.lane);
@@ -214,9 +270,10 @@ export function Flow({
     [s.edition, g.nodes],
   );
   const [motion, position] = useState<PathMove>();
+  const [orbit, turn] = useState<PathOrbit>();
   const layout = useMemo(
-    () => pathLayout(g, compact, slots, motion),
-    [g, compact, slots, motion],
+    () => pathLayout(g, compact, slots, motion, orbit),
+    [g, compact, slots, motion, orbit],
   );
   const { x, y, width, first, slot, row, worldW, worldH, originX, originY } =
     layout;
@@ -236,7 +293,7 @@ export function Flow({
             ? impactColors[result.impacts.get(v.c.id)!.status]
             : !match(v)
               ? "#33364c"
-              : (focus[0]?.color ?? (v.main ? "#a688ed" : "#737e9b"));
+              : (focus[0]?.color ?? arcs.get(v.c.arc)?.color ?? "#737e9b");
       const marker = `M${x(v) + 16} ${y(v) + 14}h${width - 32}v85h${32 - width}z`;
       markers.set(ink, (markers.get(ink) ?? "") + marker);
     }
@@ -257,12 +314,60 @@ export function Flow({
         ))}
       </>
     );
-  }, [layout, g, n, result, filter]);
+  }, [layout, g, n, result, filter, marked, arcs]);
   const fit = Math.max(0.001, Math.min(1.24, box.w / worldW, box.h / worldH));
   const z = zoom || clamp(fit, 0.84, 1.03);
   const ox = box.w / 2,
     oy = box.h / 2;
-  const cardDrag = usePathDrag(layout, z, setZoom, pick, change, position);
+  const cardDrag = usePathDrag(
+    layout,
+    z,
+    setZoom,
+    (id) => {
+      pick(id);
+      if (!selected.includes(id)) select([]);
+    },
+    change,
+    position,
+    selected,
+  );
+  const board = useBoard({
+    s,
+    g,
+    layout,
+    z,
+    pane,
+    freeze: setZoom,
+    suppress: cardDrag.suppress,
+    turn,
+    orbit,
+    selected,
+    select,
+    pick,
+    fit: fitList,
+    add,
+    open,
+    change,
+    toast,
+  });
+  const sections = useMemo(() => {
+    const map = new Map(
+      s.acts.map((a) => [a.id, { ...a, nodes: [] as FlowNode[] }]),
+    );
+    for (const v of g.nodes) map.get(v.c.act)?.nodes.push(v);
+    return [...map.values()].filter((a) => a.nodes.length);
+  }, [g, s.acts]);
+  const bands = useMemo(() => {
+    if (strands.length < 2 || orbit || strands.length > 6) return [];
+    const byLane = new Map<number, string>();
+    for (const v of g.nodes)
+      if (!layout.manual(v)) {
+        const id = byLane.get(v.lane);
+        byLane.set(v.lane, id === undefined || id === v.c.arc ? v.c.arc : "");
+      }
+    return [...byLane].filter(([, arc]) => arc);
+  }, [layout, g, orbit, strands]);
+
   const pins = useMemo(
     () => s.scenes.filter((v) => v.pathPosition).length,
     [s],
@@ -307,7 +412,7 @@ export function Flow({
     obs.observe(el);
     read();
     return () => obs.disconnect();
-  }, [!!s.scenes.length]);
+  }, [!!c]);
   function center(v: FlowNode, scale = z) {
     const el = pane.current;
     if (!el) return;
@@ -321,6 +426,7 @@ export function Flow({
     if (target) center(target);
   });
   function visit(v: FlowNode, move = true) {
+    select([]);
     pick(v.c.id);
     if (z < 0.54) {
       setZoom(0.92);
@@ -357,6 +463,65 @@ export function Flow({
     anchor.current = { x, y, px: px + dx, py: py + dy, scale };
     setZoom(scale);
   }
+  function fitList(nodes: FlowNode[]) {
+    if (!nodes.length) return;
+    const left = Math.min(...nodes.map(x)),
+      top = Math.min(...nodes.map(y));
+    const w = Math.max(...nodes.map(x)) + width - left,
+      h = Math.max(...nodes.map(y)) + row - 32 - top;
+    const scale = clamp(
+      Math.min(box.w / (w + 80), box.h / (h + 58)),
+      0.001,
+      1.25,
+    );
+    anchor.current = { x: left + w / 2, y: top + h / 2, px: ox, py: oy, scale };
+    pending.current = "";
+    setZoom(scale);
+    if (scale === z) {
+      anchor.current = null;
+      pane.current?.scrollTo((left + w / 2) * scale, (top + h / 2) * scale);
+    }
+  }
+  const request = useRef<string | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (!go) return;
+    board.tool("Select");
+    only(false);
+    setFilter(g.person.has(go.id) ? [go.id] : []);
+    if (go.id && s.scenes.some((v) => v.id === go.id) && !g.byId.has(go.id))
+      preview(false);
+    if (go.fit) request.current = go.id;
+    handled();
+  }, [go]);
+  useLayoutEffect(() => {
+    if (go || request.current === undefined || !box.w || !c) return;
+    // A request from the reader or search supersedes initial centering.
+    sized.current = box.w;
+    const id = request.current;
+    request.current = undefined;
+    if (!id) {
+      fitAll();
+      return;
+    }
+    const node = g.byId.get(id);
+    if (node) {
+      pick(id);
+      const scale = clamp(z, 0.82, 1.25);
+      if (scale === z) center(node);
+      else {
+        pending.current = id;
+        setZoom(scale);
+      }
+    } else if (matches.length) {
+      pick(matches[0].c.id);
+      fitList(matches);
+    } else toast("No scenes match this selection");
+  });
+  useLayoutEffect(() => {
+    if (selected.some((id) => !g.byId.has(id)))
+      select(selected.filter((id) => g.byId.has(id)));
+    if (board.source && !g.byId.has(board.source)) board.tool("Select");
+  }, [g]);
   function fitAll() {
     anchor.current = null;
     pending.current = "";
@@ -395,7 +560,7 @@ export function Flow({
     if (!el) return;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
-      if (cardDrag.gesture.current) return;
+      if (cardDrag.gesture.current || board.gesture.current) return;
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         el.scrollBy(e.deltaX || e.deltaY, e.deltaX ? e.deltaY : 0);
         return;
@@ -432,7 +597,14 @@ export function Flow({
         el.classList.add("canPan");
         e.preventDefault();
       }
-      if (e.key.toLowerCase() === "f") fitAll();
+      if (e.key === "Escape") {
+        board.tool("Select");
+        clearFocus();
+        setFilter([]);
+        toggle(false);
+      }
+      if (e.key.toLowerCase() === "f")
+        selected.length ? board.fitGroup() : fitAll();
       if (e.key === "+" || e.key === "=") zoomTo(z * 1.2);
       if (e.key === "-") zoomTo(z / 1.2);
     };
@@ -458,7 +630,9 @@ export function Flow({
     drag.current = null;
   }
   function highlight(ids: string[]) {
+    clearFocus();
     setFilter(ids);
+    if (ids.length === 1) follow(ids[0]);
     toggle(false);
     const firstMatch = g.nodes.find((v) =>
       ids.every((id) => v.c.refs.includes(id)),
@@ -480,6 +654,7 @@ export function Flow({
   }
   function setPath(dest: Scene) {
     if (dest.alternative?.step === 0) return open("scenarios", dest.id);
+    if (hidden.includes(dest.arc)) toggleArc(dest.arc);
     choose({ ...paths, ...prefix, [c.id]: dest.id });
     pending.current = dest.id;
     pick(dest.id);
@@ -529,10 +704,28 @@ export function Flow({
   }
   function finish() {
     dragType("");
+    dragArc("");
     carry(undefined);
     over("");
   }
   function drop(e: DragEvent, id: string) {
+    if (arcTile && id) {
+      e.preventDefault();
+      e.stopPropagation();
+      finish();
+      const ids = selected.includes(id) ? selected : [id];
+      if (hidden.includes(arcTile)) toggleArc(arcTile);
+      clearFocus();
+      change((d) => assignArc(d, ids, arcTile));
+      pick(id);
+      pending.current = id;
+      toast(
+        (ids.length > 1 ? ids.length + " scenes" : "Scene") +
+          " assigned to " +
+          arcs.get(arcTile)?.name,
+      );
+      return;
+    }
     if (tile) {
       e.preventDefault();
       e.stopPropagation();
@@ -591,12 +784,30 @@ export function Flow({
         : undefined,
     );
   }
+  function arcFocus(id: string) {
+    setFilter([]);
+    light(marked === id ? "" : id);
+    if (marked !== id) {
+      if (hidden.includes(id)) toggleArc(id);
+      const first = g.nodes.find((v) => v.c.arc === id);
+      if (first) visit(first);
+    }
+    toggle(false);
+  }
   const tools = tool && (
     <FlowTools
       {...{ g, s, n, tool, commit, preset }}
       close={() => edit(undefined)}
     />
   );
+  if (!c && hidden.length)
+    return (
+      <div className="flowEmpty">
+        <Layers />
+        <h2>No visible scenes</h2>
+        <button onClick={showAll}>Show all arcs</button>
+      </div>
+    );
   if (!c)
     return (
       <div className="flowEmpty">
@@ -631,7 +842,7 @@ export function Flow({
           ) : (
             <>
               <Route />
-              Character paths
+              Story flow
             </>
           )}
         </h2>
@@ -694,11 +905,11 @@ export function Flow({
           </button>
           <button
             className="flowGenerate"
-            onClick={() => generate(c.id, paths)}
+            onClick={() => generate(selected.length ? "" : c.id, paths)}
             title="Draft this scene or a sequence"
           >
             <Sparkles />
-            Generate
+            Generate{selected.length ? " · " + selected.length : ""}
           </button>
         </div>
         <button
@@ -865,6 +1076,50 @@ export function Flow({
                 New character
               </button>
             )}
+            <div className="flowArcs">
+              <div>
+                <button
+                  className="arcHeading"
+                  onClick={() => open("arcs")}
+                  title="Manage story arcs"
+                >
+                  Story arcs
+                </button>
+                <button title="Create story arc" onClick={() => open("arc")}>
+                  <Plus />
+                </button>
+              </div>
+              {strands.map((a) => (
+                <div
+                  key={a.id}
+                  style={{ "--tone": a.color } as React.CSSProperties}
+                >
+                  <button
+                    title="Highlight arc"
+                    draggable
+                    onDragStart={(e) => {
+                      e.dataTransfer.effectAllowed = "copy";
+                      e.dataTransfer.setData("text/plain", a.name);
+                      dragArc(a.id);
+                    }}
+                    aria-pressed={marked === a.id}
+                    onClick={() => arcFocus(a.id)}
+                  >
+                    <b>{arcs.get(a.id)?.code}</b>
+                    <span>{a.name}</span>
+                  </button>
+                  <button
+                    title={hidden.includes(a.id) ? "Show arc" : "Hide arc"}
+                    onClick={() => {
+                      if (marked === a.id) clearFocus();
+                      toggleArc(a.id);
+                    }}
+                  >
+                    {hidden.includes(a.id) ? <EyeOff /> : <Eye />}
+                  </button>
+                </div>
+              ))}
+            </div>
             <div className="flowNote">
               {s.edition && s.scenes[0]?.source
                 ? "Counts exclude What if outlines. See Read for other mentions."
@@ -873,7 +1128,7 @@ export function Flow({
                   : "Counts reflect scene assignments."}{" "}
               {pairsMode
                 ? "Shared scenes can include silent roles."
-                : "Drag a scene to move it. Drag a name between scenes to connect, or hold Shift to move the character."}
+                : "Drag an arc onto a scene to change its storyline. Drag a name between scenes to connect appearances."}
               {active.length > 0
                 ? " Dotted color traces a gap between appearances."
                 : " Up to six names per card."}
@@ -906,7 +1161,14 @@ export function Flow({
                 : ""}
             </button>
           )}
-          {planning ? (
+          {hidden.length > 0 && (
+            <button onClick={showAll}>{hidden.length} hidden · Show all</button>
+          )}
+          {litName ? (
+            <button onClick={clearFocus}>
+              {litName} · {matches.length} <X />
+            </button>
+          ) : planning ? (
             <small>Source map · Offline preview</small>
           ) : focus.length ? (
             <>
@@ -917,6 +1179,11 @@ export function Flow({
                   <X />
                 </button>
               ))}
+              {focus.length === 1 && (
+                <button onClick={() => journey(focus[0].id, c.id)}>
+                  <Footprints /> Journey
+                </button>
+              )}
               <span>
                 {matches.length} {active.length === 2 ? "shared " : ""}scene
                 {matches.length === 1 ? "" : "s"}
@@ -936,7 +1203,7 @@ export function Flow({
                 </span>
               )}
               <span>{g.nodes.length} scenes</span>
-              {hasFork && (
+              {hasFork && !hidden.length && (
                 <span className="flowExplain">
                   Choose a fork to preview a different route.
                 </span>
@@ -974,7 +1241,8 @@ export function Flow({
           )}
         </div>
         <div
-          className={"flowPane" + (motion ? " positioning" : "")}
+          className={"flowPane " + board.mode + (motion ? " positioning" : "")}
+          onContextMenu={(e) => e.preventDefault()}
           ref={pane}
           onScroll={read}
           onDrop={(e) => {
@@ -982,7 +1250,10 @@ export function Flow({
           }}
           onDragOver={(e) => {
             if (tile) e.preventDefault();
-            if ((moving || tile) && !(e.target as Element).closest(".flowNode"))
+            if (
+              (moving || tile || arcTile) &&
+              !(e.target as Element).closest(".flowNode")
+            )
               over("");
           }}
           aria-label="Story paths. Drag to pan, scroll or pinch to zoom, F to fit."
@@ -996,17 +1267,25 @@ export function Flow({
               fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
               if (fingers.current.size > 1) {
                 cardDrag.cancel();
+                board.cancel();
                 for (const id of fingers.current.keys())
                   el.setPointerCapture(id);
                 return;
               }
             }
             if (
+              !space.current &&
+              (e.button === 0 || e.button === 2) &&
+              board.down(e, node || undefined)
+            )
+              return;
+            if (
               e.button === 0 &&
+              board.mode === "Select" &&
               card &&
               node &&
               !space.current &&
-              !target.closest("[draggable=true]")
+              !target.closest("[draggable=true],.flowFork")
             ) {
               cardDrag.down(e, node, card);
               return;
@@ -1016,10 +1295,19 @@ export function Flow({
               e.button !== 1 &&
               (e.button !== 0 ||
                 (!space.current &&
-                  (e.target as Element).closest("button,[draggable=true]")))
+                  board.mode !== "Pan" &&
+                  target.closest("button,[draggable=true],.edgeHit")))
             )
               return;
             e.preventDefault();
+            if (
+              !card &&
+              !space.current &&
+              e.button === 0 &&
+              board.mode === "Select" &&
+              selected.length
+            )
+              select([]);
             el.setPointerCapture(e.pointerId);
             drag.current = {
               x: e.clientX,
@@ -1032,6 +1320,7 @@ export function Flow({
             const el = e.currentTarget,
               points = fingers.current,
               prev = points.get(e.pointerId);
+            if (board.move(e)) return;
             if (cardDrag.move(e)) {
               if (prev) points.set(e.pointerId, { x: e.clientX, y: e.clientY });
               return;
@@ -1072,15 +1361,18 @@ export function Flow({
               el.scrollTo(a.left + a.x - e.clientX, a.top + a.y - e.clientY);
           }}
           onPointerUp={(e) => {
+            board.end(e, true);
             cardDrag.end(e, true);
             release(e.pointerId);
           }}
           onPointerCancel={(e) => {
+            board.end(e, false);
             cardDrag.end(e, false);
             release(e.pointerId);
           }}
           onLostPointerCapture={(e) => {
             if (e.target === e.currentTarget) {
+              board.end(e, false);
               cardDrag.end(e, false);
               release(e.pointerId);
             }
@@ -1110,6 +1402,23 @@ export function Flow({
                 top: oy,
               }}
             >
+              {bands.map(([lane, id]) => (
+                <div
+                  key={lane}
+                  className="arcBand"
+                  style={
+                    {
+                      top:
+                        (g.links.some((e) => e.back) ? 64 : 29) +
+                        lane * row -
+                        originY -
+                        23,
+                      height: row - 8,
+                      "--tone": arcs.get(id)?.color,
+                    } as React.CSSProperties
+                  }
+                />
+              ))}
               <svg
                 className="flowEdges"
                 width={worldW}
@@ -1123,6 +1432,11 @@ export function Flow({
                   )
                     return null;
                   const { path, arrow } = connection(layout, a, b);
+                  const edgeIndex = board.edges.get(a.c.id + "\0" + b.c.id);
+                  const link =
+                    edgeIndex === undefined ? undefined : s.edges[edgeIndex];
+                  const ink =
+                    board.colors.get(link?.arc ?? b.c.arc) ?? "#c4a7ff";
                   const members = visible.get(a.c.id)!,
                     dest = visible.get(b.c.id)!;
                   const owner = a.c.choices?.find(
@@ -1130,17 +1444,30 @@ export function Flow({
                   )?.characterId;
                   const marker = owner ? g.person.get(owner)?.color : undefined;
                   return (
-                    <g key={a.c.id + b.c.id}>
+                    <g
+                      key={a.c.id + b.c.id}
+                      opacity={
+                        marked && !match(a) && !match(b) && marked !== link?.arc
+                          ? 0.14
+                          : 1
+                      }
+                    >
                       <path
                         d={path(18, 18)}
-                        stroke={primary ? "#c4a7ff" : "#8892b6"}
+                        stroke={ink}
                         strokeWidth={primary ? 3 : 2}
                         strokeDasharray={primary ? undefined : "6 5"}
                       />
-                      <path
-                        d={arrow}
-                        fill={marker ?? (primary ? "#c4a7ff" : "#9aa3be")}
-                      />
+                      <path d={arrow} fill={marker ?? ink} />
+                      {link && (
+                        <path
+                          className="edgeHit"
+                          d={path(18, 18)}
+                          onClick={() => open("edge", String(edgeIndex))}
+                        >
+                          <title>{link.note || "Edit connection"}</title>
+                        </path>
+                      )}
                       {members.map((p, i) => {
                         const j = dest.indexOf(p);
                         if (j < 0) return null;
@@ -1204,145 +1531,277 @@ export function Flow({
                   );
                 })}
               </svg>
-              {g.nodes.filter(onScreen).map((v) => {
-                const people = visible.get(v.c.id)!,
-                  all = g.casts.get(v.c.id)!,
-                  place = setting(s, v.c),
-                  mark = result?.impacts.get(v.c.id),
-                  description = mark?.change ? mark.proposal : describe(v.c, s);
-                const count = all.length - people.length;
+              {g.nodes
+                .filter(onScreen)
+                .sort((a, b) => layout.depth(a) - layout.depth(b))
+                .map((v) => {
+                  const people = visible.get(v.c.id)!,
+                    all = g.casts.get(v.c.id)!,
+                    place = setting(s, v.c),
+                    mark = result?.impacts.get(v.c.id),
+                    description = mark?.change
+                      ? mark.proposal
+                      : describe(v.c, s);
+                  const count = all.length - people.length;
+                  const arc = arcs.get(v.c.arc);
+                  const length = duration(
+                    v.c.minutes + (s.format === "Game" ? v.c.play : 0),
+                    isBook(s),
+                  );
+                  return (
+                    <button
+                      key={v.c.id}
+                      type="button"
+                      className={[
+                        "flowNode",
+                        motion?.id === v.c.id || motion?.group?.has(v.c.id)
+                          ? "repositioning"
+                          : "",
+                        board.chosen.has(v.c.id) ? "grouped" : "",
+                        board.source === v.c.id ? "wireStart" : "",
+                        v.c.pathPosition ? "placed" : "",
+                        hover === v.c.id ? "dropHere" : "",
+                        v.main ? "primaryRoute" : "",
+                        v === n ? "chosen" : "",
+                        match(v) ? "" : "muted",
+                        compact ? "condensed" : "",
+                        narrow ? "mini" : "",
+                      ].join(" ")}
+                      data-scene={v.c.id}
+                      aria-description="Drag this scene to move it or use Alt and the arrow keys. Double-click to edit."
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && board.mode === "Select") {
+                          e.preventDefault();
+                          if (e.shiftKey) board.toggle(v.c.id);
+                          else open("scene", v.c.id);
+                        } else cardDrag.nudge(e, v);
+                      }}
+                      data-impact={mark?.status}
+                      aria-label={code(v.number) + " " + v.c.title}
+                      title={[
+                        v.c.title,
+                        "Drag to move · Double-click to edit",
+                        arc?.name,
+                        length,
+                        v.c.sceneType,
+                        place,
+                        description,
+                        all.map((p) => p.name).join(", "),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                      style={
+                        {
+                          "--tone": arc?.color,
+                          ...(mark
+                            ? {
+                                borderColor: impactColors[mark.status],
+                                boxShadow:
+                                  "inset 0 4px " + impactColors[mark.status],
+                              }
+                            : {}),
+                          left: x(v),
+                          top: y(v),
+                          width,
+                          height:
+                            first +
+                            Math.max(1, people.length) * slot +
+                            (compact ? 7 : 6),
+                        } as React.CSSProperties
+                      }
+                      onDragOver={(e) => {
+                        if (
+                          !tile &&
+                          !arcTile &&
+                          (!moving || moving.from === v.c.id)
+                        )
+                          return;
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = e.shiftKey
+                          ? "move"
+                          : "copy";
+                        over(v.c.id);
+                      }}
+                      onDrop={(e) => drop(e, v.c.id)}
+                      onClick={(e) => {
+                        if (e.shiftKey) {
+                          board.toggle(v.c.id);
+                          return;
+                        }
+                        if (board.mode === "Connect") {
+                          if (board.source) board.connect(board.source, v.c.id);
+                          else board.from(v.c.id);
+                          return;
+                        }
+                        if ((e.target as Element).closest(".flowFork")) {
+                          if (
+                            (v.c.source &&
+                              v.links.some((node) => node.alternative)) ||
+                            v.c.alternative
+                          )
+                            open("scenarios", v.c.id);
+                          else if (
+                            v.c.choices?.length ||
+                            v.c.result ||
+                            v.c.ripple
+                          )
+                            open("decision", v.c.id);
+                          else {
+                            pick(v.c.id);
+                            edit("branch");
+                          }
+                          return;
+                        }
+                        if (v.c.alternative?.step === 0)
+                          open("scenarios", v.c.id);
+                        else visit(v, false);
+                      }}
+                      onDoubleClick={() => open("scene", v.c.id)}
+                    >
+                      <span
+                        className="linkPort left"
+                        title="Drag to connect scenes"
+                      />
+                      <span
+                        className="linkPort right"
+                        title="Drag to connect scenes"
+                      />
+                      <span className="flowNumber">
+                        {strands.length > 1 && (
+                          <b className="arcBadge" title={arc?.name}>
+                            {arc?.code}
+                          </b>
+                        )}
+                        {code(v.number)}{" "}
+                        <span
+                          style={
+                            mark ? { color: impactColors[mark.status] } : {}
+                          }
+                        >
+                          {mark?.status ||
+                            (v.c.alternative ? v.c.beat : v.c.sceneType) ||
+                            s.acts.find((a) => a.id === v.c.act)?.name}
+                        </span>
+                        {!compact && !narrow && (
+                          <small className="beatLength">{length}</small>
+                        )}
+                        {(result || v.links.length <= 1) &&
+                        (v.c.choices?.length || v.c.result || v.c.ripple) ? (
+                          <em className="flowFork">
+                            <GitBranch />
+                            {v.c.ripple ? v.c.ripple + "%" : ""}
+                          </em>
+                        ) : v.links.length > 1 ? (
+                          <em className="flowFork">
+                            <GitBranch />
+                            {v.links.length}
+                          </em>
+                        ) : !v.links.length ? (
+                          <span>End</span>
+                        ) : null}
+                      </span>
+                      <div className="pathArt" aria-hidden="true">
+                        <SceneArt s={s} c={v.c} />
+                      </div>
+                      <strong>{mark?.change ? mark.title : v.c.title}</strong>
+                      {!narrow && (
+                        <span className="flowCopy">
+                          <span>
+                            {v.c.ripple ? "Revised · " : ""}
+                            {place || "Setting open"}
+                          </span>
+                          <span>
+                            {description === v.c.title ||
+                            description === v.c.title + "."
+                              ? v.c.beat
+                              : description}
+                          </span>
+                        </span>
+                      )}
+                      {people.map((p, i) => (
+                        <span
+                          className={
+                            "flowThread" +
+                            (v.c.refs.includes(p.id) ? "" : " offstage")
+                          }
+                          key={p.id}
+                          draggable={v.c.refs.includes(p.id)}
+                          onDragStart={(e) => start(e, p, v.c.id)}
+                          title={
+                            v.c.refs.includes(p.id)
+                              ? "Drag to connect " + p.name + " · Shift to move"
+                              : undefined
+                          }
+                          style={{ top: first + slot * i, color: p.color }}
+                        >
+                          {v.c.refs.includes(p.id) && (
+                            <b>{!compact && p.name}</b>
+                          )}
+                        </span>
+                      ))}
+                      {!people.length && (
+                        <span className="flowNone">
+                          {all.length ? "Offstage" : "No cast"}
+                        </span>
+                      )}
+                      {!!count && !active.length && (
+                        <span className="flowMore">+{count}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              {sections.map((a) => {
+                const v = a.nodes[0];
+                if (!onScreen(v) || orbit || narrow) return null;
                 return (
                   <button
-                    key={v.c.id}
-                    type="button"
-                    className={[
-                      "flowNode",
-                      motion?.id === v.c.id ? "repositioning" : "",
-                      v.c.pathPosition ? "placed" : "",
-                      hover === v.c.id ? "dropHere" : "",
-                      v.main ? "primaryRoute" : "",
-                      v === n ? "chosen" : "",
-                      match(v) ? "" : "muted",
-                      compact ? "condensed" : "",
-                      narrow ? "mini" : "",
-                    ].join(" ")}
-                    data-scene={v.c.id}
-                    aria-description="Drag this scene to move it or use Alt and the arrow keys. Double-click to edit."
-                    onKeyDown={(e) => cardDrag.nudge(e, v)}
-                    data-impact={mark?.status}
-                    aria-label={code(v.number) + " " + v.c.title}
-                    title={[
-                      v.c.title,
-                      "Drag to move · Double-click to edit",
-                      v.c.sceneType,
-                      place,
-                      description,
-                      all.map((p) => p.name).join(", "),
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                    style={{
-                      ...(mark
-                        ? {
-                            borderColor: impactColors[mark.status],
-                            boxShadow:
-                              "inset 0 4px " + impactColors[mark.status],
-                          }
-                        : {}),
-                      left: x(v),
-                      top: y(v),
-                      width,
-                      height:
-                        first +
-                        Math.max(1, people.length) * slot +
-                        (compact ? 7 : 6),
-                    }}
-                    onDragOver={(e) => {
-                      if (!tile && (!moving || moving.from === v.c.id)) return;
-                      e.preventDefault();
-                      e.dataTransfer.dropEffect = e.shiftKey ? "move" : "copy";
-                      over(v.c.id);
-                    }}
-                    onDrop={(e) => drop(e, v.c.id)}
-                    onClick={() =>
-                      v.c.alternative?.step === 0
-                        ? open("scenarios", v.c.id)
-                        : visit(v, false)
-                    }
-                    onDoubleClick={() => open("scene", v.c.id)}
+                    key={a.id}
+                    className="sectionFlag"
+                    style={{ left: x(v), top: y(v) - 26, maxWidth: width }}
+                    onClick={() => open("act", a.id)}
                   >
-                    <span className="flowNumber">
-                      {code(v.number)}{" "}
-                      <span
-                        style={mark ? { color: impactColors[mark.status] } : {}}
-                      >
-                        {mark?.status ||
-                          (v.c.alternative ? v.c.beat : v.c.sceneType) ||
-                          s.acts.find((a) => a.id === v.c.act)?.name}
-                      </span>
-                      {result && v.c.choices?.length ? (
-                        <em className="flowFork">
-                          <GitBranch />
-                        </em>
-                      ) : v.links.length > 1 ? (
-                        <em className="flowFork">
-                          <GitBranch />
-                          {v.links.length}
-                        </em>
-                      ) : !v.links.length ? (
-                        <span>End</span>
-                      ) : null}
-                    </span>
-                    <div className="pathArt" aria-hidden="true">
-                      <SceneArt s={s} c={v.c} />
-                    </div>
-                    <strong>{mark?.change ? mark.title : v.c.title}</strong>
-                    {!narrow && (
-                      <span className="flowCopy">
-                        <span>
-                          {v.c.ripple ? "Revised · " : ""}
-                          {place || "Setting open"}
-                        </span>
-                        <span>
-                          {description === v.c.title ||
-                          description === v.c.title + "."
-                            ? v.c.beat
-                            : description}
-                        </span>
-                      </span>
-                    )}
-                    {people.map((p, i) => (
-                      <span
-                        className={
-                          "flowThread" +
-                          (v.c.refs.includes(p.id) ? "" : " offstage")
-                        }
-                        key={p.id}
-                        draggable={v.c.refs.includes(p.id)}
-                        onDragStart={(e) => start(e, p, v.c.id)}
-                        title={
-                          v.c.refs.includes(p.id)
-                            ? "Drag to connect " + p.name + " · Shift to move"
-                            : undefined
-                        }
-                        style={{ top: first + slot * i, color: p.color }}
-                      >
-                        {v.c.refs.includes(p.id) && <b>{!compact && p.name}</b>}
-                      </span>
-                    ))}
-                    {!people.length && (
-                      <span className="flowNone">
-                        {all.length ? "Offstage" : "No cast"}
-                      </span>
-                    )}
-                    {!!count && !active.length && (
-                      <span className="flowMore">+{count}</span>
-                    )}
+                    {a.name}
                   </button>
                 );
               })}
+              {(board.gesture.current || board.source) && (
+                <svg
+                  className="flowEdges boardOverlay"
+                  width={worldW}
+                  height={worldH}
+                >
+                  {board.overlay}
+                </svg>
+              )}
             </div>
           </div>
+        </div>
+        <div className="boardStrip">
+          {board.bar}
+          <div className="boardHint">{board.hint}</div>
+          {sections.length > 0 && (
+            <select
+              aria-label="Jump to section"
+              value={c.act}
+              onChange={(e) => {
+                const a = sections.find((v) => v.id === e.target.value);
+                if (a) {
+                  pick(a.nodes[0].c.id);
+                  select([]);
+                  fitList(a.nodes);
+                }
+              }}
+            >
+              {sections.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name}
+                </option>
+              ))}
+            </select>
+          )}
+          <button title="Edit section" onClick={() => open("act", c.act)}>
+            <Layers />
+          </button>
         </div>
         <div
           className={
@@ -1388,6 +1847,8 @@ export function Flow({
           </svg>
           <span
             style={{
+              top: ((box.y - oy) / (worldH * z)) * 100 + "%",
+              height: (box.h / (worldH * z)) * 100 + "%",
               left: ((box.x - ox) / (worldW * z)) * 100 + "%",
               width: (box.w / (worldW * z)) * 100 + "%",
             }}
@@ -1444,7 +1905,7 @@ export function Flow({
                 <PenLine />
                 <span>Edit</span>
               </button>
-              <button title="Show in Freeform" onClick={() => reveal(c.id)}>
+              <button title="Focus on scene" onClick={() => fitList([n])}>
                 <Focus />
               </button>
             </div>
@@ -1487,6 +1948,7 @@ export function Flow({
                   aria-pressed={active.includes(p.id)}
                   onClick={() => trace(p.id)}
                 >
+                  <Avatar p={p} />
                   <Dot p={p} />
                   {p.name}
                 </button>
@@ -1560,7 +2022,13 @@ export function Flow({
                   <small>
                     <GitBranch /> Story decision
                   </small>
-                  <button onClick={() => visit(g.byId.get(n.links[0].id)!)}>
+                  <button
+                    onClick={() => {
+                      const dest = g.byId.get(n.links[0].id);
+                      if (dest) visit(dest);
+                      else setPath(n.links[0]);
+                    }}
+                  >
                     {g.person.get(c.choices[0].characterId || "")?.name} ·{" "}
                     {c.choices[0].label} <ArrowRight />
                   </button>

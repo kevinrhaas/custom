@@ -1,0 +1,614 @@
+.journeyPage {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  background: #0d0e19;
+  --rule: #292b3d;
+  --wash: color-mix(in srgb, var(--person) 9%, #121321);
+  --ink: color-mix(in srgb, var(--person) 72%, white);
+}
+.journeyPage :is(button, input, select) {
+  font-size: 12px;
+  padding: 8px 10px;
+}
+.journeyPage button {
+  gap: 6px;
+}
+.journeyPage button svg.lucide,
+.journeyPage svg.lucide {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.journeyRoster,
+.journeyMain,
+.journeySplit,
+.journeyBeat,
+.journeyTrail {
+  min-width: 0;
+  min-height: 0;
+}
+.journeyRoster,
+.journeyMain {
+  display: flex;
+  flex-direction: column;
+}
+.journeyRoster {
+  padding: 20px 12px 12px;
+  gap: 14px;
+  background: #12131f;
+  border-right: 1px solid var(--rule);
+}
+.journeyCaption,
+.journeyRoster > div button,
+.journeyActions,
+.journeyFaces,
+.journeyScene,
+.journeyTop,
+.journeyChart > div:first-child,
+.journeyChart > div:last-child,
+.journeyChart span,
+.journeyScene b,
+.journeyPicker > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.journeyCaption {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ddd5ff;
+  padding-inline: 5px;
+}
+.journeyRoster label {
+  position: relative;
+  flex: none;
+}
+.journeyRoster label svg {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  color: #8487a8;
+}
+.journeyRoster label input {
+  padding-left: 31px;
+}
+.journeyRoster > div:nth-child(3) {
+  overflow: auto;
+  flex: 1;
+}
+.journeyRoster > div button {
+  width: 100%;
+  text-align: left;
+  gap: 11px;
+  padding: 10px;
+}
+.journeyRoster > div button[aria-pressed="true"],
+.journeyChoice[aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--person) 20%, #242439);
+}
+.journeyRoster button > span:not(.avatar) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.journeyRoster .avatar,
+.journeyTop > .avatar {
+  box-shadow:
+    0 0 0 2px #151625,
+    0 0 0 3px var(--person);
+}
+.journeyMain {
+  position: relative;
+  background: radial-gradient(75% 55% at 0% 0%, var(--wash), transparent);
+  overflow: auto;
+  isolation: isolate;
+}
+.journeyTop {
+  padding: 20px 26px 14px;
+  gap: 14px;
+}
+.journeyTop > .avatar {
+  width: 43px;
+  height: 43px;
+  font-size: 17px;
+}
+.journeyTop > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.journeyMain h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.journeyMain p {
+  font-size: 12px;
+  color: #bcbed5;
+  margin: 7px 0 10px;
+  line-height: 1.6;
+}
+.journeyTop p {
+  margin: 3px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.journeyTop select,
+.journeyPage .addPerson {
+  display: none;
+}
+.journeyMain
+  button:not(
+    .primary,
+    .danger,
+    .journeyStop,
+    .journeyGap,
+    .journeyChoice,
+    .flowSwitch button,
+    .journeyPicker button
+  ) {
+  background: #202135;
+  color: #d6d6ec;
+}
+.journeyMain .flowSwitch [aria-pressed="true"] {
+  background: #362958;
+  color: #eaddff;
+}
+.journeyChart {
+  margin: 0 24px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: linear-gradient(107deg, #171927, #141522);
+  color: var(--person);
+  font-size: 12px;
+  font-weight: 750;
+}
+.journeyChart > div:first-child,
+.journeyChart > div:last-child {
+  justify-content: space-between;
+}
+.journeyChart span {
+  flex: none;
+  color: var(--ink);
+}
+.journeyChart small,
+.journeyTrail small,
+.journeyScene small,
+.journeyChoice small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a9adc6;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.journeyPlot {
+  position: relative;
+  margin: 5px 0;
+  height: clamp(50px, 8vh, 96px);
+  cursor: crosshair;
+}
+.journeyPlot svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+.journeyPlot i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  width: 10px;
+  height: 10px;
+  background: #171927;
+  border: 2px solid var(--person);
+  pointer-events: none;
+}
+.journeyPlot .fork {
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 2px;
+}
+.journeyPlot .rated,
+.journeyPlot .over {
+  background: var(--person);
+}
+.journeyPlot .current {
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--person) 17%, transparent),
+    0 0 18px var(--person);
+  background: white;
+  width: 13px;
+  height: 13px;
+  z-index: 1;
+}
+.journeyActions {
+  margin: 12px 24px;
+  flex-wrap: wrap;
+}
+.journeyActions select {
+  width: min(260px, 42%);
+  margin-right: auto;
+}
+.journeyPicker {
+  z-index: 3;
+  position: absolute;
+  right: 20px;
+  top: 18%;
+  padding: 14px;
+  border-radius: 12px;
+  background: #1a1c2d;
+  border: 1px solid #45465e;
+  box-shadow: 0 18px 140px #000a;
+  width: min(430px, 92%);
+  font-size: 13px;
+}
+.journeyPicker > div:first-child {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.journeyPicker > div:last-child {
+  overflow: auto;
+  max-height: 35vh;
+  margin-top: 5px;
+}
+.journeyPicker > div:last-child button {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  justify-content: start;
+}
+.journeySplit {
+  display: grid;
+  grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  flex: 1;
+  min-height: 240px;
+}
+.journeyTrail,
+.journeyBeat {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.journeyTrail {
+  padding: 14px 14px 35px 34px;
+}
+.journeyTrail > div {
+  position: relative;
+  padding-bottom: 10px;
+}
+.journeyTrail > div:before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--person);
+  opacity: 0.4;
+}
+.journeyTrail > div:first-child:before {
+  top: 50%;
+}
+.journeyTrail > div:last-child:before {
+  bottom: 50%;
+}
+.journeyPage .journeyGap {
+  font-size: 11px;
+  text-align: left;
+  color: #aeb3d5;
+  padding: 4px 8px;
+  margin: 0 0 8px;
+}
+.journeyStop {
+  display: flex;
+  position: relative;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: #181927;
+}
+.journeyPage .journeyStop {
+  padding: 12px;
+  gap: 11px;
+}
+.journeyStop[aria-current="true"] {
+  background: var(--wash);
+  border-color: var(--person);
+}
+.journeyStop:before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5px);
+  left: -19px;
+  border-radius: 10px;
+  width: 7px;
+  height: 7px;
+  background: #161927;
+  border: 2px solid var(--person);
+}
+.journeyStop[aria-current="true"]:before {
+  background: var(--person);
+  box-shadow: 0 0 10px var(--person);
+}
+.journeyStop > div:first-child {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.journeyStop > div:nth-child(2) {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.journeyStop strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.journeyStop svg.lucide {
+  color: #ffd590;
+}
+.journeyBeat {
+  padding: 16px clamp(14px, 2.2vw, 38px) 50px;
+  background: #131421;
+  border-left: 1px solid var(--rule);
+}
+.journeyScene {
+  margin: 18px 0 10px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.journeyScene:first-child {
+  margin-top: 0;
+}
+.journeyScene > :first-child {
+  margin-right: auto;
+  color: #c8b9fa;
+}
+.journeyFaces {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.journeyFaces button,
+.journeyScene button {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.journeyFaces .avatar {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+}
+.journeyNotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+  background: #191b2a;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 16px;
+}
+.journeyNotes label,
+.journeyNotes small {
+  font-weight: 700;
+  font-size: 12px;
+  color: #d9d9eb;
+}
+.journeyNotes input {
+  padding: 10px;
+}
+.journeyNotes > div {
+  grid-column: 1/-1;
+}
+.journeyRating {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+}
+.journeyRating button {
+  flex: 1;
+  white-space: normal;
+  font-size: 11px;
+  padding: 7px 4px;
+}
+.journeyMain .journeyRating button[aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--ink);
+  border-color: var(--person);
+}
+.journeyChoice {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: #191b2b;
+  margin-bottom: 6px;
+}
+.journeyChoice span {
+  min-width: 0;
+}
+.journeyChoice small {
+  display: block;
+  white-space: normal;
+  margin-top: 3px;
+}
+.journeyBeat blockquote {
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 10px 0;
+  padding: 6px 14px;
+  border-left: 2px solid var(--person);
+  color: #d3d2e0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journeyPlot i {
+    transition:
+      top 0.22s ease,
+      background 0.14s;
+  }
+  .journeyMain {
+    animation: liftIn 0.2s ease-out;
+  }
+}
+@media (max-width: 1080px) {
+  .journeyPage {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .journeyNotes {
+    grid-template-columns: 1fr;
+  }
+  .journeyTop {
+    gap: 9px;
+  }
+  .journeyTop button span {
+    display: none;
+  }
+}
+@media (max-width: 870px) {
+  .journeyPage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journeyRoster,
+  .journeyTop h2 {
+    display: none;
+  }
+  .journeyTop select,
+  .journeyPage .addPerson {
+    display: block;
+  }
+  .journeyTop {
+    padding: 14px 14px 10px;
+  }
+  .journeyChart,
+  .journeyActions {
+    margin-inline: 12px;
+  }
+  .journeyTop select {
+    padding: 5px 8px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+}
+@media (max-width: 670px) {
+  .journeyMain {
+    display: block;
+  }
+  .journeyTop {
+    flex-wrap: wrap;
+  }
+  .journeyTop .avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .journeyTop > div:first-of-type {
+    min-width: 48%;
+  }
+  .journeyTop p {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .journeyTop .flowSwitch {
+    flex-basis: 100%;
+  }
+  .journeyTop .flowSwitch button {
+    padding: 5px;
+  }
+  .journeyChart {
+    padding: 9px 12px;
+  }
+  .journeyChart small {
+    font-size: 10px;
+  }
+  .journeyChart > div:first-child small {
+    white-space: normal;
+    line-height: 1.3;
+    text-align: right;
+  }
+  .journeyActions {
+    margin: 9px;
+    gap: 4px;
+  }
+  .journeyActions select {
+    flex: 1;
+    min-width: 65px;
+    width: auto;
+    max-width: none;
+  }
+  .journeyActions :is(select, button) {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+  .journeySplit {
+    display: block;
+  }
+  .journeyTrail {
+    display: flex;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .journeyTrail > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+  }
+  .journeyTrail > div:before,
+  .journeyStop:before {
+    display: none;
+  }
+  .journeyPage .journeyGap {
+    margin: 0;
+    padding: 4px;
+  }
+  .journeyPage .journeyStop {
+    width: 202px;
+    padding: 7px 8px;
+    gap: 7px;
+  }
+  .journeyBeat {
+    overflow: visible;
+    padding-top: 12px;
+  }
+  .journeyMain h2 {
+    font-size: 19px;
+  }
+  .journeyNotes {
+    padding: 12px;
+  }
+  .journeyScene {
+    gap: 5px;
+  }
+  .journeyScene button {
+    padding: 6px;
+  }
+  .journeyRating {
+    gap: 3px;
+  }
+  .journeyRating button {
+    font-size: 10px;
+  }
+  .journeyPicker {
+    right: 4%;
+    position: fixed;
+    top: 21%;
+  }
+}

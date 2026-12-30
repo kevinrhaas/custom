@@ -17,7 +17,6 @@ try {
   const snap = (name) => p.screenshot({ path: "/tmp/sl-" + name + ".png" });
   await p.goto(process.env.URL || "http://localhost:5184/");
   await p.locator(".flowNode").first().waitFor();
-  await p.getByLabel("Flow layout").selectOption("Flow");
   await p
     .locator('.flowRoster button[title="Vera Okafor"]')
     .dragTo(card("First Contact"));

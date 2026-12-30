@@ -18,22 +18,26 @@ try {
       errors.push(r.url());
   });
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.getByLabel("Flow layout").selectOption("Canvas");
   const el = (s) => p.getByText(s, { exact: true }).first(),
     click = async (t) => el(t).click(),
     snap = async (n) => p.screenshot({ path: "/tmp/" + n + ".png" });
-  await p.locator(".node").first().waitFor();
-  await click("First Contact");
+  await p.locator(".flowNode").first().waitFor();
+  await p
+    .locator(".flowNode")
+    .getByText("First Contact", { exact: true })
+    .dblclick();
   await snap("edit");
   await p.getByText(/^Decisions/).click();
   await snap("choice");
   await click("Create version");
   await p.waitForTimeout(170);
-  assert.equal(await p.locator(".node").count(), 5);
+  assert.equal(await p.locator(".flowNode").count(), 5);
+  await p.getByTitle("Story tools").click();
   await click("Versions");
   await p.locator(".entry").filter({ hasText: "Original" }).first().click();
-  assert.equal(await p.locator(".node").count(), 7);
-  await click("Templates");
+  assert.equal(await p.locator(".flowNode").count(), 7);
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("Templates", { exact: true }).click();
   await snap("templates");
   await click("Star Wars");
   await click("Driving Miss Daisy");
@@ -42,7 +46,8 @@ try {
   await click("Create story");
   await p.waitForTimeout(200);
   await snap("mix");
-  await click("New story");
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("New story", { exact: true }).click();
   await p
     .locator("textarea")
     .first()
@@ -53,17 +58,17 @@ try {
   await click("Create story");
   await p.waitForTimeout(300);
   await snap("hundreds");
-  await p.getByTitle("Fit all scenes (F)").click();
+  await p.getByTitle("Fit flow").click();
   await p.waitForTimeout(200);
-  assert.equal(await p.locator(".node").count(), 400);
+  assert.equal(await p.locator(".flowNode").count(), 400);
   await snap("fit");
+  await p.getByTitle("Story tools").click();
   await p.locator(".nav>button").filter({ hasText: "Characters" }).click();
   await p.getByPlaceholder("Search…").fill("Mara");
   await p.locator(".entry").first().click();
   await p.keyboard.press("Escape");
   await p.reload();
-  await p.locator(".node").first().waitFor();
-  await p.getByLabel("Flow layout").selectOption("Flow");
+  await p.locator(".flowNode").first().waitFor();
   const jump = p.getByLabel("Jump to scene");
   assert.equal(await jump.locator("option").count(), 400);
   assert.ok((await p.locator(".flowRoster button").count()) >= 60);
@@ -72,7 +77,7 @@ try {
   await p.locator('.flowNode[aria-label^="400 "]').waitFor();
   await click("Outline");
   assert.equal(await p.locator(".outline").count(), 400);
-  await click("My stories");
+  await p.getByTitle("My stories").click();
   await snap("home");
   await p
     .locator("article")
@@ -84,7 +89,6 @@ try {
   await click("Script");
   await p.locator("textarea").first().fill("This is a test.");
   await p.getByTitle("Flow", { exact: true }).click();
-  await p.getByLabel("Flow layout").selectOption("Canvas");
   await p.reload();
   await click("Script");
   assert.equal(

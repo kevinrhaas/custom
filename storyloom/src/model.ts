@@ -54,6 +54,7 @@ export interface Edge {
 export interface Scene {
   // Optional Paths coordinates. Freeform keeps its own x, y and z.
   pathPosition?: { x: number; y: number };
+  journey?: { person: string; goal: string; shift: string; value: number }[];
   narration?: boolean;
   alternative?: import("./alternatives").Alternative;
   source?: {
@@ -88,6 +89,7 @@ export interface Scene {
   z: number;
 }
 export interface Story {
+  flowLayoutReady?: boolean;
   planSource?: string;
   simulation?: import("./simulation").Simulation;
   threads?: import("./flowEdit").Thread[];
@@ -206,6 +208,7 @@ export function changeFormat(s: Story, format: string) {
 }
 export function blank(): Story {
   return {
+    flowLayoutReady: true,
     id: uid(),
     updated: Date.now(),
     title: "Untitled story",
@@ -539,6 +542,110 @@ export function example() {
       outcome: "The commander must broadcast from her own ship.",
     },
   ];
+  // Authored beats for the opening sample. Other stories start unrated.
+  const beats: [number, number, number, string, string][] = [
+    [
+      0,
+      0,
+      1,
+      "Make Elias answer the whistle.",
+      "For the first time in twelve years, he answers.",
+    ],
+    [
+      0,
+      1,
+      0,
+      "Get Mira to recognize his voice.",
+      "She still knows their four notes.",
+    ],
+    [
+      0,
+      3,
+      -1,
+      "Find out when the call was sent.",
+      "The time stamp rules out a recording.",
+    ],
+    [
+      1,
+      0,
+      2,
+      "Plot a course to Elias.",
+      "The silence gives her two destinations.",
+    ],
+    [
+      1,
+      3,
+      1,
+      "Separate the two transmissions.",
+      "He finds a map in the pauses.",
+    ],
+    [
+      2,
+      2,
+      -2,
+      "Salvage the flight record before Vale does.",
+      "Her own name is on the manifest.",
+    ],
+    [
+      2,
+      4,
+      1,
+      "Make Vera destroy the evidence.",
+      "He knows what she stands to lose.",
+    ],
+    [
+      3,
+      0,
+      -1,
+      "Bring her brother through the gate.",
+      "She can hear a thousand other ships.",
+    ],
+    [3, 3, 0, "Find a way to reach every ship.", "The gate only works once."],
+    [4, 0, -2, "Take Elias home.", "Saving him would erase the evacuation."],
+    [
+      4,
+      1,
+      1,
+      "Show Mira what her rescue would cost.",
+      "He finally sees his sister grown up.",
+    ],
+    [
+      5,
+      2,
+      2,
+      "Get the manifest out to the fleet.",
+      "She risks her ship to give Ren an opening.",
+    ],
+    [
+      5,
+      3,
+      2,
+      "Guide the last transport through.",
+      "The fleet clears the gate.",
+    ],
+    [5, 4, -2, "Stop the broadcast.", "The whole fleet sees the manifest."],
+    [
+      6,
+      0,
+      1,
+      "Get the fleet to safety.",
+      "She lets Elias go and leaves a song behind.",
+    ],
+    [
+      6,
+      1,
+      2,
+      "Hear Mira finish their tune.",
+      "She gives them both a different ending.",
+    ],
+  ];
+  for (const [i, p, value, goal, shift] of beats)
+    (s.scenes[i].journey ??= []).push({
+      person: s.items[p].id,
+      value,
+      goal,
+      shift,
+    });
   arrange(s);
   return s;
 }

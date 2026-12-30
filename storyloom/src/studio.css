@@ -799,54 +799,6 @@ dialog[data-panel="writing"] {
   }
 }
 
-.flowTab,
-.layoutChoice {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-}
-.flowTab {
-  border-radius: 9px;
-}
-.flowTab.active button {
-  color: #e1d7ff;
-}
-.flowTab.active button:first-child {
-  padding-right: 8px;
-}
-.layoutChoice {
-  position: relative;
-  gap: 3px;
-  color: #d2bcff;
-  font-size: 11px;
-  padding: 0 8px;
-  min-height: 30px;
-  cursor: pointer;
-  border-left: 1px solid #ffffff22;
-}
-.layoutChoice svg.lucide {
-  width: 13px;
-  height: 13px;
-  display: block;
-}
-.layoutChoice select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  padding: 0;
-}
-.layoutChoice:hover,
-.layoutChoice:focus-within {
-  background: #ffffff12;
-  color: white;
-  border-radius: 6px;
-}
-.layoutChoice:focus-within {
-  outline: 2px solid #ad91fc;
-}
 header:has(.storyMenu) {
   gap: 10px;
 }
@@ -883,21 +835,10 @@ header:has(.storyMenu) {
   header:has(.storyMenu) .brand {
     display: none;
   }
-  .layoutChoice {
-    padding: 0 4px;
-  }
-}
-@media (min-width: 621px) and (max-width: 780px) {
-  .layoutChoice span {
-    display: none;
-  }
 }
 @media (max-width: 390px) {
   .tabs button {
     padding-inline: 7px;
-  }
-  .layoutChoice {
-    font-size: 10px;
   }
   header:has(.storyMenu) {
     gap: 4px;

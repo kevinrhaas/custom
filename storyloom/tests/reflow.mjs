@@ -41,11 +41,12 @@ try {
     });
   });
   await p.goto(url);
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await click("Templates");
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("Templates", { exact: true }).click();
   await click("Full texts · 16");
   await click("Pride and Prejudice");
   await click("Open in Flow");
+  await p.locator("dialog").waitFor({ state: "hidden" });
   await p.locator(".flowNode.chosen .flowCopy").waitFor();
   const chosen = p.locator(".flowNode.chosen .flowCopy");
   assert.match(await chosen.innerText(), /Longbourn/);
@@ -79,12 +80,12 @@ try {
   await label("New location name").fill("Bennet library");
   await click("Save scene");
   await chosen.filter({ hasText: "Bennet library" }).waitFor();
-  await p.getByTitle("Flow", { exact: true }).click();
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await click("Templates");
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("Templates", { exact: true }).click();
   await click("Full texts · 16");
   await click("Macbeth");
   await click("Open in Flow");
+  await p.locator("dialog").waitFor({ state: "hidden" });
   await p.getByLabel("Jump to scene").selectOption({ index: pivot });
   await p
     .locator(".flowConnections button")

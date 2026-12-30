@@ -5,7 +5,12 @@ import {
   type KeyboardEvent,
 } from "react";
 import type { FlowNode } from "./flowGraph";
-import type { Layout, PathMove, Point } from "./pathLayout";
+import {
+  applyPathMove,
+  type Layout,
+  type PathMove,
+  type Point,
+} from "./pathLayout";
 import type { Story } from "./model";
 
 interface Gesture {
@@ -13,6 +18,7 @@ interface Gesture {
   id: string;
   down: Point;
   start: Point;
+  translate: ReturnType<Layout["drag"]>;
   scale: number;
   active: boolean;
 }
@@ -25,6 +31,7 @@ export function usePathDrag(
   select: (id: string) => void,
   change: (fn: (story: Story) => void) => void,
   preview: (pos?: PathMove) => void,
+  selected: string[] = [],
 ) {
   const gesture = useRef<Gesture | null>(null);
   const suppress = useRef(false);
@@ -46,12 +53,8 @@ export function usePathDrag(
       window.removeEventListener("keydown", key);
     };
   }, []);
-  function save(id: string, point: Point) {
-    const pos = layout.saved(point);
-    change((d) => {
-      const scene = d.scenes.find((v) => v.id === id);
-      if (scene) scene.pathPosition = pos;
-    });
+  function save(move: PathMove) {
+    change((d) => applyPathMove(d.scenes, layout, move));
   }
   function down(e: Pointer, node: FlowNode, card: HTMLElement) {
     // Retain native click and double-click until crossing the drag threshold.
@@ -61,16 +64,16 @@ export function usePathDrag(
       id: node.c.id,
       start: { x: layout.px(node), y: layout.py(node) },
       down: { x: e.clientX, y: e.clientY },
+      translate: layout.drag(node, selected),
       scale: zoom,
       active: false,
     };
   }
   function point(e: Pointer, t: Gesture) {
-    return {
-      id: t.id,
-      x: t.start.x + (e.clientX - t.down.x) / t.scale,
-      y: t.start.y + (e.clientY - t.down.y) / t.scale,
-    };
+    return t.translate(
+      (e.clientX - t.down.x) / t.scale,
+      (e.clientY - t.down.y) / t.scale,
+    );
   }
   function move(e: Pointer) {
     const t = gesture.current;
@@ -96,7 +99,7 @@ export function usePathDrag(
     cancel();
     if (drop && t.active) {
       const pos = point(e, t);
-      if (pos.x !== t.start.x || pos.y !== t.start.y) save(t.id, pos);
+      if (pos.x !== t.start.x || pos.y !== t.start.y) save(pos);
     }
   }
   function nudge(e: KeyboardEvent, node: FlowNode) {
@@ -108,7 +111,7 @@ export function usePathDrag(
     const dy = e.key === "ArrowDown" ? step : e.key === "ArrowUp" ? -step : 0;
     freeze(zoom);
     select(node.c.id);
-    save(node.c.id, { x: layout.px(node) + dx, y: layout.py(node) + dy });
+    save(layout.drag(node, selected)(dx, dy));
   }
   return { gesture, suppress, cancel, down, move, end, nudge };
 }

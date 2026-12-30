@@ -26,7 +26,10 @@ import { auth, login, load, save, local, retry, redirectResult } from "./store";
 import { type User } from "firebase/auth";
 import { SceneArt, ImageChooser, Styles } from "./SceneArt";
 import { type Pack } from "./motifs";
-import { Canvas, Avatar } from "./Canvas";
+import { assignArc } from "./arcLayout";
+import { Avatar } from "./Avatar";
+import { Journey } from "./JourneyPanel";
+import { migrateLayout, organizeFlow, hasLegacyLayout } from "./legacyLayout";
 import { Field, Num, Choice, Create, Specs } from "./Create";
 import { heading, download, importText, readJSON } from "./files";
 import { prepare, choiceLabel, type Decision } from "./decisions";
@@ -38,7 +41,6 @@ import {
   act,
   item,
   categories,
-  arrange,
   scene,
   order,
   addCast,
@@ -97,11 +99,14 @@ import {
   Layers,
   Waypoints,
   Route,
+  Footprints,
 } from "lucide-react";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./flow.css";
 import "./studio.css";
+import "./board.css";
+import "./journey.css";
 const icons = {
   Characters: Users,
   Locations: MapPin,
@@ -123,18 +128,15 @@ function Studio({ user }: { user: User | null }) {
     [active, set] = useState<Story>(),
     [err, error] = useState(""),
     [status, saved] = useState("Saved locally");
-  const layoutKey = "storyloom-flow-layout";
-  const [layout, setLayout] = useState(() =>
-    localStorage.getItem(layoutKey) === "Canvas" ? "Canvas" : "Flow",
-  );
+  const [actor, follow] = useState("");
   const [drawer, toggleDrawer] = useState(false);
-  const [view, show] = useState(layout),
+  const [view, show] = useState("Flow"),
     [side, sidebar] = useState(innerWidth > 940),
     [modal, dialog] = useState({ type: "", id: "" }),
     [hidden, hide] = useState<string[]>([]),
     [focus, light] = useState(""),
     [selected, select] = useState<string[]>([]),
-    [go, jump] = useState({ id: "open" }),
+    [go, jump] = useState<{ id: string; fit: boolean }>(),
     [notice, tell] = useState(""),
     [q, search] = useState("");
   const [discard, askDiscard] = useState(false);
@@ -230,8 +232,10 @@ function Studio({ user }: { user: User | null }) {
     hide([]);
     select([]);
     light("");
-    jump({ id: "open" });
-    show(home ? "Home" : layout);
+    jump(undefined);
+    follow("");
+    flowPaths.current = {};
+    show(home ? "Home" : "Flow");
     close();
     localStorage.setItem(key, s.id);
     if (innerWidth <= 940) sidebar(false);
@@ -273,9 +277,9 @@ function Studio({ user }: { user: User | null }) {
     };
     window.addEventListener("online", reconnect);
     load(user)
-      .then(({ stories: list, synced, recovered }) => {
+      .then(({ stories, synced, recovered }) => {
         if (!live) return;
-        list.forEach((s) => stageEdition(s));
+        const list = stories.map((s) => migrateLayout(stageEdition(s)));
         // A private link can select only a draft already in this account's library.
         const params = new URLSearchParams(location.hash.slice(1));
         const target = params.get("story");
@@ -341,6 +345,27 @@ function Studio({ user }: { user: User | null }) {
     if (i < 0 || text === c.text) return;
     scenes[i] = { ...c, text };
     record({ ...s, scenes }, true, c.id);
+  }
+  function editBeat(scene: Scene, beat: NonNullable<Scene["journey"]>[number]) {
+    const i = s.scenes.indexOf(scene);
+    if (i < 0 || !scene.refs.includes(beat.person)) return;
+    const scenes = s.scenes.slice();
+    scenes[i] = {
+      ...scene,
+      journey: [
+        ...(scene.journey || []).filter((b) => b.person !== beat.person),
+        beat,
+      ],
+    };
+    record(
+      { ...s, scenes },
+      scene.journey?.find((b) => b.person === beat.person)?.value ===
+        beat.value,
+      "journey:" + scene.id + ":" + beat.person,
+    );
+  }
+  function track(map: Record<string, string>) {
+    flowPaths.current = map;
   }
   function record(d: Story, typing: boolean, sceneId = "") {
     d.updated = Date.now();
@@ -460,33 +485,28 @@ function Studio({ user }: { user: User | null }) {
   const { type, id } = modal,
     stat = totals(s),
     book = isBook(s);
-  const visual = view === "Flow" || view === "Canvas";
-  function switchLayout(next: string) {
-    toggleDrawer(false);
-    setLayout(next);
-    localStorage.setItem(layoutKey, next);
-    if (next === "Canvas") {
-      const current = passage.current;
-      if (current && s.scenes.some((c) => c.id === current)) reveal(current);
-      else show(next);
-    } else {
-      const current = selected[0] || focus;
-      if (s.scenes.some((c) => c.id === current)) passage.current = current;
-      show(next);
-    }
-  }
+  const visual = view === "Flow" || view === "Journey";
   function reveal(id: string, fit = true) {
     toggleDrawer(false);
-    show("Canvas");
-    hide([]);
-    light(id);
-    select([]);
-    if (fit) jump({ id });
+    show("Flow");
+    if (fit) hide([]);
+    const sceneTarget = s.scenes.some((c) => c.id === id);
+    if (sceneTarget) passage.current = id;
+    light(sceneTarget ? "" : id);
+    jump({ id, fit });
     close();
     if (innerWidth <= 940) sidebar(false);
   }
-  function add(x: number, y: number, a: string) {
+  function journey(person: string, sceneId = "") {
+    close();
+    toggleDrawer(false);
+    follow(person);
+    passage.current = sceneId;
+    show("Journey");
+  }
+  function add(x: number, y: number, a: string, pos?: Scene["pathPosition"]) {
     const c = scene(s, a);
+    if (pos) c.pathPosition = pos;
     c.x = x;
     c.y = y;
     while (
@@ -534,7 +554,7 @@ function Studio({ user }: { user: User | null }) {
     act: "Story section",
     arcs: "Story arcs",
     arc: "Edit arc",
-    layout: "Organize freeform layout",
+    layout: "Organize Flow",
     batch: "Edit selection",
     export: "Export story",
     blanks: "Add blank scenes",
@@ -554,20 +574,12 @@ function Studio({ user }: { user: User | null }) {
     length: "Length & pacing",
     item: "Story details",
     guide: "Explore the sample",
-    help: "Freeform controls",
+    help: "Flow controls",
   };
   function visit(destination: string, target = "") {
     toggleDrawer(false);
-    if (destination === "locate") destination = visual ? view : layout;
-    if (destination === "Canvas" && target) {
-      reveal(target);
-      return;
-    }
-    if (destination === "Flow") {
-      passage.current = target;
-      refreshPassage((n) => n + 1);
-      light("");
-    }
+    if (destination === "locate" || (destination === "Flow" && target))
+      return reveal(target);
     close();
     show(destination);
     if (innerWidth <= 940) sidebar(false);
@@ -633,7 +645,7 @@ function Studio({ user }: { user: User | null }) {
   return (
     <div className="app">
       <header inert={!!type}>
-        {view === "Flow" && (
+        {visual && (
           <button
             className="storyMenu hamburger"
             title="Story tools"
@@ -643,7 +655,7 @@ function Studio({ user }: { user: User | null }) {
             <Menu />
           </button>
         )}
-        {!side && view !== "Home" && view !== "Flow" && (
+        {!side && view !== "Home" && !visual && (
           <button
             className="hamburger"
             title="Open sidebar"
@@ -692,65 +704,30 @@ function Studio({ user }: { user: User | null }) {
               {(
                 [
                   ["Flow", Route],
+                  ["Journey", Footprints],
                   ["Outline", List],
                   ["Script", FileText],
                 ] as const
-              ).map(([v, I]) =>
-                v === "Flow" ? (
-                  <div
-                    className={"flowTab" + (visual ? " active" : "")}
-                    key={v}
-                  >
-                    <button
-                      aria-pressed={visual}
-                      title="Flow"
-                      onClick={() => {
-                        if (!visual) show(layout);
-                      }}
-                    >
-                      <Route />
-                      Flow
-                    </button>
-                    {visual && (
-                      <label
-                        className="layoutChoice"
-                        title="Choose a Flow layout"
-                      >
-                        <span>{view === "Flow" ? "Paths" : "Freeform"}</span>
-                        <ChevronDown />
-                        <select
-                          aria-label="Flow layout"
-                          value={view}
-                          onChange={(e) => switchLayout(e.target.value)}
-                        >
-                          <option value="Flow">
-                            Paths · Characters and branches
-                          </option>
-                          <option value="Canvas">
-                            Freeform · Arrange cards in 2D or 3D
-                          </option>
-                        </select>
-                      </label>
-                    )}
-                  </div>
-                ) : (
-                  <button
-                    key={v}
-                    title={
-                      v === "Script" && editions.has(s.edition || "")
-                        ? "Read"
-                        : v
+              ).map(([v, I]) => (
+                <button
+                  key={v}
+                  title={
+                    v === "Script" && editions.has(s.edition || "") ? "Read" : v
+                  }
+                  className={view === v ? "active" : ""}
+                  aria-pressed={view === v}
+                  onClick={() => {
+                    if (view !== v) {
+                      select([]);
+                      toggleDrawer(false);
+                      show(v);
                     }
-                    className={view === v ? "active" : ""}
-                    onClick={() => show(v)}
-                  >
-                    <I />
-                    {v === "Script" && editions.has(s.edition || "")
-                      ? "Read"
-                      : v}
-                  </button>
-                ),
-              )}
+                  }}
+                >
+                  <I />
+                  {v === "Script" && editions.has(s.edition || "") ? "Read" : v}
+                </button>
+              ))}
             </div>
             <div className="end">
               <button
@@ -851,6 +828,21 @@ function Studio({ user }: { user: User | null }) {
                   <Waypoints />
                   <span>
                     Blank canvas<small>Build your own story map</small>
+                  </span>
+                  <ArrowRight />
+                </button>
+                <button
+                  onClick={() => {
+                    const sample = example();
+                    sample.title += " · Journey sample";
+                    create(sample);
+                    show("Journey");
+                  }}
+                >
+                  <Footprints />
+                  <span>
+                    Try the Journey sample
+                    <small>Open a new copy of The Last Signal</small>
                   </span>
                   <ArrowRight />
                 </button>
@@ -955,21 +947,16 @@ function Studio({ user }: { user: User | null }) {
           </div>
         </main>
       ) : (
-        <div
-          className={view === "Flow" ? "work pathLayout" : "work"}
-          inert={!!type}
-        >
-          {(view === "Flow" ? drawer : side) && (
+        <div className={visual ? "work pathLayout" : "work"} inert={!!type}>
+          {(visual ? drawer : side) && (
             <>
               <div
                 className="shade"
-                onClick={() =>
-                  view === "Flow" ? toggleDrawer(false) : sidebar(false)
-                }
+                onClick={() => (visual ? toggleDrawer(false) : sidebar(false))}
               />
               <aside
                 onClick={() => {
-                  if (view === "Flow") toggleDrawer(false);
+                  if (visual) toggleDrawer(false);
                 }}
               >
                 <div className="side-top">
@@ -980,7 +967,7 @@ function Studio({ user }: { user: User | null }) {
                   <button
                     title="Collapse sidebar"
                     onClick={() =>
-                      view === "Flow" ? toggleDrawer(false) : sidebar(false)
+                      visual ? toggleDrawer(false) : sidebar(false)
                     }
                   >
                     <PanelLeftClose />
@@ -1019,37 +1006,36 @@ function Studio({ user }: { user: User | null }) {
                       <Plus />
                     </button>
                   </h4>
-                  {view !== "Flow" &&
-                    s.arcs.map((r) => (
-                      <div
-                        className={"arcrow " + (focus === r.id ? "lit" : "")}
-                        key={r.id}
+                  {s.arcs.map((r) => (
+                    <div
+                      className={"arcrow " + (focus === r.id ? "lit" : "")}
+                      key={r.id}
+                    >
+                      <button
+                        title="Highlight arc"
+                        onClick={() =>
+                          focus === r.id && view === "Flow"
+                            ? light("")
+                            : reveal(r.id)
+                        }
                       >
-                        <button
-                          title="Highlight arc"
-                          onClick={() =>
-                            focus === r.id ? light("") : reveal(r.id, false)
-                          }
-                        >
-                          <span className="strand" style={{ color: r.color }} />
-                          {r.name}
-                        </button>
-                        <button
-                          title={
-                            hidden.includes(r.id) ? "Show arc" : "Hide arc"
-                          }
-                          onClick={() =>
-                            hide((v) =>
-                              v.includes(r.id)
-                                ? v.filter((k) => k !== r.id)
-                                : [...v, r.id],
-                            )
-                          }
-                        >
-                          {hidden.includes(r.id) ? <EyeOff /> : <Eye />}
-                        </button>
-                      </div>
-                    ))}
+                        <span className="strand" style={{ color: r.color }} />
+                        {r.name}
+                      </button>
+                      <button
+                        title={hidden.includes(r.id) ? "Show arc" : "Hide arc"}
+                        onClick={() =>
+                          hide((v) =>
+                            v.includes(r.id)
+                              ? v.filter((k) => k !== r.id)
+                              : [...v, r.id],
+                          )
+                        }
+                      >
+                        {hidden.includes(r.id) ? <EyeOff /> : <Eye />}
+                      </button>
+                    </div>
+                  ))}
                   <hr />
                   <h4>
                     <button onClick={() => open("Characters")}>Cast</button>
@@ -1176,38 +1162,45 @@ function Studio({ user }: { user: User | null }) {
               key={s.id + passageKey}
               s={s}
               open={open}
-              reveal={reveal}
-              initial={cast.find((p) => p.id === focus)?.id}
-            />
-          ) : view === "Canvas" ? (
-            <Canvas
-              firstLook={firstLook && !type && s.scenes.length > 0}
-              dismissTip={() => welcome(false)}
               {...{
-                s,
-                change,
-                open,
                 hidden,
-                focus,
-                setFocus: light,
                 selected,
                 select,
                 go,
-                add,
-                toggle: () => sidebar(true),
-                compact: !side,
+                focus,
+                journey,
+                track,
+                follow,
               }}
+              route={flowPaths.current}
+              light={light}
+              toggleArc={(id) =>
+                hide((v) =>
+                  v.includes(id) ? v.filter((k) => k !== id) : [...v, id],
+                )
+              }
+              clearFocus={() => light("")}
+              showAll={() => hide([])}
+              handled={() => jump(undefined)}
+              add={(point, section) => add(point.x, point.y, section, point)}
+            />
+          ) : view === "Journey" ? (
+            <Journey
+              key={s.id}
+              route={flowPaths.current}
+              {...{ s, actor, follow, open, change, toast, track, editBeat }}
+              start={passage.current}
+              remember={(id) => {
+                passage.current = id;
+              }}
+              locate={reveal}
             />
           ) : view === "Script" && editions.has(s.edition || "") ? (
             <Reader
               key={s.id + passageKey}
               start={passage.current}
-              flow={(id) => {
-                passage.current = id;
-                light("");
-                show("Flow");
-              }}
-              {...{ s, open, reveal }}
+              flow={reveal}
+              {...{ s, open }}
             />
           ) : (
             <DocumentView
@@ -1337,11 +1330,15 @@ function Studio({ user }: { user: User | null }) {
                     </span>
                     <ArrowRight />
                   </button>
-                  <button onClick={() => visit("Flow", s.scenes[0].id)}>
-                    <Route />
+                  <button
+                    onClick={() => journey(cast[0]?.id || "", s.scenes[0].id)}
+                  >
+                    <Footprints />
                     <span>
                       Follow a character
-                      <small>Pick a name to trace their appearances</small>
+                      <small>
+                        Explore their choices, goals and turning points
+                      </small>
                     </span>
                     <ArrowRight />
                   </button>
@@ -1425,7 +1422,7 @@ function Studio({ user }: { user: User | null }) {
                             return;
                           }
                           create({
-                            ...stageEdition(draft),
+                            ...migrateLayout(stageEdition(draft)),
                             id: uid(),
                             updated: Date.now(),
                             version: undefined,
@@ -1632,9 +1629,7 @@ function Studio({ user }: { user: User | null }) {
                     </>
                   )}
                   <button onClick={() => open("icons")}>Scene icons</button>
-                  <button onClick={() => open("help")}>
-                    Freeform controls
-                  </button>
+                  <button onClick={() => open("help")}>Flow controls</button>
                   <button onClick={() => open("account")}>
                     {user?.displayName || "Sign in with Google"}
                   </button>
@@ -1707,20 +1702,20 @@ function Studio({ user }: { user: User | null }) {
               )}
               {type === "help" && (
                 <p>
-                  Drag cards to move them. Drag the background to pan. Scroll or
-                  pinch to zoom. Drag a colored port to another scene to connect
-                  them. Click a line to edit it. Shift-click scenes or draw a
-                  selection box to move a group. Press F to fit, ⌘K to search,
-                  Escape to clear. In 3D mode, drag to orbit. Use scene depth to
-                  separate layers.
+                  Double-click a card to edit. Drag cards to move them and drag
+                  names to connect character appearances. Drag the background to
+                  pan. Scroll or pinch to zoom. Drag a colored port to another
+                  scene to connect them. Click a line to edit it. Shift-click
+                  scenes or draw a selection box to move a group. Press Delete
+                  to edit the group, F to fit, ⌘K to search, Escape to clear. In
+                  3D mode, drag to orbit. Use scene depth to separate layers.
+                  Click an arc to highlight it or drag its name onto a card to
+                  move that scene to the arc. Open Journey to track one
+                  character’s goals, choices and changes across scenes.
                 </p>
               )}
               {type === "blanks" && (
-                <BlankScenes
-                  s={s}
-                  change={change}
-                  fit={() => (view === "Flow" ? close() : reveal(""))}
-                />
+                <BlankScenes s={s} change={change} fit={() => reveal("")} />
               )}
               {type === "generate" && (
                 <Generate
@@ -1751,6 +1746,7 @@ function Studio({ user }: { user: User | null }) {
                   open,
                   close,
                   reveal,
+                  journey,
                   selected,
                   select,
                   q,
@@ -1857,7 +1853,13 @@ function SceneEdit({
         edited = { ...v, refs: [...v.refs, place.id] };
       }
       if (idx < 0) d.scenes.push(edited);
-      else d.scenes[idx] = edited;
+      else {
+        if (c.arc !== edited.arc) {
+          assignArc(d, [c.id], edited.arc);
+          edited = { ...edited, pathPosition: undefined };
+        }
+        d.scenes[idx] = edited;
+      }
       order(d);
     });
     if (next) next();
@@ -2297,6 +2299,7 @@ function Manage({
   open,
   close,
   reveal,
+  journey,
   selected,
   select,
   q,
@@ -2305,6 +2308,7 @@ function Manage({
   type: string;
   id: string;
   selected: string[];
+  journey: (person: string) => void;
   q: string;
   search: (q: string) => void;
 }) {
@@ -2321,6 +2325,7 @@ function Manage({
   const [line, edit] = useState(() => s.edges[+id]);
   const [people, mark] = useState<string[]>([]);
   const [section, to] = useState(""),
+    [band, groupBy] = useState(""),
     [rename, replace] = useState(true);
   const matches = (text: string) =>
     text.toLowerCase().includes(q.toLowerCase());
@@ -2357,16 +2362,33 @@ function Manage({
     return (
       <>
         <p>
-          Arrange every scene in reading order, grouped by section. Keep
-          connections and reset custom positions and depth. Undo will restore
-          the previous layout.
+          Arrange the whole story without changing its text, choices or reading
+          order. Undo restores your previous positions.
         </p>
-        <button className="primary" onClick={() => done(arrange, true)}>
-          <Network />
-          Auto layout & fit
+        <button
+          className="primary"
+          onClick={() => done((d) => organizeFlow(d, "auto"), true)}
+        >
+          <Network /> Auto layout &amp; fit
         </button>
+        <button onClick={() => done((d) => organizeFlow(d, "sections"), true)}>
+          <Layers /> Group by section
+        </button>
+        <button onClick={() => done((d) => organizeFlow(d, "arcs"), true)}>
+          <GitBranch /> Group by story arc
+        </button>
+        {s.scenes.length > 0 && (
+          <button
+            onClick={() => done((d) => organizeFlow(d, "freeform"), true)}
+          >
+            <History />
+            {hasLegacyLayout(s)
+              ? "Restore original card positions"
+              : "Use original grid"}
+          </button>
+        )}
         <button onClick={() => open("sections")}>Manage sections</button>
-        <button onClick={() => open("help")}>Freeform controls</button>
+        <button onClick={() => open("help")}>Flow controls</button>
       </>
     );
   if (type === "overview" || type === "length") {
@@ -2536,6 +2558,11 @@ function Manage({
             Update full name in scene drafts and notes
           </label>
         )}
+        {obj && p.kind === "Characters" && (
+          <button onClick={() => journey(id)}>
+            <Footprints /> Character journey
+          </button>
+        )}
         {obj && (
           <button onClick={() => reveal(id)}>
             <Focus />
@@ -2610,7 +2637,8 @@ function Manage({
       done((d) => {
         d.acts.splice(idx, 1);
         d.acts.splice(idx + dir, 0, a);
-        arrange(d);
+        order(d);
+        organizeFlow(d, "sections");
       }, true);
     }
     return (
@@ -2755,6 +2783,23 @@ function Manage({
           Assign cast to selection
         </button>
         <label>
+          Story arc for this group
+          <select value={band} onChange={(e) => groupBy(e.target.value)}>
+            <option value="">Choose story arc</option>
+            {s.arcs.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          disabled={!band}
+          onClick={() => done((d) => assignArc(d, selected, band), true)}
+        >
+          Assign to arc
+        </button>
+        <label>
           Move to section
           <select value={section} onChange={(e) => to(e.target.value)}>
             <option value="">Choose section</option>
@@ -2772,7 +2817,8 @@ function Manage({
               d.scenes.forEach((c) => {
                 if (selected.includes(c.id)) c.act = section;
               });
-              arrange(d);
+              order(d);
+              organizeFlow(d, "sections");
             }, true)
           }
         >
@@ -2994,7 +3040,7 @@ function DocumentView({
         j = i + dir;
       d.scenes[i].act = d.scenes[j].act;
       d.scenes.splice(j, 0, ...d.scenes.splice(i, 1));
-      arrange(d);
+      order(d);
     });
   }
   return (

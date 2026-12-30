@@ -6,7 +6,13 @@ export function cleanFlow(s: Story) {
   const people = new Set(
     s.items.filter((i) => i.kind === "Characters").map((p) => p.id),
   );
-  for (const c of s.scenes)
+  for (const c of s.scenes) {
+    if (c.journey) {
+      const cast = new Set(c.refs.filter((id) => people.has(id)));
+      // Only one beat per cast member in this scene.
+      c.journey = c.journey.filter(({ person }) => cast.delete(person));
+      if (!c.journey.length) delete c.journey;
+    }
     for (const choice of c.choices ?? []) {
       if (
         choice.characterId &&
@@ -15,6 +21,7 @@ export function cleanFlow(s: Story) {
       )
         delete choice.characterId;
     }
+  }
   if (!s.threads?.length) return;
   const scenes = new Map(s.scenes.map((c) => [c.id, c]));
   s.threads = s.threads.filter(

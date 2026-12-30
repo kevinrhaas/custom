@@ -17,11 +17,12 @@ const screenshot = (name) =>
   p.screenshot({ path: "/tmp/multi-" + name + ".png" });
 try {
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.getByLabel("Flow layout").selectOption("Canvas");
-  await click("Templates");
+  await p.getByTitle("Story tools").click();
+  await p.locator("aside").getByText("Templates", { exact: true }).click();
   await click("Full texts · 16");
   await p.locator(".library").getByText("Macbeth", { exact: true }).click();
   await click("Open in Flow");
+  await p.locator("dialog").waitFor({ state: "hidden" });
   await p.locator(".flowGuide .whatIf").click();
   await label("Search decisions").fill("Buy Banquo");
   await click("Add choice to multi-reflow");
@@ -47,7 +48,6 @@ try {
   );
   await p.setViewportSize({ width: 1420, height: 940 });
   await p.reload();
-  await p.getByLabel("Flow layout").selectOption("Flow");
   await label("Resolved scenes").waitFor();
   assert.equal(await chips.count(), 2);
   await click("Save combined draft");

@@ -57,8 +57,9 @@ export function QuickFind({ s, open, visit }: Tools) {
     const actions = [
       ["Story desk", "Progress, pacing and scene checks", "desk"],
       ["Writing room", "Focus on one scene", "writing"],
-      ["Flow · Paths", "Branches, choices and cast", "Flow"],
-      ["Flow · Freeform", "Arrange cards on a 2D or 3D canvas", "Canvas"],
+      ["Flow", "Arrange scenes, branches and connections in 2D or 3D", "Flow"],
+      ["Character journey", "Goals, choices and relationships", "Journey"],
+      ["Organize Flow", "Group scenes by section or arc", "layout"],
       ["Story outline", "Sections and order", "Outline"],
       ["Add blank scenes", "Plan a sequence", "blanks"],
       ["Generate text", "Draft empty scenes", "generate"],
@@ -83,7 +84,7 @@ export function QuickFind({ s, open, visit }: Tools) {
         kind: "Action",
         text: "",
         run: () =>
-          ["Home", "Outline", "Flow", "Canvas"].includes(v)
+          ["Home", "Outline", "Flow", "Journey"].includes(v)
             ? visit(v)
             : open(v, v === "writing" ? writingStart(s) : ""),
       })),
@@ -101,9 +102,9 @@ export function QuickFind({ s, open, visit }: Tools) {
       ...[...s.items, ...s.acts, ...s.arcs].map((v) => ({
         title: v.name,
         kind: "kind" in v ? String(v.kind) : "color" in v ? "Arc" : "Section",
-        detail: "Highlight in Freeform",
+        detail: "Highlight in Flow",
         text: "notes" in v ? String(v.notes) : "",
-        run: () => visit("Canvas", v.id),
+        run: () => visit("locate", v.id),
       })),
     ];
   }, [s, open, visit]);

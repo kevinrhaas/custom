@@ -15,16 +15,17 @@ try {
       errors.push(r.url());
   });
   await p.goto(process.env.URL || "http://localhost:5184/");
-  await p.getByLabel("Flow layout").selectOption("Canvas");
   const click = (t) => p.getByText(t, { exact: true }).first().click();
   const shot = (n) => p.screenshot({ path: "/tmp/sl-" + n + ".png" });
   let count = 0;
   for (const [title, m] of Object.entries(rows)) {
-    await click("Templates");
+    await p.getByTitle("Story tools").click();
+    await p.locator("aside").getByText("Templates", { exact: true }).click();
     await click("Full texts · 16");
     await p.locator(".library").getByText(title, { exact: true }).click();
     if (!count) await shot("library5");
     await click("Open in Flow");
+    await p.locator("dialog").waitFor({ state: "hidden" });
     const jump = p.getByLabel("Jump to scene");
     await jump.waitFor();
     assert.equal(await jump.locator("option").count(), m.graphSize, title);
@@ -127,8 +128,6 @@ try {
         .waitFor();
       assert.equal(await jump.locator("option").count(), m.cards);
     } else await p.keyboard.press("Escape");
-    await p.getByTitle("Flow", { exact: true }).click();
-    await p.getByLabel("Flow layout").selectOption("Canvas");
     console.log(title, m.cards, "cards");
     count++;
   }

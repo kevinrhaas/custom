@@ -174,8 +174,9 @@ export function interactionPairs(g: Graph) {
     .sort((a, b) => b.count - a.count);
 }
 
-// Only unambiguous screenplay cues count. Co-presence alone never implies speech.
-export function exchanges(c: Scene, cast: Person[]) {
+// Unknown voices separate conversations. Keep individual turns so a
+// monologue also appears in the speaker’s journey.
+export function dialogueTurns(c: Scene, cast: Person[]) {
   const cues = new Map<string, Person | null>();
   for (const p of cast) {
     const name = p.name.trim().toUpperCase();
@@ -235,6 +236,11 @@ export function exchanges(c: Scene, cast: Person[]) {
       if (p && lines.length) turns.push({ p, text: lines.join(" ") });
       else if (cue === cue.toUpperCase() && lines.length) turns.push(null);
     }
+  return turns;
+}
+
+export function exchanges(c: Scene, cast: Person[]) {
+  const turns = dialogueTurns(c, cast);
   return turns.flatMap((turn, i) => {
     const reply = turns[i + 1];
     return turn && reply && turn.p !== reply.p ? [{ turn, reply }] : [];

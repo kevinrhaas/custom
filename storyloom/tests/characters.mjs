@@ -9,7 +9,6 @@ try {
   const click = (name) => p.getByRole("button", { name, exact: true }).click();
   await p.goto(process.env.URL || "http://localhost:5184/");
   await p.locator(".flowNode").first().waitFor();
-  await p.getByLabel("Flow layout").selectOption("Flow");
   const scenes = p.getByLabel("Jump to scene").locator("option");
   assert.equal(await scenes.count(), 7);
   assert.ok((await p.locator(".flowLink").count()) > 0);
@@ -38,14 +37,19 @@ try {
   await p.setViewportSize({ width: 390, height: 844 });
   await click("Cast");
   await click("Characters");
-  await p.getByTitle("Mira Chen", { exact: true }).click();
+  await p
+    .locator(".flowRoster")
+    .getByTitle("Mira Chen", { exact: true })
+    .click();
   assert.match(await p.locator(".flowGuide").textContent(), /5 scenes/);
   assert.ok(await p.locator(".flowLink[stroke-dasharray]").count());
   assert.ok(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
-  await p.getByTitle("Show in Freeform").click();
-  await p.locator(".node").first().waitFor();
+  const selected = await jump.inputValue();
+  await p.getByTitle("Focus on scene").click();
+  await p.locator(".flowNode.chosen").waitFor();
+  assert.equal(await jump.inputValue(), selected);
   assert.deepEqual(errors, []);
   console.log("Character flow passed");
 } finally {

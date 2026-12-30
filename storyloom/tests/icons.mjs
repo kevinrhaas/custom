@@ -9,9 +9,8 @@ test("Switch libraries without losing a scene or leaving Play", async () => {
     });
     page.setDefaultTimeout(6000);
     await page.goto(process.env.URL || "http://localhost:5184/");
-    await page.getByLabel("Flow layout").selectOption("Canvas");
     const click = (t) => page.getByText(t, { exact: true }).first().click();
-    await page.locator(".node").first().waitFor();
+    await page.locator(".flowNode").first().waitFor();
     assert.equal(await page.locator('symbol[id^="motif-"]').count(), 415);
     for (const [name, key] of [
       ["Blueprint", "lucide"],
@@ -20,11 +19,11 @@ test("Switch libraries without losing a scene or leaving Play", async () => {
       ["Poster", "mdi"],
       ["Arcade", "pixelarticons"],
     ]) {
-      await page.getByTitle("Scene icons").click();
+      await page.locator(".flowTitle").getByTitle("Scene icons").click();
       await page.locator(".styleShelf").getByText(name).click();
       await click("Apply to story");
       const all = await page
-        .locator(".node .sceneGlyph use")
+        .locator(".flowNode .sceneGlyph use")
         .evaluateAll((nodes) =>
           nodes.map((n) => [
             n.closest(".symbolArt").dataset.library,
@@ -37,21 +36,24 @@ test("Switch libraries without losing a scene or leaving Play", async () => {
           all.every(([pack, w, h]) => pack === key && w > 0 && h > 0),
       );
     }
-    await click("First Contact");
+    await page
+      .locator(".flowNode")
+      .getByText("First Contact", { exact: true })
+      .dblclick();
     await click("Image");
     await page.getByLabel("Find a symbol").fill("key");
     await page.locator(".symbolGrid").getByText("Key", { exact: true }).click();
     await click("Save scene");
-    await page.locator(".node [data-symbol=Key]").first().waitFor();
+    await page.locator(".flowNode [data-symbol=Key]").first().waitFor();
     await page
       .locator('.project span[title="Saved locally"]')
       .waitFor({ state: "attached" });
     await page.reload();
     await page
-      .locator(".node [data-symbol=Key][data-library=pixelarticons]")
+      .locator(".flowNode [data-symbol=Key][data-library=pixelarticons]")
       .first()
       .waitFor();
-    await page.getByTitle("Play through the story").click();
+    await page.getByTitle("Play from this scene").click();
     await click("Mira Chen · Decode the signal");
     await page.locator("dialog").getByTitle("Scene icons").click();
     await page.locator(".styleShelf").getByText("Blueprint").click();
@@ -61,7 +63,7 @@ test("Switch libraries without losing a scene or leaving Play", async () => {
       .waitFor();
     await page.keyboard.press("Escape");
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.getByTitle("Scene icons").click();
+    await page.locator(".flowTitle").getByTitle("Scene icons").click();
     await page.locator(".styleShelf").getByText("Stickers").click();
     await click("Apply to story");
   } finally {

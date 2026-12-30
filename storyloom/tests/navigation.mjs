@@ -19,12 +19,16 @@ try {
     }
   };
   await p.goto(process.env.URL || "http://localhost:5184/");
-  const pane = p.locator(".flowPane"),
-    layout = p.getByLabel("Flow layout");
+  const pane = p.locator(".flowPane");
   await pane.waitFor();
   await shot("paths");
-  assert.equal(await layout.inputValue(), "Flow");
-  assert.equal(await p.locator(".tabs button").count(), 3);
+  assert.equal(await p.locator("header .tabs select").count(), 0);
+  assert.deepEqual(await p.locator("header .tabs button").allTextContents(), [
+    "Flow",
+    "Journey",
+    "Outline",
+    "Script",
+  ]);
   const card = p.locator(".flowNode").first(),
     rect = await card.boundingBox();
   const x = rect.x + rect.width / 2,
@@ -74,10 +78,9 @@ try {
   await p.waitForTimeout(160);
   assert.ok((await scale()) > before);
   await p.getByLabel("Jump to scene").selectOption({ index: 3 });
-  await layout.selectOption("Canvas");
-  await p.locator(".node").first().waitFor();
-  await shot("freeform");
-  await layout.selectOption("Flow");
+  await p.getByTitle("Outline", { exact: true }).click();
+  await p.locator(".outline").first().waitFor();
+  await p.getByTitle("Flow", { exact: true }).click();
   await pane.waitFor();
   assert.equal(
     await p.getByLabel("Jump to scene").evaluate((e) => e.selectedIndex),
@@ -93,7 +96,7 @@ try {
   await pane.waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    "Flow layout, pointer zoom, pan, keyboard fit, touch pinch, focus and mobile tools passed.",
+    "Unified Flow, pointer zoom, pan, keyboard fit, touch pinch, focus and mobile tools passed.",
   );
 } finally {
   await b.close();
