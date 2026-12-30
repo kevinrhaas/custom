@@ -261,6 +261,7 @@
   transform-origin: top left;
 }
 .flowEdges {
+  overflow: visible;
   position: absolute;
   top: 0;
   left: 0;
@@ -1233,4 +1234,39 @@
 }
 .flowPane.canPan:active * {
   cursor: grabbing !important;
+}
+
+.flowPage .flowNode {
+  cursor: grab;
+}
+.flowPage .flowNode.chosen {
+  z-index: 1;
+}
+.flowPane.positioning,
+.flowPane.positioning * {
+  cursor: grabbing !important;
+}
+.flowPage .flowNode.repositioning {
+  z-index: 2;
+  outline: 2px solid #cbb7ff;
+  filter: drop-shadow(0 7px 13px #070617aa);
+}
+.flowNode.placed::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -2px;
+  border-radius: 5px;
+  height: 4px;
+  background: #84e3d4;
+}
+.flowChips button.returnPath {
+  color: #a4e9dd;
+  background: #193336;
+}
+.flowChips button.returnPath svg.lucide {
+  width: 13px;
+  height: 13px;
 }

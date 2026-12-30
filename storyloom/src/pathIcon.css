@@ -1,0 +1,66 @@
+/* Keep title art in the existing header so cast lines stay on their lanes. */
+.flowNode .pathArt,
+.flowPage .flowTitle .pathIconPicker {
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #e7ddff26;
+}
+.flowNode .pathArt {
+  position: absolute;
+  pointer-events: none;
+  width: 34px;
+  height: 34px;
+  top: 30px;
+  left: 10px;
+}
+.flowPage .flowNode:not(.condensed, .mini) strong {
+  left: 51px;
+  top: 47px;
+  transform: translateY(-50%);
+}
+.flowNode.condensed .pathArt {
+  width: 23px;
+  height: 23px;
+  left: 9px;
+  top: 27px;
+  border-radius: 6px;
+}
+.flowPage .flowNode.condensed strong {
+  left: 38px;
+}
+.flowNode.mini .pathArt {
+  width: 72px;
+  height: 72px;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 14px;
+}
+.flowNode.condensed.mini .pathArt {
+  width: 42px;
+  height: 42px;
+  top: 45px;
+  border-radius: 9px;
+}
+.flowNode.mini .pathArt .sceneGlyph {
+  filter: none;
+}
+.flowPage .flowTitle .pathIconPicker {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  padding: 0;
+}
+.flowTitle .pathIconPicker > .art {
+  pointer-events: none;
+}
+.flowPage .flowTitle .pathIconPicker:hover {
+  box-shadow: 0 0 0 2px #c9aeff;
+}
+@media (max-width: 480px) {
+  .flowPage .flowTitle small {
+    display: none;
+  }
+}

@@ -42,6 +42,7 @@ import {
   scene,
   order,
   addCast,
+  duplicateScene,
   removeScenes,
   colors,
   duration,
@@ -2146,14 +2147,7 @@ function SceneEdit({
           title="Duplicate scene"
           onClick={() => {
             change((d) => {
-              d.scenes.push({
-                ...v,
-                id: uid(),
-                title: v.title + " copy",
-                x: v.x + 40,
-                y: v.y + 205,
-                choices: [],
-              });
+              d.scenes.push(duplicateScene(v));
               order(d);
             });
             close();

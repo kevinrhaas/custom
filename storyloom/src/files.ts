@@ -9,6 +9,7 @@ import {
   act,
   item,
   arrange,
+  pathCoordinateLimit,
   edge,
   categories,
   formats,
@@ -20,6 +21,7 @@ import {
 const str = z.string(),
   id = str.min(1),
   num = z.number(),
+  coordinate = num.min(-pathCoordinateLimit).max(pathCoordinateLimit),
   pos = num.nonnegative();
 const schema = z.object({
   planSource: id.optional(),
@@ -126,6 +128,7 @@ const schema = z.object({
       x: num,
       y: num,
       z: num,
+      pathPosition: z.object({ x: coordinate, y: coordinate }).optional(),
       minutes: pos,
       play: pos,
     }),

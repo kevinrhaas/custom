@@ -52,6 +52,8 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  // Optional Paths coordinates. Freeform keeps its own x, y and z.
+  pathPosition?: { x: number; y: number };
   narration?: boolean;
   alternative?: import("./alternatives").Alternative;
   source?: {
@@ -239,6 +241,17 @@ export function scene(s: Story, a = s.acts[0].id, r = s.arcs[0].id): Scene {
     z: 0,
   };
 }
+export function duplicateScene(source: Scene): Scene {
+  const copy = structuredClone(source);
+  copy.id = uid();
+  copy.title += " copy";
+  copy.x += 40;
+  copy.y += 205;
+  copy.choices = [];
+  // Let Paths place the new card automatically, clear of its original.
+  delete copy.pathPosition;
+  return copy;
+}
 export function removeScenes(s: Story, ids: Set<string>) {
   s.scenes = s.scenes.filter((c) => !ids.has(c.id));
   if (s.threads)
@@ -254,6 +267,7 @@ export function order(s: Story) {
 export const W = 224,
   H = 174,
   DX = 325;
+export const pathCoordinateLimit = 100_000_000;
 export function arrange(s: Story) {
   order(s);
   let col = 0;

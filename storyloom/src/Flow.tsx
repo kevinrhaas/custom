@@ -1,3 +1,5 @@
+import { pathLayout, connection, type PathMove } from "./pathLayout";
+import { usePathDrag } from "./usePathDrag";
 import { PlanBar, ImpactDetail } from "./Impact";
 import {
   selectOption,
@@ -9,11 +11,14 @@ import {
 } from "./simulation";
 import { setting, describe } from "./places";
 import { sceneTypes } from "./sceneTypes";
+import { SceneArt } from "./SceneArt";
+import "./pathIcon.css";
 import { FlowTools, type Tool } from "./FlowTools";
 import { assign, connect, insert } from "./flowEdit";
 import type { DragEvent } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
+  RotateCcw,
   ArrowRight,
   Sparkles,
   UserPlus,
@@ -173,11 +178,6 @@ export function Flow({
     [s],
   );
   const hasFork = g.nodes.some((n) => n.links.length > 1);
-  const width = compact ? 146 : 194,
-    step = width + (compact ? 58 : 78),
-    pad = 30;
-  const slot = compact ? 9 : 21,
-    first = compact ? 99 : 142;
   const prefix = useMemo(
     () => (n && !n.main ? viaScene(g, n.c.id) : {}),
     [g, n],
@@ -200,17 +200,96 @@ export function Flow({
     );
   }, [g, filter]);
   const slots = Math.max(1, ...[...visible.values()].map((v) => v.length));
-  const row = first + slot * slots + (compact ? 55 : 60);
-  const hasLoop = g.links.some((e) => e.back);
-  const top = hasLoop ? 64 : 29;
-  const worldW = pad * 2 + step * g.columns - (step - width),
-    worldH = top + g.lanes * row - 8;
+  // Don't reconstruct thousands of options while a pointer is moving.
+  const sceneOptions = useMemo(
+    () =>
+      (s.edition
+        ? [...g.nodes].sort((a, b) => a.number - b.number)
+        : g.nodes
+      ).map((v) => (
+        <option value={v.c.id} key={v.c.id}>
+          {code(v.number)} · {v.c.title}
+        </option>
+      )),
+    [s.edition, g.nodes],
+  );
+  const [motion, position] = useState<PathMove>();
+  const layout = useMemo(
+    () => pathLayout(g, compact, slots, motion),
+    [g, compact, slots, motion],
+  );
+  const { x, y, width, first, slot, row, worldW, worldH, originX, originY } =
+    layout;
+  // Group the overview by color so even a novel needs only a handful
+  // of SVG updates when a scene and its attached lines move.
+  const overview = useMemo(() => {
+    const lines = ["", ""];
+    for (const { a, b, primary } of g.links)
+      lines[+primary] +=
+        `M${x(a) + width / 2} ${y(a) + 50}L${x(b) + width / 2} ${y(b) + 50}`;
+    const markers = new Map<string, string>();
+    for (const v of g.nodes) {
+      const ink =
+        v === n
+          ? "white"
+          : result?.impacts.has(v.c.id)
+            ? impactColors[result.impacts.get(v.c.id)!.status]
+            : !match(v)
+              ? "#33364c"
+              : (focus[0]?.color ?? (v.main ? "#a688ed" : "#737e9b"));
+      const marker = `M${x(v) + 16} ${y(v) + 14}h${width - 32}v85h${32 - width}z`;
+      markers.set(ink, (markers.get(ink) ?? "") + marker);
+    }
+    return (
+      <>
+        {lines.map((d, i) => (
+          <path
+            key={i}
+            d={d}
+            fill="none"
+            stroke={i ? "#ab8fff" : "#727899"}
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        {[...markers].map(([fill, d]) => (
+          <path key={fill} d={d} fill={fill} />
+        ))}
+      </>
+    );
+  }, [layout, g, n, result, filter]);
   const fit = Math.max(0.001, Math.min(1.24, box.w / worldW, box.h / worldH));
   const z = zoom || clamp(fit, 0.84, 1.03);
   const ox = box.w / 2,
     oy = box.h / 2;
-  const x = (v: FlowNode) => pad + v.col * step,
-    y = (v: FlowNode) => top + v.lane * row;
+  const cardDrag = usePathDrag(layout, z, setZoom, pick, change, position);
+  const pins = useMemo(
+    () => s.scenes.filter((v) => v.pathPosition).length,
+    [s],
+  );
+  function resetPositions(all: boolean) {
+    change((d) => {
+      for (const scene of d.scenes)
+        if (all || scene.id === c.id) delete scene.pathPosition;
+    });
+    pending.current = c.id;
+  }
+  // A card crossing the left or top boundary grows the scrollable area.
+  // Compensate in screen pixels to keep the rest of the graph stationary.
+  const pending = useRef(initial ? (matches[0]?.c.id ?? "") : startScene || "");
+  const sized = useRef(0);
+  const origin = useRef({ x: originX, y: originY });
+  useLayoutEffect(() => {
+    const prev = origin.current;
+    origin.current = { x: originX, y: originY };
+    if (!pane.current || pending.current || !sized.current) return;
+    const dx = Math.round(prev.x * z) - Math.round(originX * z),
+      dy = Math.round(prev.y * z) - Math.round(originY * z);
+    if (dx || dy) {
+      pane.current.scrollTo(box.x + dx, box.y + dy);
+      read();
+    }
+  }, [originX, originY]);
   function read() {
     const el = pane.current;
     if (el)
@@ -235,7 +314,6 @@ export function Flow({
     el.scrollTo((x(v) + width / 2) * scale, (y(v) + row / 2) * scale);
     read();
   }
-  const pending = useRef(initial ? (matches[0]?.c.id ?? "") : startScene || "");
   useLayoutEffect(() => {
     if (!pending.current) return;
     const target = g.byId.get(pending.current) ?? matches[0] ?? g.nodes[0];
@@ -258,7 +336,6 @@ export function Flow({
     scale: number;
   } | null>(null);
   const space = useRef(false);
-  const sized = useRef(0);
   const fingers = useRef(new Map<number, { x: number; y: number }>());
   function zoomTo(
     value: number,
@@ -318,6 +395,7 @@ export function Flow({
     if (!el) return;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
+      if (cardDrag.gesture.current) return;
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         el.scrollBy(e.deltaX || e.deltaY, e.deltaX ? e.deltaY : 0);
         return;
@@ -339,13 +417,17 @@ export function Flow({
         e.metaKey ||
         e.altKey ||
         document.querySelector("dialog,.pathLayout aside") ||
+        cardDrag.gesture.current ||
         tool ||
         (e.target as HTMLElement).closest(
           "input,select,textarea,[contenteditable]",
         )
       )
         return;
-      if (e.code === "Space" && !(e.target as HTMLElement).closest("button")) {
+      if (
+        e.code === "Space" &&
+        !(e.target as HTMLElement).closest("button:not(.flowNode)")
+      ) {
         space.current = true;
         el.classList.add("canPan");
         e.preventDefault();
@@ -791,7 +873,7 @@ export function Flow({
                   : "Counts reflect scene assignments."}{" "}
               {pairsMode
                 ? "Shared scenes can include silent roles."
-                : "Drag a name into a scene. Drag between scenes to connect, or hold Shift to move."}
+                : "Drag a scene to move it. Drag a name between scenes to connect, or hold Shift to move the character."}
               {active.length > 0
                 ? " Dotted color traces a gap between appearances."
                 : " Up to six names per card."}
@@ -877,14 +959,7 @@ export function Flow({
             value={c.id}
             onChange={(e) => visit(g.byId.get(e.target.value)!)}
           >
-            {(s.edition
-              ? [...g.nodes].sort((a, b) => a.number - b.number)
-              : g.nodes
-            ).map((v) => (
-              <option value={v.c.id} key={v.c.id}>
-                {code(v.number)} · {v.c.title}
-              </option>
-            ))}
+            {sceneOptions}
           </select>
           {result && (
             <PlanBar
@@ -899,7 +974,7 @@ export function Flow({
           )}
         </div>
         <div
-          className="flowPane"
+          className={"flowPane" + (motion ? " positioning" : "")}
           ref={pane}
           onScroll={read}
           onDrop={(e) => {
@@ -913,14 +988,30 @@ export function Flow({
           aria-label="Story paths. Drag to pan, scroll or pinch to zoom, F to fit."
           onPointerDown={(e) => {
             const el = e.currentTarget;
+            cardDrag.suppress.current = false;
+            const target = e.target as Element;
+            const card = target.closest<HTMLElement>(".flowNode");
+            const node = card && g.byId.get(card.dataset.scene!);
             if (e.pointerType === "touch") {
               fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
               if (fingers.current.size > 1) {
+                cardDrag.cancel();
                 for (const id of fingers.current.keys())
                   el.setPointerCapture(id);
+                return;
               }
+            }
+            if (
+              e.button === 0 &&
+              card &&
+              node &&
+              !space.current &&
+              !target.closest("[draggable=true]")
+            ) {
+              cardDrag.down(e, node, card);
               return;
             }
+            if (e.pointerType === "touch") return;
             if (
               e.button !== 1 &&
               (e.button !== 0 ||
@@ -941,6 +1032,10 @@ export function Flow({
             const el = e.currentTarget,
               points = fingers.current,
               prev = points.get(e.pointerId);
+            if (cardDrag.move(e)) {
+              if (prev) points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              return;
+            }
             if (prev) {
               const dx = e.clientX - prev.x,
                 dy = e.clientY - prev.y;
@@ -976,10 +1071,25 @@ export function Flow({
             if (a)
               el.scrollTo(a.left + a.x - e.clientX, a.top + a.y - e.clientY);
           }}
-          onPointerUp={(e) => release(e.pointerId)}
-          onPointerCancel={(e) => release(e.pointerId)}
+          onPointerUp={(e) => {
+            cardDrag.end(e, true);
+            release(e.pointerId);
+          }}
+          onPointerCancel={(e) => {
+            cardDrag.end(e, false);
+            release(e.pointerId);
+          }}
           onLostPointerCapture={(e) => {
-            if (e.target === e.currentTarget) release(e.pointerId);
+            if (e.target === e.currentTarget) {
+              cardDrag.end(e, false);
+              release(e.pointerId);
+            }
+          }}
+          onClickCapture={(e) => {
+            if (e.detail && cardDrag.suppress.current) {
+              e.stopPropagation();
+              e.preventDefault();
+            }
           }}
         >
           <div
@@ -1006,26 +1116,13 @@ export function Flow({
                 height={worldH}
                 aria-hidden="true"
               >
-                {g.links.map(({ a, b, primary, back }) => {
+                {g.links.map(({ a, b, primary }) => {
                   if (
                     Math.max(x(a), x(b)) < left ||
                     Math.min(x(a), x(b)) > right
                   )
                     return null;
-                  const start = x(a) + width,
-                    end = x(b),
-                    gap = step - width;
-                  function path(p: number, q: number, strand = 0) {
-                    const sy = y(a) + p,
-                      ty = y(b) + q;
-                    if (back)
-                      return `M${start},${sy} Q${start + 20},${sy} ${start + 20},${sy - 20} V${16 + strand} H${end - 20} V${ty - 20} Q${end - 20},${ty} ${end},${ty}`;
-                    if (b.col - a.col > 1) {
-                      const via = y(a) + row - 25 + strand;
-                      return `M${start},${sy} C${start + gap * 0.6},${sy} ${start + gap * 0.25},${via} ${start + gap},${via} H${end - gap} C${end - gap * 0.25},${via} ${end - gap * 0.6},${ty} ${end},${ty}`;
-                    }
-                    return `M${start},${sy} C${start + gap * 0.54},${sy} ${end - gap * 0.54},${ty} ${end},${ty}`;
-                  }
+                  const { path, arrow } = connection(layout, a, b);
                   const members = visible.get(a.c.id)!,
                     dest = visible.get(b.c.id)!;
                   const owner = a.c.choices?.find(
@@ -1041,7 +1138,7 @@ export function Flow({
                         strokeDasharray={primary ? undefined : "6 5"}
                       />
                       <path
-                        d={`M${end - 8} ${y(b) + 13} l8 5 -8 5z`}
+                        d={arrow}
                         fill={marker ?? (primary ? "#c4a7ff" : "#9aa3be")}
                       />
                       {members.map((p, i) => {
@@ -1089,51 +1186,11 @@ export function Flow({
                   const j = visible.get(a.c.id)!.indexOf(p),
                     k = visible.get(b.c.id)!.indexOf(p);
                   if (j < 0 || k < 0) return null;
-                  const start = x(a) + width,
-                    end = x(b),
-                    sy = y(a) + first + j * slot,
-                    ey = y(b) + first + k * slot;
-                  const mid = y(a) + row - 24 + (i % 5) * 4;
-                  const d =
-                    a.col === b.col
-                      ? "M" +
-                        start +
-                        " " +
-                        sy +
-                        " c45 0 45 " +
-                        (ey - sy) +
-                        " 0 " +
-                        (ey - sy)
-                      : "M" +
-                        start +
-                        " " +
-                        sy +
-                        " C" +
-                        (start + 36) +
-                        " " +
-                        sy +
-                        " " +
-                        (start + 10) +
-                        " " +
-                        mid +
-                        " " +
-                        (start + 42) +
-                        " " +
-                        mid +
-                        " H" +
-                        (end - 42) +
-                        " C" +
-                        (end - 10) +
-                        " " +
-                        mid +
-                        " " +
-                        (end - 36) +
-                        " " +
-                        ey +
-                        " " +
-                        end +
-                        " " +
-                        ey;
+                  const d = connection(layout, a, b, true).path(
+                    first + j * slot,
+                    first + k * slot,
+                    (i % 5) * 4,
+                  );
                   return (
                     <path
                       key={i}
@@ -1160,6 +1217,8 @@ export function Flow({
                     type="button"
                     className={[
                       "flowNode",
+                      motion?.id === v.c.id ? "repositioning" : "",
+                      v.c.pathPosition ? "placed" : "",
                       hover === v.c.id ? "dropHere" : "",
                       v.main ? "primaryRoute" : "",
                       v === n ? "chosen" : "",
@@ -1167,10 +1226,14 @@ export function Flow({
                       compact ? "condensed" : "",
                       narrow ? "mini" : "",
                     ].join(" ")}
+                    data-scene={v.c.id}
+                    aria-description="Drag this scene to move it or use Alt and the arrow keys. Double-click to edit."
+                    onKeyDown={(e) => cardDrag.nudge(e, v)}
                     data-impact={mark?.status}
                     aria-label={code(v.number) + " " + v.c.title}
                     title={[
                       v.c.title,
+                      "Drag to move · Double-click to edit",
                       v.c.sceneType,
                       place,
                       description,
@@ -1230,6 +1293,9 @@ export function Flow({
                         <span>End</span>
                       ) : null}
                     </span>
+                    <div className="pathArt" aria-hidden="true">
+                      <SceneArt s={s} c={v.c} />
+                    </div>
                     <strong>{mark?.change ? mark.title : v.c.title}</strong>
                     {!narrow && (
                       <span className="flowCopy">
@@ -1296,20 +1362,7 @@ export function Flow({
             const bounds = e.currentTarget.getBoundingClientRect();
             const px = ((e.clientX - bounds.left) / bounds.width) * worldW;
             const py = ((e.clientY - bounds.top) / bounds.height) * worldH;
-            const col = clamp(
-              Math.round((px - pad - width / 2) / step),
-              0,
-              g.columns - 1,
-            );
-            const lane = clamp(
-              Math.round((py - top - 50) / row),
-              0,
-              g.lanes - 1,
-            );
-            const v =
-              g.nodes.find((v) => v.col === col && v.lane === lane) ??
-              g.nodes.find((v) => v.col === col && v.main) ??
-              g.nodes.find((v) => v.col === col);
+            const v = layout.nearest(px, py);
             if (v) visit(v);
           }}
         >
@@ -1331,37 +1384,7 @@ export function Flow({
             viewBox={`0 0 ${worldW} ${worldH}`}
             preserveAspectRatio="none"
           >
-            {g.links.map(({ a, b, primary }) => (
-              <line
-                key={a.c.id + b.c.id}
-                x1={x(a) + width / 2}
-                y1={y(a) + 50}
-                x2={x(b) + width / 2}
-                y2={y(b) + 50}
-                stroke={primary ? "#ab8fff" : "#727899"}
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-            {g.nodes.map((v) => (
-              <rect
-                key={v.c.id}
-                x={x(v) + 16}
-                y={y(v) + 14}
-                width={width - 32}
-                height={85}
-                rx="14"
-                fill={
-                  v === n
-                    ? "white"
-                    : result?.impacts.has(v.c.id)
-                      ? impactColors[result.impacts.get(v.c.id)!.status]
-                      : !match(v)
-                        ? "#33364c"
-                        : (focus[0]?.color ?? (v.main ? "#a688ed" : "#737e9b"))
-                }
-              />
-            ))}
+            {overview}
           </svg>
           <span
             style={{
@@ -1390,6 +1413,14 @@ export function Flow({
               <small>
                 {index < 0 ? "–" : index + 1} / {matches.length}
               </small>
+              <button
+                className="pathIconPicker"
+                title="Scene icons"
+                aria-label="Scene icons"
+                onClick={() => open("icons", c.id)}
+              >
+                <SceneArt s={s} c={c} />
+              </button>
               <b>
                 {code(n.number)} · {c.title}
               </b>
@@ -1432,6 +1463,24 @@ export function Flow({
               <small>Affected characters</small>
             )}
             <div className="flowChips">
+              {c.pathPosition && (
+                <button
+                  className="returnPath"
+                  title="Reset position"
+                  onClick={() => resetPositions(false)}
+                >
+                  <RotateCcw /> Reset position
+                </button>
+              )}
+              {pins > (c.pathPosition ? 1 : 0) && (
+                <button
+                  className="returnPath"
+                  title="Reset all positions"
+                  onClick={() => resetPositions(true)}
+                >
+                  Reset all positions · {pins}
+                </button>
+              )}
               {cast.map((p) => (
                 <button
                   key={p.id}

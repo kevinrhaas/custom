@@ -72,7 +72,7 @@ Select **Generate** to preview every empty scene, selected cards, or one route. 
 
 ## Scene icons
 
-Use **Icons** on the canvas or inside Play. Preview a scene in Duotone, Blueprint, Poster, Stickers or Arcade. Choose **Apply to story** to save the style in the project. The automatic symbol uses the title, decisions, beat, synopsis, linked items and a short excerpt of the draft. Matching is local and uses English keywords. An empty scene gets a clapperboard.
+In Paths, select a scene and click its thumbnail next to the title below the map. In Freeform or Play, open **Icons**. Preview a scene in Duotone, Blueprint, Poster, Stickers or Arcade. Choose **Apply to story** to save the style in the project. The automatic symbol uses the title, decisions, beat, synopsis, linked items and a short excerpt of the draft. Matching is local and uses English keywords. An empty scene gets a clapperboard.
 
 Open **Scene editor → Image** to pin an individual symbol or restore automatic matching. Pinned subjects follow the chosen library. The **Original artwork** section lets you opt an individual card back into an illustration. Zoomed-out tiles always use symbols.
 
@@ -104,7 +104,9 @@ Use the detail arrows to step through matching scenes. **Dialogue** shows adjace
 
 ### Edit in Flow
 
-- Open **Flow** on any draft, or use the branching line icon on a saved project. The graph uses the same scenes and assignments as Canvas. Edits autosave and support Undo and Redo.
+- Open **Flow** on any draft, or use the branching line icon on a saved project. Both layouts use the same scenes, icons, decisions and character assignments. Edits autosave and support Undo and Redo.
+- In **Paths**, drag a scene by its icon, title or description. Colored character lines and decision arrows move with it. Use **Esc** to cancel a drag, or **Alt + arrow keys** on a focused card to nudge it. Add Shift for a larger step. The teal mark at the top of a card indicates a saved position. **Reset position** below the map returns that card to the automatic layout. **Reset all positions** restores automatic placement across the story, including hidden branches.
+- Moving a card in Paths leaves the reading order, choices and Freeform layout intact. Manual positions travel with the story in JSON exports and saved drafts.
 - Drag a character from **Characters** onto a scene. Drag a name from one card to another to continue the line, or hold Shift to move the appearance. Drop a name on the removal strip to take it out of that scene. This leaves written dialogue intact.
 - Shared cast on adjacent scenes connects automatically. Long dashes show manual character links across gaps. These links never add a plot shortcut. **Scene cast** lets you assign characters, add new ones and connect or disconnect manual lines without dragging.
 - Select a scene and choose **+ Scene** to insert a new scene after it. At a fork choose which path to split. Under **Scenes**, drop a preset onto a card to change its type or onto the background to add a scene after the selected one. Tap a preset to name the new scene first.
