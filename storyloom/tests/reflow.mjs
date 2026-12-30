@@ -46,7 +46,11 @@ try {
   );
   await click("Elements");
   const group = p.locator(".elementGroup").first();
-  assert.ok(await group.locator("button.on").count());
+  assert.equal(await group.locator("button.on").count(), 2);
+  assert.match(
+    await group.locator("button.on").last().innerText(),
+    /Mrs. Bennet/,
+  );
   assert.equal(await group.locator("details[open]").count(), 0);
   await label("Filter story elements").fill("Lady Catherine");
   await group

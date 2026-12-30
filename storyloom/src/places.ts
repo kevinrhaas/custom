@@ -653,6 +653,55 @@ export function describe(c: Scene, s?: Story) {
     : text.slice(0, 144).replace(/\s+\S*$/, "") + "…";
 }
 
+// The first two Longbourn conversations originally used the list of people
+// being discussed. Only migrate these exact, unedited assignments.
+function bennetCast(s: Story, cards: Scene[]) {
+  const people = s.items.filter((p) => p.kind === "Characters");
+  const byName = new Map(people.map((p) => [p.name, p.id]));
+  const family = [
+    "Elizabeth Bennet",
+    "Mr. Bennet",
+    "Mrs. Bennet",
+    "Mary Bennet",
+    "Catherine Bennet",
+    "Lydia Bennet",
+  ];
+  const discussed = ["Charles Bingley", "Mrs. Long"];
+  function update(c: Scene, title: string, prior: string[], current: string[]) {
+    if (
+      !c.source ||
+      c.title !== title ||
+      s.threads?.some((t) => t.from === c.id || t.to === c.id)
+    )
+      return;
+    const on = people.filter((p) => c.refs.includes(p.id));
+    if (
+      on.length !== prior.length ||
+      !on.every((p) => prior.includes(p.name)) ||
+      !current.every((n) => byName.has(n))
+    )
+      return;
+    const old = on.map((p) => p.id);
+    const ids = current.map((n) => byName.get(n)!);
+    c.refs = [...ids, ...c.refs.filter((id) => !old.includes(id))];
+    c.source.mentions = [...new Set([...c.source.mentions, ...old])].filter(
+      (id) => !ids.includes(id),
+    );
+  }
+  update(
+    cards[0],
+    "Netherfield is let",
+    ["Elizabeth Bennet", "Mr. Bennet", ...discussed],
+    ["Mr. Bennet", "Mrs. Bennet"],
+  );
+  update(
+    cards[1],
+    "A secret visit",
+    [...family, ...discussed],
+    [...family, "Jane Bennet"],
+  );
+}
+
 // Old catalogs indexed location mentions (even a destination in dialogue).
 // Only replace the generated set. A saved choice, including narration, wins.
 export function stageEdition(s: Story, fresh = false) {
@@ -661,6 +710,7 @@ export function stageEdition(s: Story, fresh = false) {
   const cards = s.scenes.filter((c) => !c.alternative);
   if (cards.length !== catalog[key].cards || cards.some((c) => !c.source))
     return s;
+  if (key === "Pride and Prejudice") bennetCast(s, cards);
   const cuts = new Map(
     stages[key].split("\n").map((line) => {
       const cut = line.indexOf(" ");

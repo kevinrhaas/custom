@@ -327,6 +327,11 @@ def link(slug, j, idx, text, kind, people, u, start):
 
         if slug == INK and re.search(r"\byoung man\b", text, re.I):
             found[5] += 1
+        # Bingley and Mrs Long are discussed in the Bennets’ sitting room.
+        if slug == PRIDE and j == 0:
+            active = {4, 5}
+        if slug == PRIDE and j == 1:
+            active = {0, 2, 4, 5, 6, 7, 8}
         if slug == PRIDE and j in (15, 34):
             active.update([0, 9 if j == 15 else 1])
         if slug == PRIDE and j == 53 and kind == "Letter":
