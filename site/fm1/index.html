@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111115" />
+    <title>FM1 Ambient Studio</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="logo.svg" alt="" /><b>FM1</b> Ambient Studio</div>
+      <nav>
+        <button id="studio" class="current" data-icon="sliders">Studio</button
+        ><button id="audition" data-icon="phones">Audition</button
+        ><button id="chicago" data-icon="city">Chicago 4D</button
+        ><button id="camera" data-icon="camera">Camera</button
+        ><button id="saved" data-icon="folder">Saved</button>
+      </nav>
+      <div class="actions">
+        <button id="connect" class="outline" data-icon="usb">Connect FM-1</button
+        ><button
+          id="help"
+          title="Hardware setup and guide"
+          aria-label="Hardware setup and guide"
+          data-icon="gear"
+        ></button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <div class="sideTitle">
+          <h2>Soundscapes</h2>
+          <button id="search" title="Search soundscapes" aria-label="Search" data-icon="search"></button>
+        </div>
+        <input id="query" type="search" placeholder="Search the library" hidden />
+        <div id="library"></div>
+      </aside>
+      <main>
+        <button id="browse" data-icon="folder">Soundscapes</button>
+        <section class="hero">
+          <div id="cover"></div>
+          <div class="heroTop">
+            <div class="switch">
+              <button id="previewMode" class="on" data-icon="phones">Preview</button
+              ><button id="liveMode" data-icon="keyboard">Live FM-1</button>
+            </div>
+            <div class="actions">
+              <button id="save" class="glass" data-icon="save">Save</button
+              ><button id="export" class="glass" data-icon="download">Export</button>
+            </div>
+          </div>
+          <div class="title">
+            <h1 id="sceneTitle"></h1>
+            <div id="description"></div>
+          </div>
+          <div class="transport">
+            <button
+              id="back"
+              data-icon="prev"
+              title="Previous soundscape"
+              aria-label="Previous"
+            ></button>
+            <button
+              id="play"
+              data-icon="play"
+              title="Play or pause (space)"
+              aria-label="Play or pause"
+            ></button>
+            <button id="forward" data-icon="next" title="Next soundscape" aria-label="Next"></button>
+            <button id="stop" data-icon="stop" title="Stop" aria-label="Stop"></button>
+            <span id="time">0:00</span>
+            <canvas
+              id="wave"
+              role="slider"
+              aria-label="Playback position"
+              aria-valuemin="0"
+              aria-valuemax="60"
+              aria-valuenow="0"
+              tabindex="0"
+            ></canvas>
+            <span id="end">1:00</span>
+            <button
+              id="loop"
+              data-icon="infinity"
+              title="Continuous playback"
+              aria-label="Continuous playback"
+              aria-pressed="false"
+            ></button>
+            <button
+              id="record"
+              hidden
+              data-icon="record"
+              title="Record FM-1 USB audio"
+              aria-label="Record"
+            ></button>
+          </div>
+        </section>
+        <section id="params" class="panel"></section>
+        <div class="rack">
+          <section class="panel mixer">
+            <div class="panelHead">
+              <h2><i data-icon="sliders"></i>Mixer</h2>
+              <div class="actions">
+                <button id="routing" data-icon="route"></button
+                ><button id="patch" class="outline" data-icon="wave">FM editor</button>
+              </div>
+            </div>
+            <div id="channels"></div>
+          </section>
+          <section class="panel effects">
+            <div class="panelHead">
+              <h2><i data-icon="fx"></i>Effects</h2>
+              <span>Global</span>
+            </div>
+            <div id="fx"></div>
+          </section>
+        </div>
+        <footer>
+          <span id="hint"></span><button id="revert" data-icon="reset">Reset scene</button>
+        </footer>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <div class="dialogTitle">
+        <h2 id="modalTitle"></h2>
+        <button id="close" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

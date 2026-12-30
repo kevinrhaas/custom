@@ -1,0 +1,1136 @@
+[
+ {
+  "id": "wind",
+  "title": "Wind through leaves",
+  "group": "Weather",
+  "seconds": 22.0,
+  "years": [],
+  "source": "https://freesound.org/people/o_ciz/sounds/475448/",
+  "credit": "o_ciz",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "river",
+  "title": "Light water on rocks",
+  "group": "Nature",
+  "seconds": 22.0,
+  "years": [],
+  "source": "https://freesound.org/people/TRP/sounds/575244/",
+  "credit": "TRP",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "lake",
+  "title": "Lake Maggiore shore waves",
+  "group": "Nature",
+  "seconds": 22.0,
+  "years": [],
+  "source": "https://freesound.org/people/BonnyOrbit/sounds/442543/",
+  "credit": "BonnyOrbit",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "tavern-walla",
+  "title": "Indistinct tavern chatter \u2014 performed",
+  "group": "Crowds",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/dazzamoo/sounds/651364/",
+  "credit": "dazzamoo",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "wood-door",
+  "title": "Wooden door opening and closing",
+  "group": "City",
+  "seconds": 2.87,
+  "years": [],
+  "source": "https://freesound.org/people/Ryding/sounds/125958/",
+  "credit": "Ryding",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "steam-whistle-proxy",
+  "title": "Steam traction-engine whistle",
+  "group": "Transit",
+  "seconds": 9.82,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/mike_stranks/sounds/407394/",
+  "credit": "mike_stranks",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "horse-harness",
+  "title": "Horse harness jingling",
+  "group": "Animals",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/o_ciz/sounds/475481/",
+  "credit": "o_ciz",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1871",
+   "1904"
+  ]
+ },
+ {
+  "id": "dirt-footstep",
+  "title": "Dirt and gravel footstep",
+  "group": "Movement",
+  "seconds": 0.6,
+  "years": [],
+  "source": "https://freesound.org/people/Yoyodaman234/sounds/223153/",
+  "credit": "Yoyodaman234",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "church-bell-proxy",
+  "title": "Church bell",
+  "group": "City",
+  "seconds": 24.0,
+  "years": [
+   "1812",
+   "1835",
+   "1904"
+  ],
+  "source": "https://freesound.org/people/Garuda1982/sounds/426642/",
+  "credit": "Garuda1982",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "musket-outdoors",
+  "title": "Outdoor musket shots",
+  "group": "Military",
+  "seconds": 3.56,
+  "years": [
+   "1812",
+   "1835",
+   "1904"
+  ],
+  "source": "https://freesound.org/people/bruno.auzet/sounds/538795/",
+  "credit": "bruno.auzet",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812"
+  ]
+ },
+ {
+  "id": "frog-call",
+  "title": "Frog call",
+  "group": "Animals",
+  "seconds": 4.16,
+  "years": [],
+  "source": "https://freesound.org/people/stomachache/sounds/53259/",
+  "credit": "stomachache",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "late-summer-katydid",
+  "title": "Late-summer true katydid",
+  "group": "Nature",
+  "seconds": 7.34,
+  "years": [],
+  "source": "https://freesound.org/people/lukewarm_sound/sounds/637065/",
+  "credit": "lukewarm_sound",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1904"
+  ]
+ },
+ {
+  "id": "wood-wagon",
+  "title": "Wooden wagon rolling",
+  "group": "Wheels",
+  "seconds": 11.09,
+  "years": [],
+  "source": "https://freesound.org/people/craigsmith/sounds/675230/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1871",
+   "1904"
+  ]
+ },
+ {
+  "id": "summer-cicada-proxy",
+  "title": "Summer cicada \u2014 Italian recording",
+  "group": "Nature",
+  "seconds": 22.0,
+  "years": [],
+  "source": "https://freesound.org/people/dethrok/sounds/272169/",
+  "credit": "dethrok",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1904"
+  ]
+ },
+ {
+  "id": "robin-calls",
+  "title": "American robin calls",
+  "group": "Birds",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/coalcon/sounds/636070/",
+  "credit": "coalcon",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1904"
+  ]
+ },
+ {
+  "id": "redwing-call",
+  "title": "Red-winged blackbird call",
+  "group": "Birds",
+  "seconds": 3.78,
+  "years": [],
+  "source": "https://freesound.org/people/phylobates/sounds/509933/",
+  "credit": "phylobates",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835"
+  ]
+ },
+ {
+  "id": "summer-crickets",
+  "title": "Summer field crickets",
+  "group": "Nature",
+  "seconds": 22.0,
+  "years": [],
+  "source": "https://freesound.org/people/TRP/sounds/571206/",
+  "credit": "TRP",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1904"
+  ]
+ },
+ {
+  "id": "night-crickets",
+  "title": "Night crickets",
+  "group": "Nature",
+  "seconds": 22.0,
+  "years": [],
+  "source": "https://soundbible.com/2083-Crickets-Chirping-At-Night.html",
+  "credit": "Lisa Redfern",
+  "license": "Public domain (source declaration)",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "coyote-distant",
+  "title": "Distant coyotes",
+  "group": "Animals",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/SamsterBirdies/sounds/640060/",
+  "credit": "SamsterBirdies",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812"
+  ]
+ },
+ {
+  "id": "horse-snort",
+  "title": "Horse snort",
+  "group": "Animals",
+  "seconds": 2.5,
+  "years": [],
+  "source": "https://freesound.org/people/o_ciz/sounds/475483/",
+  "credit": "o_ciz",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "horse-whinny",
+  "title": "Horse whinny",
+  "group": "Animals",
+  "seconds": 10.72,
+  "years": [],
+  "source": "https://freesound.org/people/Kubuzz/sounds/347036/",
+  "credit": "Kubuzz",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "horse-walking",
+  "title": "Horses walking on dirt",
+  "group": "Animals",
+  "seconds": 10.59,
+  "years": [],
+  "source": "https://freesound.org/people/davilca/sounds/159498/",
+  "credit": "davilca",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1871",
+   "1904"
+  ]
+ },
+ {
+  "id": "hand-saw",
+  "title": "Hand saw cutting wood",
+  "group": "Workshop",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/deleted_user_7146007/sounds/383725/",
+  "credit": "deleted_user_7146007",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "hammer-nail",
+  "title": "Hammer driving a nail",
+  "group": "Workshop",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/Julien_Matthey/sounds/118341/",
+  "credit": "Julien_Matthey",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812"
+  ]
+ },
+ {
+  "id": "wood-fire",
+  "title": "Wood fire crackling",
+  "group": "Fire",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/RCSound99/sounds/654043/",
+  "credit": "RCSound99",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "wood-dock",
+  "title": "Wooden dock creaking",
+  "group": "City",
+  "seconds": 24.0,
+  "years": [],
+  "source": "https://freesound.org/people/Filipe%20Chagas/sounds/91912/",
+  "credit": "Filipe Chagas",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": []
+ },
+ {
+  "id": "fire-roar-1871",
+  "title": "Roaring house fire (layered)",
+  "group": "Fire",
+  "seconds": 12.0,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/7778/sounds/196619/",
+  "credit": "7778",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "crowd-walla-1871",
+  "title": "Large walla at an outdoor picnic",
+  "group": "Crowds",
+  "seconds": 14.0,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675047/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "crowd-panic-1871",
+  "title": "Crowd yelling and screaming in panic",
+  "group": "Crowds",
+  "seconds": 12.0,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/IENBA/sounds/491405/",
+  "credit": "IENBA",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "bell-strike-1871",
+  "title": "Church bell, one deep strike",
+  "group": "City",
+  "seconds": 2.25,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/438222/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "wind-open-1871",
+  "title": "Strong wind gusts over open farmland",
+  "group": "Weather",
+  "seconds": 16.0,
+  "years": [],
+  "source": "https://freesound.org/people/tbsound101/sounds/487541/",
+  "credit": "tbsound101",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "wall-fall-1871",
+  "title": "Wall falls down from fire damage",
+  "group": "City",
+  "seconds": 4.6,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675899/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "chimney-fall-1871",
+  "title": "Masonry crash, shorter (wall-fall recording, first fall)",
+  "group": "City",
+  "seconds": 3.4,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675899/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "frame-fall-1871",
+  "title": "Wooden building collapses quickly",
+  "group": "City",
+  "seconds": 5.1,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675900/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "roof-whoosh-1871",
+  "title": "Fire whoosh, a deep rapid flare",
+  "group": "City",
+  "seconds": 3.85,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/hnhnh/sounds/244926/",
+  "credit": "hnhnh",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "engine-chuff-1871",
+  "title": "Single steam train chuff",
+  "group": "Machines",
+  "seconds": 0.69,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/birdOfTheNorth/sounds/623817/",
+  "credit": "birdOfTheNorth",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "engine-whistle-1871",
+  "title": "Steam whistle",
+  "group": "Machines",
+  "seconds": 3.19,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/Bidone/sounds/71778/",
+  "credit": "Bidone",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "engine-cock-1871",
+  "title": "Steam hiss, short burst",
+  "group": "Machines",
+  "seconds": 0.95,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/438640/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "engine-valve-1871",
+  "title": "Steam safety valve blowing",
+  "group": "Machines",
+  "seconds": 3.2,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/Engineer_815/sounds/493558/",
+  "credit": "Engineer_815",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "rain-weather",
+  "title": "Steady rain outdoors, the heavy part of a passing rainstorm",
+  "group": "Weather",
+  "seconds": 20.0,
+  "years": [],
+  "source": "https://freesound.org/people/Anthousai/sounds/405630/",
+  "credit": "Anthousai",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1871",
+   "1904"
+  ]
+ },
+ {
+  "id": "thunder-strike",
+  "title": "A sudden, heavy thunderstrike and its roll",
+  "group": "Weather",
+  "seconds": 16.0,
+  "years": [],
+  "source": "https://freesound.org/people/BlueDelta/sounds/446753/",
+  "credit": "BlueDelta",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1871",
+   "1904"
+  ]
+ },
+ {
+  "id": "thunder-clap",
+  "title": "A thunder clap and its low rumble",
+  "group": "Weather",
+  "seconds": 16.0,
+  "years": [],
+  "source": "https://freesound.org/people/Dave%20Welsh/sounds/194364/",
+  "credit": "Dave Welsh",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1871",
+   "1904"
+  ]
+ },
+ {
+  "id": "room-clock-1871",
+  "title": "Old clock ticking",
+  "group": "City",
+  "seconds": 7.94,
+  "years": [
+   "1835",
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/fauxpress/sounds/42139/",
+  "credit": "fauxpress",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "room-stove-1871",
+  "title": "Wood burning in a stove, its door shut",
+  "group": "City",
+  "seconds": 10.0,
+  "years": [
+   "1835",
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/crowcountingman/sounds/611001/",
+  "credit": "crowcountingman",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "room-stable-1871",
+  "title": "A horse breathing and eating in its stall",
+  "group": "Animals",
+  "seconds": 10.0,
+  "years": [
+   "1835",
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/Garuda1982/sounds/531429/",
+  "credit": "Garuda1982",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "fire-timber-1871",
+  "title": "Large roaring fire",
+  "group": "Fire",
+  "seconds": 12.0,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/483323/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "steamer-pump-1871",
+  "title": "Steam fire engine pumping, water through the hose",
+  "group": "Machines",
+  "seconds": 9.5,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/robindouglasjohnson/sounds/692937/",
+  "credit": "robindouglasjohnson",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "steamer-whistle-1871",
+  "title": "Steam whistle, two short blasts",
+  "group": "Machines",
+  "seconds": 1.2,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/mike_stranks/sounds/407394/",
+  "credit": "mike_stranks",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "town-bell-1871",
+  "title": "Large cast-iron town bell, one strike",
+  "group": "City",
+  "seconds": 2.6,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/vquesada/sounds/489515/",
+  "credit": "vquesada",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "salvage-shovel-1871",
+  "title": "Shovelling gravel and dirt",
+  "group": "Machines",
+  "seconds": 9.2,
+  "years": [
+   "1871"
+  ],
+  "source": "https://freesound.org/people/guyburns/sounds/558413/",
+  "credit": "guyburns",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "ball-bat-1871",
+  "title": "A wooden bat striking a ball",
+  "group": "Events",
+  "seconds": 0.9,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/bowlingballout/sounds/860786/",
+  "credit": "bowlingballout",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "ball-catch-1871",
+  "title": "A ball slapped into bare hands",
+  "group": "Events",
+  "seconds": 0.35,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/CrownieYT/sounds/445673/",
+  "credit": "CrownieYT",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "ball-call-1871",
+  "title": "An umpire calling a man out",
+  "group": "Events",
+  "seconds": 1.85,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/jcookvoice/sounds/625473/",
+  "credit": "jcookvoice",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "ball-cheer-1871",
+  "title": "An outdoor crowd cheering",
+  "group": "Events",
+  "seconds": 6.2,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675102/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "ball-bounce-1871",
+  "title": "A ball dropping on turf",
+  "group": "Events",
+  "seconds": 0.3,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/jamesdrake89/sounds/662258/",
+  "credit": "jamesdrake89",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "ball-bat-down-1871",
+  "title": "A wooden bat flung down",
+  "group": "Events",
+  "seconds": 0.55,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/kyles/sounds/637200/",
+  "credit": "kyles",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1871"
+  ]
+ },
+ {
+  "id": "crowd-walla-1893",
+  "title": "Large walla at an outdoor picnic",
+  "group": "Crowds",
+  "seconds": 14.0,
+  "years": [
+   "1893",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675047/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1812",
+   "1835",
+   "1893",
+   "1933"
+  ]
+ },
+ {
+  "id": "fair-footsteps-1893",
+  "title": "Group footsteps on concrete",
+  "group": "Machines",
+  "seconds": 5.4,
+  "years": [
+   "1893",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/ZackSoundLab/sounds/789609/",
+  "credit": "ZackSoundLab",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893",
+   "1933"
+  ]
+ },
+ {
+  "id": "launch-hum-1893",
+  "title": "Electric ferry motor",
+  "group": "Machines",
+  "seconds": 10.0,
+  "years": [
+   "1893",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/Garuda1982/sounds/528569/",
+  "credit": "Garuda1982",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893",
+   "1933"
+  ]
+ },
+ {
+  "id": "train-intramural-1893",
+  "title": "Riding an electric trolley",
+  "group": "Transit",
+  "seconds": 22.0,
+  "years": [
+   "1893"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/438784/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893",
+   "1933"
+  ]
+ },
+ {
+  "id": "train-steam-1893",
+  "title": "Steam train moving fast, steady",
+  "group": "Transit",
+  "seconds": 9.0,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675312/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893"
+  ]
+ },
+ {
+  "id": "train-cable-1893",
+  "title": "San Francisco cable car on its tracks",
+  "group": "Wheels",
+  "seconds": 22.0,
+  "years": [
+   "1893",
+   "1904"
+  ],
+  "source": "https://freesound.org/people/craigsmith/sounds/675314/",
+  "credit": "craigsmith",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893"
+  ]
+ },
+ {
+  "id": "sidewalk-1893",
+  "title": "Moving walkway",
+  "group": "Wheels",
+  "seconds": 17.0,
+  "years": [
+   "1893"
+  ],
+  "source": "https://freesound.org/people/jasonlee3071/sounds/867851/",
+  "credit": "jasonlee3071",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893"
+  ]
+ },
+ {
+  "id": "fireworks-1893",
+  "title": "Fireworks display, distant",
+  "group": "Events",
+  "seconds": 26.0,
+  "years": [
+   "1893",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/Bruce%20Burbank/sounds/136594/",
+  "credit": "Bruce Burbank",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893"
+  ]
+ },
+ {
+  "id": "fireworks-finale-1893",
+  "title": "Fireworks display, distant (the closing barrage)",
+  "group": "Events",
+  "seconds": 26.0,
+  "years": [
+   "1893",
+   "1933"
+  ],
+  "source": "https://freesound.org/people/Bruce%20Burbank/sounds/136594/",
+  "credit": "Bruce Burbank",
+  "license": "CC0-1.0",
+  "recorded": true,
+  "approved": [
+   "1893"
+  ]
+ },
+ {
+  "id": "sedan",
+  "title": "Sedan driving past",
+  "group": "Driving",
+  "seconds": 11.0,
+  "years": [
+   "1933"
+  ],
+  "source": null,
+  "credit": "Sound",
+  "license": "Generated sound design",
+  "recorded": false,
+  "approved": []
+ },
+ {
+  "id": "motorcar",
+  "title": "Early motorcar",
+  "group": "Driving",
+  "seconds": 10.0,
+  "years": [
+   "1904"
+  ],
+  "source": null,
+  "credit": "Sound",
+  "license": "Generated sound design",
+  "recorded": false,
+  "approved": []
+ },
+ {
+  "id": "growl",
+  "title": "Dog growling",
+  "group": "Animals",
+  "seconds": 7.0,
+  "years": [],
+  "source": null,
+  "credit": "Sound",
+  "license": "Generated sound design",
+  "recorded": false,
+  "approved": []
+ },
+ {
+  "id": "iron-rims",
+  "title": "Iron wheels on cobbles",
+  "group": "Wheels",
+  "seconds": 10.0,
+  "years": [],
+  "source": null,
+  "credit": "Sound",
+  "license": "Generated sound design",
+  "recorded": false,
+  "approved": []
+ },
+ {
+  "id": "wind-snow",
+  "title": "Blowing snow on ice",
+  "group": "Weather",
+  "seconds": 13.0,
+  "years": [],
+  "source": null,
+  "credit": "Sound",
+  "license": "Generated sound design",
+  "recorded": false,
+  "approved": []
+ },
+ {
+  "id": "machine-shop",
+  "title": "Belt-driven machine shop",
+  "group": "Machines",
+  "seconds": 12.0,
+  "years": [
+   "1871",
+   "1893",
+   "1904",
+   "1933"
+  ],
+  "source": null,
+  "credit": "Sound",
+  "license": "Generated sound design",
+  "recorded": false,
+  "approved": []
+ }
+]

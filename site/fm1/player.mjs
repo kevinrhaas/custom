@@ -1,0 +1,129 @@
+import { allocate } from './engine.mjs'
+import { delay } from './hardware.mjs'
+export class Player {
+  constructor(hw) {
+    this.hw = hw
+    this.worker = new Worker('clock.js')
+    this.worker.onmessage = () => this.tick()
+    this.active = []
+    this.held = new Map()
+    this.queue = []
+    this.beat = 0
+    this.elapsed = 0
+    this.next = 0
+  }
+  async start(s, route, continuous) {
+    this.s = s
+    this.route = route
+    this.continuous = continuous
+    if (!this.paused) await this.hw.setup(s, route)
+    else {
+      for (const e of this.suspended || [])
+        if (e.off > this.beat && this.enabled(e.track)) {
+          this.hw.send([144 + e.ch, e.note, e.vel])
+          this.active.push(e)
+        }
+      this.suspended = []
+      this.replan()
+    }
+    this.last = performance.now() + 80
+    this.running = true
+    this.paused = false
+    this.worker.postMessage(true)
+    this.tick()
+  }
+  tick() {
+    if (!this.running) return
+    const now = performance.now(),
+      step = this.s.bpm / 60000
+    if (now < this.last) return
+    this.elapsed += (now - this.last) * 0.001
+    this.beat += (now - this.last) * step
+    this.last = now
+    const horizon = this.beat + step * 140,
+      limit = this.s.camera
+        ? this.s.duration
+        : this.s.bars
+          ? (this.s.duration * [70, 116][this.s.id - 20]) / this.s.bpm
+          : this.s.duration || 60
+    if (!this.continuous && this.elapsed >= limit) {
+      this.onend?.()
+      return
+    }
+    try {
+      while (this.next * this.s.span <= horizon) {
+        this.queue.push(...allocate(this.s, this.next++, this.route, this.held))
+      }
+      this.active = this.active.filter((e) => {
+        if (e.off > horizon) return true
+        this.hw.send([128 + e.ch, e.note, 0], now + Math.max(0, (e.off - this.beat) / step))
+        this.tails.push(e)
+        return false
+      })
+      this.tails = this.tails.filter((e) => e.off > this.beat)
+      while (this.queue.length && this.queue[0].at <= horizon) {
+        const e = this.queue.shift()
+        if (e.off <= this.beat || !this.enabled(e.track)) continue
+        e.sentAt = now + Math.max(0, (e.at - this.beat) / step)
+        this.hw.send([144 + e.ch, e.note, e.vel], e.sentAt)
+        this.active.push(e)
+      }
+    } catch (err) {
+      this.halt(false)
+      this.onerror?.(err)
+    }
+  }
+  tails = []
+  enabled(i) {
+    const t = this.s.tracks[i]
+    return t.vol && !t.mute && (!this.s.tracks.some((x) => x.solo) || t.solo)
+  }
+  replan() {
+    if (!this.running && !this.paused) return
+    // Keep already-started notes and rebuild the unheard portion of the phrase.
+    this.silence(false)
+    this.held.clear()
+    for (const e of this.active) this.held.set(e.ch * 128 + e.note, { until: e.off + 0.25 })
+    this.next = Math.floor(this.beat / this.s.span)
+    this.queue = allocate(this.s, this.next++, this.route, this.held, this.beat)
+  }
+  silence(all = true) {
+    if (this.hw.ready) {
+      this.hw.port.clear?.()
+      this.active = [...this.active, ...this.tails].filter((e) => {
+        if (!all && e.at <= this.beat && e.off > this.beat && this.enabled(e.track)) return true
+        this.hw.send(
+          [128 + e.ch, e.note, 0],
+          !this.hw.port.clear && e.sentAt > performance.now() ? e.sentAt + 1 : undefined,
+        )
+        return false
+      })
+    } else this.active = []
+    this.tails = []
+  }
+  halt(pause) {
+    this.running = false
+    this.worker.postMessage(false)
+    this.suspended = pause ? this.active.filter((e) => e.at <= this.beat) : []
+    this.silence()
+    this.paused = pause
+    if (!pause) {
+      this.elapsed = this.beat = this.next = 0
+      this.held.clear()
+      this.queue = []
+    }
+  }
+  async fade() {
+    if (!this.running || !this.hw.ready) return this.halt(false)
+    const channels = [1, 3, 8][this.route]
+    this.running = false
+    this.worker.postMessage(false)
+    for (let i = 24; i >= 0; i--) {
+      for (let j = 0; j < channels; j++) this.hw.send([176 + j, 11, Math.round((127 * i) / 24)])
+      await delay(60)
+    }
+    this.halt(false)
+    await delay(350)
+    for (let j = 0; j < channels; j++) this.hw.send([176 + j, 11, 127])
+  }
+}
