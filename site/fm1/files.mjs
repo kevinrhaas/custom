@@ -147,6 +147,12 @@ export function midi(s, route = 2, fxCh = 1, seconds = 60) {
   const tempo = Math.round(60000000 / s.bpm),
     meta = [[0, 255, 81, 3, ...be(tempo).slice(1)]]
   const list = score(s, route, seconds)
+  // Movement cues appear on the conductor track in MIDI editors.
+  s.camera?.form?.forEach((part, i, form) => {
+    if (!part || part.movement === form[i - 1]?.movement) return
+    const marker = [...new TextEncoder().encode(part.movement)]
+    meta.push([i * s.span + 1, 255, 6, ...variable(marker.length), ...marker])
+  })
   // Insert setup before beat 1 to allow time for hardware processing.
   if (s.tracks[0].program < 0) {
     const patch = sysex(s.voice).slice(1)

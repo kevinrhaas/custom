@@ -87,3 +87,56 @@ for (let style = 0; style < 4; style++) {
   assert.ok(!JSON.stringify(cam).includes('originX'))
   assert.ok(midi(cam, 2, 1, cam.duration).length > 400)
 }
+
+const cast = new Subjects()
+const frame = (positions) =>
+  cast.observe(
+    positions.map((x) => ({
+      categories: [{ categoryName: 'person' }],
+      boundingBox: { originX: x, originY: 80, width: 105, height: 260 },
+    })),
+    640,
+    480,
+    0.45,
+  )
+for (let i = 0; i < 8; i++) frame([15, 380])
+const firstThemes = cast.snapshot().map((o) => [o.id, ...o.cell])
+assert.notDeepEqual(firstThemes[0].slice(1), firstThemes[1].slice(1))
+for (let i = 0; i < 12; i++) frame([15])
+assert.equal(cast.targets().length, 1)
+for (let i = 0; i < 8; i++) frame([15, 499])
+assert.deepEqual(
+  cast.snapshot().map((o) => [o.id, ...o.cell]),
+  firstThemes,
+)
+assert.equal(cast.snapshot()[1].visits, 2)
+assert.equal(cast.history.length, 3)
+for (const bars of [8, 16, 32])
+  for (const style of [0, 1, 2, 3]) {
+    const s = compose(cast, style, 7, bars, 70, 'Development')
+    const { form, rows } = s.camera
+    assert.deepEqual(
+      [...new Set(form.map((f) => f.movement))],
+      ['Exposition', 'Development', 'Contrast', 'Return'],
+    )
+    assert.equal(form[0].theme, form[bars * 0.75].theme)
+    assert.ok(form.some((f) => f.reply && f.reply !== f.theme))
+    assert.ok(form.some((f) => f.subjects.length === 1))
+    assert.equal(new Set(rows.flat().map((e) => e.track)).size, 8)
+    const bytes = Buffer.from(midi(s, 2, 1, s.duration))
+    for (const m of new Set(form.map((f) => f.movement))) assert.ok(bytes.includes(m))
+    for (const row of rows) {
+      assert.ok(row.some((e) => e.track === 1))
+      assert.ok(row.some((e) => e.track === 4))
+      assert.ok(row.every((e) => e.note >= 32 && e.note <= 90 && e.at + e.beats <= 4))
+    }
+    assert.equal(rows.at(-1).find((e) => e.track === 4).note % 12, 7)
+  }
+const { arranger } = await import('../site/fm1/camera.mjs')
+const live = arranger(cast, 3, 4, 16, 78, 'Memory')
+for (let i = 0; i < 16; i++) live.bar(i, i >= 4 && i < 10 ? [] : cast.snapshot())
+assert.ok(live.scene.camera.form[6].memory)
+assert.ok(live.scene.camera.rows.every((r) => r.length >= 6))
+console.log(
+  'Camera identity, phrase memory, ensemble, four-section form, cadence and MIDI markers passed.',
+)

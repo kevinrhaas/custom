@@ -62,8 +62,15 @@ Run the scheduler and manifest checks with `node fm1/test.mjs` from the reposito
 
 ## Camera composer
 
-Choose **Camera**, turn it on and allow camera access. Hold subjects in view until the labels stabilize. Select a style, tempo, key and length. **Compose & save** turns the recent movement into a repeatable score, closes the camera and keeps the piece in **Saved**. Press Play with the FM-1 connected or export MIDI. There is no pre-recorded preview for a new composition.
+Choose **Camera** to audition [Theme and return](theme-and-return.mp3), a sixteen-bar example recorded from the FM-1 over USB. [Download its MIDI score](theme-and-return.mid) with markers for the four sections. A controlled video shows two subjects, then one, then both again.
 
-The detector recognizes common COCO categories and follows nearby detections with the same label. Subjects are not identified by name and the tracker cannot reliably follow people who cross or leave the frame. The score uses up to six repeating phrases, a harmonic layer and bass. The middle changes the phrase contour, then the opening figure returns before a cadence. Video, images and trajectories stay out of saved scores. The site runs detection on the device, loads the model only when requested, and sends no camera frames to a service.
+1. Choose Weightless, Nocturne, Glass pulse or Film score. Set the key, tempo and length. The default 16 bars gives each section four bars. Choose 32 for a second phrase in each section.
+2. Select **Turn on camera** and grant camera access. The labels show each subject's motif in the home key. The pitch changes with the harmony.
+3. **Compose & save** maps your recent camera session onto the selected length. For **Perform live & save**, connect MIDI before opening Camera. The FM-1 plays as the scene changes. Keep the window open through the ending. Closing it early cancels the take.
+4. The finished piece appears in **Saved** in this browser. You can replay it with your camera off, change the mix or export the MIDI. To capture a WAV, enable FM-1 USB audio and record a replay.
+
+A bass line, open harmony, inner voices and a recurring pulse support the subject themes. The opening establishes a theme. Development exchanges fragments between the lead and its answer. Contrast gives the melody more room, inverts responses and changes the harmony. Return brings back the opening figure and resolves to the home key. The arranger chooses leads at phrase boundaries. Subjects can become brief echoes after leaving, and even an empty frame allows the piece to continue.
+
+The detector recognizes common COCO categories. The tracker considers up to six current subjects and uses label, position, size and approximate colors for continuity within this session. Labels can be wrong and similar people or objects can trade places. There is no facial identification. Detection runs in the tab. Saved pieces include notes, labels, form and instrument settings. Video, color data and positions stay out of the score.
 
 The browser assets in vision/ include [MediaPipe Tasks Vision 1.5.0](https://www.npmjs.com/package/@mediapipe/tasks-vision), its license and notices, and Google's [EfficientDet Lite0 int8 COCO detector](https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector). The model comes from the [versioned MediaPipe release](https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite).

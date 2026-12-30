@@ -1,8 +1,8 @@
 import { sketch } from './patterns.mjs'
 import { scenes, colors, design, sysex, modes, routes } from './engine.mjs'
 import { Hardware, delay, programFor } from './hardware.mjs'
-import { Player } from './player.mjs'
-import { wav, midi, download, USB, score } from './files.mjs'
+import { Player } from './player.mjs?v=2'
+import { wav, midi, download, USB, score } from './files.mjs?v=2'
 import { $, keys, art, options, icons, icon, range, mood, titles, text, time, pad } from './ui.mjs'
 icons()
 const hw = new Hardware(),
@@ -228,7 +228,7 @@ const palette = ['#ffa47b', '#ef8f9e', '#c8a0ff', '#a09afc', '#80bafa', '#75dcd2
 function mixer() {
   $('channels').innerHTML = scene.tracks
     .map((t, i) => {
-      const name = (scene.camera && i > 1) || (scene.bars && i === 0) ? scene.tracks[i].role : roles[i]
+      const name = scene.camera || (scene.bars && i === 0) ? scene.tracks[i].role : roles[i]
       const info =
         'Track ' + (i + 1) + ' · ' + t.role + ' · ' + channelName(i) + ' · Ch ' + (routes[route][i] + 1)
       return (
@@ -1216,6 +1216,24 @@ function paint(now) {
   const t = live ? player.elapsed : preview.currentTime,
     d = scene.duration || 60
   $('time').textContent = time(t)
+  if (scene.camera?.form) {
+    const k = Math.floor(player.beat / scene.span) % scene.bars
+    const part = scene.camera.form[k]
+    const description =
+      part && (playing || player.paused)
+        ? k +
+          1 +
+          ' / ' +
+          scene.bars +
+          ' · ' +
+          part.movement +
+          ' · ' +
+          part.theme +
+          (part.reply ? ' + ' + part.reply : '') +
+          (part.memory ? ' · echo' : part.returning ? ' · variation' : '')
+        : scene.camera.style + ' · ' + scene.bars + ' bars · ' + scene.camera.labels.join(', ')
+    if ($('description').textContent !== description) $('description').textContent = description
+  }
   if ($('scrub') && dialog.open) {
     $('position').textContent = time(t)
     const el = $('scrub')
@@ -1285,21 +1303,26 @@ $('chicago').onclick = () =>
   })
 if (location.hash === '#chicago') $('chicago').click()
 
-import { openCamera } from './camera.mjs'
+import { openCamera } from './camera.mjs?v=2'
 $('camera').onclick = () =>
   guard(async () => {
     if (usb.recording) return notice('Finish the USB recording first.')
     await stop()
-    openCamera(modal, async (piece) => {
-      const saved = { ...piece, route, savedAt: Date.now() }
-      localStorage.setItem(savedKey, JSON.stringify([saved, ...list()]))
-      close()
-      await choose(piece.id, false, saved)
-      notice(
-        'Camera piece saved. ' +
-          (live
-            ? 'Press Play to hear it on the FM-1.'
-            : 'Connect the FM-1 for playback or export MIDI.'),
-      )
-    })
+    openCamera(
+      modal,
+      async (piece) => {
+        const saved = { ...piece, route, savedAt: Date.now() }
+        localStorage.setItem(savedKey, JSON.stringify([saved, ...list()]))
+        close()
+        await choose(piece.id, false, saved)
+        notice(
+          'Camera piece saved. ' +
+            (live
+              ? 'Press Play to hear it on the FM-1.'
+              : 'Connect the FM-1 for playback or export MIDI.'),
+        )
+      },
+      hw,
+      route,
+    )
   })

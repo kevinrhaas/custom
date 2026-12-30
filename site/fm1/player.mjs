@@ -52,6 +52,8 @@ export class Player {
     }
     try {
       while (this.next * this.s.span <= horizon) {
+        if (this.s.camera && !this.continuous && this.next >= this.s.bars) break
+        this.beforeBar?.(this.next)
         this.queue.push(...allocate(this.s, this.next++, this.route, this.held))
       }
       this.active = this.active.filter((e) => {
