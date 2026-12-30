@@ -140,3 +140,32 @@ assert.ok(live.scene.camera.rows.every((r) => r.length >= 6))
 console.log(
   'Camera identity, phrase memory, ensemble, four-section form, cadence and MIDI markers passed.',
 )
+
+import { chapter } from './score.mjs'
+import { programFor } from '../site/fm1/hardware.mjs'
+const chapters = data('score')
+const chamberScenes = scenes.filter((s) => s.chamber)
+assert.equal(chamberScenes.length, 8)
+for (const s of chamberScenes) {
+  assert.deepEqual(
+    [8, 12, 16, 20].map((i) => s.fx[i]),
+    [0, 0, 0, 0],
+  )
+  assert.equal(programFor(s, 0, 3), -1)
+  assert.equal(programFor(s, 1, 3), -2)
+  assert.ok(s.tracks.every((t) => [-1, 65, 66, 69, 70, 74, 78, 82].includes(t.program)))
+  assert.ok(!s.tracks.some((t) => /keys|bass|pulse|drone/i.test(t.role)))
+}
+const parts = chapters.map(chapter)
+assert.equal(parts.length, 108)
+assert.equal(new Set(parts.map((p) => JSON.stringify([p.bpm, p.notes]))).size, 108)
+for (const [i, p] of parts.entries()) {
+  assert.ok(p.source >= 23 && p.source <= 29)
+  assert.equal(chapters[i].source, p.source)
+  assert.equal(chapters[i].arrangement, 'Chamber')
+  assert.equal(chapters[i].bpm, p.bpm)
+  assert.ok(Math.abs(chapters[i].seconds - ((p.beats * 60) / p.bpm + (p.loop ? 0 : 2))) < 0.01)
+  assert.ok(p.notes.every((e) => e.note >= 45 && e.note <= 88 && e.ch < 2))
+  assert.ok(p.notes.filter((e) => e.track === 1).every((e) => e.off - e.at > 1.9))
+}
+console.log('All 108 historical scores use the chamber parts and match cue timing.')

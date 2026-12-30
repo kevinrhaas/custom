@@ -1,9 +1,22 @@
-import { sketch } from './patterns.mjs'
-import { scenes, colors, design, sysex, modes, routes } from './engine.mjs'
-import { Hardware, delay, programFor } from './hardware.mjs'
-import { Player } from './player.mjs?v=2'
-import { wav, midi, download, USB, score } from './files.mjs?v=2'
-import { $, keys, art, options, icons, icon, range, mood, titles, text, time, pad } from './ui.mjs'
+import { sketch } from './patterns.mjs?v=chamber1'
+import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=chamber1'
+import { Hardware, delay, programFor } from './hardware.mjs?v=chamber1'
+import { Player } from './player.mjs?v=chamber1'
+import { wav, midi, download, USB, score } from './files.mjs?v=chamber1'
+import {
+  $,
+  keys,
+  art,
+  options,
+  icons,
+  icon,
+  range,
+  mood,
+  titles,
+  text,
+  time,
+  pad,
+} from './ui.mjs?v=chamber1'
 icons()
 const hw = new Hardware(),
   usb = new USB(),
@@ -27,7 +40,7 @@ let scene = structuredClone(scenes[0]),
   compare = false,
   peaks = [],
   lock
-const src = (id) => 'previews/' + pad(id + 1) + '.mp3'
+const src = (id) => 'previews/' + pad(id + 1) + (scenes[id].chamber ? '.mp3?v=chamber1' : '.mp3')
 preview.preload = 'metadata'
 preview.src = src(0)
 function notice(msg) {
@@ -84,7 +97,13 @@ async function guard(f) {
   }
 }
 window.addEventListener('unhandledrejection', (e) => error(e.reason))
-const routeNames = ['1 part', '3 parts', '8 parts']
+let studioRoute = 1,
+  chamberRoute = 3
+const routeNames = ['1 part', '3 parts', '8 parts', 'Chamber']
+const partNames = () => (scene.chamber || scene.camera ? scene.tracks.map((t) => t.role) : roles)
+function displayDuration() {
+  return (live || scene.camera ? scene.duration : scenes[scene.id].duration) || 60
+}
 function state() {
   $('play').innerHTML = icon(playing ? 'pause' : 'play')
   $('liveMode').classList.toggle('on', live)
@@ -103,12 +122,14 @@ function state() {
       ' · Pan applies to stem mixes and MIDI.'
     : dirty
       ? 'Preview plays the original recording. Choose Live FM-1 to hear your edits.'
-      : 'Recorded on FM-1 · ' + (scene.duration ? time(scene.duration) : '60 s') + ' stereo preview'
+      : (scene.chamber ? 'FM-1 chamber mix · ' : 'Recorded on FM-1 · ') +
+        time(scenes[scene.id].duration || 60) +
+        ' stereo preview'
   if (scene.camera && !live)
     $('hint').textContent = 'Camera piece · Connect the FM-1 for playback or export the score as MIDI.'
   $('play').disabled = busy
-  $('end').textContent = live && loop ? '∞' : time(scene.duration || 60)
-  $('wave').setAttribute('aria-valuemax', scene.duration || 60)
+  $('end').textContent = live && loop ? '∞' : time(displayDuration())
+  $('wave').setAttribute('aria-valuemax', displayDuration())
 }
 function changed(replan = true) {
   dirty = true
@@ -211,6 +232,8 @@ function setupParameters() {
     $(k).onchange = () => {
       scene[k] = k === 'bpm' ? Math.max(30, Math.min(160, Math.round(+$(k).value || 60))) : +$(k).value
       if (scene.camera) scene.duration = (scene.bars * 240) / scene.bpm
+      if (scene.chamber && scene.era)
+        scene.duration = (scene.span * scene.roots.length * 60) / scene.bpm + 4
       $(k).value = scene[k]
       $('mode').title = 'Scale · ' + modes[scene.mode]
       changed()
@@ -228,7 +251,8 @@ const palette = ['#ffa47b', '#ef8f9e', '#c8a0ff', '#a09afc', '#80bafa', '#75dcd2
 function mixer() {
   $('channels').innerHTML = scene.tracks
     .map((t, i) => {
-      const name = scene.camera || (scene.bars && i === 0) ? scene.tracks[i].role : roles[i]
+      const name =
+        scene.chamber || scene.camera || (scene.bars && i === 0) ? scene.tracks[i].role : roles[i]
       const info =
         'Track ' + (i + 1) + ' · ' + t.role + ' · ' + channelName(i) + ' · Ch ' + (routes[route][i] + 1)
       return (
@@ -447,7 +471,7 @@ function effects() {
   })
 }
 function render() {
-  previewNotes = score(scenes[scene.id], 1, scene.duration || 60)
+  previewNotes = score(scenes[scene.id], scene.chamber ? 3 : 1, scene.duration || 60)
   $('cover').innerHTML = art(scene.id)
   $('sceneTitle').textContent = scene.name
   $('sceneTitle').classList.toggle('long', scene.name.length > 21)
@@ -535,7 +559,7 @@ async function choose(id, resume = !!playing, saved) {
   const pos = compare && playing === 'preview' ? preview.currentTime : 0
   await stop(false)
   scene = structuredClone(saved || scenes[id])
-  if (saved?.route !== undefined) route = saved.route
+  route = saved?.route ?? (scene.chamber ? chamberRoute : studioRoute)
   if (scene.camera) {
     live = !!hw.ready
     loop = false
@@ -675,9 +699,12 @@ function routing() {
   modal(
     'Voice routing',
     '<div class="row"><label for="route">Live routing</label><select id="route">' +
-      options(['One part · Ch 1', 'Three parts · Ch 1–3', 'Eight parts · Ch 1–8'], route) +
+      options(
+        ['One part · Ch 1', 'Three parts · Ch 1–3', 'Eight parts · Ch 1–8', 'Chamber · Ch 1–2'],
+        route,
+      ) +
       '</select></div>' +
-      '<p>One part uses one sound for all eight lines. Three parts groups the lines on the active channels used for these recordings. Eight parts gives each line its own MIDI channel and preset.</p>' +
+      '<p>One part uses one sound for all eight lines. Chamber uses the custom voice on channel 1 and the current string sound on channel 2. Select a sustained string preset on Voice 2 if needed. Three parts groups the lines on channels 1–3. Eight parts gives each line its own MIDI channel and preset.</p>' +
       '<div id="map"></div><p>Click a mixer instrument to choose its preset. The Volume fader shapes note velocity. In grouped modes, tracks sharing a channel also share a preset. Use the stem export for separate stereo positioning.</p>' +
       '<h3>Standalone playback</h3><p>The evolving scenes require this browser. A voice can be played independently. Back up a bank using GLOBE → Bank Export, select a user location you know is expendable, then load the patch and save it from the panel. No slot is assumed free. The app never sends a store or firmware command.</p>' +
       '<p>For a fixed sketch, record notes manually into a hardware pattern of up to 64 steps. Save with the panel and check the slot after a power cycle. None of the scenes has been verified as a standalone arrangement.</p>' +
@@ -691,7 +718,9 @@ function routing() {
           '<div class="row"><b>Ch ' +
           (ch + 1) +
           '</b><span class="label">' +
-          roles.filter((_, k) => routes[r][k] === ch).join(' · ') +
+          partNames()
+            .filter((_, k) => routes[r][k] === ch)
+            .join(' · ') +
           '</span></div>',
       )
       .join('')
@@ -702,6 +731,8 @@ function routing() {
     guard(async () => {
       await stop()
       route = +$('route').value
+      if (scene.chamber) chamberRoute = route
+      else studioRoute = route
       close()
       mixer()
       state()
@@ -735,9 +766,11 @@ function instrument(i) {
       ? ['FM · ' + scene.voice.name, ...names]
       : ['Current device preset', 'FM editor (channel 1 only)', ...names]
   modal(
-    roles[i] + ' · Channel ' + (ch + 1),
+    partNames()[i] + ' · Channel ' + (ch + 1),
     '<p>' +
-      roles.filter((_, k) => routes[route][k] === ch).join(', ') +
+      partNames()
+        .filter((_, k) => routes[route][k] === ch)
+        .join(', ') +
       ' ' +
       (route === 2 ? 'uses this channel.' : 'share this channel in the current routing.') +
       '</p><div class="row"><label for="preset">FM-1 preset</label><select id="preset">' +
@@ -751,7 +784,8 @@ function instrument(i) {
   $('setPreset').onclick = () =>
     guard(async () => {
       const v = +$('preset').value
-      if (route === 1 && ch > 0) {
+      if (route === 3 && ch > 0) scene.stringProgram = v
+      else if (route === 1 && ch > 0) {
         scene.foldPrograms ??= [-2, -2]
         scene.foldPrograms[ch - 1] = v
       } else scene.tracks[lead].program = v
@@ -1110,7 +1144,7 @@ async function stemMix() {
         'Recording ' +
         (i + 1) +
         ' / 8 · ' +
-        roles[i] +
+        partNames()[i] +
         '. Leave the USB cable connected and keep this tab in front.'
       if (p === -1) {
         hw.program(0, hw.originalProgram)
@@ -1201,12 +1235,12 @@ const canvas = $('wave'),
   ctx = canvas.getContext('2d'),
   signal = new Float32Array(2048)
 function seek(f) {
-  if (!live && !scene.camera) preview.currentTime = Math.max(0, Math.min(1, f)) * (scene.duration || 60)
+  if (!live && !scene.camera) preview.currentTime = Math.max(0, Math.min(1, f)) * displayDuration()
 }
 canvas.onclick = (e) => seek(e.offsetX / canvas.clientWidth)
 canvas.onkeydown = (e) => {
   if (['ArrowLeft', 'ArrowRight'].includes(e.key))
-    seek((preview.currentTime + (e.key === 'ArrowRight' ? 3 : -3)) / (scene.duration || 60))
+    seek((preview.currentTime + (e.key === 'ArrowRight' ? 3 : -3)) / displayDuration())
 }
 let lastFrame = 0
 function paint(now) {
@@ -1214,7 +1248,7 @@ function paint(now) {
   if (now - lastFrame < 40) return
   lastFrame = now
   const t = live ? player.elapsed : preview.currentTime,
-    d = scene.duration || 60
+    d = displayDuration()
   $('time').textContent = time(t)
   if (scene.camera?.form) {
     const k = Math.floor(player.beat / scene.span) % scene.bars
@@ -1289,12 +1323,12 @@ function paint(now) {
 }
 render()
 requestAnimationFrame(paint)
-fetch('peaks.json')
+fetch('peaks.json?v=chamber1')
   .then((r) => r.json())
   .then((p) => (peaks = p))
   .catch(() => {})
 
-import { chicago } from './chicago.mjs'
+import { chicago } from './chicago.mjs?v=chamber1'
 $('chicago').onclick = () =>
   guard(async () => {
     if (usb.recording) return notice('Finish recording first.')
@@ -1303,7 +1337,7 @@ $('chicago').onclick = () =>
   })
 if (location.hash === '#chicago') $('chicago').click()
 
-import { openCamera } from './camera.mjs?v=2'
+import { openCamera } from './camera.mjs?v=chamber1'
 $('camera').onclick = () =>
   guard(async () => {
     if (usb.recording) return notice('Finish the USB recording first.')
@@ -1311,7 +1345,7 @@ $('camera').onclick = () =>
     openCamera(
       modal,
       async (piece) => {
-        const saved = { ...piece, route, savedAt: Date.now() }
+        const saved = { ...piece, route: studioRoute, savedAt: Date.now() }
         localStorage.setItem(savedKey, JSON.stringify([saved, ...list()]))
         close()
         await choose(piece.id, false, saved)
@@ -1323,6 +1357,6 @@ $('camera').onclick = () =>
         )
       },
       hw,
-      route,
+      studioRoute,
     )
   })

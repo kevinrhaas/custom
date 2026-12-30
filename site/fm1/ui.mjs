@@ -81,7 +81,7 @@ export const titles = [
   'Surreal and hypnotic',
   'Rich cinematic layers',
   'Slowly evolving nocturnal textures',
-  'The Chicago 4D main title, arranged for FM-1',
+  'The Chicago 4D title · Chamber arrangement',
   'Beethoven’s opening theme with a synth pulse',
 ]
 export const keys = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']

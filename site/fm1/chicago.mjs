@@ -1,6 +1,6 @@
-import { $, icon, text, options, time } from './ui.mjs'
-import { chicagoYears } from './engine.mjs'
-import { download } from './files.mjs'
+import { $, icon, text, options, time } from './ui.mjs?v=chamber1'
+import { chicagoYears } from './engine.mjs?v=chamber1'
+import { download } from './files.mjs?v=chamber1'
 const eras = [
   '1812 · Fort Dearborn',
   '1835 · River town',
@@ -25,7 +25,8 @@ let catalog,
   auto = false
 const layers = new Map(),
   fading = new Set()
-const url = (d) => 'chicago/' + (d.group ? 'fx' : 'music') + '/' + d.id + '.mp3'
+const url = (d) =>
+  'chicago/' + (d.group ? 'fx' : 'music') + '/' + d.id + (d.group ? '.mp3' : '.mp3?v=chamber1')
 const yearCode = () => chicagoYears[year]
 function fade(a, end, seconds, finish) {
   if (!a) return
@@ -249,7 +250,7 @@ function showCards() {
     '</select></div><p>' +
     (fx
       ? 'Play several sounds together, then mix or loop each layer above. Years are creative suggestions. These recordings and generated effects are modern stand-ins.'
-      : 'The FM-1 recordings are edited into scene cues. Loops crossfade at the seam. Pace adjusts playback speed while keeping pitch.') +
+      : 'Chamber arrangements for strings and winds, made from FM-1 recordings. Pace changes the speed while keeping the pitch.') +
     '</p><div id="results" class="audGrid"></div>'
   function draw() {
     const selected = rows.filter(
@@ -350,7 +351,7 @@ export async function chicago(modal) {
   if (!catalog) {
     const [routes, score, fx] = await Promise.all(
       ['routes', 'score', 'effects'].map(async (name) =>
-        (await fetch('chicago/' + name + '.json')).json(),
+        (await fetch('chicago/' + name + '.json?v=chamber1')).json(),
       ),
     )
     catalog = { routes, score, fx, byId: Object.fromEntries(score.map((x) => [x.id, x])) }

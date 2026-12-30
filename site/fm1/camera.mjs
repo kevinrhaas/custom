@@ -1,6 +1,6 @@
-import { Player } from './player.mjs?v=2'
-import { $, text, options, icon, keys } from './ui.mjs'
-import { scenes } from './engine.mjs'
+import { Player } from './player.mjs?v=chamber1'
+import { $, text, options, icon, keys } from './ui.mjs?v=chamber1'
+import { scenes } from './engine.mjs?v=chamber1'
 
 const styles = [
   {
@@ -527,7 +527,7 @@ export function openCamera(modal, save, hardware, route) {
       if (disposed) return
       $('shade').hidden = true
       status.textContent = 'Loading the on-device detector…'
-      const { FilesetResolver, ObjectDetector } = await import('./vision/vision_bundle.mjs')
+      const { FilesetResolver, ObjectDetector } = await import('./vision/vision_bundle.mjs?v=chamber1')
       const runtime = await FilesetResolver.forVisionTasks(new URL('vision/wasm', document.baseURI).href)
       if (disposed) return
       detector = await ObjectDetector.createFromOptions(runtime, {

@@ -186,7 +186,8 @@ export const scenes = scores.map(
     })),
   }),
 )
-import { extras } from './bonus.mjs'
+import { chamber, mapTunes, ensemble } from './chamber.mjs?v=chamber1'
+import { extras } from './bonus.mjs?v=chamber1'
 for (const [j, name] of ['Portage · Chicago 4D', 'Für Elise · Neon Keys'].entries()) {
   const s = structuredClone(scenes[j ? 12 : 18])
   Object.assign(s, {
@@ -202,12 +203,14 @@ for (const [j, name] of ['Portage · Chicago 4D', 'Für Elise · Neon Keys'].ent
   })
   s.fx[7] = j ? 25 : 36
   s.fx[11] = j ? 14 : 11
-  s.tracks[0].role = j ? 'Keys' : 'Fanfare'
+  if (j) s.tracks[0].role = 'Keys'
+  else chamber(s, 0)
   scenes.push(s)
 }
 export function phrase(s, k) {
   if (s.camera)
     return s.camera.rows[k % s.bars].map((e) => ({ ...e, note: e.note + s.key - s.camera.key }))
+  if (s.era && s.tune) return ensemble(s, k, scales[s.mode])
   if (s.bars) {
     const bar = k % s.bars
     return extras[s.id - 20]
@@ -282,6 +285,7 @@ export const routes = [
   [0, 0, 0, 0, 0, 0, 0, 0],
   [0, 0, 1, 1, 2, 0, 2, 1],
   [0, 1, 2, 3, 4, 5, 6, 7],
+  [0, 1, 1, 1, 0, 1, 1, 0], // Chicago chamber grouping. Ch 3 stays silent.
 ]
 export function allocate(s, k, route, held, from = -1) {
   const output = [],
@@ -297,93 +301,30 @@ export function allocate(s, k, route, held, from = -1) {
     if (held.size >= 18 || held.has(key)) continue
     let vel = Math.round(a.vel * (t.vol / 80) ** 0.64 * (s.intensity / 65) ** 0.65)
     const off = at + a.beats
-    held.set(key, { until: off + (s.bars ? 0 : (1.55 * s.bpm) / 60) })
+    held.set(key, { until: off + (s.bars || s.chamber ? 0 : (1.55 * s.bpm) / 60) })
     output.push({ ...a, at, off, ch, vel: Math.min(118, Math.max(1, vel)) })
   }
   return output
 }
 // Chicago 4D. Two distinct musical settings for the two 1893 maps.
-const eraScores = [
-  ['1812', 'Fort at the Bend', 10, 2, 2, 60, '043502', '402745', 6, 45, 60, 3, 59, 42, 57],
-  ['1835', 'Wolf Point', 16, 7, 1, 76, '031540', '0246254', 4, 63, 44, 2, 65, 64, 70],
-  ['1871', 'The Last Sunday', 5, 9, 0, 68, '053124', '4273152', 5, 49, 43, 4, 63, 50, 58],
-  ['1893', 'Court of Honor', 14, 5, 4, 84, '024351', '4679425', 6, 73, 48, 3, 61, 66, 73],
-  [
-    '1893_downtown',
-    'Five Cents to the Fair',
-    2,
-    0,
-    1,
-    96,
-    '051324',
-    '2047246',
-    4,
-    79,
-    51,
-    5,
-    66,
-    71,
-    78,
-  ],
-  ['1904', 'Prairie Avenue', 11, 3, 1, 72, '035142', '4275642', 6, 56, 40, 1, 58, 59, 58],
-  ['1933', 'Sky Ride', 12, 2, 1, 102, '031425', '2479654', 4, 69, 52, 3, 68, 72, 82],
-]
-export const chicagoYears = eraScores.map((r) => r[0])
-for (const [
-  j,
-  [
-    era,
-    name,
-    base,
-    key,
-    mode,
-    bpm,
-    roots,
-    motif,
-    span,
-    attack,
-    release,
-    ratio,
-    depth,
-    density,
-    complexity,
-  ],
-] of eraScores.entries()) {
-  const s = structuredClone(scenes[base])
-  const voice = design(base)
-  voice.name = [
-    'River Reed',
-    'Wolf Point',
-    'Smoke Bell',
-    'Fair Glass',
-    'Rail Keys',
-    'Prairie',
-    'Sky Ride',
-  ][j]
-  voice.ops.forEach((o, i) => {
-    o[0] = attack + (i % 2 ? 0 : 4)
-    o[3] = release
-    if (!(i % 2)) o[16] = depth - 4 + i
-  })
-  voice.ops[0][18] = ratio
+
+export const chicagoYears = mapTunes.map((t) => t[0])
+for (const [j, [era, name, key, mode, bpm, span, roots, tune]] of mapTunes.entries()) {
+  const s = chamber(structuredClone(scenes[18]), j + 1)
   Object.assign(s, {
     id: 22 + j,
+    era,
+    name,
     key,
     mode,
     bpm,
-    roots,
-    motif,
     span,
-    voice,
-    density,
-    complexity,
-    name,
-    era,
-    seed: 193374 + j * 1037,
+    roots,
+    tune: tune.split(' '),
+    density: 68,
+    complexity: 60,
+    variation: 55,
     duration: 36,
   })
-  s.fx[7] = [39, 30, 43, 42, 24, 38, 25][j]
-  s.fx[11] = [13, 19, 16, 21, 18, 11, 24][j]
-  s.tracks[4].vol = 66
   scenes.push(s)
 }

@@ -1,4 +1,4 @@
-import { sysex, routes } from './engine.mjs'
+import { sysex, routes } from './engine.mjs?v=chamber1'
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const identity = [240, 0, 50, 69, 0, 0, 0, 64, 127, 247]
 function bits(arr, width, out) {
@@ -194,6 +194,7 @@ export class Hardware {
   }
 }
 export function programFor(s, i, route) {
+  if (route === 3 && i > 0) return s.stringProgram ?? -2
   if (route === 1 && i > 0) return s.foldPrograms?.[routes[1][i] - 1] ?? -2
   return s.tracks[i].program
 }

@@ -1,5 +1,5 @@
-import { allocate, routes, sysex } from './engine.mjs'
-import { programFor } from './hardware.mjs'
+import { allocate, routes, sysex } from './engine.mjs?v=chamber1'
+import { programFor } from './hardware.mjs?v=chamber1'
 export function download(name, content, type = 'application/octet-stream') {
   const blob = content instanceof Blob ? content : new Blob([content], { type })
   const a = document.createElement('a')
@@ -118,7 +118,7 @@ export function score(s, route, seconds = 60) {
   const held = new Map(),
     notes = [],
     limit = (seconds * s.bpm) / 60
-  for (let bar = 0; bar * s.span < limit; bar++)
+  for (let bar = 0; bar * s.span < limit && (!s.chamber || !s.era || bar < s.roots.length); bar++)
     for (const e of allocate(s, bar, route, held)) {
       if (e.at >= limit) continue
       notes.push({ ...e, off: Math.min(e.off, limit) })

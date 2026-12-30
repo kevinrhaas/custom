@@ -1,5 +1,5 @@
-import { allocate } from './engine.mjs'
-import { delay } from './hardware.mjs'
+import { allocate } from './engine.mjs?v=chamber1'
+import { delay } from './hardware.mjs?v=chamber1'
 export class Player {
   constructor(hw) {
     this.hw = hw
@@ -52,6 +52,7 @@ export class Player {
     }
     try {
       while (this.next * this.s.span <= horizon) {
+        if (this.s.chamber && this.s.era && !this.continuous && this.next >= this.s.roots.length) break
         if (this.s.camera && !this.continuous && this.next >= this.s.bars) break
         this.beforeBar?.(this.next)
         this.queue.push(...allocate(this.s, this.next++, this.route, this.held))
@@ -117,7 +118,7 @@ export class Player {
   }
   async fade() {
     if (!this.running || !this.hw.ready) return this.halt(false)
-    const channels = [1, 3, 8][this.route]
+    const channels = [1, 3, 8, 2][this.route]
     this.running = false
     this.worker.postMessage(false)
     for (let i = 24; i >= 0; i--) {

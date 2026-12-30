@@ -1,4 +1,4 @@
-import { score } from './files.mjs'
+import { score } from './files.mjs?v=chamber1'
 export function sketch(s) {
   const name = (n) =>
     ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][n % 12] + (Math.floor(n / 12) - 1)

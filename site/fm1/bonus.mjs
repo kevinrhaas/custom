@@ -59,17 +59,17 @@ function portage() {
     figures.forEach((fig, k) => {
       const t = base + 3.425 * k
       const [b, h1, h2, inner] = harmony[k % 4]
-      add(1, t, b, 3.27, 88)
-      add(2, t + 0.018, h1, 3.25, 75)
-      add(2, t + 0.04, h2, 3.2, 68)
+      add(1, t + 0.085, b < 45 ? b + 12 : b, 3.18, 62)
+      if (b >= 45) add(2, t + 0.078, h1, 3.17, 58)
+      add(2, t + 0.15, h2, 3.08, 65)
       add(3, t + 0.46, inner, 2.6, 68)
       for (const [dt, n, d] of fig) {
         add(0, t + dt, n, d, 91)
-        if (pass || d > 1) add(7, t + dt + 0.03, n + 12, d * 0.93, 55)
-        if (d > 1) add(4, t + dt, n - 12, 0.66, 55)
+        if (pass || d > 1) add(7, t + dt + 0.19, n + 12, d * 0.74, 47)
+        if (d > 1) add(4, t + dt + 0.25, n - 12, d * 0.73, 49)
       }
-      if (k % 2 === 0) add(5, t + 0.5, h2 + 12, 0.5, 57)
-      if (k === 3 || k === 7) add(6, t + 2.41, 45, 0.84, 69)
+      if (k % 2 === 0) add(5, t + 0.5, h2 + 12, 1.45, 47)
+      if (k === 3 || k === 7) add(6, t + 2.41, 57, 0.9, 55)
     })
   }
   add(0, 30.83, 66, 6.1, 76)
@@ -89,7 +89,7 @@ function portage() {
   add(3, 37.1, 69, 1.25, 62)
   add(2, 38.6, 62, 3.5, 68)
   add(0, 71.85, 74, 1.6, 92)
-  add(1, 71.85, 38, 1.8, 87)
+  add(1, 71.85, 50, 1.8, 70)
   add(2, 71.88, 57, 1.72, 72)
   add(3, 71.9, 66, 1.68, 64)
   return rows
