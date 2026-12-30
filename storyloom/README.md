@@ -38,6 +38,14 @@ Shift-click or use box selection to move a group. Delete opens the selection act
 
 The clock compares the scene plan and the written estimate with your target. Screen and audio drafts use roughly 140 words per minute. Set action, pauses and exploration manually. For a two-day game set 48 hours, including gameplay. Books use words. Whole-story totals count every branch. Play mode totals only the route taken.
 
+## Character flow
+
+Open **Flow** to see the main route across the top and alternate paths below it. The main route starts at the first scene and follows the first outgoing link at each fork. Stories without links follow the outline. Choose an outcome under **Route preview** or select a side scene and click **Follow this branch**. **Main route** isolates the preview. **Reset route** restores the default. Previews leave saved decisions and canvas positions alone.
+
+Choose one character to trace their appearances or use **Pairs** to rank characters by how often they share a scene. Counts use scene assignments and include silent roles. Colors connect consecutive appearances. When following a character, dotted lines bridge scenes where they are offstage. The overview shows up to six names per card. Select any cast member to bring their path into view. On phones, open **Cast** to find these controls.
+
+Use the detail arrows to step through matching scenes. **Dialogue** shows adjacent turns with recognized uppercase screenplay cues. When both selected characters have a matching exchange, use the counter to read the next one. Drag the background to pan, use **Compact** or **Fit** for an overview, and click the strip below the graph to jump to a scene.
+
 ## Files and storage
 
 - Storyloom JSON restores the complete editable project including positions and links. Reimport creates a new copy. Fountain and plain text exchange linear scripts and drafts. Their importers recognize common headings and uppercase speaker cues. They do not preserve branching or every Fountain extension.

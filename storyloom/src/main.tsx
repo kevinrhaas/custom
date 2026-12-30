@@ -1,3 +1,4 @@
+import { Flow } from "./Flow";
 import { Generate, BlankScenes } from "./Plan";
 import { localDraft, sceneRequest } from "./drafting";
 import { availability, writeScene } from "./writing";
@@ -79,9 +80,11 @@ import {
   FolderOpen,
   Layers,
   Waypoints,
+  Route,
 } from "lucide-react";
 import "@fontsource-variable/manrope";
 import "./style.css";
+import "./flow.css";
 const icons = {
   Characters: Users,
   Locations: MapPin,
@@ -248,6 +251,7 @@ function Studio({ user }: { user: User | null }) {
             "",
             location.pathname + location.search,
           );
+          if (params.get("view") === "flow") show("Flow");
           if (params.get("view") === "play" && linked.scenes.length)
             open("play");
         }
@@ -452,7 +456,7 @@ function Studio({ user }: { user: User | null }) {
   return (
     <div className="app">
       <header>
-        {!side && view !== "Home" && (
+        {!side && view !== "Home" && view !== "Flow" && (
           <button
             className="hamburger"
             title="Open sidebar"
@@ -496,6 +500,7 @@ function Studio({ user }: { user: User | null }) {
               {(
                 [
                   ["Canvas", Waypoints],
+                  ["Flow", Route],
                   ["Outline", List],
                   ["Script", FileText],
                 ] as const
@@ -503,6 +508,7 @@ function Studio({ user }: { user: User | null }) {
                 <button
                   className={view === v ? "active" : ""}
                   key={v}
+                  title={v === "Flow" ? "Character flow" : undefined}
                   onClick={() => show(v)}
                 >
                   <I />
@@ -643,7 +649,7 @@ function Studio({ user }: { user: User | null }) {
         </main>
       ) : (
         <div className="work">
-          {side && (
+          {side && view !== "Flow" && (
             <>
               <div className="shade" onClick={() => sidebar(false)} />
               <aside>
@@ -791,7 +797,15 @@ function Studio({ user }: { user: User | null }) {
               </aside>
             </>
           )}
-          {view === "Canvas" ? (
+          {view === "Flow" ? (
+            <Flow
+              key={s.id}
+              s={s}
+              open={open}
+              reveal={reveal}
+              initial={cast.find((p) => p.id === focus)?.id}
+            />
+          ) : view === "Canvas" ? (
             <Canvas
               {...{
                 s,

@@ -62,6 +62,13 @@ try {
   await p.keyboard.press("Escape");
   await p.reload();
   await p.locator(".node").first().waitFor();
+  await click("Flow");
+  const jump = p.getByLabel("Jump to scene");
+  assert.equal(await jump.locator("option").count(), 400);
+  assert.ok(await p.locator(".flowRoster button").count() >= 60);
+  await p.getByTitle("Fit flow").click();
+  await jump.selectOption({ index: 399 });
+  await p.locator('.flowNode[aria-label^="400 "]').waitFor();
   await click("Outline");
   assert.equal(await p.locator(".outline").count(), 400);
   await click("My stories");

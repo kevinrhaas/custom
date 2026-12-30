@@ -1,0 +1,653 @@
+/* Character flow */
+@media (min-width: 941px) and (max-width: 1440px) {
+  header .project span {
+    display: none;
+  }
+  header .tabs button {
+    padding-inline: 10px;
+  }
+  header .project b {
+    max-width: 12vw;
+  }
+}
+@media (min-width: 781px) and (max-width: 1050px) {
+  header .tabs button {
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  header .project b {
+    max-width: 10vw;
+  }
+  header .tabs {
+    left: 51%;
+  }
+}
+@media (max-width: 620px) {
+  header .tabs button {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+}
+@media (max-width: 385px) {
+  header .tabs button {
+    padding-inline: 8px;
+  }
+  header .tabs button svg.lucide {
+    display: none;
+  }
+}
+.flowEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: auto;
+  text-align: center;
+  padding: 15px;
+}
+.flowPage {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #0f101b;
+  --rail: #ffffff12;
+}
+.flowPage button {
+  font-size: 12px;
+  padding: 7px 10px;
+  color: #c3c4dc;
+}
+.flowPage button[aria-pressed="true"] {
+  background: #302746;
+  color: #dfd4ff;
+  border-color: #b693ff45;
+}
+.flowPage button:hover {
+  color: white;
+}
+.flowPage button svg.lucide,
+.flowPage small svg.lucide {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.flowBar,
+.flowGuide,
+.flowTitle,
+.flowChips,
+.flowConnections small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.flowBar {
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--rail);
+  padding: 11px 16px;
+  background: #141522;
+}
+.flowBar h2 {
+  min-width: 196px;
+  font-size: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.flowBar h2 svg {
+  color: #c4aaff;
+}
+.flowBar button:not(.flowSwitch button) {
+  background: #1d2031;
+  border-color: #ffffff0e;
+}
+.flowBar button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #bc95ff;
+  color: #ddcaff;
+}
+.flowSwitch {
+  display: flex;
+  align-items: stretch;
+  background: #0b0c15;
+  border-radius: 10px;
+  padding: 3px;
+}
+.flowSwitch button {
+  flex: 1;
+  padding: 7px 10px;
+}
+.flowSide {
+  background: #12131f;
+  border-right: 1px solid var(--rail);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 12px 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+.flowSide input[type="search"] {
+  font-size: 12px;
+  padding: 9px 10px;
+}
+.flowSide p,
+.flowNote {
+  font-size: 11px;
+  color: #a3a6bf;
+  line-height: 1.6;
+  margin: 0;
+}
+.flowNote {
+  border-top: 1px solid var(--rail);
+  padding-top: 10px;
+}
+.flowRoster {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.flowRoster button {
+  justify-content: space-between;
+  min-height: 36px;
+  flex: none;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  padding: 6px 8px;
+  color: #e0def5;
+}
+.flowRoster span span {
+  display: block;
+}
+.flowRoster i,
+.flowChips i,
+.flowGuide button i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin-right: 9px;
+  vertical-align: 1px;
+}
+.flowRoster small {
+  font-size: 11px;
+  color: #abaec7;
+}
+.flowDrawer,
+.flowShade {
+  display: none;
+}
+.flowBody {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 48px auto;
+  min-height: 0;
+}
+.flowGuide {
+  padding: 9px 16px;
+  background: #121320;
+  border-bottom: 1px solid var(--rail);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.flowGuide span {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: #bbbbd4;
+  align-items: center;
+}
+.flowGuide span i {
+  width: 24px;
+  border-top: 3px solid #c4a7ff;
+}
+.flowGuide i.dashed {
+  border-top: 2px dashed #8892b6;
+}
+.flowGuide select {
+  font-size: 12px;
+  padding: 6px 9px;
+  width: min(222px, 28%);
+}
+.flowGuide button,
+.flowChips button {
+  padding: 5px 8px;
+  background: #1c1e30;
+  gap: 5px;
+  font-size: 11px;
+}
+.flowGuide button i,
+.flowChips i {
+  margin-right: 1px;
+}
+.flowPane {
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  display: flex;
+  cursor: grab;
+  background-color: #0d0e19;
+  background-image: radial-gradient(
+    circle,
+    #8488bf25 0.85px,
+    transparent 0.95px
+  );
+  background-size: 22px 22px;
+  user-select: none;
+  overscroll-behavior: contain;
+}
+.flowPane:active {
+  cursor: grabbing;
+}
+.flowPane > div {
+  flex: none;
+  overflow: hidden;
+}
+.flowWorld {
+  position: absolute;
+  transform-origin: top left;
+}
+.flowEdges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: none;
+  pointer-events: none;
+}
+.flowPage .flowNode {
+  display: block;
+  text-align: left;
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: #1b1c2c;
+  box-shadow: 0 0 0 1.5px #626682;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+}
+.flowNode.primaryRoute {
+  background: linear-gradient(170deg, #2d2543, #191a2c 70%);
+  box-shadow: 0 0 0 1.5px #9376c9;
+}
+.flowPage .flowNode.chosen,
+.flowPage .flowNode:hover {
+  box-shadow:
+    0 0 0 2px #f0e8ff,
+    0 0 24px #9d72ff50;
+  opacity: 1;
+}
+.flowPage .flowNode.muted:not(.chosen) {
+  opacity: 0.45;
+}
+.flowNumber {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 9px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 11px;
+  color: #beb4da;
+}
+.flowNumber span:first-child {
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 10px;
+  color: #b5b1c9;
+}
+.flowNumber svg {
+  color: #ffd28c;
+}
+.flowNode strong {
+  position: absolute;
+  left: 10px;
+  right: 8px;
+  top: 32px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.flowThread {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flowThread:before {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0.75;
+}
+.flowThread b {
+  position: absolute;
+  display: block;
+  font-size: 11.5px;
+  line-height: 18px;
+  padding: 0 6px;
+  max-width: 86%;
+  background: #1b1c2c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 720;
+  text-align: center;
+}
+.flowNode.condensed strong {
+  font-size: 13px;
+  line-height: 17px;
+  -webkit-line-clamp: 1;
+}
+.condensed .flowThread b,
+.mini .flowThread b {
+  padding: 0;
+  font-size: 0;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.flowNode.mini strong {
+  font-size: 0;
+}
+.flowNode.mini .flowNumber {
+  font-size: 27px;
+  top: 16px;
+  justify-content: center;
+}
+.mini .flowNumber span {
+  display: none;
+}
+.mini .flowThread:before {
+  height: 5px;
+}
+.flowNone {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-size: 10px;
+  color: #9499b7;
+}
+.flowMore {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  font-size: 10px;
+  padding: 2px 3px;
+  border-radius: 4px;
+  background: #11121d;
+}
+.flowMini {
+  cursor: crosshair;
+  position: relative;
+  margin: 5px 14px;
+  background: #161827;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.flowMini span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 1px solid #ab91eb;
+  border-radius: 6px;
+  background: #ad8eff1c;
+}
+.flowDetail {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  padding: 14px 18px;
+  min-height: 155px;
+  max-height: 26vh;
+  overflow: auto;
+  background: #141623;
+  border-top: 1px solid var(--rail);
+}
+.flowInfo,
+.flowConnections {
+  min-width: 0;
+}
+.flowTitle b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.flowTitle small {
+  margin-right: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.flowTitle button {
+  padding: 5px;
+  background: #242639;
+}
+.flowDetail p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #bebfd4;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.flowChips {
+  flex-wrap: wrap;
+}
+.flowConnections {
+  border-left: 1px solid var(--rail);
+  padding-left: 17px;
+}
+.flowConnections small {
+  color: #b89de8;
+  font-weight: 700;
+  margin: 5px 0 8px;
+  letter-spacing: 0.015em;
+}
+.flowConnections p {
+  margin: 6px 0;
+}
+.flowConnections p b {
+  margin-right: 5px;
+}
+.flowConnections button {
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  margin-bottom: 4px;
+  background: #222438;
+}
+@media (max-width: 1080px) {
+  .flowGuide .flowExplain {
+    display: none;
+  }
+  .flowGuide {
+    gap: 8px;
+  }
+  .flowBar h2 {
+    min-width: 0;
+    margin-right: 8px;
+  }
+  .flowSide {
+    padding: 12px 8px;
+  }
+  .flowPage {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+}
+@media (max-width: 850px) {
+  .flowPage {
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+  }
+  .flowBar h2,
+  .flowSide {
+    display: none;
+  }
+  .flowSide.open {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: min(255px, 78vw);
+    z-index: 4;
+  }
+  .flowShade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: #05061688;
+    z-index: 3;
+  }
+  .flowDrawer {
+    display: flex;
+  }
+  .flowBar {
+    gap: 3px;
+    padding: 6px 8px;
+    flex-wrap: wrap;
+  }
+  .flowBar button {
+    padding: 6px 7px;
+  }
+  .flowDetail {
+    min-height: 140px;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .flowGuide {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 620px) {
+  .flowBar button,
+  .flowSwitch button {
+    font-size: 11px;
+  }
+  .flowBar button span,
+  .flowTitle button span,
+  .flowBar .grow {
+    display: none;
+  }
+  .flowBar {
+    justify-content: space-between;
+  }
+  .flowBar button {
+    padding: 6px;
+  }
+  .flowDetail {
+    display: block;
+    min-height: 125px;
+    max-height: 27dvh;
+  }
+  .flowConnections {
+    border: 0;
+    padding: 0;
+    margin-top: 9px;
+  }
+  .flowTitle {
+    gap: 4px;
+  }
+  .flowTitle b {
+    font-size: 13px;
+  }
+  .flowGuide .grow {
+    display: none;
+  }
+  .flowGuide select {
+    margin-left: auto;
+    width: 24%;
+  }
+  .flowGuide span {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .flowGuide span i {
+    width: 12px;
+  }
+  .flowSide .flowSwitch button {
+    font-size: 13px;
+  }
+}
+.flowThread.offstage:before {
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 3px,
+    transparent 3px 8px
+  );
+}
+.flowConnections .flowMoreLines {
+  width: auto;
+  margin: 0 0 0 auto;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+@media (min-width: 851px) {
+  .flowDetail {
+    height: clamp(165px, 24vh, 235px);
+  }
+}
+@media (max-width: 520px) {
+  .flowBar {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto auto;
+    gap: 4px;
+  }
+  .flowBar .flowSwitch {
+    grid-column: 2/6;
+    grid-row: 1;
+  }
+  .flowBar .flowSwitch button {
+    font-size: 12px;
+  }
+  .flowBar .flowScale {
+    width: 60px;
+  }
+  .flowBar button[title] {
+    min-width: 39px;
+  }
+  .flowBar button span {
+    display: inline;
+  }
+  .flowGuide {
+    gap: 6px;
+  }
+  .flowGuide select {
+    width: min(140px, 100%);
+    flex: 1;
+    min-width: 68px;
+  }
+  .flowGuide button {
+    max-width: 44vw;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .flowDetail {
+    height: 24vh;
+  }
+}
+@media (max-width: 370px) {
+  .flowBar button span {
+    display: none;
+  }
+}
