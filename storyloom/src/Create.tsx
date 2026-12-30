@@ -1,3 +1,4 @@
+import { openSample, samples } from "./samples";
 import { editions, fetchEdition } from "./edition";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -138,11 +139,13 @@ export function Specs({
 export function Create({
   templates,
   create,
+  preview,
   empty,
   upload,
 }: {
   templates: boolean;
   create: (s: Story) => void;
+  preview: (s: Story) => void;
   empty: () => void;
   upload: () => void;
 }) {
@@ -160,6 +163,8 @@ export function Create({
   useEffect(() => () => controller.current?.abort(), []);
   const full =
     selected.length === 1 ? editions.get(selected[0].title) : undefined;
+  const sample =
+    selected.length === 1 ? samples.get(selected[0].title) : undefined;
   async function read() {
     const request = new AbortController();
     controller.current = request;
@@ -199,8 +204,8 @@ export function Create({
   return list ? (
     <>
       <p>
-        Open a full text as an editable copy, or choose up to four stories to
-        remix their casts and plots. Remixes use short outlines.
+        Open an editable full text or a short sample with original dialogue and
+        alternate endings. Select up to four titles to blend their outlines.
       </p>
       <div className="row">
         <input
@@ -235,12 +240,19 @@ export function Create({
       {choices}
       <div className="library">
         {library.map((t, i) => {
-          const meta = editions.get(t.title);
+          const meta = editions.get(t.title),
+            script = samples.get(t.title);
           if (
             (scope === "Full texts" && !meta) ||
             (scope === "Samples" && meta) ||
             (type !== "All" && type !== t.medium) ||
-            ![t.title, t.genre, meta?.title, meta?.author, ...t.roles]
+            ![
+              t.title,
+              t.genre,
+              meta?.title,
+              meta?.author,
+              ...(script?.cast ?? t.roles),
+            ]
               .join(" ")
               .toLowerCase()
               .includes(q.toLowerCase())
@@ -283,7 +295,12 @@ export function Create({
                     {meta.extent} · {meta.characters} cast
                   </p>
                 ) : (
-                  <p>{t.goal[0].toUpperCase() + t.goal.slice(1)}</p>
+                  <p>
+                    {script?.scenes.length} scenes · {script?.cast.length} cast
+                    · {script?.scenes.filter((v) => v.choices).length} forks
+                    <br />
+                    {script?.theme}
+                  </p>
                 )}
               </section>
             </button>
@@ -291,6 +308,12 @@ export function Create({
         })}
       </div>
       <div className="actions sticky">
+        {sample && (
+          <small className="sampleInfo">
+            Original adaptation · {sample.scenes.length} scenes ·{" "}
+            {sample.cast.length} cast
+          </small>
+        )}
         {failure && (
           <p className="warn">
             Couldn’t verify the edition. Refresh and retry.
@@ -308,16 +331,24 @@ export function Create({
         )}
         <button
           disabled={busy || !selected.length}
-          className={full ? "" : "primary"}
+          className={full || sample ? "" : "primary"}
           onClick={() => show(false)}
         >
           {selected.length > 1
             ? "Blend " + selected.length + " stories"
-            : full
+            : selected.length
               ? "Remix outline"
               : "Use sample"}
           <ArrowRight />
         </button>
+        {sample && (
+          <button
+            className="primary"
+            onClick={() => preview(openSample(selected[0].title))}
+          >
+            Open sample <ArrowRight />
+          </button>
+        )}
         {full && (
           <button disabled={busy} className="primary" onClick={read}>
             {busy ? "Opening…" : "Open full text"}
@@ -340,6 +371,14 @@ export function Create({
         <button onClick={empty}>Blank canvas</button>
       </div>
       {choices}
+      {sample && (
+        <p>
+          Remixing builds a fresh outline from the premise.{" "}
+          <button onClick={() => preview(openSample(selected[0].title))}>
+            Open the written sample instead
+          </button>
+        </p>
+      )}
       {selected.length > 0 && (
         <>
           <p>{selected.map((t) => t.roles.join(", ")).join(" · ")}</p>

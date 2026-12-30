@@ -51,7 +51,7 @@ test("Switch libraries without losing a scene or leaving Play", async () => {
       .first()
       .waitFor();
     await page.getByTitle("Play through the story").click();
-    await click("Decode the signal");
+    await click("Mira Chen · Decode the signal");
     await page.locator("dialog").getByTitle("Scene icons").click();
     await page.locator(".styleShelf").getByText("Blueprint").click();
     await click("Apply to story");

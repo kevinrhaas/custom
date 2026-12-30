@@ -28,7 +28,7 @@ The [build script](scripts/sprite.mjs) puts all 415 selected SVGs in the page so
 
 ## Reading the library
 
-Select **Templates → Full texts**, choose one title and use **Open full text**. Storyloom verifies the edition and makes an editable copy. Use **Read** to page through it, **Show on canvas** to find that passage, or **Export → Plain text** to get the joined text. The **Samples** filter contains outline-based starters. Remixing one or more templates uses the short plot and cast summaries. [Edition notes](editions/README.md) list sources, scope and limitations.
+Select **Templates → Full texts**, choose one title and use **Open full text**. Storyloom verifies the edition and makes an editable copy. Use **Read** to page through it, **Show on canvas** to find that passage, or **Export → Plain text** to get the joined text. The **Samples** filter opens 24 short adaptations with original dialogue and alternative paths. Select a title and **Open sample** to save an editable copy and start in Flow. Each scene has action, speaker cues, a scene type, location, cast, props and a goal. Each sample has two forks with attributed choices and consequences. Each adaptation covers the characters and events of its own short script. Choose **Play** on a card to read from that point. **Remix outline** and **Blend** use the original short plot and cast summaries so you can change the structure and characters. Existing drafts stay as saved. Open another copy to get an updated sample. [Edition notes](editions/README.md) list sources, scope and limitations.
 
 ## Working on the canvas
 

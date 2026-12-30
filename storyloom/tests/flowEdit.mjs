@@ -19,15 +19,15 @@ try {
   await p.locator(".node").first().waitFor();
   await click("Flow");
   await p
-    .locator('.flowRoster button[title="Elias Chen"]')
+    .locator('.flowRoster button[title="Vera Okafor"]')
     .dragTo(card("First Contact"));
-  await thread("First Contact", "Elias Chen").waitFor();
-  await thread("First Contact", "Elias Chen").dragTo(card("The Monolith"));
-  await thread("The Monolith", "Elias Chen").waitFor();
+  await thread("First Contact", "Vera Okafor").waitFor();
+  await thread("First Contact", "Vera Okafor").dragTo(card("The Monolith"));
+  await thread("The Monolith", "Vera Okafor").waitFor();
   await p.locator(".flowBridge").waitFor();
   await snap("bridge");
-  await thread("The Monolith", "Elias Chen").dragTo(p.locator(".flowMini"));
-  assert.equal(await thread("The Monolith", "Elias Chen").count(), 0);
+  await thread("The Monolith", "Vera Okafor").dragTo(p.locator(".flowMini"));
+  assert.equal(await thread("The Monolith", "Vera Okafor").count(), 0);
   await p.getByTitle("Undo", { exact: true }).click();
   await p.locator(".flowBridge").waitFor();
   await click("Scenes");

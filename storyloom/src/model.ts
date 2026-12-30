@@ -343,11 +343,11 @@ export function example() {
       0,
       0,
       0,
-      [0, 3, 14, 15],
+      [0, 3, 1, 14, 15],
       3,
       "Inciting incident",
       "Mira catches a distress call in her brother’s voice. The time stamp reads tomorrow.",
-      "The dish shudders to a stop. A whistle rises through the static. Three notes. Mira whistles a fourth.\n\nELIAS\nYou still get that last note wrong.",
+      "The dish shudders to a stop. A whistle rises through the static. Three notes. Mira whistles a fourth.\n\nELIAS\nYou still get that last note wrong.\n\nMIRA\nI do it so you’ll correct me.\n\nREN\nThat signal is dated tomorrow.",
     ],
     [
       "The Cipher",
@@ -358,7 +358,7 @@ export function example() {
       4,
       "Breakthrough",
       "The pauses in the recording trace a path to an uncharted moon. Ren finds a second message folded into the first.",
-      "Ren turns the volume all the way down. The silence draws a map.\n\nREN\nHe sent us the spaces between the words.",
+      "Ren turns the volume all the way down. The silence draws a map.\n\nREN\nHe sent us the spaces between the words.\n\nMIRA\nThere are two sets of coordinates. Which one is home?",
     ],
     [
       "Buried Truth",
@@ -369,7 +369,7 @@ export function example() {
       4,
       "Complication",
       "Vera recovers the black box. Vale orders her to destroy it before Mira sees the manifest.",
-      "Vera wipes a thumb across the names. Hers is the last.\n\nVERA\nWe never left the ground.",
+      "Vera wipes a thumb across the names. Hers is the last.\n\nVERA\nWe never left the ground.\n\nDR. VALE\nThen make sure the box never tells them why.",
     ],
     [
       "The Monolith",
@@ -380,7 +380,7 @@ export function example() {
       5,
       "Midpoint",
       "A stone gate projects the last day of every ship it has swallowed. Mira can bring back just one.",
-      "A shadow climbs the face of the stone against the setting sun. Mira steps into it. A thousand engines start.",
+      "A shadow climbs the face of the stone against the setting sun. Mira steps into it. A thousand engines start.\n\nMIRA\nI can hear every ship we lost.\n\nREN\nWhich one can hear us?",
     ],
     [
       "Across Time",
@@ -402,7 +402,7 @@ export function example() {
       6,
       "Climax",
       "Vera broadcasts the manifest and turns her ship across Vale’s path. Ren uses the opening to lead the fleet through.",
-      "A hundred cabin lights blink on in answer. Vera cuts her engines.\n\nVERA\nNow, Ren. While they can see us.",
+      "A hundred cabin lights blink on in answer. Vera cuts her engines.\n\nVERA\nNow, Ren. While they can see us.\n\nREN\nThe last transport has cleared the gate.",
     ],
     [
       "A New Dawn",
@@ -413,13 +413,22 @@ export function example() {
       4,
       "Resolution",
       "Mira spends the key on the fleet. On the far shore, she records four notes for the next person listening.",
-      "Mira sets the receiver in the sand and walks toward the water. Behind her, a fourth note rings out, perfectly in tune.",
+      "Mira sets the receiver in the sand and walks toward the water. Behind her, a fourth note rings out, perfectly in tune.\n\nELIAS\nYou changed the ending.\n\nMIRA\nI thought we both deserved one.",
     ],
   ];
   s.scenes = rows.map(
     ([title, a, r, art, refs, minutes, beat, summary, text], i) => ({
       ...scene(s, s.acts[a].id, s.arcs[r].id),
       title,
+      sceneType: [
+        "Reveal",
+        "Investigation",
+        "Confrontation",
+        "Decision",
+        "Reveal",
+        "Escape",
+        "Resolution",
+      ][i],
       art,
       refs: [...refs, 5 + i].map((n) => s.items[n].id),
       minutes,
@@ -442,14 +451,44 @@ export function example() {
   s.scenes[0].choices = [
     {
       label: "Decode the signal",
+      characterId: s.items[0].id,
       next: s.scenes[1].id,
       outcome: "Mira broadcasts the coordinates before Vera can intervene.",
     },
     {
       label: "Search the wreck",
+      characterId: s.items[3].id,
       next: s.scenes[2].id,
       outcome:
         "Vera gets to the black box first. The transmission goes unanswered.",
+    },
+  ];
+  s.scenes[1].choices = [
+    {
+      label: "Open the gate",
+      characterId: s.items[3].id,
+      next: s.scenes[3].id,
+      outcome: "The fleet gets one chance to cross.",
+    },
+    {
+      label: "Follow the second signal",
+      characterId: s.items[0].id,
+      next: s.scenes[4].id,
+      outcome: "The gate connects two different years.",
+    },
+  ];
+  s.scenes[2].choices = [
+    {
+      label: "Send the manifest to Mira",
+      characterId: s.items[2].id,
+      next: s.scenes[4].id,
+      outcome: "The evacuation becomes part of the rescue.",
+    },
+    {
+      label: "Seize the transmitter",
+      characterId: s.items[4].id,
+      next: s.scenes[5].id,
+      outcome: "The commander must broadcast from her own ship.",
     },
   ];
   arrange(s);
@@ -730,6 +769,16 @@ export function generate(o: Options): Story {
       c.title =
         (o.chapters > 1 ? "Ch. " + (section + 1) + " · " : "") + beats[j];
     c.beat = beats[j];
+    c.sceneType = [
+      "Meeting",
+      "Negotiation",
+      "Chase",
+      "Confrontation",
+      "Reveal",
+      "Suspense",
+      "Decision",
+      "Resolution",
+    ][k];
     c.art = [t.v.art, 10, 15, other.v.art, 13, 8, 5, t.v.art][k];
     const precision = isBook(s) ? 1 : 10;
     c.minutes =
@@ -883,6 +932,7 @@ export function generate(o: Options): Story {
         who.id,
         ally.id,
         support.id,
+        ...people.filter((p) => c.summary.includes(p.name)).map((p) => p.id),
         t.place.id,
         t.prop.id,
         t.goal.id,
@@ -919,11 +969,13 @@ export function generate(o: Options): Story {
       nodes[2].choices = [
         {
           label: "Recruit an ally",
+          characterId: nodes[2].refs[0],
           next: nodes[3].id,
           outcome: "A former enemy joins the party.",
         },
         {
           label: "Fight alone",
+          characterId: nodes[2].refs[1],
           next: nodes[4].id,
           outcome: "The team must win without reinforcements.",
         },
@@ -952,6 +1004,26 @@ export function generate(o: Options): Story {
       for (const c of s.scenes)
         c.arc = s.arcs[1 - s.arcs.findIndex((a) => a.id === c.arc)].id;
       for (const e of s.edges) e.arc = s.scenes.find((c) => c.id === e.to)!.arc;
+    }
+  }
+  if (seeds.length) {
+    const byId = new Map(s.scenes.map((c) => [c.id, c]));
+    const outgoing = new Map<string, Set<string>>();
+    for (const e of s.edges) {
+      const targets = outgoing.get(e.from) ?? new Set<string>();
+      targets.add(e.to);
+      outgoing.set(e.from, targets);
+    }
+    for (const c of s.scenes) {
+      const fork = outgoing.get(c.id);
+      if (!fork || fork.size < 2 || c.choices?.length) continue;
+      const cast = people.filter((p) => c.refs.includes(p.id));
+      c.choices = [...fork].map((next, i) => ({
+        next,
+        label: byId.get(next)!.title,
+        outcome: byId.get(next)!.summary,
+        characterId: cast[i % cast.length]?.id,
+      }));
     }
   }
   arrange(s);

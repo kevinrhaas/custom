@@ -58,7 +58,7 @@ try {
   await click("Cancel");
   await click("Canvas");
   await p.getByText("Play", { exact: true }).first().click();
-  await click("Decode the signal");
+  await click("Mira Chen · Decode the signal");
   await click("Ren Ito · Break the seal");
   await p.getByText("An alarm sounds.", { exact: true }).waitFor();
   assert.deepEqual(errors, []);

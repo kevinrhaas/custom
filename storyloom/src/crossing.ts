@@ -59,7 +59,7 @@ export function crossing(s: Story, pilots: Item[], family: Item[]) {
       "Sunday mileage",
       1,
       "The orchard belt",
-      [driver, passenger, rookie],
+      [passenger, driver, rookie],
       7,
       "Every Sunday for six months, " +
         p +
@@ -88,7 +88,7 @@ export function crossing(s: Story, pilots: Item[], family: Item[]) {
       "The checkpoint",
       1,
       "Imperial customs",
-      [passenger, driver, son],
+      [driver, passenger, son],
       1,
       "An inspector hands the navigation medal to " +
         p +
@@ -156,6 +156,16 @@ export function crossing(s: Story, pilots: Item[], family: Item[]) {
       s.items.push(loc);
       const v = s.scenes[i];
       v.title = title;
+      v.sceneType = [
+        "Aftermath",
+        "Escape",
+        "Decision",
+        "Investigation",
+        "Confrontation",
+        "Reveal",
+        "Action",
+        "Resolution",
+      ][i];
       v.summary = summary;
       v.art = art;
       v.arc = s.arcs[thread].id;
@@ -181,10 +191,10 @@ export function crossing(s: Story, pilots: Item[], family: Item[]) {
     },
   );
   for (const [from, to] of [
-    [0, 2],
-    [1, 3],
-    [2, 4],
+    [0, 1],
+    [1, 2],
     [2, 3],
+    [2, 4],
     [3, 5],
     [4, 6],
     [5, 6],
@@ -194,11 +204,13 @@ export function crossing(s: Story, pilots: Item[], family: Item[]) {
   s.scenes[2].choices = [
     {
       label: "Share the log",
+      characterId: passenger.id,
       next: s.scenes[3].id,
       outcome: "The rebels learn the route before the checkpoint closes.",
     },
     {
       label: "Hide the log",
+      characterId: driver.id,
       next: s.scenes[4].id,
       outcome: "Only the driver can guide the rescue.",
     },

@@ -11,7 +11,7 @@ try {
   const nodes = p.locator(".node");
   await nodes.first().waitFor();
   await click("Play");
-  await click("Decode the signal");
+  await click("Mira Chen · Decode the signal");
   assert.equal(await p.locator("dialog h2").last().textContent(), "The Cipher");
   await p.keyboard.press("Escape");
   const move = async (start, end) => {

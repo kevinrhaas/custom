@@ -1,0 +1,3701 @@
+{
+  "Star Wars": {
+    "cast": [
+      "Luke Skywalker",
+      "Leia Organa",
+      "Han Solo",
+      "Obi-Wan Kenobi",
+      "Chewbacca",
+      "Darth Vader",
+      "R2-D2",
+      "C-3PO"
+    ],
+    "theme": "What carries a rebellion when its leaders are captured?",
+    "goal": "Find the weakness in the station and get the plans to the rebels",
+    "scenes": [
+      {
+        "title": "The small courier",
+        "type": "Escape",
+        "location": "INT. Blockade runner - DAY",
+        "cast": [1, 7, 5, 6],
+        "action": "The corridor buckles. R2-D2 whistles in protest. Leia Organa slides a data wafer into a maintenance socket on R2-D2.",
+        "lines": [
+          "I need a courier nobody will salute.",
+          "Then I fear you have found two."
+        ],
+        "objects": ["Death Star plans"]
+      },
+      {
+        "title": "The homestead",
+        "type": "Reveal",
+        "location": "INT. Tatooine workshop - DAY",
+        "cast": [0, 7, 3, 6],
+        "action": "A loose restraining bolt frees a fragment of the princess’s appeal. Obi-Wan Kenobi recognizes the seal.",
+        "lines": [
+          "You know the woman in the light?",
+          "I know what it cost her to stand there.",
+          "The rest of the message needs a better lock."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Hire a fast pilot",
+            "next": 2,
+            "outcome": "The passage costs a speeder."
+          },
+          {
+            "actor": 3,
+            "label": "Send a decoy first",
+            "next": 3,
+            "outcome": "The patrol chases an empty hull."
+          }
+        ],
+        "objects": ["Death Star plans"]
+      },
+      {
+        "title": "Docking fees",
+        "type": "Negotiation",
+        "location": "EXT. Mos Eisley - DAY",
+        "cast": [2, 0, 3, 4],
+        "action": "Han Solo adds a zero to the fare. Chewbacca growls and points to the fuel gauge. Luke Skywalker puts the keys to a speeder on the table.",
+        "lines": [
+          "That buys you a seat. What about the old man?",
+          "He’s the one who can pay you."
+        ],
+        "next": 4,
+        "objects": ["Speeder keys"]
+      },
+      {
+        "title": "An empty shuttle",
+        "type": "Suspense",
+        "location": "EXT. Freight yard - DAY",
+        "cast": [3, 2, 0, 4],
+        "action": "Obi-Wan Kenobi waves an empty launch through inspection. The patrol follows it while the passengers board a freighter.",
+        "lines": [
+          "How long before they count the passengers?",
+          "Long enough if you quit counting my engines."
+        ],
+        "objects": ["Decoy shuttle"]
+      },
+      {
+        "title": "The tractor beam",
+        "type": "Action",
+        "location": "INT. Station hangar - DAY",
+        "cast": [0, 2, 3, 1, 4, 6, 7],
+        "action": "A steel moon pulls the ship into its belly. A prison number blinks on the console.",
+        "lines": [
+          "She’s two decks below us.",
+          "Then tell me there are stairs.",
+          "I’ll see what can be done about the beam."
+        ],
+        "objects": ["Death Star plans"]
+      },
+      {
+        "title": "The cell door",
+        "type": "Escape",
+        "location": "INT. Detention block - DAY",
+        "cast": [1, 0, 2, 4],
+        "action": "Leia Organa takes the guard’s radio and sends the relief squad to an empty berth.",
+        "lines": [
+          "You brought a ship into a prison?",
+          "We were aiming for a planet.",
+          "We’re still going to charge you for the trip."
+        ],
+        "objects": ["Guard radio"]
+      },
+      {
+        "title": "A blade goes dark",
+        "type": "Fight",
+        "location": "INT. Hangar bridge - DAY",
+        "cast": [3, 5, 0, 1, 2, 4, 6, 7],
+        "action": "Obi-Wan Kenobi holds the bridge until the others reach the ramp. An empty cloak falls over the blade.",
+        "lines": [
+          "There was a time you watched my feet.",
+          "There was a time you could outrun me."
+        ],
+        "objects": ["Empty cloak"]
+      },
+      {
+        "title": "The exhaust port",
+        "type": "Decision",
+        "location": "INT. Rebel launch bay - DAY",
+        "cast": [0, 1, 2, 4, 6],
+        "action": "A wire model shows a target narrower than the wings of a fighter. Han Solo pockets his pay, then stops.",
+        "lines": [
+          "I need a few seconds with nobody behind me.",
+          "You can have every ship we’ve got.",
+          "How many seconds?"
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Fly the trench",
+            "next": 8,
+            "outcome": "The last squadron commits to one shot."
+          },
+          {
+            "actor": 1,
+            "label": "Draw the station away",
+            "next": 9,
+            "outcome": "The fleet trades its base for time."
+          }
+        ],
+        "objects": ["Death Star plans"]
+      },
+      {
+        "title": "A clear shot",
+        "type": "Action",
+        "location": "EXT. Meridian trench - DAY",
+        "cast": [0, 2, 5, 6],
+        "action": "A freighter knocks the pursuing formation off course. Luke Skywalker fires as the last targeting light fails. The station comes apart.",
+        "lines": ["I lost the sight.", "Good thing I kept mine."],
+        "next": null,
+        "objects": ["Death Star plans"]
+      },
+      {
+        "title": "The empty base",
+        "type": "Resolution",
+        "location": "INT. Evacuation flight - DAY",
+        "cast": [1, 2, 0, 4],
+        "action": "A false beacon pulls the station toward an empty moon. The fleet escapes with the plans and a second chance.",
+        "lines": [
+          "How many people did we leave behind?",
+          "I counted the mechanic twice. We got everybody."
+        ],
+        "objects": ["Death Star plans"]
+      }
+    ],
+    "roles": [
+      "Farm pilot",
+      "Rebel courier",
+      "Freighter captain",
+      "Jedi mentor",
+      "Co-pilot",
+      "Imperial pursuer",
+      "Astromech courier",
+      "Interpreter"
+    ]
+  },
+  "Driving Miss Daisy": {
+    "cast": [
+      "Daisy Werthan",
+      "Hoke Colburn",
+      "Boolie Werthan",
+      "Idella",
+      "Florine Werthan"
+    ],
+    "theme": "Who gets to set the terms of care?",
+    "goal": "Keep a woman’s daily independence as her world changes",
+    "scenes": [
+      {
+        "title": "A furrow in the yard",
+        "type": "Aftermath",
+        "location": "EXT. Front steps - DAY",
+        "cast": [0, 2, 3],
+        "action": "A sedan straddles a hedge. Daisy Werthan smooths the tracks with a garden rake.",
+        "lines": [
+          "The brake was perfectly good yesterday.",
+          "Yesterday the car was in the garage.",
+          "You missed a patch by the roses."
+        ],
+        "objects": ["Car keys"]
+      },
+      {
+        "title": "Terms of employment",
+        "type": "Negotiation",
+        "location": "INT. Printing office - DAY",
+        "cast": [2, 1],
+        "action": "Boolie Werthan offers a weekly wage for driving a passenger who refuses to ride.",
+        "lines": [
+          "She’ll tell you I can’t afford you.",
+          "I can wait for her to look at your books."
+        ],
+        "objects": ["Car keys"]
+      },
+      {
+        "title": "The first errand",
+        "type": "Meeting",
+        "location": "INT. Kitchen - DAY",
+        "cast": [0, 1, 3],
+        "action": "Daisy Werthan lays out a bus timetable. Hoke Colburn sets the keys alongside it.",
+        "lines": [
+          "Do you expect me to pay you to sit here?",
+          "I get paid whether that bus comes or not.",
+          "It’s already gone by."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Walk to the shops",
+            "next": 3,
+            "outcome": "The hill settles the argument."
+          },
+          {
+            "actor": 1,
+            "label": "Ask her to navigate",
+            "next": 4,
+            "outcome": "The first ride becomes a tour of the past."
+          }
+        ],
+        "objects": ["Car keys", "Bus timetable"]
+      },
+      {
+        "title": "Three blocks",
+        "type": "Journey",
+        "location": "EXT. Peachtree sidewalk - DAY",
+        "cast": [0, 1],
+        "action": "The car inches along beside a stubborn pedestrian. At the hill she opens the rear door.",
+        "lines": [
+          "I have decided to spare the soles of these shoes.",
+          "I’ll keep that out of my report."
+        ],
+        "next": 5,
+        "objects": ["Car keys"]
+      },
+      {
+        "title": "The long way",
+        "type": "Journey",
+        "location": "EXT. Ponce de Leon Avenue - DAY",
+        "cast": [1, 0],
+        "action": "Hoke Colburn lets his passenger correct every turn. The directions take them past her old classroom.",
+        "lines": [
+          "We passed the store a mile back.",
+          "I wanted to see if they’d cut down that oak."
+        ],
+        "objects": ["Car keys"]
+      },
+      {
+        "title": "The label",
+        "type": "Indoor discussion",
+        "location": "INT. Pantry - DAY",
+        "cast": [0, 1, 2],
+        "action": "A missing tin becomes an accusation. Hoke Colburn arrives with its replacement before Boolie Werthan can speak.",
+        "lines": [
+          "I had no right to go counting tins.",
+          "I had no intention of owing you one."
+        ],
+        "objects": ["Replacement tin"]
+      },
+      {
+        "title": "Two invitations",
+        "type": "Decision",
+        "location": "INT. Dining room - NIGHT",
+        "cast": [0, 4, 1],
+        "action": "Daisy Werthan opens an envelope for a civil rights dinner. Hoke Colburn waits at the kitchen door with his coat on.",
+        "lines": [
+          "I should have asked you last week.",
+          "There’s still a chair at our table.",
+          "It matters when a person gets asked."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Ask him inside",
+            "next": 7,
+            "outcome": "A private friendship becomes public."
+          },
+          {
+            "actor": 1,
+            "label": "Go home on his own terms",
+            "next": 8,
+            "outcome": "A late invitation goes unanswered."
+          }
+        ],
+        "objects": ["Place card"]
+      },
+      {
+        "title": "A place card",
+        "type": "Meeting",
+        "location": "INT. Banquet hall - NIGHT",
+        "cast": [0, 1],
+        "action": "Daisy Werthan writes a name across the back of her place card and slides it across the linen.",
+        "lines": [
+          "Would this seat suit you?",
+          "I’d like to see the speaker. Let’s trade."
+        ],
+        "next": 9,
+        "objects": ["Place card"]
+      },
+      {
+        "title": "Radio reception",
+        "type": "Indoor discussion",
+        "location": "INT. Parked car - NIGHT",
+        "cast": [1, 0],
+        "action": "Hoke Colburn tunes the radio to the dinner broadcast. Daisy Werthan returns before the applause is over.",
+        "lines": [
+          "You left a fine meal in there.",
+          "They put me where I couldn’t hear."
+        ],
+        "objects": ["Car keys"]
+      },
+      {
+        "title": "A small fork",
+        "type": "Resolution",
+        "location": "INT. Care home - DAY",
+        "cast": [0, 1, 2],
+        "action": "Years later Boolie Werthan slips out. Hoke Colburn steadies the plate while Daisy Werthan divides the last slice of pie.",
+        "lines": [
+          "I saved you the point. That’s the best part.",
+          "You’ve been telling me that for twenty years."
+        ],
+        "objects": ["Pie fork"]
+      }
+    ],
+    "roles": [
+      "Retired teacher",
+      "Driver",
+      "Son and employer",
+      "Housekeeper",
+      "Daughter-in-law"
+    ]
+  },
+  "The Matrix": {
+    "cast": [
+      "Neo",
+      "Trinity",
+      "Morpheus",
+      "Agent Smith",
+      "Cypher",
+      "Tank",
+      "Oracle"
+    ],
+    "theme": "What would count as proof that a life is yours?",
+    "goal": "Escape the simulation and free the captured crew",
+    "scenes": [
+      {
+        "title": "Double exposure",
+        "type": "Suspense",
+        "location": "INT. Office tower - NIGHT",
+        "cast": [0, 1, 3],
+        "action": "Neo sees the same window cleaner fall twice. A stranger on the phone counts down to a third fall.",
+        "lines": ["Which floor is real?", "The one you can get off."],
+        "objects": ["Office phone"]
+      },
+      {
+        "title": "A glass of water",
+        "type": "Decision",
+        "location": "INT. Hotel room - NIGHT",
+        "cast": [2, 0, 1],
+        "action": "Two capsules sit beside a glass. The reflection in the water blinks before Neo does.",
+        "lines": [
+          "I can show you the machinery. You decide what it means.",
+          "What if I like the view from here?"
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Wake up now",
+            "next": 2,
+            "outcome": "The machines lose a sleeper."
+          },
+          {
+            "actor": 0,
+            "label": "Test the room first",
+            "next": 3,
+            "outcome": "A flaw in the illusion breaks the stalemate."
+          }
+        ],
+        "objects": ["A red capsule"]
+      },
+      {
+        "title": "A body on loan",
+        "type": "Reveal",
+        "location": "INT. Recovery deck - DAY",
+        "cast": [0, 5, 2],
+        "action": "Neo wakes under a blanket. Tank unplugs a cable from the base of his skull.",
+        "lines": [
+          "How long have I been in that chair?",
+          "This chair? About six minutes.",
+          "The rest of your life was somewhere else."
+        ],
+        "next": 4,
+        "objects": ["A red capsule"]
+      },
+      {
+        "title": "The torn seam",
+        "type": "Investigation",
+        "location": "INT. Hotel stairwell - NIGHT",
+        "cast": [1, 0, 2],
+        "action": "Trinity tears the wallpaper. Hundreds of identical rooms lie behind it. Neo reaches back for the capsule.",
+        "lines": [
+          "You wanted a second opinion.",
+          "I think I just saw every opinion I’ve ever had."
+        ],
+        "objects": ["A red capsule"]
+      },
+      {
+        "title": "No prophecy",
+        "type": "Meeting",
+        "location": "INT. Oracle’s kitchen - DAY",
+        "cast": [6, 0, 1],
+        "action": "Oracle weighs flour without a scale and declines to predict who will survive.",
+        "lines": [
+          "What would you do if I told you the answer?",
+          "Probably spend the day trying to prove you wrong."
+        ],
+        "objects": ["Kitchen scale"]
+      },
+      {
+        "title": "The price of dinner",
+        "type": "Negotiation",
+        "location": "INT. Simulated restaurant - NIGHT",
+        "cast": [4, 3],
+        "action": "Cypher offers a route into the crew’s communications in exchange for a manufactured childhood.",
+        "lines": [
+          "I want to remember somebody teaching me to swim.",
+          "A small request. Give me the captain."
+        ],
+        "objects": ["Restaurant napkin"]
+      },
+      {
+        "title": "The chair",
+        "type": "Confrontation",
+        "location": "INT. Interrogation suite - NIGHT",
+        "cast": [3, 2],
+        "action": "Agent Smith forces a city map onto the wall. Morpheus closes his eyes before the streets can rearrange themselves.",
+        "lines": [
+          "One address and we both go home.",
+          "You still think home is a place."
+        ],
+        "objects": ["City map"]
+      },
+      {
+        "title": "An empty socket",
+        "type": "Meeting",
+        "location": "INT. Hovercraft - NIGHT",
+        "cast": [1, 0, 5],
+        "action": "Tank isolates the traitor’s feed. Two rescue plans compete for the last working return line.",
+        "lines": [
+          "I can get through the roof.",
+          "I can make the building forget it has doors.",
+          "One of you has to come back last."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Take the roof",
+            "next": 8,
+            "outcome": "The pilot risks the last return line."
+          },
+          {
+            "actor": 0,
+            "label": "Rewrite the doors",
+            "next": 9,
+            "outcome": "The escape route becomes public."
+          }
+        ],
+        "objects": ["Return line"]
+      },
+      {
+        "title": "The helicopter cable",
+        "type": "Action",
+        "location": "EXT. Rooftop - NIGHT",
+        "cast": [1, 2, 0],
+        "action": "Trinity lands on the parapet. Morpheus catches the trailing cable and the three vanish through a ringing booth.",
+        "lines": [
+          "Can you hold on for one block?",
+          "Make it two. I want to see the sky."
+        ],
+        "next": null,
+        "objects": ["Return line"]
+      },
+      {
+        "title": "Every exit",
+        "type": "Resolution",
+        "location": "INT. Subway - DAY",
+        "cast": [0, 2, 1, 3],
+        "action": "Neo turns every doorway into an exit. The prisoners scatter before Agent Smith can decide which one to guard.",
+        "lines": [
+          "I used to think I needed permission.",
+          "So did the people behind you."
+        ],
+        "objects": ["Return line"]
+      }
+    ],
+    "roles": [
+      "New recruit",
+      "Rescue pilot",
+      "Resistance leader",
+      "Captive program",
+      "Defector",
+      "Operator",
+      "Guide"
+    ]
+  },
+  "Breaking Bad": {
+    "cast": [
+      "Walter White",
+      "Jesse Pinkman",
+      "Skyler White",
+      "Hank Schrader",
+      "Saul Goodman",
+      "Gus Fring",
+      "Walter Jr."
+    ],
+    "theme": "When does providing for someone become a claim on them?",
+    "goal": "Keep the family solvent without exposing a double life",
+    "scenes": [
+      {
+        "title": "The bill",
+        "type": "Indoor discussion",
+        "location": "INT. Hospital cafeteria - DAY",
+        "cast": [0, 2, 6],
+        "action": "Walter White folds a treatment estimate into a square too small to read. Skyler White unfolds it.",
+        "lines": [
+          "The numbers change if we wait.",
+          "They also change if you ask for help."
+        ],
+        "objects": ["Treatment estimate"]
+      },
+      {
+        "title": "A familiar face",
+        "type": "Meeting",
+        "location": "EXT. Desert turnout - DAY",
+        "cast": [1, 0, 3],
+        "action": "Jesse Pinkman recognizes his former teacher watching a police raid from the passenger seat.",
+        "lines": ["Did I fail something else?", "I came to offer you a job."],
+        "objects": ["Patrol car"]
+      },
+      {
+        "title": "Tuition",
+        "type": "Negotiation",
+        "location": "EXT. RV lot - DAY",
+        "cast": [0, 1],
+        "action": "Walter White counts out his retirement money. Jesse Pinkman leaves the last bundle in the envelope.",
+        "lines": [
+          "We split what’s left.",
+          "Nobody ever remembers to count what it costs."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Insist on an equal share",
+            "next": 3,
+            "outcome": "A lawyer gains leverage over both partners."
+          },
+          {
+            "actor": 0,
+            "label": "Keep the books alone",
+            "next": 4,
+            "outcome": "A hidden phone exposes the arrangement."
+          }
+        ],
+        "objects": ["A duffel of cash"]
+      },
+      {
+        "title": "Two signatures",
+        "type": "Confrontation",
+        "location": "INT. Diner - NIGHT",
+        "cast": [1, 0, 4],
+        "action": "Jesse Pinkman demands a written deal. Saul Goodman looks at the two signatures and quietly locks his office copy away.",
+        "lines": [
+          "He thinks I’m a student.",
+          "A student can walk out of class.",
+          "How about we all stop signing things until I get paid?"
+        ],
+        "next": 5,
+        "objects": ["A duffel of cash", "Signed contract"]
+      },
+      {
+        "title": "An unpaid debt",
+        "type": "Suspense",
+        "location": "INT. Garage - NIGHT",
+        "cast": [0, 2],
+        "action": "A second phone vibrates inside a tool chest. Skyler White waits through four rings.",
+        "lines": [
+          "That’s the alarm on my watch.",
+          "Your watch is on my wrist."
+        ],
+        "objects": ["Second phone"]
+      },
+      {
+        "title": "The buyer",
+        "type": "Meeting",
+        "location": "INT. Chicken restaurant - DAY",
+        "cast": [5, 0, 1],
+        "action": "Gus Fring wipes down a clean table. The offer is enough to pay every bill twice.",
+        "lines": [
+          "You may stop whenever you have enough.",
+          "Who decides how much that is?"
+        ],
+        "objects": ["A duffel of cash"]
+      },
+      {
+        "title": "A tally in pencil",
+        "type": "Reveal",
+        "location": "INT. Family kitchen - NIGHT",
+        "cast": [2, 0, 3, 6],
+        "action": "Skyler White spreads the bills beside the cash. Hank Schrader arrives early for dinner. A penciled total matches a number in his case file.",
+        "lines": [
+          "You said we needed this to live.",
+          "I thought you’d be relieved.",
+          "Mind telling me where you got that figure?"
+        ],
+        "objects": ["A duffel of cash", "Ledger"]
+      },
+      {
+        "title": "The last excuse",
+        "type": "Decision",
+        "location": "EXT. Back porch - NIGHT",
+        "cast": [0, 1, 6, 2],
+        "action": "Jesse Pinkman brings the bag back. Walter Jr. can see his father through the screen door.",
+        "lines": [
+          "You want me to give it all away?",
+          "I want to know what you call it when the bills are paid.",
+          "Dad? You left the door open."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Admit the motive",
+            "next": 8,
+            "outcome": "The family hears a confession."
+          },
+          {
+            "actor": 2,
+            "label": "Give the ledger to Hank",
+            "next": 9,
+            "outcome": "A witness steps forward."
+          }
+        ],
+        "objects": ["A duffel of cash"]
+      },
+      {
+        "title": "An honest answer",
+        "type": "Aftermath",
+        "location": "INT. Kitchen - NIGHT",
+        "cast": [0, 2],
+        "action": "Walter White admits he liked being feared. Skyler White slides a suitcase across the tiles.",
+        "lines": [
+          "I was good at something again.",
+          "You were good at teaching. You forgot."
+        ],
+        "next": null,
+        "objects": ["Suitcase"]
+      },
+      {
+        "title": "Evidence",
+        "type": "Resolution",
+        "location": "INT. Federal office - DAY",
+        "cast": [2, 3, 1],
+        "action": "Skyler White sets the ledger down. Jesse Pinkman takes the chair beside her as a witness.",
+        "lines": [
+          "Are you asking me to protect him?",
+          "I’m asking you to hear the whole thing.",
+          "Start with the money he wouldn’t take."
+        ],
+        "objects": ["A duffel of cash", "Ledger"]
+      }
+    ],
+    "roles": [
+      "Teacher",
+      "Former student",
+      "Family bookkeeper",
+      "Investigator",
+      "Attorney",
+      "Buyer",
+      "Son"
+    ]
+  },
+  "Stranger Things": {
+    "cast": [
+      "Eleven",
+      "Mike Wheeler",
+      "Will Byers",
+      "Joyce Byers",
+      "Dustin Henderson",
+      "Lucas Sinclair",
+      "Hopper"
+    ],
+    "theme": "Who believes a child when the evidence sounds impossible?",
+    "goal": "Bring a missing friend back through a closing passage",
+    "scenes": [
+      {
+        "title": "The empty saddle",
+        "type": "Investigation",
+        "location": "EXT. Forest road - NIGHT",
+        "cast": [1, 4, 5],
+        "action": "Mike Wheeler lifts a bicycle out of a ditch. The radio on its handlebars is still transmitting.",
+        "lines": [
+          "That’s his breathing.",
+          "Then why is it coming from under us?"
+        ],
+        "objects": ["A shortwave radio", "Abandoned bicycle"]
+      },
+      {
+        "title": "A girl in the rain",
+        "type": "Meeting",
+        "location": "INT. Basement - NIGHT",
+        "cast": [0, 1, 4, 5],
+        "action": "Eleven turns a board game upside down and pins a figure beneath it.",
+        "lines": [
+          "He’s here. Below the paint.",
+          "Can you get a message to him?",
+          "We could try the school antenna."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Reach into the dark",
+            "next": 2,
+            "outcome": "The missing boy can answer directly."
+          },
+          {
+            "actor": 4,
+            "label": "Boost the radio",
+            "next": 3,
+            "outcome": "The group pinpoints a signal."
+          }
+        ],
+        "objects": ["A shortwave radio", "Game board"]
+      },
+      {
+        "title": "A cold room",
+        "type": "Suspense",
+        "location": "EXT. Dark reflection - NIGHT",
+        "cast": [0, 2],
+        "action": "Eleven finds Will Byers curled beneath a table. Dust rises from the floor like snow.",
+        "lines": [
+          "Don’t move. It hears the boards.",
+          "Tell my mom I can see the lights."
+        ],
+        "next": 4,
+        "objects": ["Signal lights"]
+      },
+      {
+        "title": "Feedback",
+        "type": "Reveal",
+        "location": "EXT. School roof - NIGHT",
+        "cast": [4, 2, 1, 5],
+        "action": "The aerial bends toward the woods. A voice slips between stations.",
+        "lines": [
+          "Say something only we know.",
+          "You still owe me a comic.",
+          "Ask him about the cover.",
+          "I lent him that one. It was green."
+        ],
+        "objects": ["A shortwave radio"]
+      },
+      {
+        "title": "An alphabet",
+        "type": "Indoor discussion",
+        "location": "INT. Living room - NIGHT",
+        "cast": [3, 2, 6],
+        "action": "Joyce Byers strings bulbs above painted letters. A warning spells itself out in flashes.",
+        "lines": [
+          "Which wall are you behind?",
+          "The one that’s breathing.",
+          "Get away from it."
+        ],
+        "objects": ["Signal lights"]
+      },
+      {
+        "title": "Two doors",
+        "type": "Decision",
+        "location": "INT. Lab corridor - NIGHT",
+        "cast": [0, 6, 3, 1],
+        "action": "A tear spreads across the tiles. Hopper holds a safety line while Eleven feels the air rushing through.",
+        "lines": ["I can hold it for ten breaths.", "I’ll make do with eight."],
+        "choices": [
+          {
+            "actor": 6,
+            "label": "Cross with the rope",
+            "next": 6,
+            "outcome": "The rescuer has only seconds to find him."
+          },
+          {
+            "actor": 0,
+            "label": "Pull Will through the wall",
+            "next": 7,
+            "outcome": "Closing the tear costs the girl her last strength."
+          }
+        ],
+        "objects": ["Safety rope"]
+      },
+      {
+        "title": "Eight breaths",
+        "type": "Escape",
+        "location": "EXT. Dark forest - NIGHT",
+        "cast": [6, 2, 3],
+        "action": "The line jerks twice. Joyce Byers hauls until a small muddy hand catches her wrist.",
+        "lines": ["Thought you said eight.", "I counted your breaths too."],
+        "next": null,
+        "objects": ["Safety rope"]
+      },
+      {
+        "title": "The last bulb",
+        "type": "Resolution",
+        "location": "INT. Living room - NIGHT",
+        "cast": [0, 2, 3, 1],
+        "action": "Eleven pulls Will Byers out of the wallpaper. Every light dies except the one above HOME.",
+        "lines": ["You can let go now.", "I know. I’m waiting for you to."],
+        "objects": ["Signal lights"]
+      }
+    ],
+    "roles": [
+      "Psychic searcher",
+      "Friend",
+      "Missing child",
+      "Mother",
+      "Radio operator",
+      "Skeptic",
+      "Rescuer"
+    ]
+  },
+  "The Lord of the Rings": {
+    "cast": [
+      "Frodo",
+      "Sam",
+      "Gollum",
+      "Gandalf",
+      "Aragorn",
+      "Boromir",
+      "Faramir"
+    ],
+    "theme": "Can mercy survive a journey that rewards suspicion?",
+    "goal": "Destroy the Ring before it consumes its bearer",
+    "scenes": [
+      {
+        "title": "An ordinary fire",
+        "type": "Reveal",
+        "location": "INT. Bag End - DAY",
+        "cast": [3, 0, 1],
+        "action": "Letters glow on a band of gold. Frodo tries to put it down and misses the table.",
+        "lines": [
+          "It knows the way back to its maker.",
+          "Then someone must carry it the other way."
+        ],
+        "objects": ["The One Ring"]
+      },
+      {
+        "title": "The broken company",
+        "type": "Confrontation",
+        "location": "EXT. Riverbank - DAY",
+        "cast": [5, 0, 4, 1],
+        "action": "Boromir reaches for the chain. Frodo flees. At the boats Sam steps into deep water after him.",
+        "lines": [
+          "Give me a chance to defend my people.",
+          "I saw what it made you do to defend them.",
+          "Let the little boats go."
+        ],
+        "objects": ["The One Ring"]
+      },
+      {
+        "title": "Ash in the tracks",
+        "type": "Journey",
+        "location": "EXT. Dead marshes - NIGHT",
+        "cast": [1, 2, 0],
+        "action": "Sam finds a small bare footprint inside his own. Gollum drops from the rocks and offers a shortcut.",
+        "lines": [
+          "You’ve been following us for days.",
+          "Following what he carries."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Accept the guide",
+            "next": 3,
+            "outcome": "A hidden stair bypasses the guards."
+          },
+          {
+            "actor": 1,
+            "label": "Seek the rangers",
+            "next": 4,
+            "outcome": "The travelers owe their passage to a stranger."
+          }
+        ],
+        "objects": ["The One Ring"]
+      },
+      {
+        "title": "The narrow stair",
+        "type": "Suspense",
+        "location": "EXT. Mountain pass - NIGHT",
+        "cast": [2, 1, 0],
+        "action": "Gollum leads them up a stair carved for smaller feet. Sam spots a web across the opening.",
+        "lines": ["Soft steps now.", "That’s what the spider wants."],
+        "next": 5,
+        "objects": ["The One Ring"]
+      },
+      {
+        "title": "A captain’s mercy",
+        "type": "Meeting",
+        "location": "INT. Hidden refuge - DAY",
+        "cast": [6, 0, 1],
+        "action": "Faramir studies a map and folds it around a heel of bread. He returns both to the travelers.",
+        "lines": [
+          "My brother wanted what you carry.",
+          "And you?",
+          "I want you out of my country before I change my mind."
+        ],
+        "objects": ["The One Ring", "Ranger’s map"]
+      },
+      {
+        "title": "At the brink",
+        "type": "Decision",
+        "location": "INT. Cracks of Doom - DAY",
+        "cast": [0, 1, 2],
+        "action": "Frodo closes his fist over the chain. Gollum watches from the ledge. The rock gives way beneath them.",
+        "lines": [
+          "I can’t remember the orchard.",
+          "I remember enough for both of us."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Catch the bearer",
+            "next": 6,
+            "outcome": "The guide falls with the Ring."
+          },
+          {
+            "actor": 0,
+            "label": "Offer the chain to the guide",
+            "next": 7,
+            "outcome": "An act of mercy saves the guide."
+          }
+        ],
+        "objects": ["The One Ring"]
+      },
+      {
+        "title": "Two hands",
+        "type": "Action",
+        "location": "INT. Fire chamber - DAY",
+        "cast": [1, 0, 2],
+        "action": "Sam catches a sleeve. Gollum seizes the gold and falls with it. The mountain shakes itself apart.",
+        "lines": [
+          "Give me your other hand.",
+          "There’s nothing in it.",
+          "It’s mine, it’s finally mine."
+        ],
+        "next": null,
+        "objects": ["The One Ring"]
+      },
+      {
+        "title": "The open palm",
+        "type": "Resolution",
+        "location": "EXT. Mountain slope - DAY",
+        "cast": [0, 2, 1],
+        "action": "The chain slides across an open hand. Gollum lunges past it. The gold falls alone. Frodo pulls his guide to safety.",
+        "lines": ["What will you follow now?", "The smell of bread."],
+        "objects": ["The One Ring"]
+      }
+    ],
+    "roles": [
+      "Ring bearer",
+      "Companion",
+      "Guide",
+      "Wizard",
+      "Ranger",
+      "Defender of Gondor",
+      "Ranger captain"
+    ]
+  },
+  "Casablanca": {
+    "cast": [
+      "Rick Blaine",
+      "Ilsa Lund",
+      "Victor Laszlo",
+      "Louis Renault",
+      "Sam",
+      "Ugarte",
+      "Major Strasser"
+    ],
+    "theme": "What does love owe the person who gets left behind?",
+    "goal": "Get a resistance leader out of an occupied city",
+    "scenes": [
+      {
+        "title": "The deposit",
+        "type": "Suspense",
+        "location": "INT. Café office - NIGHT",
+        "cast": [5, 0, 4],
+        "action": "Ugarte tucks two travel papers under a stack of bills. Whistles sound in the street.",
+        "lines": [
+          "If I don’t come back, burn the bills.",
+          "You’ve never offered to pay them before."
+        ],
+        "objects": ["Letters of transit"]
+      },
+      {
+        "title": "A familiar coat",
+        "type": "Meeting",
+        "location": "INT. Piano alcove - NIGHT",
+        "cast": [4, 1, 0, 2],
+        "action": "Sam sees Ilsa Lund reflected in the piano lid. Rick Blaine nearly drops the evening receipts.",
+        "lines": [
+          "I thought you’d be in Lisbon.",
+          "I thought he would be too."
+        ],
+        "objects": ["Piano"]
+      },
+      {
+        "title": "A closed border",
+        "type": "Negotiation",
+        "location": "INT. Roulette room - NIGHT",
+        "cast": [2, 0, 3],
+        "action": "Victor Laszlo offers his wedding ring for a seat on the plane. Louis Renault watches the wheel.",
+        "lines": [
+          "It’s the only thing I own that’s gold.",
+          "It’s the only thing I wouldn’t buy."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Demand the truth from Ilsa",
+            "next": 3,
+            "outcome": "An old abandonment finally makes sense."
+          },
+          {
+            "actor": 2,
+            "label": "Trust the pianist",
+            "next": 4,
+            "outcome": "The piano yields a departure time."
+          }
+        ],
+        "objects": ["Letters of transit", "Wedding ring"]
+      },
+      {
+        "title": "A missed train",
+        "type": "Indoor discussion",
+        "location": "INT. Apartment - NIGHT",
+        "cast": [1, 0],
+        "action": "Rain marks the sill. Ilsa Lund describes the telegram that kept her off the train in Paris.",
+        "lines": [
+          "I found out my husband was alive.",
+          "I spent two years rehearsing the wrong question."
+        ],
+        "next": 5,
+        "objects": ["Telegram"]
+      },
+      {
+        "title": "A folded score",
+        "type": "Investigation",
+        "location": "INT. Bandstand - NIGHT",
+        "cast": [4, 2, 0],
+        "action": "Sam turns a sheet of paper over. A departure time is penciled on the back.",
+        "lines": [
+          "He keeps the important things where he can hear them.",
+          "Will he help us?",
+          "He already has."
+        ],
+        "objects": ["Letters of transit", "Sheet music"]
+      },
+      {
+        "title": "Names in ink",
+        "type": "Decision",
+        "location": "INT. Airport office - NIGHT",
+        "cast": [0, 1, 3, 2],
+        "action": "The clerk slides two blank lines beneath a lamp. Louis Renault reaches for the telephone.",
+        "lines": [
+          "Which name do I write beside his?",
+          "You know what I came here to ask.",
+          "Make it quick. I’m about to remember my duty."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Send the couple together",
+            "next": 6,
+            "outcome": "The couple can leave together."
+          },
+          {
+            "actor": 1,
+            "label": "Stay to run the escape line",
+            "next": 7,
+            "outcome": "The café gains a new organizer."
+          }
+        ],
+        "objects": ["Letters of transit"]
+      },
+      {
+        "title": "The departing light",
+        "type": "Resolution",
+        "location": "EXT. Runway - NIGHT",
+        "cast": [0, 3, 6, 1, 2],
+        "action": "Rick Blaine blocks the road until the plane lifts. Louis Renault points the arriving police toward the wrong hangar.",
+        "lines": [
+          "You missed a fine opportunity to arrest me.",
+          "I’m saving it for a more impressive audience.",
+          "Who cleared that flight?"
+        ],
+        "next": null,
+        "objects": ["Letters of transit"]
+      },
+      {
+        "title": "Second shift",
+        "type": "Aftermath",
+        "location": "INT. Café kitchen - DAY",
+        "cast": [1, 0, 4],
+        "action": "Ilsa Lund watches a solitary passenger board. By dawn she is stamping refugee papers beneath the kitchen clock.",
+        "lines": [
+          "I need a desk.",
+          "You can have mine. I appear to be out of business."
+        ],
+        "objects": ["Letters of transit"]
+      }
+    ],
+    "roles": [
+      "Café owner",
+      "Former lover",
+      "Resistance organizer",
+      "Police captain",
+      "Pianist",
+      "Smuggler",
+      "Occupying officer"
+    ]
+  },
+  "Jurassic Park": {
+    "cast": [
+      "Alan Grant",
+      "Ellie Sattler",
+      "Ian Malcolm",
+      "John Hammond",
+      "Lex Murphy",
+      "Tim Murphy",
+      "Robert Muldoon"
+    ],
+    "theme": "What happens when the exhibit learns the rules first?",
+    "goal": "Get the children to the last helicopter",
+    "scenes": [
+      {
+        "title": "A moving treeline",
+        "type": "Reveal",
+        "location": "EXT. Valley overlook - DAY",
+        "cast": [0, 3, 1, 2],
+        "action": "A long neck lifts above the trees. Alan Grant kneels to watch the ground tremble.",
+        "lines": [
+          "You put a herd in here?",
+          "You should hear them when it rains."
+        ],
+        "objects": ["Field notebook"]
+      },
+      {
+        "title": "The stalled tour",
+        "type": "Suspense",
+        "location": "EXT. Paddock road - NIGHT",
+        "cast": [4, 5, 0, 2],
+        "action": "Rainwater pulses in two plastic cups. A steel cable drops onto the car.",
+        "lines": [
+          "Why did the fence stop humming?",
+          "I liked it better when it hurt to touch."
+        ],
+        "objects": ["Water cups"]
+      },
+      {
+        "title": "Through the glass",
+        "type": "Action",
+        "location": "INT. Tour car - NIGHT",
+        "cast": [0, 2, 4, 5],
+        "action": "A vast jaw presses the roof down. Ian Malcolm uncaps a flare while Alan Grant reaches for the children.",
+        "lines": [
+          "Get them out on my side.",
+          "I can give it something brighter to chase."
+        ],
+        "choices": [
+          {
+            "actor": 2,
+            "label": "Run with the flare",
+            "next": 3,
+            "outcome": "The wounded mathematician draws the predator away."
+          },
+          {
+            "actor": 0,
+            "label": "Hide under the chassis",
+            "next": 4,
+            "outcome": "The children have to wait in silence."
+          }
+        ],
+        "objects": ["Flare"]
+      },
+      {
+        "title": "A red streak",
+        "type": "Chase",
+        "location": "EXT. Drainage ditch - NIGHT",
+        "cast": [2, 6, 0],
+        "action": "Ian Malcolm draws the animal into the ditch. Robert Muldoon drags him through a culvert as the children escape.",
+        "lines": [
+          "That was the plan until the ditch.",
+          "Next time look where the prey runs."
+        ],
+        "next": 5,
+        "objects": ["Flare"]
+      },
+      {
+        "title": "The wheel well",
+        "type": "Escape",
+        "location": "EXT. Service road - NIGHT",
+        "cast": [0, 4, 5],
+        "action": "Alan Grant shields two faces while a pupil wider than a fist searches the wreck.",
+        "lines": [
+          "Count the bolts. Quietly.",
+          "There are six.",
+          "There were seven."
+        ],
+        "objects": ["Wheel bolts"]
+      },
+      {
+        "title": "A dark control room",
+        "type": "Meeting",
+        "location": "INT. Visitor center - NIGHT",
+        "cast": [1, 3, 4, 6],
+        "action": "Ellie Sattler returns with the override key. Lex Murphy recognizes the terminal. Claws click in the kitchen.",
+        "lines": [
+          "We can restore the locks or light the landing pad.",
+          "How much time would the locks buy?",
+          "I can do both if somebody keeps them out."
+        ],
+        "choices": [
+          {
+            "actor": 4,
+            "label": "Restore the locks",
+            "next": 6,
+            "outcome": "The control booth becomes a safe room."
+          },
+          {
+            "actor": 1,
+            "label": "Lead everyone to the pad",
+            "next": 7,
+            "outcome": "The survivors make a run for the helicopter."
+          }
+        ],
+        "objects": ["A manual override key"]
+      },
+      {
+        "title": "The little green lights",
+        "type": "Escape",
+        "location": "INT. Control booth - NIGHT",
+        "cast": [4, 1, 5, 0],
+        "action": "Lex Murphy brings the locks online one by one. A snout stops inches from the glass. The helicopter answers the radio.",
+        "lines": [
+          "Green means it can’t open the door.",
+          "What color means we can leave?"
+        ],
+        "next": null,
+        "objects": ["A manual override key"]
+      },
+      {
+        "title": "A field of birds",
+        "type": "Resolution",
+        "location": "EXT. Helipad - DAY",
+        "cast": [1, 3, 0, 4, 5],
+        "action": "Ellie Sattler waves the helicopter down with a white coat. John Hammond watches birds rise from the grass below the skids.",
+        "lines": [
+          "Leave the gates open.",
+          "I spent years trying to keep them closed."
+        ],
+        "objects": ["White coat"]
+      }
+    ],
+    "roles": [
+      "Paleontologist",
+      "Paleobotanist",
+      "Mathematician",
+      "Park founder",
+      "Computer enthusiast",
+      "Young explorer",
+      "Game warden"
+    ]
+  },
+  "The Godfather": {
+    "cast": [
+      "Michael Corleone",
+      "Vito Corleone",
+      "Kay Adams",
+      "Sonny Corleone",
+      "Tom Hagen",
+      "Fredo Corleone",
+      "Connie Corleone"
+    ],
+    "theme": "Can a family protect its children without recruiting them?",
+    "goal": "Survive an attack without inheriting the feud",
+    "scenes": [
+      {
+        "title": "A family photograph",
+        "type": "Meeting",
+        "location": "EXT. Wedding lawn - DAY",
+        "cast": [0, 2, 6, 1, 3],
+        "action": "Michael Corleone stands outside the frame until Kay Adams takes his arm. Vito Corleone insists on a second photograph.",
+        "lines": [
+          "You can still go home before dinner.",
+          "I’d rather know who everyone is.",
+          "Some of them don’t know either."
+        ],
+        "objects": ["Family camera"]
+      },
+      {
+        "title": "An empty corridor",
+        "type": "Suspense",
+        "location": "INT. Hospital - NIGHT",
+        "cast": [0, 1, 4],
+        "action": "Michael Corleone finds his father unguarded. He wheels the bed into a linen room and straightens his own collar.",
+        "lines": [
+          "I’ll stand where they can see me.",
+          "You wore a uniform to get away from this."
+        ],
+        "objects": ["Hospital bed"]
+      },
+      {
+        "title": "The succession",
+        "type": "Confrontation",
+        "location": "INT. Study - NIGHT",
+        "cast": [3, 0, 4],
+        "action": "Sonny Corleone demands retaliation. Tom Hagen lays the family address book between the brothers.",
+        "lines": [
+          "We know who paid for it.",
+          "Do we know who else they paid?",
+          "Either way the house is listening."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Arrange a private meeting",
+            "next": 3,
+            "outcome": "Exile follows the meeting."
+          },
+          {
+            "actor": 4,
+            "label": "Call for a truce",
+            "next": 4,
+            "outcome": "The family buys a little time."
+          }
+        ],
+        "objects": ["The family address book"]
+      },
+      {
+        "title": "The back table",
+        "type": "Negotiation",
+        "location": "INT. Restaurant - NIGHT",
+        "cast": [0, 4],
+        "action": "Michael Corleone leaves the table before dessert. The driver outside has orders to take him straight to the docks.",
+        "lines": [
+          "I thought a meeting would end it.",
+          "It did. Now you need a different name."
+        ],
+        "next": 5,
+        "objects": ["Dinner check"]
+      },
+      {
+        "title": "A season of peace",
+        "type": "Meeting",
+        "location": "INT. Hotel suite - DAY",
+        "cast": [4, 1, 5],
+        "action": "Tom Hagen wins a ceasefire. Vito Corleone sends his youngest son away while the houses test its terms.",
+        "lines": [
+          "They want a guarantee.",
+          "They can have my word. They cannot have another son.",
+          "Funny how nobody ever asks for me."
+        ],
+        "objects": ["The family address book"]
+      },
+      {
+        "title": "A chair at the head",
+        "type": "Decision",
+        "location": "INT. Family dining room - DAY",
+        "cast": [0, 1, 2, 6],
+        "action": "The old man’s hands shake. Michael Corleone moves into the chair at the head of the table. Kay Adams waits for an explanation.",
+        "lines": [
+          "I can keep this house together.",
+          "That is what I told myself.",
+          "And where am I supposed to sit?"
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Take control",
+            "next": 6,
+            "outcome": "Power closes the door on a marriage."
+          },
+          {
+            "actor": 2,
+            "label": "Demand a public accounting",
+            "next": 7,
+            "outcome": "The family records become public."
+          }
+        ],
+        "objects": ["The family address book"]
+      },
+      {
+        "title": "A closing door",
+        "type": "Aftermath",
+        "location": "INT. Study - DAY",
+        "cast": [2, 0, 4],
+        "action": "Kay Adams watches old men greet her husband by his father’s title. Tom Hagen gently closes the door.",
+        "lines": ["Did you give the order?", "I gave them my answer."],
+        "next": null,
+        "objects": ["Office door"]
+      },
+      {
+        "title": "The names on paper",
+        "type": "Resolution",
+        "location": "EXT. Courthouse steps - DAY",
+        "cast": [2, 6, 0],
+        "action": "Kay Adams and Connie Corleone carry the address book up the steps. Michael Corleone follows without his guards.",
+        "lines": [
+          "You can turn around.",
+          "I spent too long waiting for somebody to come with me."
+        ],
+        "objects": ["The family address book"]
+      }
+    ],
+    "roles": [
+      "Returning son",
+      "Patriarch",
+      "Partner",
+      "Older brother",
+      "Counselor",
+      "Middle brother",
+      "Sister"
+    ]
+  },
+  "The Hunger Games": {
+    "cast": [
+      "Katniss",
+      "Peeta",
+      "Gale",
+      "Haymitch",
+      "Effie",
+      "Rue",
+      "Prim",
+      "Cato"
+    ],
+    "theme": "Who owns a public act of defiance?",
+    "goal": "Bring both tributes home alive",
+    "scenes": [
+      {
+        "title": "The name drawn",
+        "type": "Action",
+        "location": "EXT. District square - DAY",
+        "cast": [0, 6, 4, 1, 2],
+        "action": "Prim drops a ribbon. Katniss climbs the steps before the escort finishes reading.",
+        "lines": [
+          "Put my name where hers is.",
+          "You can’t give them both of us.",
+          "The register is closed. Will the volunteer please step forward?",
+          "I’ll walk with you.",
+          "I’ll get your sister home."
+        ],
+        "objects": ["Ribbon"]
+      },
+      {
+        "title": "A lesson in smiles",
+        "type": "Indoor discussion",
+        "location": "INT. Training car - DAY",
+        "cast": [3, 1, 0],
+        "action": "Haymitch removes a camera cover. Peeta sees his own face in the lens.",
+        "lines": [
+          "Somebody has to want you alive.",
+          "I was hoping my mother would be enough."
+        ],
+        "objects": ["Camera"]
+      },
+      {
+        "title": "The first horn",
+        "type": "Decision",
+        "location": "EXT. Arena clearing - DAY",
+        "cast": [0, 1, 7],
+        "action": "A pack lies between the trees and a ring of weapons. Cato starts running before the echo dies.",
+        "lines": [
+          "I can reach the trees.",
+          "I can make him look the other way."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Run for cover",
+            "next": 3,
+            "outcome": "An ally in the trees shares a secret."
+          },
+          {
+            "actor": 1,
+            "label": "Draw the hunters away",
+            "next": 4,
+            "outcome": "The hunters lose the trail."
+          }
+        ],
+        "objects": ["Supply pack"]
+      },
+      {
+        "title": "A small ally",
+        "type": "Meeting",
+        "location": "EXT. High branches - DAY",
+        "cast": [5, 0],
+        "action": "Rue shows Katniss where to cut a hive loose. In return she gets half a loaf.",
+        "lines": [
+          "You’re looking at the wrong branch.",
+          "I keep forgetting to look up."
+        ],
+        "next": 5,
+        "objects": ["Bread"]
+      },
+      {
+        "title": "A dangerous alliance",
+        "type": "Suspense",
+        "location": "EXT. Riverbed - NIGHT",
+        "cast": [1, 7, 0],
+        "action": "Peeta points the hunters downstream. Cato notices the footprints lead the other way.",
+        "lines": [
+          "She crossed here before dawn.",
+          "Then why is the mud still settling?"
+        ],
+        "objects": ["Boot prints"]
+      },
+      {
+        "title": "A rule withdrawn",
+        "type": "Confrontation",
+        "location": "EXT. Lake shore - DAY",
+        "cast": [0, 1],
+        "action": "The last opponent falls. A voice overhead cancels the promise of two winners. Katniss opens her palm.",
+        "lines": [
+          "They need a winner more than they need us.",
+          "Let’s make them say it."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Raise the berries",
+            "next": 6,
+            "outcome": "A double refusal forces two winners."
+          },
+          {
+            "actor": 1,
+            "label": "Turn to the cameras",
+            "next": 7,
+            "outcome": "The audience loses its view of the arena."
+          }
+        ],
+        "objects": ["A handful of nightlock berries"]
+      },
+      {
+        "title": "A bitter mouthful",
+        "type": "Resolution",
+        "location": "EXT. Lake shore - DAY",
+        "cast": [0, 1],
+        "action": "The berries touch their lips. A siren sounds and two names appear above the water.",
+        "lines": ["Spit them out.", "I did. You first next time."],
+        "next": null,
+        "objects": ["A handful of nightlock berries"]
+      },
+      {
+        "title": "Dead air",
+        "type": "Resolution",
+        "location": "EXT. Camera tower - DAY",
+        "cast": [1, 0],
+        "action": "Peeta covers the lens. In the sudden darkness a producer orders both of them lifted out.",
+        "lines": [
+          "How much of that was for the audience?",
+          "They didn’t see the part that mattered."
+        ],
+        "objects": ["Camera"]
+      }
+    ],
+    "roles": [
+      "Volunteer",
+      "Fellow tribute",
+      "Friend at home",
+      "Mentor",
+      "Escort",
+      "Young ally",
+      "Younger sister",
+      "Hunter"
+    ]
+  },
+  "Inception": {
+    "cast": ["Cobb", "Ariadne", "Arthur", "Mal", "Fischer", "Eames", "Saito"],
+    "theme": "Can an idea be a gift if its owner never asked for it?",
+    "goal": "Plant an idea and bring every dreamer back",
+    "scenes": [
+      {
+        "title": "The commission",
+        "type": "Negotiation",
+        "location": "INT. Private terminal - DAY",
+        "cast": [6, 0, 2],
+        "action": "Saito offers a flight home in exchange for a thought planted in an heir’s mind.",
+        "lines": [
+          "I want him to break up the company.",
+          "Then he needs a better reason than you."
+        ],
+        "objects": ["Plane ticket"]
+      },
+      {
+        "title": "A folding street",
+        "type": "Reveal",
+        "location": "EXT. Practice dream - DAY",
+        "cast": [1, 0, 3],
+        "action": "Ariadne folds the pavement into a staircase. Mal appears at the one landing nobody drew.",
+        "lines": [
+          "She wasn’t in my design.",
+          "She rarely waits for an invitation."
+        ],
+        "objects": ["Folded street"]
+      },
+      {
+        "title": "A train in traffic",
+        "type": "Action",
+        "location": "EXT. First level - DAY",
+        "cast": [0, 2, 5, 4],
+        "action": "A freight train cuts across six lanes. Eames shields the sleeping heir from the glass.",
+        "lines": [
+          "That train came out of my memory.",
+          "Then keep your other memories off the road."
+        ],
+        "choices": [
+          {
+            "actor": 2,
+            "label": "Move into the hotel",
+            "next": 3,
+            "outcome": "A falling lift becomes the escape plan."
+          },
+          {
+            "actor": 5,
+            "label": "Borrow a familiar face",
+            "next": 4,
+            "outcome": "An intimate detail earns the heir’s trust."
+          }
+        ],
+        "objects": ["Train"]
+      },
+      {
+        "title": "No gravity",
+        "type": "Action",
+        "location": "INT. Hotel shaft - NIGHT",
+        "cast": [2, 1],
+        "action": "Arthur knots the sleepers together as the corridor loses its floor. Ariadne counts the floors upside down.",
+        "lines": ["I need a way to drop them.", "You’re standing inside one."],
+        "next": 5,
+        "objects": ["Lift cable"]
+      },
+      {
+        "title": "The false uncle",
+        "type": "Indoor discussion",
+        "location": "INT. Hotel bar - NIGHT",
+        "cast": [5, 4],
+        "action": "Wearing a borrowed face, Eames leaves a childhood photograph beside an empty glass.",
+        "lines": [
+          "He kept this in his safe.",
+          "He told me he’d thrown it out."
+        ],
+        "objects": ["A paper windmill", "Photograph"]
+      },
+      {
+        "title": "The locked room",
+        "type": "Decision",
+        "location": "INT. Snow fortress - DAY",
+        "cast": [0, 1, 3, 4],
+        "action": "A paper windmill waits behind the vault door. Mal offers Cobb a room where the children never grow older.",
+        "lines": [
+          "I could stay until they turn around.",
+          "You’ve given her the same day for years.",
+          "You used to call this place home."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Let the memory go",
+            "next": 6,
+            "outcome": "The team wakes together."
+          },
+          {
+            "actor": 1,
+            "label": "Finish the job without him",
+            "next": 7,
+            "outcome": "The designer must lead a second rescue."
+          }
+        ],
+        "objects": ["A paper windmill"]
+      },
+      {
+        "title": "The return flight",
+        "type": "Resolution",
+        "location": "INT. Airliner - DAY",
+        "cast": [4, 0, 6],
+        "action": "Fischer wakes with a plan to start his own business. Across the aisle Cobb opens his eyes to daylight.",
+        "lines": [
+          "Have we met?",
+          "I think we were both waiting for the same flight."
+        ],
+        "next": null,
+        "objects": ["A paper windmill"]
+      },
+      {
+        "title": "One sleeper remains",
+        "type": "Aftermath",
+        "location": "INT. Airliner - DAY",
+        "cast": [1, 2, 6, 0, 4],
+        "action": "Ariadne watches the heir sketch a windmill. Cobb sleeps on. She reaches for the case again.",
+        "lines": [
+          "We got everyone but the architect of this mess.",
+          "How much time do you need?",
+          "A minute here could buy him a lifetime there."
+        ],
+        "objects": ["A paper windmill"]
+      }
+    ],
+    "roles": [
+      "Dream architect",
+      "Designer",
+      "Coordinator",
+      "Memory of a lost spouse",
+      "Heir",
+      "Impersonator",
+      "Client"
+    ]
+  },
+  "Titanic": {
+    "cast": ["Rose", "Jack", "Cal", "Ruth", "Andrews", "Molly Brown", "Lowe"],
+    "theme": "Whose future is worth saving?",
+    "goal": "Choose a life beyond the engagement and survive the sinking",
+    "scenes": [
+      {
+        "title": "The place setting",
+        "type": "Indoor discussion",
+        "location": "INT. First class dining room - DAY",
+        "cast": [0, 3, 2],
+        "action": "Rose sees a wedding date engraved on a silver box. Ruth takes her hand beneath the table.",
+        "lines": [
+          "You’ve even chosen the hour.",
+          "There are debts you don’t know about."
+        ],
+        "objects": ["Engraved box"]
+      },
+      {
+        "title": "Beyond the rail",
+        "type": "Meeting",
+        "location": "EXT. Stern - NIGHT",
+        "cast": [1, 0],
+        "action": "Jack sets his shoes neatly beside the rail and waits until Rose looks down.",
+        "lines": [
+          "If you’re staying out there I’ll need my coat.",
+          "You’re a terrible salesman."
+        ],
+        "objects": ["Shoes"]
+      },
+      {
+        "title": "An unsigned portrait",
+        "type": "Romance",
+        "location": "EXT. Promenade - DAY",
+        "cast": [0, 1, 5],
+        "action": "Rose turns a sketchbook to a blank page. Jack offers her the pencil.",
+        "lines": [
+          "What would you draw if I weren’t paying?",
+          "The way you look when nobody’s watching."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Sit for the portrait",
+            "next": 3,
+            "outcome": "The drawing becomes a declaration of independence."
+          },
+          {
+            "actor": 1,
+            "label": "Take her below decks",
+            "next": 4,
+            "outcome": "The first warning comes from the lower decks."
+          }
+        ],
+        "objects": ["A charcoal portrait", "Pencil"]
+      },
+      {
+        "title": "A mark of her own",
+        "type": "Indoor discussion",
+        "location": "INT. Suite - NIGHT",
+        "cast": [0, 1],
+        "action": "Rose signs her portrait with a name she has chosen. The pencil rolls uphill across the desk.",
+        "lines": ["The floor moved.", "So did the horizon."],
+        "next": 5,
+        "objects": ["A charcoal portrait", "Pencil"]
+      },
+      {
+        "title": "Ice on the stairs",
+        "type": "Action",
+        "location": "INT. Steerage passage - NIGHT",
+        "cast": [1, 0],
+        "action": "The music stops when ice spills through a hatch. Jack leads the dancers upstairs.",
+        "lines": ["Leave the cases.", "Take the little ones first."],
+        "objects": ["Suitcases"]
+      },
+      {
+        "title": "The list",
+        "type": "Decision",
+        "location": "EXT. Boat deck - NIGHT",
+        "cast": [0, 4, 2, 1, 3, 5],
+        "action": "Andrews runs a finger down a list of flooded compartments. Cal offers a seat with one condition.",
+        "lines": [
+          "How long before the last boat goes?",
+          "Less time than it takes to fill it.",
+          "You know where you belong."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Go back for Jack",
+            "next": 6,
+            "outcome": "The last boat leaves without the pair."
+          },
+          {
+            "actor": 5,
+            "label": "Send a boat for swimmers",
+            "next": 7,
+            "outcome": "A lifeboat returns against orders."
+          }
+        ],
+        "objects": ["Flooding report"]
+      },
+      {
+        "title": "A borrowed name",
+        "type": "Aftermath",
+        "location": "INT. Rescue ship - DAY",
+        "cast": [0, 5],
+        "action": "Rose releases a frozen hand before the rescue boat arrives. At dawn she gives the clerk a new surname.",
+        "lines": [
+          "Do they need to know who I was?",
+          "Only if you want to tell them."
+        ],
+        "next": null,
+        "objects": ["A charcoal portrait"]
+      },
+      {
+        "title": "The return crossing",
+        "type": "Resolution",
+        "location": "EXT. Lifeboat - NIGHT",
+        "cast": [6, 5, 1, 0],
+        "action": "Lowe turns back at Molly Brown’s insistence. A pencil taps against a floating board. Two hands wave.",
+        "lines": ["I heard a knock off the bow.", "Then stop talking and row."],
+        "objects": ["A charcoal portrait", "Pencil"]
+      }
+    ],
+    "roles": [
+      "Passenger",
+      "Artist",
+      "Fiancé",
+      "Mother",
+      "Ship designer",
+      "Fellow passenger",
+      "Lifeboat officer"
+    ]
+  },
+  "Succession": {
+    "cast": [
+      "Kendall",
+      "Shiv",
+      "Roman",
+      "Logan Roy",
+      "Tom Wambsgans",
+      "Greg Hirsch",
+      "Gerri Kellman"
+    ],
+    "theme": "Does winning the vote mean owning the company?",
+    "goal": "Secure control before a sale closes",
+    "scenes": [
+      {
+        "title": "A line of graphite",
+        "type": "Investigation",
+        "location": "INT. Private study - DAY",
+        "cast": [0, 1, 6, 3],
+        "action": "Kendall holds a succession memo to the window. A pencil stroke crosses the lower half of his name. Gerri Kellman plays a recording of Logan Roy dictating the memo.",
+        "lines": [
+          "He underlined it.",
+          "He started under it. Nobody knows where he finished.",
+          "There’s a recording from the day he signed it.",
+          "If you want this chair, stop staring at it."
+        ],
+        "objects": ["A penciled succession memo", "Tape recorder"]
+      },
+      {
+        "title": "The vacant seat",
+        "type": "Meeting",
+        "location": "INT. Conference suite - DAY",
+        "cast": [2, 1, 0],
+        "action": "Roman puts the dead chairman’s jacket on a swivel chair. Nobody takes it off.",
+        "lines": [
+          "There. We have a quorum.",
+          "He’s still the only one here with a plan."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Count votes privately",
+            "next": 2,
+            "outcome": "A rival offer comes to light."
+          },
+          {
+            "actor": 0,
+            "label": "Announce a united front",
+            "next": 3,
+            "outcome": "A silenced microphone fractures the alliance."
+          }
+        ],
+        "objects": ["A penciled succession memo", "Chairman’s jacket"]
+      },
+      {
+        "title": "A borrowed bathroom",
+        "type": "Negotiation",
+        "location": "INT. Executive washroom - DAY",
+        "cast": [1, 4, 5],
+        "action": "Shiv catches Tom Wambsgans washing his hands for the third time. Greg Hirsch retreats into a stall.",
+        "lines": [
+          "Were you offered my job?",
+          "I wasn’t aware it had made it as far as being your job."
+        ],
+        "next": 4,
+        "objects": ["Management slate"]
+      },
+      {
+        "title": "Microphone check",
+        "type": "Confrontation",
+        "location": "INT. News studio - DAY",
+        "cast": [0, 2, 6],
+        "action": "Kendall introduces his brother as a partner. Roman finds his microphone switched off.",
+        "lines": [
+          "You can contradict me afterward.",
+          "That’s going to be a very busy afterward."
+        ],
+        "objects": ["Microphone"]
+      },
+      {
+        "title": "The buyer’s list",
+        "type": "Reveal",
+        "location": "INT. Service elevator - DAY",
+        "cast": [5, 4, 1],
+        "action": "Greg Hirsch reads the proposed management slate from a photograph. Tom Wambsgans is the only familiar name.",
+        "lines": [
+          "I enlarged it in case there were more of us.",
+          "You can stop enlarging it."
+        ],
+        "objects": ["Management slate"]
+      },
+      {
+        "title": "A final vote",
+        "type": "Decision",
+        "location": "INT. Boardroom - DAY",
+        "cast": [1, 0, 2, 6],
+        "action": "The tally stops one short. Shiv studies the jacket through the glass wall.",
+        "lines": [
+          "Tell me one thing you’ll do on Monday.",
+          "Replace the people who made us come in on Sunday."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Approve the sale",
+            "next": 6,
+            "outcome": "The family loses the company."
+          },
+          {
+            "actor": 2,
+            "label": "Withdraw support for both sides",
+            "next": 7,
+            "outcome": "An interim committee replaces the heirs."
+          }
+        ],
+        "objects": ["A penciled succession memo", "Chairman’s jacket"]
+      },
+      {
+        "title": "The company car",
+        "type": "Aftermath",
+        "location": "INT. Parking garage - NIGHT",
+        "cast": [1, 4],
+        "action": "Tom Wambsgans waits in the back seat. Shiv gets in and leaves a careful inch between their hands.",
+        "lines": [
+          "Does the driver know where we live?",
+          "He knows where I live."
+        ],
+        "next": null,
+        "objects": ["Company car"]
+      },
+      {
+        "title": "Adjourned",
+        "type": "Resolution",
+        "location": "INT. Boardroom - DAY",
+        "cast": [2, 6, 0],
+        "action": "Roman walks out. Gerri Kellman closes the ledger and names an interim committee.",
+        "lines": [
+          "How much did that cost us?",
+          "You’ll get an invoice from everyone in this room."
+        ],
+        "objects": ["Board ledger"]
+      }
+    ],
+    "roles": [
+      "Eldest contender",
+      "Political strategist",
+      "Younger contender",
+      "Founder on tape",
+      "Executive",
+      "Assistant",
+      "General counsel"
+    ]
+  },
+  "The Bear": {
+    "cast": [
+      "Carmy",
+      "Sydney",
+      "Richie",
+      "Marcus",
+      "Tina",
+      "Natalie",
+      "Uncle Jimmy"
+    ],
+    "theme": "Who gets to call a place home after it changes?",
+    "goal": "Get a failing kitchen through its first full service",
+    "scenes": [
+      {
+        "title": "Inventory",
+        "type": "Investigation",
+        "location": "INT. Walk-in cooler - DAY",
+        "cast": [0, 5, 2, 6],
+        "action": "Carmy finds an unpaid invoice frozen to a box of bones. Natalie brings a second box.",
+        "lines": [
+          "Please tell me those are receipts.",
+          "Those are the people who stopped sending receipts.",
+          "Tell me the man at the door isn’t another one.",
+          "I brought my own pen."
+        ],
+        "objects": ["A blue order book", "Frozen invoice"]
+      },
+      {
+        "title": "Family meal",
+        "type": "Meeting",
+        "location": "INT. Prep counter - DAY",
+        "cast": [1, 4, 2, 0],
+        "action": "Sydney draws stations on butcher paper. Tina moves her name to the stove.",
+        "lines": [
+          "I thought you wanted mornings.",
+          "I wanted somebody to ask me."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Give Tina the pass",
+            "next": 2,
+            "outcome": "A veteran gets authority over the pass."
+          },
+          {
+            "actor": 2,
+            "label": "Run a test service",
+            "next": 3,
+            "outcome": "A mock service exposes a bottleneck."
+          }
+        ],
+        "objects": ["Station chart"]
+      },
+      {
+        "title": "One clean plate",
+        "type": "Indoor discussion",
+        "location": "INT. Hot line - DAY",
+        "cast": [4, 1, 3],
+        "action": "Tina sends a split sauce back. Sydney tastes it and reaches for a cold pan.",
+        "lines": [
+          "You’re the first one who tried it before arguing.",
+          "Give me a minute. I can do both."
+        ],
+        "next": 4,
+        "objects": ["Saucepan"]
+      },
+      {
+        "title": "Practice guests",
+        "type": "Action",
+        "location": "INT. Dining room - DAY",
+        "cast": [2, 5, 3],
+        "action": "Richie recruits neighbors to order at once. Natalie fills the order rail in ninety seconds.",
+        "lines": [
+          "We’ve got twelve birthdays.",
+          "You told them there was cake.",
+          "I’ve got one cake and a very sharp knife."
+        ],
+        "objects": ["A blue order book", "Cake knife"]
+      },
+      {
+        "title": "The machine",
+        "type": "Suspense",
+        "location": "INT. Order station - NIGHT",
+        "cast": [0, 1, 3, 4],
+        "action": "The printer spits out yesterday’s orders a second time. Carmy tears the paper until the spool spins bare.",
+        "lines": [
+          "How many of these are real?",
+          "Enough to bury us if you keep tearing them up."
+        ],
+        "objects": ["A blue order book", "Order printer"]
+      },
+      {
+        "title": "A full house",
+        "type": "Decision",
+        "location": "INT. Kitchen doorway - NIGHT",
+        "cast": [1, 2, 0, 4, 5],
+        "action": "The cooler handle snaps off in Carmy’s hand. Sydney and Richie meet on opposite sides of the pass.",
+        "lines": [
+          "I can finish service if you give me the room.",
+          "What do I tell the tables?",
+          "Tell them I’m busy."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Serve one shared menu",
+            "next": 6,
+            "outcome": "The kitchen feeds the room as one table."
+          },
+          {
+            "actor": 2,
+            "label": "Tell every table the truth",
+            "next": 7,
+            "outcome": "The team accepts the cost of an honest apology."
+          }
+        ],
+        "objects": ["A blue order book", "Broken handle"]
+      },
+      {
+        "title": "Six long tables",
+        "type": "Resolution",
+        "location": "INT. Dining room - NIGHT",
+        "cast": [1, 4, 3, 2],
+        "action": "Sydney sends whole pans into the dining room. Tina takes the first bow of her career.",
+        "lines": [
+          "We ran out of plates.",
+          "Good. Nobody’s asking for a check."
+        ],
+        "next": null,
+        "objects": ["Serving pan"]
+      },
+      {
+        "title": "Staff supper",
+        "type": "Aftermath",
+        "location": "EXT. Front steps - NIGHT",
+        "cast": [2, 0, 3, 5],
+        "action": "The last guest leaves a tip for the dishwasher. Richie brings soup to the newly freed chef.",
+        "lines": ["You owe me for a door.", "Put it in the book. I’m eating."],
+        "objects": ["A blue order book"]
+      }
+    ],
+    "roles": [
+      "Chef",
+      "Sous-chef",
+      "Front of house",
+      "Pastry chef",
+      "Line cook",
+      "Operations manager",
+      "Creditor"
+    ]
+  },
+  "Lost": {
+    "cast": ["Jack", "Kate", "Locke", "Sawyer", "Hurley", "Sayid", "Desmond"],
+    "theme": "Would you trust a signal if it asked you to stay?",
+    "goal": "Find a way off the island without abandoning the camp",
+    "scenes": [
+      {
+        "title": "Triage",
+        "type": "Action",
+        "location": "EXT. Wreckage beach - DAY",
+        "cast": [0, 1, 4],
+        "action": "Jack tears sleeves into bandages as Kate steadies his shaking hand.",
+        "lines": [
+          "Can you make a knot with one hand?",
+          "Give me your other one."
+        ],
+        "objects": ["Bandage"]
+      },
+      {
+        "title": "A voice on repeat",
+        "type": "Reveal",
+        "location": "EXT. Ridge - DAY",
+        "cast": [5, 1, 3],
+        "action": "Sayid counts the seconds between broadcasts. The sender has been asking for help for sixteen years.",
+        "lines": [
+          "That wasn’t an echo.",
+          "How long has somebody been waiting?"
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Follow the transmission",
+            "next": 2,
+            "outcome": "A buried cable points inland."
+          },
+          {
+            "actor": 3,
+            "label": "Search the cargo hold",
+            "next": 3,
+            "outcome": "The manifest reveals a familiar sequence."
+          }
+        ],
+        "objects": ["A radio transceiver"]
+      },
+      {
+        "title": "The buried cable",
+        "type": "Journey",
+        "location": "EXT. Mangrove trail - DAY",
+        "cast": [1, 5, 2],
+        "action": "A cable vanishes beneath the roots. Locke uncovers a metal hatch by tapping the ground.",
+        "lines": [
+          "The voice came from here?",
+          "The signal did. The voice could be anywhere."
+        ],
+        "next": 4,
+        "objects": ["A radio transceiver", "Metal hatch"]
+      },
+      {
+        "title": "Numbers in grease",
+        "type": "Investigation",
+        "location": "INT. Tail section - DAY",
+        "cast": [3, 4, 2],
+        "action": "Sawyer scrapes soot off a manifest. Hurley recognizes the sequence stamped on a crate.",
+        "lines": [
+          "You look like you won something.",
+          "I did. That’s the problem."
+        ],
+        "objects": ["Manifest"]
+      },
+      {
+        "title": "The hatch opens",
+        "type": "Meeting",
+        "location": "INT. Underground station - NIGHT",
+        "cast": [2, 6, 0, 1],
+        "action": "Desmond points a floodlight up the shaft. A timer begins counting down behind him.",
+        "lines": [
+          "How long have you been underground?",
+          "Long enough to forget which way the sun goes."
+        ],
+        "objects": ["Metal hatch", "Countdown clock"]
+      },
+      {
+        "title": "The timer",
+        "type": "Decision",
+        "location": "INT. Computer room - NIGHT",
+        "cast": [0, 2, 5, 6],
+        "action": "Jack pulls a chair away from the terminal. Locke keeps two fingers on the keys.",
+        "lines": [
+          "We could find out what happens at zero.",
+          "You don’t get to run that experiment on everybody."
+        ],
+        "choices": [
+          {
+            "actor": 2,
+            "label": "Enter the sequence",
+            "next": 6,
+            "outcome": "A survivor takes over the watch."
+          },
+          {
+            "actor": 5,
+            "label": "Transmit the coordinates",
+            "next": 7,
+            "outcome": "A ship answers with unsettling precision."
+          }
+        ],
+        "objects": ["Countdown clock"]
+      },
+      {
+        "title": "Another shift",
+        "type": "Resolution",
+        "location": "INT. Computer room - NIGHT",
+        "cast": [2, 6, 4],
+        "action": "The clock resets. Locke makes a duty roster. Desmond steps barefoot into daylight.",
+        "lines": [
+          "I’ll take the first watch.",
+          "I don’t know what to do with a whole morning."
+        ],
+        "next": null,
+        "objects": ["Countdown clock"]
+      },
+      {
+        "title": "A reply from sea",
+        "type": "Suspense",
+        "location": "EXT. Ridge - DAY",
+        "cast": [5, 1, 0],
+        "action": "The countdown stops. A ship answers with the survivors’ names in landing order.",
+        "lines": [
+          "We never told them who was aboard.",
+          "Then ask who sent them."
+        ],
+        "objects": ["A radio transceiver"]
+      }
+    ],
+    "roles": [
+      "Surgeon",
+      "Tracker",
+      "Believer",
+      "Scavenger",
+      "Lottery winner",
+      "Communications officer",
+      "Station keeper"
+    ]
+  },
+  "Game of Thrones": {
+    "cast": [
+      "Jon Snow",
+      "Daenerys",
+      "Tyrion",
+      "Arya Stark",
+      "Sansa Stark",
+      "Jaime Lannister",
+      "Bran Stark",
+      "Brienne"
+    ],
+    "theme": "What is a throne worth if the living cannot share it?",
+    "goal": "Unite hostile houses against the dead",
+    "scenes": [
+      {
+        "title": "Proof in chains",
+        "type": "Reveal",
+        "location": "EXT. Dragonpit - DAY",
+        "cast": [0, 1, 5, 2],
+        "action": "A severed hand crawls across the flagstones. Jon Snow pins it with black glass.",
+        "lines": [
+          "Send your soldiers north while the roads are clear.",
+          "And leave my enemies at my back?",
+          "I’ve seen that thing move. I’ll ride tonight."
+        ],
+        "objects": ["A broken dragonglass spear"]
+      },
+      {
+        "title": "The winter table",
+        "type": "Meeting",
+        "location": "INT. Great hall - DAY",
+        "cast": [4, 1, 2, 0],
+        "action": "Sansa Stark counts provisions aloud. Daenerys counts the empty seats of lords who refused her summons.",
+        "lines": [
+          "What do your dragons eat when the cattle are gone?",
+          "Whatever the enemy leaves us."
+        ],
+        "choices": [
+          {
+            "actor": 4,
+            "label": "Open the granaries",
+            "next": 2,
+            "outcome": "Winter stores buy an alliance."
+          },
+          {
+            "actor": 1,
+            "label": "Scout beyond the walls",
+            "next": 3,
+            "outcome": "An aerial survey reveals the size of the army."
+          }
+        ],
+        "objects": ["Grain stores"]
+      },
+      {
+        "title": "A hungry army",
+        "type": "Negotiation",
+        "location": "INT. Winterfell stores - NIGHT",
+        "cast": [4, 2, 7],
+        "action": "Sansa Stark trades the last summer grain for a pledge from the southern knights.",
+        "lines": [
+          "They’ll call that treason.",
+          "They can call it breakfast first.",
+          "My men will stand watch while yours eat."
+        ],
+        "next": 4,
+        "objects": ["Grain stores"]
+      },
+      {
+        "title": "A wall of snow",
+        "type": "Action",
+        "location": "EXT. Northern ridge - NIGHT",
+        "cast": [1, 0],
+        "action": "Two dragons climb above the storm. The army below has no visible end.",
+        "lines": ["Where is their rear guard?", "They have no need of one."],
+        "objects": ["Scouting map"]
+      },
+      {
+        "title": "The godswood",
+        "type": "Fight",
+        "location": "EXT. Heart tree - NIGHT",
+        "cast": [3, 6, 0, 7],
+        "action": "Bran Stark waits under the red leaves. Arya Stark slips past the last guard and strikes. The dead collapse together.",
+        "lines": ["Did you know I would get here?", "I knew where to wait."],
+        "objects": ["A broken dragonglass spear"]
+      },
+      {
+        "title": "Ashes at council",
+        "type": "Decision",
+        "location": "EXT. Ruined keep - DAY",
+        "cast": [2, 1, 0, 4, 5],
+        "action": "With the northern war over, Tyrion lays a warped crown between two survivors.",
+        "lines": [
+          "Which of you intends to sit beneath that roof?",
+          "I came to build a different one.",
+          "Then let the people who live here draw it."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Convene the houses",
+            "next": 6,
+            "outcome": "The houses gain a vote."
+          },
+          {
+            "actor": 0,
+            "label": "Refuse the crown",
+            "next": 7,
+            "outcome": "The north gets its commander back."
+          }
+        ],
+        "objects": ["Warped crown"]
+      },
+      {
+        "title": "The first ballot",
+        "type": "Resolution",
+        "location": "INT. Great hall - DAY",
+        "cast": [1, 2, 4],
+        "action": "Daenerys sends the crown to the smith. Its gold returns as voting tokens.",
+        "lines": [
+          "What will keep them honest?",
+          "The fact that you have to vote last."
+        ],
+        "next": null,
+        "objects": ["Warped crown"]
+      },
+      {
+        "title": "A northern road",
+        "type": "Aftermath",
+        "location": "EXT. Castle gate - DAY",
+        "cast": [0, 4, 3],
+        "action": "Jon Snow rides north without banners. Sansa Stark bars the gate behind him and opens the grain stores again.",
+        "lines": [
+          "I seem to have lost a kingdom.",
+          "You’ve gained a road home."
+        ],
+        "objects": ["Gate keys"]
+      }
+    ],
+    "roles": [
+      "Northern commander",
+      "Queen",
+      "Adviser",
+      "Scout",
+      "Keeper of stores",
+      "Southern knight",
+      "Seer",
+      "Sworn knight"
+    ]
+  },
+  "Friends": {
+    "cast": ["Rachel", "Monica", "Ross", "Phoebe", "Joey", "Chandler"],
+    "theme": "When does help become another way to stay dependent?",
+    "goal": "Get through a first week in the city on one paycheck",
+    "scenes": [
+      {
+        "title": "The wet dress",
+        "type": "Meeting",
+        "location": "INT. Coffee shop - NIGHT",
+        "cast": [0, 1, 3, 4, 5, 2],
+        "action": "Rachel arrives in a wedding dress with a bus transfer stuck to the hem. Monica clears a space on the couch.",
+        "lines": [
+          "Can I stay until I figure out what I’m doing?",
+          "Move that cushion. You’re sitting on my five-year plan."
+        ],
+        "objects": ["A family credit card", "Wedding dress"]
+      },
+      {
+        "title": "Plastic surgery",
+        "type": "Indoor discussion",
+        "location": "INT. Apartment kitchen - NIGHT",
+        "cast": [3, 0, 1, 5],
+        "action": "Phoebe lays six credit cards beside a pair of poultry shears. Rachel reaches for the least expensive one.",
+        "lines": [
+          "Do we say a few words first?",
+          "It loved shoes. That’s enough."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Cut them all up",
+            "next": 2,
+            "outcome": "The first lunch requires a loan."
+          },
+          {
+            "actor": 1,
+            "label": "Make her call home",
+            "next": 3,
+            "outcome": "The family hears a refusal."
+          }
+        ],
+        "objects": ["A family credit card", "Kitchen shears"]
+      },
+      {
+        "title": "A very small loan",
+        "type": "Negotiation",
+        "location": "INT. Coffee counter - DAY",
+        "cast": [0, 4],
+        "action": "Rachel counts out her bus fare. Joey adds a coupon for a sandwich.",
+        "lines": [
+          "That expired in April.",
+          "I know the sandwich guy. He lives here too."
+        ],
+        "next": 4,
+        "objects": ["A family credit card", "Coupon"]
+      },
+      {
+        "title": "Long distance",
+        "type": "Confrontation",
+        "location": "INT. Apartment hallway - DAY",
+        "cast": [1, 0],
+        "action": "Rachel says no to a ride home. Monica listens through a measuring cup pressed against the door.",
+        "lines": [
+          "I heard you crying.",
+          "That was my father. I cut up his favorite card."
+        ],
+        "objects": ["A family credit card", "Telephone"]
+      },
+      {
+        "title": "The wrong order",
+        "type": "Action",
+        "location": "INT. Coffee shop - DAY",
+        "cast": [2, 0, 5],
+        "action": "Ross drinks six incorrect coffees to protect Rachel’s new job. Chandler removes a seventh.",
+        "lines": [
+          "I think I can hear the lights.",
+          "Good. Ask them what table ordered the decaf.",
+          "The one that’s still awake."
+        ],
+        "objects": ["Coffee cup"]
+      },
+      {
+        "title": "Rent night",
+        "type": "Decision",
+        "location": "INT. Apartment kitchen - DAY",
+        "cast": [1, 0, 2, 3],
+        "action": "Monica finds an envelope of cash from Ross beneath the sugar bowl. Rachel sees the handwriting.",
+        "lines": [
+          "I said you could pay me late.",
+          "He thinks I need rescuing.",
+          "I was aiming for mildly useful."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Return the money",
+            "next": 6,
+            "outcome": "A cup of coffee settles the debt."
+          },
+          {
+            "actor": 2,
+            "label": "Spend it on a group dinner",
+            "next": 7,
+            "outcome": "The rent money becomes a shared meal."
+          }
+        ],
+        "objects": ["Rent envelope"]
+      },
+      {
+        "title": "A receipt",
+        "type": "Resolution",
+        "location": "INT. Stairwell - NIGHT",
+        "cast": [0, 2, 1],
+        "action": "Rachel hands back the envelope and buys Ross a single coffee with her tips.",
+        "lines": [
+          "That’s the first date I’ve ever paid for.",
+          "Should I pretend I didn’t bring exact change?"
+        ],
+        "next": null,
+        "objects": ["Coffee cup", "Rent envelope"]
+      },
+      {
+        "title": "Six forks",
+        "type": "Resolution",
+        "location": "INT. Apartment floor - NIGHT",
+        "cast": [2, 4, 3, 0, 1, 5],
+        "action": "A single enormous lasagna arrives. Joey counts the slices and hides the calculator.",
+        "lines": [
+          "I ordered enough for six.",
+          "You keep saying that like there are only six of us."
+        ],
+        "objects": ["Lasagna"]
+      }
+    ],
+    "roles": [
+      "Runaway bride",
+      "Host",
+      "Old friend",
+      "Musician",
+      "Actor",
+      "Roommate"
+    ]
+  },
+  "Severance": {
+    "cast": [
+      "Mark",
+      "Helly",
+      "Irving",
+      "Dylan",
+      "Milchick",
+      "Ms Casey",
+      "Burt",
+      "Cobel"
+    ],
+    "theme": "Can a promise bind a person who never made it?",
+    "goal": "Send a message between two halves of a life",
+    "scenes": [
+      {
+        "title": "The orientation",
+        "type": "Indoor discussion",
+        "location": "INT. Conference room - DAY",
+        "cast": [1, 0],
+        "action": "Helly wakes beneath a humming panel. Mark reads the questions printed on a laminated card.",
+        "lines": [
+          "Do you get to leave when this is over?",
+          "I’ve never been there to check."
+        ],
+        "objects": ["Orientation card"]
+      },
+      {
+        "title": "A note in a sleeve",
+        "type": "Suspense",
+        "location": "INT. Lift lobby - DAY",
+        "cast": [0, 1, 4],
+        "action": "A detector sounds before the lift moves. Milchick unfolds a scrap of blank paper.",
+        "lines": [
+          "You didn’t even write anything.",
+          "I wanted to know if it could read a crease."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Record a resignation",
+            "next": 2,
+            "outcome": "A recorded refusal exposes the divide."
+          },
+          {
+            "actor": 0,
+            "label": "Ask wellness for help",
+            "next": 3,
+            "outcome": "A sculpture revives a buried memory."
+          }
+        ],
+        "objects": ["Blank paper"]
+      },
+      {
+        "title": "The reply",
+        "type": "Reveal",
+        "location": "INT. Video room - DAY",
+        "cast": [1, 4],
+        "action": "A woman with Helly’s face refuses to release her. Milchick offers to play the tape again.",
+        "lines": [
+          "She blinked when I blinked.",
+          "She recorded that last Thursday."
+        ],
+        "next": 4,
+        "objects": ["Resignation tape"]
+      },
+      {
+        "title": "A familiar tree",
+        "type": "Investigation",
+        "location": "INT. Wellness room - DAY",
+        "cast": [0, 5],
+        "action": "Mark molds a tree from clay without knowing why. Ms Casey quietly breaks one branch.",
+        "lines": [
+          "Have we done this before?",
+          "I’m only allowed to tell you about today."
+        ],
+        "objects": ["Clay tree"]
+      },
+      {
+        "title": "The index",
+        "type": "Meeting",
+        "location": "INT. Optics corridor - DAY",
+        "cast": [2, 6, 3, 1],
+        "action": "Burt hands Irving a drawing of the security floor. Dylan recognizes a pair of switches.",
+        "lines": [
+          "They told us your department had teeth.",
+          "We do. We eat lunch at noon."
+        ],
+        "objects": ["A red security badge", "Security diagram"]
+      },
+      {
+        "title": "Overtime",
+        "type": "Decision",
+        "location": "INT. Security office - NIGHT",
+        "cast": [3, 0, 1, 2],
+        "action": "Dylan stretches both arms toward the switches. Three elevator lights come on.",
+        "lines": [
+          "I can hold these until my shoulders give out.",
+          "What if we wake up somewhere dangerous?"
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Find the family photograph",
+            "next": 6,
+            "outcome": "The family album proves a connection."
+          },
+          {
+            "actor": 1,
+            "label": "Speak at the gala",
+            "next": 7,
+            "outcome": "A captive voice reaches the public."
+          }
+        ],
+        "objects": ["A red security badge", "Switches"]
+      },
+      {
+        "title": "Two faces",
+        "type": "Reveal",
+        "location": "INT. Family living room - NIGHT",
+        "cast": [0, 7, 5],
+        "action": "Mark finds Ms Casey in a wedding photograph. Cobel reaches for the frame as he calls out.",
+        "lines": [
+          "That’s the woman who watches me work.",
+          "Give me that before you forget what it means."
+        ],
+        "next": null,
+        "objects": ["Wedding photo"]
+      },
+      {
+        "title": "The microphone",
+        "type": "Confrontation",
+        "location": "INT. Gala stage - NIGHT",
+        "cast": [1, 4, 7],
+        "action": "Helly takes the stage under her other name. Milchick lunges toward the sound desk too late.",
+        "lines": [
+          "I’m the one who asked to go home.",
+          "Cut the feed.",
+          "They’ve heard her already."
+        ],
+        "objects": ["Microphone"]
+      }
+    ],
+    "roles": [
+      "Department chief",
+      "New employee",
+      "Archivist",
+      "Switch operator",
+      "Supervisor",
+      "Wellness counselor",
+      "Optics specialist",
+      "Manager"
+    ]
+  },
+  "The Last of Us": {
+    "cast": ["Joel", "Ellie", "Tess", "Marlene", "Tommy", "Bill", "Sarah"],
+    "theme": "Who has the right to spend another person’s future?",
+    "goal": "Reach the medical team across the country",
+    "scenes": [
+      {
+        "title": "The broken watch",
+        "type": "Aftermath",
+        "location": "EXT. Highway shoulder - NIGHT",
+        "cast": [0, 6, 4],
+        "action": "Joel kneels beside his wounded daughter. A cracked watch ticks against her sleeve.",
+        "lines": [
+          "Keep looking at me. I’ve got you.",
+          "Your watch is making that noise again.",
+          "I’ve got the truck. Let me carry her."
+        ],
+        "objects": ["Broken watch"]
+      },
+      {
+        "title": "A small delivery",
+        "type": "Negotiation",
+        "location": "INT. Safe house - DAY",
+        "cast": [3, 2, 0, 1],
+        "action": "Years later Marlene offers supplies for a quiet escort across the quarantine line. Ellie listens through the door.",
+        "lines": ["The cargo has a name.", "Then she can tell us herself."],
+        "objects": ["A folded hospital map"]
+      },
+      {
+        "title": "An old bite",
+        "type": "Reveal",
+        "location": "EXT. Museum roof - NIGHT",
+        "cast": [1, 2, 0],
+        "action": "Ellie rolls up her sleeve. Tess compares the pale scar to a fresh wound on her own arm.",
+        "lines": [
+          "Three weeks. Still me.",
+          "Mine’s an hour old. Look at the difference."
+        ],
+        "choices": [
+          {
+            "actor": 2,
+            "label": "Send them through the tunnels",
+            "next": 3,
+            "outcome": "A sacrifice buys a hidden crossing."
+          },
+          {
+            "actor": 0,
+            "label": "Risk the road to Bill",
+            "next": 4,
+            "outcome": "An old debt puts a truck on the road."
+          }
+        ],
+        "objects": ["Bite scar"]
+      },
+      {
+        "title": "The echo",
+        "type": "Escape",
+        "location": "INT. Flooded tunnel - NIGHT",
+        "cast": [0, 1, 2],
+        "action": "Tess buys time upstairs. Joel pushes a pallet through black water while Ellie balances on it.",
+        "lines": [
+          "You could have told me you can’t swim.",
+          "You could have told me the road was a river."
+        ],
+        "next": 5,
+        "objects": ["Wooden pallet"]
+      },
+      {
+        "title": "The last battery",
+        "type": "Action",
+        "location": "INT. School garage - NIGHT",
+        "cast": [5, 0, 1],
+        "action": "Bill braces the door with his back. Ellie turns the ignition. The engine catches on the last try.",
+        "lines": ["If you dent it, keep it.", "We were keeping it anyway."],
+        "objects": ["Truck battery"]
+      },
+      {
+        "title": "The future tense",
+        "type": "Journey",
+        "location": "EXT. City overlook - DAY",
+        "cast": [1, 0],
+        "action": "A giraffe strips leaves from an abandoned terrace. Ellie asks for a guitar lesson when the tests are done.",
+        "lines": [
+          "Is that a yes or a grunt?",
+          "It’s the first lesson. Keep the beat."
+        ],
+        "objects": ["A folded hospital map", "Guitar"]
+      },
+      {
+        "title": "Consent",
+        "type": "Decision",
+        "location": "INT. Hospital corridor - DAY",
+        "cast": [3, 0, 1],
+        "action": "Marlene explains what the operation will cost. Ellie is already asleep. Joel studies the nearest exit.",
+        "lines": [
+          "She could save people we’ll never meet.",
+          "Did she get to hear that before you put her under?"
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Carry her out",
+            "next": 7,
+            "outcome": "A lie protects a fragile bond."
+          },
+          {
+            "actor": 3,
+            "label": "Wake her and ask",
+            "next": 8,
+            "outcome": "The patient gets a day to decide."
+          }
+        ],
+        "objects": ["A folded hospital map"]
+      },
+      {
+        "title": "An oath",
+        "type": "Aftermath",
+        "location": "EXT. Mountain trail - DAY",
+        "cast": [1, 0],
+        "action": "Outside the settlement Ellie asks for the whole truth. Joel repeats a story about a failed trial.",
+        "lines": [
+          "Look at me when you say it.",
+          "They stopped looking for a cure."
+        ],
+        "next": null,
+        "objects": ["A folded hospital map"]
+      },
+      {
+        "title": "A day of her own",
+        "type": "Resolution",
+        "location": "INT. Recovery ward - DAY",
+        "cast": [1, 3, 0],
+        "action": "Ellie asks for one day outside before deciding. Marlene signs the release. Joel finds a guitar.",
+        "lines": [
+          "I want the first lesson now.",
+          "We can wait until morning.",
+          "I only know three chords."
+        ],
+        "objects": ["A folded hospital map", "Guitar"]
+      }
+    ],
+    "roles": [
+      "Escort",
+      "Immune traveler",
+      "Smuggler",
+      "Resistance leader",
+      "Brother",
+      "Mechanic",
+      "Daughter"
+    ]
+  },
+  "Back to the Future": {
+    "cast": [
+      "Marty",
+      "Doc Brown",
+      "Lorraine",
+      "George McFly",
+      "Biff Tannen",
+      "Jennifer Parker"
+    ],
+    "theme": "How much of your own life should you be allowed to design?",
+    "goal": "Reunite two teenagers and catch a lightning strike home",
+    "scenes": [
+      {
+        "title": "A late appointment",
+        "type": "Meeting",
+        "location": "EXT. School parking lot - DAY",
+        "cast": [5, 0],
+        "action": "Jennifer Parker writes a date on the back of a fundraiser flyer. Marty folds it into his wallet.",
+        "lines": [
+          "You’ll remember this time?",
+          "I’m putting it somewhere I look every day."
+        ],
+        "objects": ["Fundraiser flyer"]
+      },
+      {
+        "title": "The wrong year",
+        "type": "Action",
+        "location": "EXT. Mall parking lot - NIGHT",
+        "cast": [1, 0],
+        "action": "Doc Brown sends a car through a minute. In the confusion Marty sends himself back thirty years.",
+        "lines": [
+          "Keep your hands off the calendar.",
+          "Which one of these is the brake?"
+        ],
+        "objects": ["A fading family photograph", "Time machine"]
+      },
+      {
+        "title": "An unexpected guest",
+        "type": "Reveal",
+        "location": "INT. Family dining room - DAY",
+        "cast": [0, 2, 3],
+        "action": "Marty wakes in his teenage mother’s bedroom. His father pedals past the window. A face disappears from the photograph.",
+        "lines": [
+          "That boy outside is a friend of mine.",
+          "He’s been outside for forty minutes."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Teach George to ask her out",
+            "next": 3,
+            "outcome": "A shy boy rehearses an invitation."
+          },
+          {
+            "actor": 2,
+            "label": "Invite George to the dance",
+            "next": 4,
+            "outcome": "The girl chooses her date."
+          }
+        ],
+        "objects": ["A fading family photograph"]
+      },
+      {
+        "title": "A rehearsal",
+        "type": "Indoor discussion",
+        "location": "INT. School cafeteria - DAY",
+        "cast": [3, 0, 4],
+        "action": "George McFly rehearses an invitation into a milk carton. Biff Tannen snatches it and reads the words scratched on its side.",
+        "lines": [
+          "It sounded better in my head.",
+          "At least you were using your own words."
+        ],
+        "next": 5,
+        "objects": ["A fading family photograph", "Milk carton"]
+      },
+      {
+        "title": "A spare ticket",
+        "type": "Romance",
+        "location": "EXT. Bus stop - DAY",
+        "cast": [2, 3],
+        "action": "Lorraine slips a ticket into a science magazine. George McFly notices the seat numbers match.",
+        "lines": [
+          "You’ll have to come if you want the other half of the story.",
+          "I was hoping you’d tell it to me."
+        ],
+        "objects": ["A fading family photograph", "Dance ticket"]
+      },
+      {
+        "title": "The missing beat",
+        "type": "Confrontation",
+        "location": "INT. Dance hall - NIGHT",
+        "cast": [3, 4, 2, 0],
+        "action": "George McFly steps between Biff Tannen and Lorraine. When the couple finally dance, three faces return to the photograph.",
+        "lines": ["You’re standing on her dress.", "Then move me."],
+        "objects": ["A fading family photograph"]
+      },
+      {
+        "title": "A minute to spare",
+        "type": "Decision",
+        "location": "EXT. Clock tower - NIGHT",
+        "cast": [0, 1],
+        "action": "A cable catches in a branch. Marty offers Doc Brown a sealed warning about the night they met.",
+        "lines": [
+          "It’s about what happens to you.",
+          "I’ve got enough trouble with what happens in sixty seconds."
+        ],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Keep the warning",
+            "next": 7,
+            "outcome": "The inventor prepares for the attack."
+          },
+          {
+            "actor": 1,
+            "label": "Return it unopened",
+            "next": 8,
+            "outcome": "The traveler must change the rendezvous."
+          }
+        ],
+        "objects": [
+          "A fading family photograph",
+          "Time machine",
+          "Sealed warning"
+        ]
+      },
+      {
+        "title": "Extra insurance",
+        "type": "Resolution",
+        "location": "EXT. Mall parking lot - NIGHT",
+        "cast": [1, 0],
+        "action": "Back in the present Doc Brown opens his coat to reveal a dented vest. The letter is patched with tape.",
+        "lines": [
+          "I decided I could live with knowing.",
+          "I was counting on that."
+        ],
+        "next": null,
+        "objects": ["Sealed warning"]
+      },
+      {
+        "title": "A better appointment",
+        "type": "Resolution",
+        "location": "EXT. Mall parking lot - NIGHT",
+        "cast": [0, 1, 5],
+        "action": "Marty arrives early enough to move the experiment across town. Jennifer Parker finds two copies of her flyer in his pocket.",
+        "lines": [
+          "For once I made it with time to spare.",
+          "You’re thirty years ahead of schedule."
+        ],
+        "objects": ["Fundraiser flyer"]
+      }
+    ],
+    "roles": [
+      "Teen traveler",
+      "Inventor",
+      "Future mother",
+      "Future father",
+      "School bully",
+      "Girlfriend"
+    ]
+  },
+  "Mad Max: Fury Road": {
+    "cast": [
+      "Furiosa",
+      "Max",
+      "Nux",
+      "The Splendid Angharad",
+      "Capable",
+      "Immortan Joe",
+      "The Dag"
+    ],
+    "theme": "What if the only refuge is the place you escaped?",
+    "goal": "Lead the fugitives to water they can control",
+    "scenes": [
+      {
+        "title": "The wrong turn",
+        "type": "Escape",
+        "location": "EXT. Salt road - DAY",
+        "cast": [0, 3, 5, 4, 6],
+        "action": "Furiosa swings the rig off the supply road. A fist knocks three times from inside the tanker.",
+        "lines": [
+          "You can come out when the dust covers us.",
+          "We’d rather help you steer."
+        ],
+        "objects": ["A water tanker"]
+      },
+      {
+        "title": "Blood and thunder",
+        "type": "Chase",
+        "location": "EXT. Convoy track - DAY",
+        "cast": [2, 1],
+        "action": "Nux lashes Max to the front of a pursuit car. The rig disappears into a moving wall of sand.",
+        "lines": [
+          "I’m going in after her.",
+          "You’ve got me facing the wrong way for a funeral."
+        ],
+        "objects": ["A water tanker", "Chain"]
+      },
+      {
+        "title": "The chain",
+        "type": "Confrontation",
+        "location": "EXT. Dry wash - DAY",
+        "cast": [1, 0, 3, 4, 2],
+        "action": "Max cuts himself free of the wreck. Furiosa shows him the engine will stall without her.",
+        "lines": ["I need the truck.", "Then you need the people in it."],
+        "choices": [
+          {
+            "actor": 1,
+            "label": "Trade the weapons for a seat",
+            "next": 3,
+            "outcome": "A prisoner becomes a passenger."
+          },
+          {
+            "actor": 0,
+            "label": "Put Max on lookout",
+            "next": 4,
+            "outcome": "The convoy gains a lookout."
+          }
+        ],
+        "objects": ["A water tanker", "Chain"]
+      },
+      {
+        "title": "A borrowed rifle",
+        "type": "Negotiation",
+        "location": "INT. Rig cab - DAY",
+        "cast": [0, 1, 3],
+        "action": "Furiosa counts the rounds before handing the rifle back. Max takes the passenger seat.",
+        "lines": ["You get one shot.", "I was going to ask for a window."],
+        "next": 5,
+        "objects": ["A water tanker", "Rifle"]
+      },
+      {
+        "title": "The ridge",
+        "type": "Action",
+        "location": "EXT. Canyon mouth - DAY",
+        "cast": [1, 0, 5],
+        "action": "Max signals a second convoy. Furiosa steers between two falling slabs of rock as Immortan Joe closes in.",
+        "lines": [
+          "More coming over the ridge.",
+          "They’ll have to bring the ridge with them.",
+          "Bring me that rig intact!"
+        ],
+        "objects": ["A water tanker"]
+      },
+      {
+        "title": "The empty place",
+        "type": "Reveal",
+        "location": "EXT. Salt flats - NIGHT",
+        "cast": [0, 6, 4, 2, 1],
+        "action": "Furiosa finds the wetland reduced to poisoned mud. The Dag digs until her fingernails break.",
+        "lines": [
+          "I knew every tree here.",
+          "Then tell me where to put the first seed."
+        ],
+        "objects": ["A water tanker", "Seeds"]
+      },
+      {
+        "title": "Fuel for one crossing",
+        "type": "Decision",
+        "location": "EXT. Salt flats - DAY",
+        "cast": [1, 0, 4, 2],
+        "action": "Max draws a line back through their tracks. Capable passes the map to Nux.",
+        "lines": [
+          "There’s water behind us.",
+          "There’s an army behind us too.",
+          "There’s less of it than yesterday."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Turn the rig around",
+            "next": 7,
+            "outcome": "The water supply changes hands."
+          },
+          {
+            "actor": 4,
+            "label": "Take the bikes east",
+            "next": 8,
+            "outcome": "The survivors trade speed for a well."
+          }
+        ],
+        "objects": ["A water tanker", "Map"]
+      },
+      {
+        "title": "Open the valves",
+        "type": "Resolution",
+        "location": "EXT. Citadel lift - DAY",
+        "cast": [0, 1, 2, 5, 4, 6],
+        "action": "Nux blocks the pass with the rig. Furiosa takes the lift and releases water into a sea of raised hands.",
+        "lines": [
+          "How long do we let it run?",
+          "Until nobody’s fighting over a cup."
+        ],
+        "next": null,
+        "objects": ["A water tanker"]
+      },
+      {
+        "title": "A first green shoot",
+        "type": "Resolution",
+        "location": "EXT. Eastern wells - DAY",
+        "cast": [4, 6, 0, 1],
+        "action": "Capable trades the last bike for a broken pump. The Dag plants a seed in the damp earth beneath it.",
+        "lines": ["That’s a lot of road for a puddle.", "Give it a week."],
+        "objects": ["Seeds", "Pump"]
+      }
+    ],
+    "roles": [
+      "Driver",
+      "Wanderer",
+      "Pursuer",
+      "Fugitive leader",
+      "Caregiver",
+      "Warlord",
+      "Seed keeper"
+    ]
+  },
+  "The Shawshank Redemption": {
+    "cast": ["Andy", "Red", "Norton", "Brooks", "Tommy", "Hadley"],
+    "theme": "What can a person build out of stolen time?",
+    "goal": "Recover proof of innocence and a life outside the walls",
+    "scenes": [
+      {
+        "title": "A small commission",
+        "type": "Meeting",
+        "location": "EXT. Prison yard - DAY",
+        "cast": [0, 1],
+        "action": "Andy sketches a hammer in the dirt. Red measures the drawing against the length of his thumb.",
+        "lines": [
+          "How long before you can get one?",
+          "For that price I ought to bring you the mountain."
+        ],
+        "objects": ["A small rock hammer"]
+      },
+      {
+        "title": "A day in the sun",
+        "type": "Negotiation",
+        "location": "EXT. Roof detail - DAY",
+        "cast": [0, 5, 1],
+        "action": "Andy offers tax advice while a guard holds him by the shirt above a three-story drop.",
+        "lines": [
+          "Buy the crew a drink and I’ll do the paperwork.",
+          "You have a remarkable sense of timing."
+        ],
+        "objects": ["Tax papers"]
+      },
+      {
+        "title": "A library card",
+        "type": "Indoor discussion",
+        "location": "INT. Prison library - DAY",
+        "cast": [3, 1, 0],
+        "action": "Brooks shows Red a release slip. He cannot remember the last time he crossed a street alone.",
+        "lines": ["Who signs for me out there?", "You sign for yourself."],
+        "objects": ["Release slip"]
+      },
+      {
+        "title": "A remembered name",
+        "type": "Reveal",
+        "location": "INT. Laundry - DAY",
+        "cast": [4, 0, 1],
+        "action": "Tommy recognizes the details of a murder from a former cellmate’s boast. Andy stops folding sheets.",
+        "lines": ["He told it like a joke.", "Tell it again. Slowly."],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Petition the warden",
+            "next": 4,
+            "outcome": "The warden buries the case."
+          },
+          {
+            "actor": 1,
+            "label": "Hide a sworn statement",
+            "next": 5,
+            "outcome": "A second copy survives in the library."
+          }
+        ],
+        "objects": ["Witness statement"]
+      },
+      {
+        "title": "Solitary",
+        "type": "Confrontation",
+        "location": "INT. Warden’s office - DAY",
+        "cast": [2, 0, 5],
+        "action": "Norton locks the evidence in a drawer and orders Andy confined. The accounts remain open on the desk.",
+        "lines": [
+          "You’re too valuable to lose over a rumor.",
+          "Then you know why I need a lawyer."
+        ],
+        "next": 6,
+        "objects": ["Prison accounts"]
+      },
+      {
+        "title": "A book nobody reads",
+        "type": "Suspense",
+        "location": "INT. Prison library - NIGHT",
+        "cast": [1, 4, 0],
+        "action": "Red stitches a signed statement into a damaged atlas. Tommy helps glue the spine.",
+        "lines": [
+          "Where’d you put me?",
+          "Between two countries that don’t exist anymore."
+        ],
+        "objects": ["Witness statement", "Atlas"]
+      },
+      {
+        "title": "The loose stone",
+        "type": "Decision",
+        "location": "INT. Cell block - NIGHT",
+        "cast": [0, 1],
+        "action": "Andy tells Red about a field beside a stone wall. That night a poster lifts in a draft.",
+        "lines": [
+          "If you ever get out, look under the black stone.",
+          "You’re giving directions like you won’t be here tomorrow."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Crawl out with the accounts",
+            "next": 7,
+            "outcome": "The accounts leave through the tunnel."
+          },
+          {
+            "actor": 1,
+            "label": "Send the evidence to the press",
+            "next": 8,
+            "outcome": "A public inquiry opens the gates."
+          }
+        ],
+        "objects": ["A small rock hammer", "Black stone"]
+      },
+      {
+        "title": "A second commission",
+        "type": "Resolution",
+        "location": "EXT. Pacific boatyard - DAY",
+        "cast": [1, 0],
+        "action": "A letter beneath the stone brings Red to a boat with half its paint scraped off.",
+        "lines": [
+          "Still need a man who can find things?",
+          "I’ve been looking for a friend."
+        ],
+        "next": null,
+        "objects": ["A small rock hammer", "Prison accounts", "Black stone"]
+      },
+      {
+        "title": "A public record",
+        "type": "Resolution",
+        "location": "INT. Courthouse - DAY",
+        "cast": [0, 1, 2],
+        "action": "An inquiry uncovers the warden’s false accounts. Andy steps through the front doors into a crowd of reporters.",
+        "lines": [
+          "I thought I’d have something to say.",
+          "Try asking where the bus stops."
+        ],
+        "objects": ["Witness statement", "Prison accounts"]
+      }
+    ],
+    "roles": [
+      "Prisoner",
+      "Friend and supplier",
+      "Warden",
+      "Librarian",
+      "Witness",
+      "Guard"
+    ]
+  },
+  "Dune": {
+    "cast": [
+      "Paul",
+      "Chani",
+      "Jessica",
+      "Duke Leto",
+      "Stilgar",
+      "Duncan Idaho",
+      "Mapes"
+    ],
+    "theme": "Can a vision of the future become its own trap?",
+    "goal": "Survive the fall of a house without surrendering to prophecy",
+    "scenes": [
+      {
+        "title": "A gift of sand",
+        "type": "Meeting",
+        "location": "EXT. Palace terrace - DAY",
+        "cast": [0, 3, 2],
+        "action": "Duke Leto pours a spoonful of sand into his son’s palm. The wind takes it before Paul can close his fist.",
+        "lines": [
+          "How do we hold a world like this?",
+          "First learn whose hands were here before ours."
+        ],
+        "objects": ["Sand"]
+      },
+      {
+        "title": "The harvest",
+        "type": "Action",
+        "location": "EXT. Spice field - DAY",
+        "cast": [5, 3, 0],
+        "action": "A crawler sinks as its crew scrambles aboard the rescue flight. Paul hears a voice inside the dust.",
+        "lines": [
+          "We’re too heavy with the cargo.",
+          "Dump it. Count the men again."
+        ],
+        "objects": ["Spice crawler"]
+      },
+      {
+        "title": "The silent shield",
+        "type": "Escape",
+        "location": "INT. Palace passage - NIGHT",
+        "cast": [2, 5, 0],
+        "action": "Jessica finds a door standing open where the shield should be. Duncan Idaho holds the passage while the family flees.",
+        "lines": [
+          "You knew they’d come tonight?",
+          "I knew someone would have to stay."
+        ],
+        "choices": [
+          {
+            "actor": 2,
+            "label": "Use the old signal code",
+            "next": 3,
+            "outcome": "An old recording names the heir."
+          },
+          {
+            "actor": 0,
+            "label": "Fly into the storm",
+            "next": 4,
+            "outcome": "A vision shows the price of survival."
+          }
+        ],
+        "objects": ["Shield door"]
+      },
+      {
+        "title": "A buried transmitter",
+        "type": "Investigation",
+        "location": "INT. Abandoned station - NIGHT",
+        "cast": [6, 0, 2],
+        "action": "Jessica plays a message left by Mapes. It contains a name her son has only dreamed.",
+        "lines": [
+          "Listen to the last word.",
+          "How do you know that word?",
+          "It was planted here long before we were."
+        ],
+        "next": 5,
+        "objects": ["Recording"]
+      },
+      {
+        "title": "Stillness at speed",
+        "type": "Suspense",
+        "location": "EXT. Storm front - NIGHT",
+        "cast": [0, 2],
+        "action": "Paul lets the aircraft ride the storm. For one instant he sees an army marching under his name.",
+        "lines": ["I can see where we land.", "Then look beyond it."],
+        "objects": ["Aircraft"]
+      },
+      {
+        "title": "Water law",
+        "type": "Negotiation",
+        "location": "EXT. Cave entrance - DAY",
+        "cast": [1, 4, 0, 2, 6],
+        "action": "Chani places a water ring in Paul’s hand. Stilgar asks what use a fugitive could be to the tribe.",
+        "lines": [
+          "Give him a night to learn.",
+          "A night costs water.",
+          "I can show you where the patrols turn."
+        ],
+        "objects": ["A sealed water ring"]
+      },
+      {
+        "title": "The borrowed name",
+        "type": "Decision",
+        "location": "INT. Sietch chamber - DAY",
+        "cast": [0, 1, 2, 4],
+        "action": "A crowd repeats a name from an old prophecy. Chani draws Paul away from the opening.",
+        "lines": [
+          "I’ve seen what happens if they follow me.",
+          "Have you tried following them?"
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Accept the mantle",
+            "next": 7,
+            "outcome": "A prophecy escapes its author’s control."
+          },
+          {
+            "actor": 1,
+            "label": "Ask the tribe to choose",
+            "next": 8,
+            "outcome": "The council chooses a limited strike."
+          }
+        ],
+        "objects": ["A sealed water ring"]
+      },
+      {
+        "title": "A banner in the wind",
+        "type": "Aftermath",
+        "location": "EXT. Dune crest - DAY",
+        "cast": [0, 2, 1],
+        "action": "Paul claims the name. Before the first battle begins, strangers are already fighting over its meaning.",
+        "lines": [
+          "I thought I could give them an order to stop.",
+          "They’re listening to a story now."
+        ],
+        "next": null,
+        "objects": ["Banner"]
+      },
+      {
+        "title": "The water council",
+        "type": "Resolution",
+        "location": "INT. Sietch chamber - DAY",
+        "cast": [1, 4, 0],
+        "action": "Chani passes the ring from hand to hand. The council votes to strike the harvesters and spare the towns.",
+        "lines": [
+          "What shall we call him?",
+          "By his name. We have enough titles."
+        ],
+        "objects": ["A sealed water ring"]
+      }
+    ],
+    "roles": [
+      "Heir",
+      "Desert guide",
+      "Mother",
+      "Duke",
+      "Tribal leader",
+      "Swordmaster",
+      "Household informant"
+    ]
+  },
+  "Ocean’s Eleven": {
+    "cast": [
+      "Danny",
+      "Rusty",
+      "Tess",
+      "Linus",
+      "Basher",
+      "Reuben",
+      "Benedict",
+      "Livingston"
+    ],
+    "theme": "What is the difference between a perfect score and a second chance?",
+    "goal": "Empty three vaults while the owner watches the wrong room",
+    "scenes": [
+      {
+        "title": "Visiting hours",
+        "type": "Meeting",
+        "location": "INT. Parole office - DAY",
+        "cast": [0, 1],
+        "action": "Danny walks out with a creased casino floor plan. Rusty takes a pencil from behind his ear.",
+        "lines": [
+          "How much trouble can you fit on one sheet?",
+          "Fold it again. There are three casinos."
+        ],
+        "objects": ["Floor plan"]
+      },
+      {
+        "title": "The backer",
+        "type": "Negotiation",
+        "location": "EXT. Pool terrace - DAY",
+        "cast": [5, 0, 1],
+        "action": "Reuben crosses out the vault budget and writes a much larger figure. The casinos share one basement.",
+        "lines": [
+          "You forgot the cost of getting out.",
+          "I was hoping you’d cover the parking."
+        ],
+        "objects": ["Budget"]
+      },
+      {
+        "title": "An extra motive",
+        "type": "Confrontation",
+        "location": "INT. Gallery - DAY",
+        "cast": [2, 0, 1],
+        "action": "Tess catches Danny studying a camera reflected in a painting. Rusty waits by the exit.",
+        "lines": [
+          "How long have you been following me?",
+          "Long enough to know he checks the cameras before he says hello."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Tell Tess the truth",
+            "next": 3,
+            "outcome": "The gallery director agrees to watch."
+          },
+          {
+            "actor": 1,
+            "label": "Keep the crew focused",
+            "next": 4,
+            "outcome": "The crew earns another rehearsal."
+          }
+        ],
+        "objects": ["A counterfeit security feed", "Security monitor"]
+      },
+      {
+        "title": "A private wager",
+        "type": "Indoor discussion",
+        "location": "INT. Gallery office - NIGHT",
+        "cast": [2, 0],
+        "action": "Tess agrees to watch the security monitor for one minute if Danny promises to accept what she sees.",
+        "lines": ["What if he chooses me?", "Then I’ll take a cab."],
+        "next": 5,
+        "objects": ["Security monitor"]
+      },
+      {
+        "title": "A full rehearsal",
+        "type": "Action",
+        "location": "INT. Replica vault - NIGHT",
+        "cast": [1, 3, 7, 4],
+        "action": "Rusty stops the drill. Linus has crossed the floor too quickly for the prerecorded cameras.",
+        "lines": [
+          "You beat your own shadow.",
+          "Do you want me to apologize to it?"
+        ],
+        "objects": ["A counterfeit security feed", "Vault replica"]
+      },
+      {
+        "title": "A stolen minute",
+        "type": "Suspense",
+        "location": "INT. Security center - NIGHT",
+        "cast": [7, 4, 6],
+        "action": "The lights blink. Livingston switches feeds while Basher counts down in his ear. Benedict sees masked men inside a perfect replica.",
+        "lines": [
+          "Our picture’s up.",
+          "Then stop admiring it and start the clock."
+        ],
+        "objects": ["A counterfeit security feed"]
+      },
+      {
+        "title": "The house calls",
+        "type": "Decision",
+        "location": "INT. Casino floor - NIGHT",
+        "cast": [0, 6, 1, 2, 3],
+        "action": "Benedict demands his money back. Tess listens on an open line. The crew is already dressed as the response team.",
+        "lines": [
+          "What would you give up for the cash?",
+          "Name a figure.",
+          "He didn’t ask for a number."
+        ],
+        "choices": [
+          {
+            "actor": 0,
+            "label": "Make him choose on tape",
+            "next": 7,
+            "outcome": "An open line exposes a bargain."
+          },
+          {
+            "actor": 1,
+            "label": "Walk out in uniform",
+            "next": 8,
+            "outcome": "The crew is paid to carry out the money."
+          }
+        ],
+        "objects": ["A counterfeit security feed", "Telephone"]
+      },
+      {
+        "title": "The replay",
+        "type": "Resolution",
+        "location": "INT. Gallery - NIGHT",
+        "cast": [2, 0, 6],
+        "action": "Tess hears Benedict trade their future for a bag of money. She closes the gallery and walks outside alone.",
+        "lines": [
+          "Don’t mistake my leaving him for choosing you.",
+          "I’ll take the long way home."
+        ],
+        "next": null,
+        "objects": ["A counterfeit security feed"]
+      },
+      {
+        "title": "Service entrance",
+        "type": "Escape",
+        "location": "EXT. Loading dock - NIGHT",
+        "cast": [1, 3, 5, 7, 4],
+        "action": "The casino pays the disguised crew for overtime. Linus waits until the doors close before opening the last case.",
+        "lines": [
+          "Did we get it all?",
+          "Plus forty dollars and a meal voucher."
+        ],
+        "objects": ["A counterfeit security feed", "Uniforms"]
+      }
+    ],
+    "roles": [
+      "Planner",
+      "Partner",
+      "Gallery director",
+      "Pickpocket",
+      "Demolition specialist",
+      "Backer",
+      "Casino owner",
+      "Surveillance expert"
+    ]
+  }
+}

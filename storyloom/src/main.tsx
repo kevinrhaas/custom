@@ -898,6 +898,10 @@ function Studio({ user }: { user: User | null }) {
               {["create", "templates"].includes(type) && (
                 <Create
                   templates={type === "templates"}
+                  preview={(v) => {
+                    create(v);
+                    show("Flow");
+                  }}
                   create={create}
                   empty={() => create(blank())}
                   upload={() => upload.current?.click()}
@@ -1047,7 +1051,12 @@ function Studio({ user }: { user: User | null }) {
                 />
               )}
               {type === "play" && (
-                <PlayStory s={s} open={open} applyIcons={applyIcons} />
+                <PlayStory
+                  start={id}
+                  s={s}
+                  open={open}
+                  applyIcons={applyIcons}
+                />
               )}
               {type === "versions" && (
                 <Versions {...{ s, versions, version, switchTo }} />
@@ -2459,16 +2468,20 @@ function DocumentView({
 createRoot(document.getElementById("root")!).render(<Root />);
 
 function PlayStory({
+  start,
   s,
   open,
   applyIcons,
 }: {
   s: Story;
   open: Open;
+  start: string;
   applyIcons: (pack: Pack) => void;
 }) {
   const [styles, showStyles] = useState(false);
-  const [path, go] = useState([s.scenes[0]]),
+  const [path, go] = useState([
+      s.scenes.find((v) => v.id === start) ?? s.scenes[0],
+    ]),
     [result, show] = useState("");
   const c = path.at(-1)!;
   const next = s.edges

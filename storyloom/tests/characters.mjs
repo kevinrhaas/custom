@@ -13,7 +13,7 @@ try {
   const scenes = p.getByLabel("Jump to scene").locator("option");
   assert.equal(await scenes.count(), 7);
   assert.ok((await p.locator(".flowLink").count()) > 0);
-  await click("Search the wreck");
+  await click("Ren Ito Search the wreck");
   await click("Main route");
   assert.equal(await scenes.count(), 4);
   assert.match(await scenes.nth(1).textContent(), /Buried Truth/);

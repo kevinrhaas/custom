@@ -18,6 +18,7 @@ import {
   Plus,
   Users,
   X,
+  Play,
   PenLine,
   MessageSquare,
   Route,
@@ -1066,6 +1067,13 @@ export function Flow({
                 {code(n.number)} · {c.title}
               </b>
               <div className="grow" />
+              <button
+                title="Play from this scene"
+                onClick={() => open("play", c.id)}
+              >
+                <Play />
+                <span>Play</span>
+              </button>
               <button title="Edit scene" onClick={() => open("scene", c.id)}>
                 <PenLine />
                 <span>Edit</span>
