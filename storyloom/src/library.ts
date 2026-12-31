@@ -1,3 +1,5 @@
+import { games } from "./burnt/catalog";
+
 // Each seed supplies a dramatic question and a concrete complication, independent of structure.
 const seeds = [
   [
@@ -480,6 +482,26 @@ const seeds = [
     "a colleague is under suspicion",
     "risk a confession",
   ],
+  // Keep existing template numbers stable for setup suggestions and remixes.
+  ...Array.from(
+    games.values(),
+    (game) =>
+      [
+        game.title,
+        "Game",
+        game.genre,
+        game.art,
+        Object.values(game.cast)
+          .slice(0, 3)
+          .map(([name]) => name)
+          .join("|"),
+        game.setting,
+        game.prop,
+        game.goal,
+        game.problem,
+        game.change,
+      ] as const,
+  ),
 ] as const;
 export const library = seeds.map(
   ([title, medium, genre, art, roles, place, prop, goal, twist, choice]) => ({

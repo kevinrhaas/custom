@@ -1,3 +1,4 @@
+import { Timeline } from "./burnt/Timeline";
 import { Compare } from "./Compare";
 import { Desk, QuickFind, WritingRoom, deskScenes } from "./StudioTools";
 import { PanelsTopLeft, Feather, Search, Command } from "lucide-react";
@@ -100,6 +101,7 @@ import {
   Waypoints,
   Route,
   Footprints,
+  Gamepad2,
 } from "lucide-react";
 import "@fontsource-variable/manrope";
 import "./style.css";
@@ -107,6 +109,7 @@ import "./flow.css";
 import "./studio.css";
 import "./board.css";
 import "./journey.css";
+import "./library.css";
 const icons = {
   Characters: Users,
   Locations: MapPin,
@@ -330,6 +333,22 @@ function Studio({ user }: { user: User | null }) {
       window.removeEventListener("online", reconnect);
     };
   }, []);
+  useEffect(() => {
+    // Wait for the library and any in-progress dialog before opening a shelf.
+    if (!active?.id || modal.type) return;
+    function openShelf() {
+      if (location.hash !== "#burnt-records") return;
+      window.history.replaceState(
+        window.history.state,
+        "",
+        location.pathname + location.search,
+      );
+      open("templates", "burnt-records");
+    }
+    openShelf();
+    window.addEventListener("hashchange", openShelf);
+    return () => window.removeEventListener("hashchange", openShelf);
+  }, [active?.id, modal.type]);
   const s = active!;
   function change(fn: (d: Story) => void, typing = false) {
     const d = structuredClone(s);
@@ -829,6 +848,13 @@ function Studio({ user }: { user: User | null }) {
                   <Waypoints />
                   <span>
                     Blank canvas<small>Build your own story map</small>
+                  </span>
+                  <ArrowRight />
+                </button>
+                <button onClick={() => open("templates", "burnt-records")}>
+                  <Gamepad2 />
+                  <span>
+                    Burnt Records<small>Play the Chicago 4D games</small>
                   </span>
                   <ArrowRight />
                 </button>
@@ -1381,14 +1407,16 @@ function Studio({ user }: { user: User | null }) {
                   engine={{ provider, model, token }}
                   mix={(ids) => open("mixer", ids.join(","))}
                   templates={type === "templates"}
+                  chicago={id === "burnt-records"}
                   quick={id === "quick"}
-                  preview={(v) => {
+                  preview={(v, play) => {
                     create(v);
                     if (v.edition)
                       passage.current =
                         v.scenes.find((c) => c.source?.kind !== "Front matter")
                           ?.id || "";
                     show("Flow");
+                    if (play) open("play");
                   }}
                   create={create}
                   empty={() => create(blank())}
@@ -3161,11 +3189,18 @@ function PlayStory({
   applyIcons: (pack: Pack) => void;
 }) {
   const [styles, showStyles] = useState(false);
-  const [path, go] = useState([
-      s.scenes.find((v) => v.id === start) ?? s.scenes[0],
-    ]),
-    [result, show] = useState("");
-  const c = path.at(-1)!;
+  const [visits, go] = useState([
+    { scene: s.scenes.find((v) => v.id === start) ?? s.scenes[0], result: "" },
+  ]);
+  const { scene: c, result } = visits.at(-1)!;
+  const path = visits.map((v) => v.scene);
+  const previousChoice = visits.findLastIndex(
+    (v, i) => i < visits.length - 1 && (v.scene.choices?.length ?? 0) > 1,
+  );
+  const objectives =
+    s.format === "Game"
+      ? s.items.filter((p) => p.kind === "Goals" && c.refs.includes(p.id))
+      : [];
   const next = s.edges
     .filter((e) => e.from === c.id)
     .map((e) => s.scenes.find((v) => v.id === e.to)!);
@@ -3174,10 +3209,7 @@ function PlayStory({
   const step = (id: string, text = "") => {
     const v = s.scenes.find((c) => c.id === id);
     if (v?.alternative?.step === 0) return open("scenarios", v.id);
-    if (v) {
-      go([...path, v]);
-      show(text);
-    }
+    if (v) go([...visits, { scene: v, result: text }]);
   };
   const cost = totals(s, path);
   const location = s.items.find(
@@ -3186,7 +3218,7 @@ function PlayStory({
   const top = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     top.current?.closest("dialog")?.scrollTo(0, 0);
-  }, [path, styles]);
+  }, [visits, styles]);
   if (styles)
     return (
       <Styles
@@ -3211,29 +3243,45 @@ function PlayStory({
         </button>
         <button
           disabled={path.length < 2}
-          onClick={() => {
-            go(path.slice(0, -1));
-            show("");
-          }}
+          onClick={() => go(visits.slice(0, -1))}
         >
           <ArrowLeft />
           Back
         </button>
-        <button
-          onClick={() => {
-            go([s.scenes[0]]);
-            show("");
-          }}
-        >
+        <button onClick={() => go([{ scene: s.scenes[0], result: "" }])}>
           Restart
         </button>
       </div>
-      <div className="playart">
-        <SceneArt s={s} c={c} />
+      {location?.gameMap && (
+        <Timeline
+          s={s}
+          path={path}
+          rewind={(index) => go(visits.slice(0, index + 1))}
+        />
+      )}
+      <div className={s.format === "Game" ? "gameHeading" : "playHeading"}>
+        <div className="playart">
+          <SceneArt s={s} c={c} />
+        </div>
+        <div className="playPlace">
+          <h2>{c.title}</h2>
+          {location && <small>{location.name}</small>}
+        </div>
       </div>
-      <h2>{c.title}</h2>
-      {location && <small>{location.name}</small>}
       {result && <em>{result}</em>}
+      {objectives.length > 0 && (
+        <div className="playGoals">
+          <Target aria-hidden="true" />
+          <div>
+            <strong>
+              Objective{c.play > 0 && " · " + duration(c.play) + " gameplay"}
+            </strong>
+            {objectives.map((goal) => (
+              <div key={goal.id}>{goal.name}</div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="readingText">
         {(c.text || c.summary || "No draft yet.")
           .split(/\n{2,}/)
@@ -3270,6 +3318,11 @@ function PlayStory({
       {!next.length && (
         <>
           <b>End of route</b>
+          {previousChoice >= 0 && (
+            <button onClick={() => go(visits.slice(0, previousChoice + 1))}>
+              <Undo2 /> Replay last decision
+            </button>
+          )}
           <button
             onClick={() =>
               download(

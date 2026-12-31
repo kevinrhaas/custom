@@ -28,6 +28,7 @@ export const categories = [
 ] as const;
 export type Kind = (typeof categories)[number];
 export interface Item {
+  gameMap?: string;
   id: string;
   kind: Kind;
   name: string;

@@ -11,9 +11,12 @@ import { blank, edge } from "../src/model";
 import { putBlanks, sequence, localDraft, sceneRequest } from "../src/drafting";
 
 test("Full editions survive loading, export and reopening", () => {
-  assert.equal(library.length, 40);
   assert.equal(editions.size, 16);
   for (const [key, meta] of editions) {
+    assert.ok(
+      library.some((seed) => seed.title === key),
+      key,
+    );
     const data = JSON.parse(
       readFileSync("public/editions/" + meta.slug + ".json", "utf8"),
     );

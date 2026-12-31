@@ -1,0 +1,189 @@
+.templateShelves {
+  gap: 7px;
+}
+.templateShelves button {
+  gap: 6px;
+  padding: 8px 10px;
+}
+.templateShelves svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.library:not(:empty) + .noTemplates {
+  display: none;
+}
+.library:empty {
+  display: none;
+}
+.noTemplates {
+  padding: 20px;
+  text-align: center;
+}
+.noTemplates p {
+  margin-bottom: 12px;
+}
+.gameShelf {
+  padding: 16px 18px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 7px, #d7984610 7px 8px),
+    linear-gradient(115deg, #302428, #1a1d2e);
+  border: 1px solid #e7b17733;
+  border-radius: 12px;
+}
+.gameShelf svg {
+  width: 94px;
+  float: right;
+  margin: 16px 0 12px 18px;
+}
+.gameShelf small,
+.gameCard section small {
+  color: #f1bb83;
+  font-weight: 750;
+}
+.gameShelf small {
+  font-size: 11px;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+}
+.gameShelf h3 {
+  margin: 2px 0 3px;
+  font-size: 28px;
+  font-weight: 760;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  color: #fff4df;
+}
+.gameShelf p {
+  font-size: 13px;
+  color: #e4d6cf;
+}
+.library .gameCard {
+  border-radius: 12px;
+}
+.gameCard .gameCover {
+  width: 100%;
+  aspect-ratio: 400 / 152;
+  overflow: hidden;
+}
+.gameCover > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gameCard .editionTag {
+  color: #ffe0a5;
+  border-color: #edba7166;
+  background: #231a13ed;
+}
+.library .gameCard section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 7px;
+  padding: 14px;
+}
+.library .gameCard b {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.library .gameCard p {
+  margin: 0 0 4px;
+  color: #c7c8d9;
+  font-weight: 500;
+}
+.gameCounts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  margin-top: auto;
+  font-size: 11px;
+  color: #e5d4bf;
+}
+.gameInfo {
+  line-height: 1.6;
+}
+.gameInfo b {
+  color: #f3e1c9;
+}
+@media (min-width: 710px) {
+  .library.gameGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gameCard section small {
+    min-height: 2.5em;
+  }
+}
+@media (max-width: 709px) {
+  .library.gameGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .templateShelves .grow,
+  .templateShelves .selectionCount {
+    display: none;
+  }
+  .gameShelf {
+    position: relative;
+    padding: 12px 14px;
+  }
+  .gameShelf svg {
+    position: absolute;
+    right: 14px;
+    top: 36px;
+    width: 64px;
+    margin: 0;
+  }
+  .gameShelf h3 {
+    font-size: 24px;
+  }
+  .gameShelf small {
+    font-size: 10px;
+    letter-spacing: 0.35px;
+  }
+  .library .gameCard section {
+    padding: 12px;
+  }
+  .library:not(.gameGrid) .gameCard {
+    grid-column: 1 / -1;
+  }
+  .actions:has(.gameInfo) {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .actions .gameInfo {
+    flex-basis: 100%;
+  }
+  .actions:has(.gameInfo) button {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .actions:has(.gameInfo) button:not(.primary) svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .templateShelves button {
+    padding-inline: 8px;
+  }
+  .actions:has(.gameInfo) button {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+  .actions:has(.gameInfo) svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .gameCover > svg {
+    transition: transform 0.3s ease;
+  }
+  .gameCard:hover .gameCover > svg {
+    transform: scale(1.04);
+  }
+}

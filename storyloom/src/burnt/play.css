@@ -1,0 +1,95 @@
+.playGoals {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #1b2932;
+  border: 1px solid #29424c;
+  border-radius: 10px;
+  color: #e3f6f5;
+  line-height: 1.5;
+}
+.playGoals svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.playGoals strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.playGoals svg,
+.playGoals strong {
+  color: #80dccb;
+}
+
+.playHeading,
+.playHeading .playPlace {
+  display: contents;
+}
+.gameHeading {
+  display: grid;
+  grid-template-columns: clamp(68px, 12vw, 96px) 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.gameHeading .playart {
+  height: 78px;
+}
+.gameHeading .playPlace {
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 5px;
+}
+.gameHeading .playPlace small {
+  line-height: 1.5;
+  color: #bcbfd4;
+}
+.gameHeading ~ .readingText {
+  line-height: 1.54;
+  padding: 0;
+  gap: 0.7em;
+}
+.eraTrack {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.body .eraTrack button {
+  font-size: 12px;
+  line-height: 1.15;
+  color: #9fe7dd;
+  gap: 4px;
+  min-height: 40px;
+  border-radius: 6px;
+  border: 1px solid #307770;
+  padding: 6px 1px;
+  background-color: #1b3338;
+}
+.body .eraTrack button:disabled {
+  opacity: 1;
+  color: #a1a3bb;
+  background-color: #1d1e2b;
+}
+.body .eraTrack button[aria-current] {
+  color: #ffdaa2;
+  background: #392b25;
+  border-color: #dca861;
+}
+@media (max-width: 650px) {
+  .body .eraTrack button {
+    font-size: 11px;
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px 0;
+  }
+  .gameHeading .playPlace h2 {
+    font-size: 18px;
+  }
+  .gameHeading {
+    gap: 12px;
+  }
+  .gameHeading .playart {
+    height: 68px;
+  }
+}

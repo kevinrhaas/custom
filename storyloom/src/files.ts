@@ -76,6 +76,7 @@ const schema = z.object({
       notes: str,
       kind: z.enum(categories),
       pic: num.int().min(-1).max(7),
+      gameMap: str.optional(),
     }),
   ),
   scenes: z.array(

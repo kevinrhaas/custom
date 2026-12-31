@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { samples, openSample } from "../src/samples";
 import { library } from "../src/library";
 import { editions } from "../src/edition";
+import { games } from "../src/burnt/catalog";
 import { example, settings, generate, type Story } from "../src/model";
 import { output, readJSON } from "../src/files";
 import { sceneTypes } from "../src/sceneTypes";
@@ -52,12 +53,12 @@ function audit(story: Story) {
   }
   return { routes, endings, g };
 }
-test("catalog covers every sample and keeps the verified editions separate", () => {
-  assert.deepEqual(
-    new Set(library.filter((v) => !editions.has(v.title)).map((v) => v.title)),
-    new Set(samples.keys()),
-  );
+test("each template belongs to exactly one shelf", () => {
+  const titles = [...samples.keys(), ...editions.keys(), ...games.keys()];
+  assert.equal(new Set(titles).size, titles.length);
+  assert.deepEqual(library.map((v) => v.title).sort(), titles.sort());
   assert.equal(samples.size, 24);
+  assert.equal(games.size, 3);
 });
 for (const [title, source] of samples)
   test(title + " · scenes, cast, dialogue, paths, endings and export", () => {

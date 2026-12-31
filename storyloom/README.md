@@ -18,9 +18,24 @@ To run locally on this Mac, open [localhost](http://localhost:5184/) or double-c
 
 - **Play** starts a read-through of *The Last Signal*. Follow the recording or search the wreck. Each choice counts only the time on that path.
 - Select *First Contact* in Flow and click **Reflow a choice**. Pick an outcome, adjust ripple strength, then choose **Create version**. This creates a separate story with the chosen outgoing path, preserves shared descendants, and adds editable consequences. **Versions** reopens the original or saves a new named draft.
-- **Templates** offers 40 starting points from literature, film, theater, TV and games. Select up to four. Pick **Star Wars** and **Driving Miss Daisy** with default three-act settings to try a hand-authored crossover. Try either cast option. Other combinations use a local rule system to bring each cast’s goals, objects and reversals together.
+- **Templates** offers 43 starting points from literature, film, theater, TV and games. Select up to four. Pick **Star Wars** and **Driving Miss Daisy** with default three-act settings to try a hand-authored crossover. Try either cast option. Other combinations use a local rule system to bring each cast’s goals, objects and reversals together.
+- [**Burnt Records**](https://custom.polecat.live/storyloom/#burnt-records) opens the **Chicago 4D** shelf with three original alternate-history games. Select a game and choose **Play now** to follow a route or **Open in Flow** to see all its branches. Both save a new editable copy in **My stories**. At an ending, use **Replay last decision** to try a different choice or **Download this route** to save just the scenes you visited as a Fountain screenplay. Select more titles in **Templates** to combine their outlines in the story mixer.
 - **New story** accepts a premise, theme, goal, object, setting and names. Review automatic name suggestions, which use capitalization and can mistake a place for a person. Add cast members ten at a time. Pick character depth, plot intensity and a writing style. Multiple chapters repeat the selected structure with variations. The offline engine supplies a starting outline or short draft passages. It does not generate a finished full-length manuscript.
 - **My stories** opens the home library. Duplicate, import or reopen work there. Edits in dialogs take effect when saved. The Script tab saves as you type. Keep JSON exports as backups.
+
+## Burnt Records for Chicago 4D
+
+Each campaign is a complete branching script in Storyloom. Follow the objectives as a tabletop read-through. The timed movement, costumes and machines are directions for the game production. No model key is required. The timeline highlights the current map in gold. Select a green stop to rewind to the last scene you played there. Rewinding discards later choices from this playthrough while keeping the underlying draft intact.
+
+| Campaign | Lead and time machine | Routes | Endings |
+| --- | --- | ---: | ---: |
+| A Fine Night for Business | Sam Pike sights along a steam surveyor’s transit to investigate a backdated deed. | 64 | 3 |
+| The Fourth Abstract | Silas Venn listens for the false note in a dead witness’s testimony through a séance engine. | 48 | 3 |
+| The Widow’s Cut | Clara Pike and Lettie Vane use a pleating press to step into costumes from other years. | 96 | 3 |
+
+Every route visits 1812, 1835, 1871, both maps of 1893, 1904 and 1933. In a JSON export each location’s `gameMap` holds the Chicago 4D map ID. The downtown and fairgrounds IDs are `1893_downtown` and `1893`. The 1872 Act appears as evidence. Use JSON for editable branches and Fountain for a single reading order. The local scripts live in [src/burnt](src/burnt) and the [route tests](tests/games.test.ts) walk the entire graph after a JSON round trip.
+
+The [surviving abstract books and the 1872 Act](https://www.encyclopedia.chicagohistory.org/pages/272.html) and [blue and black revenue stamps](https://postalmuseum.si.edu/object/npm_1998.2013.3273.2) are historical anchors. The arson, forged claims, eugenics racket and meetings with H. H. Holmes are invented. See [WTTW’s account of Holmes](https://www.wttw.com/chicago-stories/worlds-fair/dark-side-of-the-white-city) for background.
 
 ## Combine decisions in Flow
 
