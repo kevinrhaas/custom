@@ -1,0 +1,138 @@
+svg.bellMemory {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  background: #081426;
+}
+.bellMemory .bellOverture {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.bellMemory .memPulse {
+  stroke-dasharray: 63 1200;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bellMemory .memLight {
+    animation: memGlow 2.5s ease-in-out alternate infinite;
+  }
+  .bellMemory .memSpark {
+    animation: memRise 4.5s linear infinite;
+  }
+  .bellMemory .memFire {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: memFlare 1.2s ease-in-out alternate infinite;
+  }
+  .bellMemory .memSheet {
+    transform-origin: 224px 79px;
+    animation: memBillow 4s ease-in-out alternate infinite;
+  }
+  .bellMemory .memSnow {
+    animation: memFall 7s linear infinite;
+  }
+  .bellMemory .memMark {
+    animation: memDraw 1.5s ease-out both;
+    stroke-dasharray: 310;
+  }
+  .bellMemory .memPulse {
+    animation: memFlash 3s linear infinite;
+  }
+  .bellMemory .memArc {
+    animation: memSpread 1.25s ease-out both;
+    stroke-dasharray: 1;
+  }
+  .bellMemory .memOn {
+    animation: memLamp 0.7s ease-out both;
+  }
+  .bellMemory .memJack {
+    animation: memPlug 0.65s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+  }
+}
+@keyframes memGlow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes memRise {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(97px, -236px);
+    opacity: 0;
+  }
+}
+@keyframes memFlare {
+  from {
+    transform: scaleY(0.87) skewX(3deg);
+  }
+  to {
+    transform: scaleY(1.09) skewX(-5deg);
+  }
+}
+@keyframes memBillow {
+  to {
+    transform: skewX(3deg) scaleY(0.96);
+  }
+}
+@keyframes memFall {
+  0% {
+    transform: translate(-28px, -105px);
+    opacity: 0;
+  }
+  18%,
+  78% {
+    opacity: 0.93;
+  }
+  100% {
+    transform: translate(30px, 104px);
+    opacity: 0;
+  }
+}
+@keyframes memDraw {
+  from {
+    stroke-dashoffset: 310;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes memFlash {
+  to {
+    stroke-dashoffset: -1263;
+  }
+}
+@keyframes memSpread {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes memLamp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes memPlug {
+  from {
+    transform: translate(56px, 52px);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}

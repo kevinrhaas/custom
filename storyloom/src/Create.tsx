@@ -185,6 +185,8 @@ export function Create({
   engine,
   templates,
   chicago = false,
+  explore,
+  hasCase,
   quick = false,
   create,
   preview,
@@ -195,6 +197,8 @@ export function Create({
   mix: (ids: number[]) => void;
   templates: boolean;
   chicago?: boolean;
+  explore: (fresh?: boolean) => void;
+  hasCase: boolean;
   quick?: boolean;
   create: (s: Story) => void;
   preview: (s: Story, play?: boolean) => void;
@@ -325,11 +329,20 @@ export function Create({
             ))}
           </svg>
           <small>Chicago 4D · Original alternate history</small>
-          <h3>Burnt Records</h3>
+          <h3>Burnt Records · The Fourth Bell</h3>
           <p>
-            Chicago, 1871. The land records have burned. Who gets to rebuild the
-            city?
+            Explore the 1893 fair as Jo Bell. Meet the witnesses and follow
+            three connected mysteries through time.
           </p>
+          <div className="bellActions">
+            <button className="primary" onClick={() => explore()}>
+              {hasCase ? "Resume exploration" : "Explore Chicago 4D"}
+            </button>
+            {hasCase && (
+              <button onClick={() => explore(true)}>New playthrough</button>
+            )}
+            <small>Or choose a standalone story below</small>
+          </div>
         </section>
       ) : (
         <p>

@@ -25,6 +25,18 @@ To run locally on this Mac, open [localhost](http://localhost:5184/) or double-c
 
 ## Burnt Records for Chicago 4D
 
+### The Fourth Bell
+
+[Enter the fair](https://custom.polecat.live/storyloom/#fourth-bell) as Jo Bell, a night operator in 1893. The phone rings twice. A voice Jo buried eleven years ago asks her to find Nell. Ask the apprentice printer by the Grand Basin whether she heard it too.
+
+- **Enter the fair** starts a 3D walk with Chicago 4D’s public renderer. Click the world to look around. Use WASD to walk and Esc to release the pointer. Within 48 metres of a story landmark the conversation appears in the story panel. The people in the street have their own Chicago 4D interactions. **Close walk** returns to the story map. **Map only** has all the same encounters and works without WebGL or the Chicago server.
+- **Guided trek** suggests the next stop on the seven maps. Switch to **Free roam**, jump to a different year, or choose another stop at any time. Sam, Clara and Silas each have seven leads. Choices in one thread can uncover evidence in another, in either order. Revisit decisions from the casebook. Complete one thread for a hearing or all three for the combined ending.
+- **Casebook** replays five illustrated, captioned memories. Each reveals a personal question Jo can take to someone in the city. Ask it to save the reply alongside the memory. The voice and telephone rings are original Sound performances shipped with the app. Narration is optional. The recordings and captions stay fixed when you edit the script. Playing uses no model or API key.
+- Each playthrough is an editable Storyloom draft. Sign in before starting to sync through your existing library. Progress includes the last chosen stop, conversations, memories and decisions. **Open in Flow** shows the 50 scripted scenes. **Explore** returns to the campaign. The encounters and their rules use the original scene IDs, so keep a copy before removing scenes or changing links.
+- **Save discovered scenes** creates a Fountain reading copy in discovery order. **Download Chicago 4D routes** creates a ZIP with a route file per visited map, including prompts and summaries. The external route link includes only numbered public stops on the latest map. Chicago 4D handles its own navigation separately. The casebook stays in Storyloom.
+
+### Standalone scripts
+
 Each campaign is a complete branching script in Storyloom. Follow the objectives as a tabletop read-through. The timed movement, costumes and machines are directions for the game production. No model key is required. The timeline highlights the current map in gold. Select a green stop to rewind to the last scene you played there. Rewinding discards later choices from this playthrough while keeping the underlying draft intact.
 
 | Campaign | Lead and time machine | Routes | Endings |

@@ -1,0 +1,90 @@
+.burntWorld {
+  container-type: inline-size;
+  font-family: "Manrope Variable", system-ui, sans-serif;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #10131d;
+  color: #f7ecdf;
+  overflow: hidden;
+}
+.burntWorldTools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #171c27;
+  border-bottom: 1px solid #f4cd9129;
+  font-size: 13px;
+}
+.burntWorldTools button,
+.burntWorldStatus button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #ffffff25;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  padding: 7px 10px;
+  color: #f7ecdf;
+  background: #252939;
+}
+.burntWorld button svg {
+  width: 16px;
+  height: 16px;
+}
+.burntWorldStatus,
+.burntWorldView {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+}
+.burntWorldStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at center, #292536, #11131d);
+}
+.burntWorldStatus span,
+.burntWorldTools span {
+  color: #bec3d7;
+  font-size: 12px;
+}
+.burntWorldStatus progress {
+  width: min(290px, 80%);
+  accent-color: #efb96f;
+}
+.burntWorldView iframe,
+.burntWorldView .burntWorldStatus {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .burntWorldTools span {
+    display: none;
+  }
+}
+@container (max-width: 590px) {
+  .burntWorldTools span {
+    display: none;
+  }
+}
+.burntWorldView .burntWorldStatus {
+  isolation: isolate;
+  overflow: hidden;
+}
+.burntWorldStatus .bellOverture {
+  height: 100%;
+  opacity: 0.35;
+}

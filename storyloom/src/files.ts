@@ -25,6 +25,22 @@ const str = z.string(),
   coordinate = num.min(-pathCoordinateLimit).max(pathCoordinateLimit),
   pos = num.nonnegative();
 const schema = z.object({
+  investigation: z
+    .object({
+      spot: id,
+      visits: z.array(
+        z.object({
+          key: id,
+          pick: id.optional(),
+          question: num.int().min(0).max(2).optional(),
+        }),
+      ),
+      heard: z.array(num.int().min(0).max(4)),
+      replies: z.array(num.int().min(0).max(4)).optional(),
+      ending: id.optional(),
+      guided: z.boolean().optional(),
+    })
+    .optional(),
   flowLayoutReady: z.boolean().optional(),
   planSource: id.optional(),
   simulation: z
@@ -77,10 +93,12 @@ const schema = z.object({
       kind: z.enum(categories),
       pic: num.int().min(-1).max(7),
       gameMap: str.optional(),
+      gameAnchor: str.optional(),
     }),
   ),
   scenes: z.array(
     z.object({
+      encounter: str.optional(),
       sceneType: str.optional(),
       narration: z.boolean().optional(),
       alternative: z

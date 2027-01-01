@@ -29,6 +29,7 @@ export const categories = [
 export type Kind = (typeof categories)[number];
 export interface Item {
   gameMap?: string;
+  gameAnchor?: string;
   id: string;
   kind: Kind;
   name: string;
@@ -53,6 +54,7 @@ export interface Edge {
   note: string;
 }
 export interface Scene {
+  encounter?: string;
   // Optional Paths coordinates. Freeform keeps its own x, y and z.
   pathPosition?: { x: number; y: number };
   journey?: { person: string; goal: string; shift: string; value: number }[];
@@ -90,6 +92,7 @@ export interface Scene {
   z: number;
 }
 export interface Story {
+  investigation?: import("./burnt/case").Investigation;
   flowLayoutReady?: boolean;
   planSource?: string;
   simulation?: import("./simulation").Simulation;
@@ -253,6 +256,7 @@ export function duplicateScene(source: Scene): Scene {
   copy.y += 205;
   copy.choices = [];
   // Let Paths place the new card automatically, clear of its original.
+  delete copy.encounter;
   delete copy.pathPosition;
   return copy;
 }

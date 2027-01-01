@@ -1,0 +1,577 @@
+.gameShelf .bellActions {
+  margin-top: 12px;
+}
+.bellActions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gameShelf .bellActions small {
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 12px;
+  color: #d3c6bf;
+}
+dialog[data-panel="explore"] {
+  width: min(1480px, 97vw);
+  height: min(920px, 95dvh);
+  max-height: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  background: #0f1824;
+  --ink: #ffedd3;
+  --gold: #f6c485;
+  --aqua: #87ded1;
+  color: #f1eee9;
+}
+dialog[data-panel="explore"] .modalhead {
+  position: relative;
+  padding: 12px 20px;
+  background: #101925;
+}
+dialog[data-panel="explore"] .modalhead h2 {
+  letter-spacing: 0;
+  font:
+    600 16px "Manrope Variable",
+    sans-serif;
+  color: var(--ink);
+}
+dialog[data-panel="explore"] > .body {
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+.bellSplash {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: auto;
+  background: #121c2a;
+}
+.bellOverture,
+.bellSplash:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.bellSplash:after {
+  content: "";
+  background:
+    linear-gradient(
+      90deg,
+      #060f1de8,
+      #081425d4 31%,
+      #0b172d22 68%,
+      transparent
+    ),
+    linear-gradient(#0d18242b, transparent 50%, #09121ac9);
+}
+.bellTrailer {
+  width: min(640px, 62%);
+  padding: clamp(28px, 5vw, 80px);
+  margin-block: auto;
+}
+.bellTrailer h1 {
+  font:
+    clamp(50px, 6vw, 98px)/1.03 Georgia,
+    serif;
+  margin: 20px 0 24px;
+  letter-spacing: -0.045em;
+  color: #fff0d6;
+  text-shadow: 0 3px 16px #070f22b0;
+}
+.bellTrailer p {
+  font:
+    clamp(17px, 1.7vw, 25px)/1.45 Georgia,
+    serif;
+  max-width: 445px;
+  color: #f8ece0;
+}
+.bellTrailer .bellSub {
+  margin: 22px 0;
+  font:
+    600 13px/1.6 "Manrope Variable",
+    sans-serif;
+  color: #dddce5;
+}
+.bellEyebrow {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.bellMeta {
+  margin-top: 15px;
+}
+dialog[data-panel="explore"] .body button:not(.atlasStop) {
+  background: #202e3e;
+  color: #eaeef5;
+  border: 1px solid #dce6f620;
+  font-size: 13px;
+  padding: 10px 13px;
+}
+dialog[data-panel="explore"] .body button.bellGold {
+  background: #f2c187;
+  color: #251609;
+  border-color: #fce2b1;
+  font-weight: 800;
+}
+dialog[data-panel="explore"] .body button[aria-pressed="true"] {
+  background: #283e49;
+  border-color: #81ddca70;
+  color: #acf6e5;
+}
+dialog[data-panel="explore"] .body .bellMeta button,
+dialog[data-panel="explore"] .body button.bellBack {
+  padding: 6px 4px;
+  background: none;
+  color: #cacfdc;
+  border-color: transparent;
+  justify-content: flex-start;
+}
+dialog[data-panel="explore"] .body button:not(:disabled):hover {
+  filter: brightness(1.22);
+  border-color: #f1c48d77;
+}
+.bellGame {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.bellBar,
+.bellModes,
+.bellStops {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bellBar {
+  padding: 9px 16px;
+  border-bottom: 1px solid #e4dcff1c;
+  background: #131e2d;
+}
+.bellBar select {
+  font-size: 13px;
+  max-width: 148px;
+  height: 38px;
+  background: #202e3e;
+}
+.bellBookBtn b {
+  background: #98e2d3;
+  color: #111a26;
+  border-radius: 20px;
+  padding: 1px 6px;
+}
+.bellBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(338px, 31vw, 445px);
+  min-height: 0;
+}
+.bellLeft {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.bellCanvas {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.bellStops {
+  padding: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-top: 1px solid #dce6f621;
+}
+.bellStops svg.lucide {
+  width: 14px;
+}
+.bellRail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 13px;
+  padding: clamp(18px, 2.3vw, 34px);
+  background: linear-gradient(160deg, #1a2839, #141b2b 60%, #121929);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid #e3dff61f;
+}
+.bellRail > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.bellRail h2 {
+  font:
+    32px/1.05 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.bellRail small,
+.bellRail p.bellFine {
+  font-size: 13px;
+  color: #bac6d1;
+  line-height: 1.6;
+}
+.bellRail p,
+.bellRail summary {
+  font-size: 15px;
+  line-height: 1.62;
+  color: #e6e9f0;
+}
+.bellRail blockquote {
+  margin: 6px 0 13px;
+  padding-left: 15px;
+  border-left: 2px solid #edb8778a;
+  color: #ffead4;
+  font:
+    clamp(20px, 1.65vw, 24px)/1.44 Georgia,
+    serif;
+}
+.bellRail summary {
+  cursor: pointer;
+}
+.bellRail summary b {
+  color: var(--aqua);
+  margin-left: 4px;
+}
+.bellRail button {
+  white-space: normal;
+  line-height: 1.42;
+  text-align: left;
+}
+.bellRail details button {
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 7px;
+}
+.bellLines {
+  display: grid;
+  gap: 14px;
+}
+.bellLines b,
+.bellClue b {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.045em;
+}
+.bellLines .bellDialogue {
+  padding: 0 0 0 16px;
+  border-left: 1px solid #ffffff24;
+}
+.bellClue {
+  font-size: 14px;
+  line-height: 1.56;
+  border-radius: 8px;
+  padding: 11px 14px;
+  background: #102f36;
+  color: #d9f3ef;
+}
+.bellClue b {
+  color: var(--aqua);
+}
+.bellRail a {
+  color: var(--aqua);
+  font-size: 13px;
+}
+.bellNav span {
+  text-align: left;
+  flex: 1;
+  white-space: normal;
+}
+.bellNav small {
+  display: block;
+}
+.bellNav svg {
+  color: var(--aqua);
+}
+dialog[data-panel="explore"] .body button.bellNew {
+  border-color: #8adfd14a;
+  background: #1a383e;
+  color: var(--aqua);
+}
+.bellWave {
+  height: 45px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.bellWave i {
+  max-width: 4px;
+  flex: 1;
+  border-radius: 10px;
+  background: linear-gradient(#86ece0, #45a594);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bellWheel {
+    animation: bellOrbit 100s linear infinite;
+  }
+  .bellWave.isPlaying i {
+    animation: bellPulse 0.63s ease-in-out infinite alternate;
+  }
+  .bellTrailer,
+  .bellRail blockquote,
+  .bellLines,
+  .bellRail h2 {
+    animation: bellFade 0.45s both;
+  }
+}
+@keyframes bellFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bellOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bellPulse {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 860px) {
+  dialog[data-panel="explore"] {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  dialog[data-panel="explore"] .modalhead {
+    padding: 5px 12px;
+  }
+  dialog[data-panel="explore"] .modalhead h2 {
+    font-size: 14px;
+  }
+  .bellBar {
+    padding: 6px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .bellBar select {
+    width: 114px;
+    font-size: 12px;
+    padding: 5px;
+  }
+  dialog[data-panel="explore"] .body .bellBar button,
+  dialog[data-panel="explore"] .body .bellStops button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 8px;
+  }
+  .bellBody {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
+  }
+  .bellStops {
+    padding: 5px;
+    gap: 4px;
+    overflow: auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+  .bellStops button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .bellRail {
+    border-left: none;
+    border-top: 1px solid #e3dff61f;
+    gap: 10px;
+    padding: 16px 18px 36px;
+  }
+  .bellRail h2 {
+    font-size: 26px;
+  }
+  .bellRail blockquote {
+    font-size: 19px;
+    margin: 0 0 5px;
+  }
+  .bellTrailer {
+    width: 100%;
+    padding: 24px;
+    margin-top: auto;
+    margin-bottom: 1vh;
+    background: linear-gradient(transparent, #0b1523ea 16%, #081526);
+  }
+  .bellSplash:after {
+    background: linear-gradient(transparent, #0813247a);
+  }
+  .bellOverture {
+    height: 69%;
+    object-position: right top;
+  }
+  .bellTrailer h1 {
+    font-size: 46px;
+    margin: 10px 0;
+  }
+  .bellTrailer .bellSub {
+    margin: 12px 0;
+  }
+  .bellMeta {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 570px) {
+  .bellBar .grow,
+  .bellModes svg,
+  .bellBookBtn svg {
+    display: none;
+  }
+  .bellModes {
+    gap: 3px;
+  }
+  .bellBar {
+    justify-content: space-between;
+  }
+  dialog[data-panel="explore"] .body .bellBar button {
+    font-size: 11px;
+    padding: 7px 6px;
+  }
+  .bellBar select {
+    width: 96px;
+    font-size: 11px;
+    height: 32px;
+  }
+  .bellTrailer {
+    padding: 28px 19px 16px;
+  }
+  .bellOverture {
+    width: 156%;
+    left: -55%;
+    height: 56%;
+  }
+  .bellActions {
+    gap: 7px;
+  }
+  dialog[data-panel="explore"] .body .bellActions button {
+    font-size: 12px;
+    padding: 10px 9px;
+    gap: 5px;
+  }
+}
+@media (max-height: 580px) and (min-width: 600px) {
+  .bellBody {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .bellRail {
+    padding: 12px;
+    gap: 8px;
+  }
+  .bellTrailer {
+    margin: 0;
+    width: 80%;
+    padding: 16px;
+  }
+  .bellTrailer h1 {
+    font-size: 38px;
+    margin: 8px 0;
+  }
+  .bellTrailer .bellSub {
+    margin: 10px 0;
+  }
+}
+.bellRail small.bellHint {
+  color: var(--aqua);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bellWorld,
+.bellStill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bellStill {
+  z-index: 3;
+  isolation: isolate;
+  background: #0a1424;
+}
+.bellCaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 9px;
+  place-content: center;
+  padding: 54px 5% 5%;
+  text-align: center;
+  background: linear-gradient(transparent, #050913e6);
+  text-shadow: 0 1px 7px black;
+  font:
+    clamp(18px, 2vw, 30px)/1.25 Georgia,
+    serif;
+  color: #fff4e3;
+  text-wrap: balance;
+}
+.bellCaption span {
+  font:
+    700 clamp(10px, 1.1vw, 12px) "Manrope Variable",
+    sans-serif;
+  color: #f2c187;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bellStill,
+  .bellCaption > div {
+    animation: bellLight 0.28s both;
+  }
+}
+@keyframes bellLight {
+  from {
+    opacity: 0;
+  }
+}
+.bellListen {
+  display: grid;
+  gap: 10px;
+}
+@media (max-width: 860px) and (min-height: 581px) {
+  .bellBody[data-page="ask"] {
+    grid-template-rows: minmax(0, 34%) minmax(0, 1fr);
+  }
+  .bellBody[data-page="reel"] .bellRail,
+  .bellBody[data-page="ask"] .bellRail {
+    gap: 8px;
+    padding-top: 12px;
+  }
+  .bellListen {
+    grid-template-columns: 2fr 3fr;
+    gap: 7px;
+  }
+  dialog[data-panel="explore"] .body .bellListen button {
+    font-size: 12px;
+    padding: 8px;
+    gap: 4px;
+    text-align: center;
+  }
+  .bellListen svg {
+    display: none;
+  }
+}

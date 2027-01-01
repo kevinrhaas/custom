@@ -5,6 +5,8 @@ export interface Beat {
   id: string;
   chapter: string;
   year: MapId;
+  anchor?: string;
+  together?: string[];
   symbol: string;
   staging: `${"INT." | "EXT."} ${"DAY" | "NIGHT" | "DAWN" | "DUSK"}`;
   location: string;

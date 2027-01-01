@@ -11,7 +11,7 @@ import {
   type Story,
 } from "../model";
 import { games } from "./catalog";
-import type { MapId } from "./types";
+import type { Campaign, MapId } from "./types";
 
 const dates: Record<MapId, string> = {
   "1812": "1812",
@@ -26,8 +26,12 @@ const dates: Record<MapId, string> = {
 export function openGame(title: string): Story {
   const game = games.get(title);
   if (!game) throw Error("Unknown game template");
+  return buildGame(game);
+}
+
+export function buildGame(game: Campaign): Story {
   const s = blank();
-  s.title = title;
+  s.title = game.title;
   s.format = "Game";
   s.structure = "Branching quest";
   s.prompt = [
@@ -59,6 +63,7 @@ export function openGame(title: string): Story {
       s.arcs[b.arc].id,
     );
     c.title = b.title;
+    if (b.anchor) c.encounter = b.id;
     c.sceneType = b.type;
     c.symbol = b.symbol;
     c.beat = b.choices ? "Decision" : b.next === null ? "Ending" : b.type;
@@ -69,6 +74,7 @@ export function openGame(title: string): Story {
       places.set(location, {
         ...item("Locations", location, "Chicago 4D map · " + b.year),
         gameMap: b.year,
+        ...(b.anchor ? { gameAnchor: b.anchor } : {}),
       });
     if (!goals.has(b.goal)) goals.set(b.goal, item("Goals", b.goal));
     c.refs = [
@@ -99,7 +105,12 @@ export function openGame(title: string): Story {
   const byKey = new Map(game.scenes.map((b, i) => [b.id, s.scenes[i]]));
   game.scenes.forEach((b, i) => {
     const c = s.scenes[i];
-    if (b.choices) {
+    if (b.together) {
+      for (const key of b.together) {
+        const dest = byKey.get(key)!;
+        s.edges.push(edge(c.id, dest.id, dest.arc, "Parallel lead"));
+      }
+    } else if (b.choices) {
       c.choices = b.choices.map(([actor, label, outcome, key]) => {
         const dest = byKey.get(key)!;
         s.edges.push(edge(c.id, dest.id, dest.arc, label));

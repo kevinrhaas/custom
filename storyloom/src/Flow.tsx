@@ -31,6 +31,7 @@ import {
   Eye,
   EyeOff,
   Footprints,
+  Gamepad2,
   Layers,
   ArrowRight,
   Sparkles,
@@ -1898,6 +1899,12 @@ export function Flow({
                 {code(n.number)} · {c.title}
               </b>
               <div className="grow" />
+              {s.investigation && (
+                <button title="Play campaign" onClick={() => open("explore")}>
+                  <Gamepad2 />
+                  <span>Explore</span>
+                </button>
+              )}
               <button
                 title="Play from this scene"
                 onClick={() => open("play", c.id)}

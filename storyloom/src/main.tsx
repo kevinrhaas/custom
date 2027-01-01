@@ -1,3 +1,5 @@
+import { linkedGame } from "./burnt/link";
+import { Explore } from "./burnt/Explore";
 import { Timeline } from "./burnt/Timeline";
 import { Compare } from "./Compare";
 import { Desk, QuickFind, WritingRoom, deskScenes } from "./StudioTools";
@@ -144,6 +146,7 @@ function Studio({ user }: { user: User | null }) {
     [q, search] = useState("");
   const [discard, askDiscard] = useState(false);
   const [firstLook, welcome] = useState(false);
+  const [previewCase, preview] = useState<Story>();
   function dismiss() {
     const setupBack =
       document.querySelector<HTMLButtonElement>("[data-setup-back]");
@@ -194,11 +197,20 @@ function Studio({ user }: { user: User | null }) {
     timer.current = window.setTimeout(() => tell(""), 3600);
   }
   function close() {
+    preview(undefined);
     askDiscard(false);
     stage(undefined);
     select([]);
     dialog({ type: "", id: "" });
     error("");
+  }
+  function launchCase(fresh = false) {
+    const existing = active?.investigation
+      ? active
+      : stories.find((v) => v.investigation);
+    if (!fresh && existing) switchTo(existing);
+    else preview(linkedGame());
+    open("explore");
   }
   function open(type: string, id = "") {
     toggleDrawer(false);
@@ -337,13 +349,15 @@ function Studio({ user }: { user: User | null }) {
     // Wait for the library and any in-progress dialog before opening a shelf.
     if (!active?.id || modal.type) return;
     function openShelf() {
-      if (location.hash !== "#burnt-records") return;
+      const explore = location.hash === "#fourth-bell";
+      if (!explore && location.hash !== "#burnt-records") return;
       window.history.replaceState(
         window.history.state,
         "",
         location.pathname + location.search,
       );
-      open("templates", "burnt-records");
+      if (explore) launchCase();
+      else open("templates", "burnt-records");
     }
     openShelf();
     window.addEventListener("hashchange", openShelf);
@@ -564,6 +578,7 @@ function Studio({ user }: { user: User | null }) {
   const fixTitle: Record<string, string> = {
     icons: "Scene icons",
     play: "Play through",
+    explore: "Burnt Records · The Fourth Bell",
     create: "New story",
     templates: "Story templates",
     mixer: "Combine stories",
@@ -1323,6 +1338,12 @@ function Studio({ user }: { user: User | null }) {
           >
             <div className="modalhead">
               <h2 id="window-title">{fixTitle[type] || type}</h2>
+              {type === "play" && s.investigation && (
+                <button onClick={() => open("explore")}>
+                  <Gamepad2 />
+                  Play campaign
+                </button>
+              )}
               {type === "desk" && (
                 <button className="keyHint" onClick={() => open("search")}>
                   <Command /> K
@@ -1408,6 +1429,8 @@ function Studio({ user }: { user: User | null }) {
                   mix={(ids) => open("mixer", ids.join(","))}
                   templates={type === "templates"}
                   chicago={id === "burnt-records"}
+                  explore={launchCase}
+                  hasCase={stories.some((v) => !!v.investigation)}
                   quick={id === "quick"}
                   preview={(v, play) => {
                     create(v);
@@ -1563,6 +1586,31 @@ function Studio({ user }: { user: User | null }) {
                   apply={(v) => {
                     applyIcons(v);
                     close();
+                  }}
+                />
+              )}
+              {type === "explore" && (previewCase || s.investigation) && (
+                <Explore
+                  s={previewCase ?? s}
+                  close={() => {
+                    if (previewCase) create(previewCase);
+                    else {
+                      show("Flow");
+                      close();
+                    }
+                  }}
+                  save={(investigation) => {
+                    const next = {
+                      ...(previewCase ?? s),
+                      investigation,
+                      updated: Date.now(),
+                    };
+                    if (previewCase) {
+                      // A title-card preview becomes a saved game only on entry.
+                      switchTo(next);
+                      open("explore");
+                    } else set(next);
+                    persist(next);
                   }}
                 />
               )}

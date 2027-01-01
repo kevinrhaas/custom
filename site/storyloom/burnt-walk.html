@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri https://chicago.polecat.live/4d/walk/; worker-src blob:; script-src-attr 'none'; script-src 'unsafe-eval' 'unsafe-inline' https://chicago.polecat.live/4d/walk/js/ https://chicago.polecat.live/4d/walk/vendor/ https://chicago.polecat.live/4d/interiors/lib/ https://chicago.polecat.live/4d/js/changelog.js; style-src 'unsafe-inline' https://chicago.polecat.live/4d/walk/css/; img-src data: blob: https://chicago.polecat.live/4d/; font-src https://chicago.polecat.live/4d/walk/; connect-src data: blob: https://chicago.polecat.live/4d/walk/index.html https://chicago.polecat.live/4d/walk/i18n/ https://chicago.polecat.live/4d/walk/js/ https://chicago.polecat.live/4d/walk/vendor/ https://chicago.polecat.live/4d/walk/transport/ https://chicago.polecat.live/4d/interiors/ https://chicago.polecat.live/4d/data/; media-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'"
+    />
+    <base href="https://chicago.polecat.live/4d/walk/" />
+    <title>Chicago 4D · Storyloom</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #10131d;
+        color: #eee;
+      }
+      #arrival-sound,
+      .nav-mute,
+      [data-ring="sound"],
+      [data-ring="music"],
+      .sound-control,
+      #s-sound {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      // Only load the public renderer inside the opaque Storyloom sandbox.
+      // Opening this file as a page must never give a remote module the site's origin.
+      if (
+        parent !== window &&
+        window.origin === "null" &&
+        /^\?year=(1812|1835|1871|1893|1893_downtown|1904|1933)(&anchor=[a-z0-9_]+)?$/.test(
+          location.search,
+        )
+      ) {
+        const host = new URL(location.href).origin;
+        const options = new URLSearchParams(location.search);
+        const year = options.get("year");
+        const start = options.get("anchor") || "";
+        const channel = "storyloom.walk";
+        const send = (type, values) =>
+          parent.postMessage({ channel, type, year, ...values }, host);
+        let target = start,
+          recenter = false;
+        window.addEventListener("message", ({ source, origin, data }) => {
+          if (
+            source === parent &&
+            origin === host &&
+            data?.channel === channel &&
+            data.year === year &&
+            /^[a-z0-9_]+$/.test(data.anchor)
+          ) {
+            target = data.anchor;
+            recenter = data.recenter === true;
+          }
+        });
+        async function boot() {
+          const gl = document.createElement("canvas").getContext("webgl2");
+          if (!gl) return send("error", { reason: "webgl" });
+          gl.getExtension("WEBGL_lose_context")?.loseContext();
+          // The renderer publishes its markup, module map and assets together.
+          // Use only its view and styles. Its base resolves the sibling data/ directory.
+          const response = await fetch(
+            new URL("index.html", document.baseURI),
+            {
+              credentials: "omit",
+              redirect: "error",
+            },
+          );
+          if (!response.ok) throw Error("Walk unavailable");
+          const shell = new DOMParser().parseFromString(
+            await response.text(),
+            "text/html",
+          );
+          const imports = shell.querySelector('script[type="importmap"]');
+          if (!imports || !shell.querySelector("#view"))
+            throw Error("Walk unavailable");
+          for (const sheet of shell.querySelectorAll(
+            'link[rel="stylesheet"]',
+          )) {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.crossOrigin = "anonymous";
+            link.href = new URL(
+              sheet.getAttribute("href"),
+              document.baseURI,
+            ).href;
+            document.head.append(link);
+          }
+          const map = document.createElement("script");
+          map.type = "importmap";
+          map.textContent = imports.textContent;
+          document.head.append(map);
+          shell.body
+            .querySelectorAll("script,iframe,object,audio,video")
+            .forEach((el) => el.remove());
+          document.body.replaceChildren(...shell.body.childNodes);
+          document.addEventListener(
+            "click",
+            (event) => {
+              if (event.target.closest("a")) event.preventDefault();
+            },
+            true,
+          );
+          document
+            .getElementById("view")
+            .addEventListener("webglcontextlost", () =>
+              send("error", { reason: "webgl" }),
+            );
+          let entered = false,
+            at = start,
+            lastE,
+            lastN,
+            progress;
+          const timer = setInterval(() => {
+            const api = window.__chicago4d;
+            if (api?.error) {
+              clearInterval(timer);
+              send("error");
+              return;
+            }
+            if (!entered) {
+              const value = Number(
+                document
+                  .getElementById("gate-bar")
+                  ?.getAttribute("aria-valuenow"),
+              );
+              if (value !== progress) {
+                progress = value;
+                send("loading", { value });
+              }
+              if (!api?.ready || api.welcome.state !== "welcome") return;
+              if (!api.welcome.enter("spawn")) return send("error");
+              entered = true;
+              send("ready");
+              return;
+            }
+            if (!api.ready || api.welcome.state !== "world") return;
+            if (recenter || target !== at) {
+              recenter = false;
+              if (!api.goTo(target)) return send("error");
+              at = target;
+              lastE = lastN = undefined;
+              return;
+            }
+            const { e, n } = api.player;
+            if (e !== lastE || n !== lastN) {
+              lastE = e;
+              lastN = n;
+              send("position", { e, n, anchor: at });
+            }
+          }, 150);
+          try {
+            await import(new URL("js/main.js", document.baseURI).href);
+          } catch (error) {
+            clearInterval(timer);
+            throw error;
+          }
+        }
+        boot().catch(() => send("error"));
+      }
+    </script>
+  </body>
+</html>
