@@ -1,0 +1,412 @@
+/* A native modal keeps background keys and controls out of the tab order. */
+dialog.fmDial {
+  --fdInset: clamp(14px, 4vw, 24px);
+  --fdAccent: #ffac83;
+  --fdMint: #9cebd4;
+  --fdLine: #ffffff16;
+  --fdSoft: #bbb9c7;
+  container-type: inline-size;
+  width: min(520px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 0;
+  border: 1px solid #43434b;
+  border-radius: 22px;
+  background: #1b1b21;
+  color: #faf9f7;
+  box-shadow:
+    0 30px 90px #0009,
+    inset 0 1px #ffffff0c;
+  overscroll-behavior: contain;
+  overflow: auto;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+dialog.fmDial::backdrop {
+  background: #08070aba;
+  backdrop-filter: blur(6px);
+}
+dialog.fmDial [hidden] {
+  display: none !important;
+}
+.fmDial * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.fmDial button,
+.fmDial input {
+  margin: 0;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--fdLine);
+  background: #292930;
+  font: inherit;
+  color: inherit;
+}
+.fmDial button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.fmDial button:enabled:active {
+  transform: scale(0.965);
+}
+.fmDial button:disabled,
+.fmDial input:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+.fmDial :is(input, button):focus-visible {
+  outline: 2px solid var(--fdAccent);
+  outline-offset: 2px;
+}
+.fmDial .fdHead,
+.fmDial .fdRead,
+.fmDial .fdEnds {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fmDial .fdHead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--fdLine);
+  background: #1b1b21;
+  padding: 8px var(--fdInset);
+}
+.fmDial .fdRoute {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--fdMint);
+  font-size: 12px;
+  font-weight: 620;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.fmDial.fdLive .fdRoute {
+  color: var(--fdAccent);
+}
+.fmDial .fdRoute:before {
+  content: '';
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.fmDial .fdDone {
+  padding-inline: 18px;
+  color: #f1f0f7;
+}
+.fmDial .fdBody {
+  padding: 16px var(--fdInset) 18px;
+}
+.fmDial .fdRead {
+  min-height: 46px;
+  gap: 9px;
+}
+.fmDial .fdRead h2 {
+  flex-shrink: 0;
+  max-width: 57%;
+  margin: 0;
+  font-size: clamp(20px, 5.7cqw, 27px);
+  font-weight: 590;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.fmDial .fdValue {
+  color: var(--fdAccent);
+  font-size: clamp(25px, 8.3cqw, 39px);
+  font-weight: 610;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.fmDial .fdValue.fdLong {
+  font-size: clamp(18px, 5.4cqw, 25px);
+}
+.fmDial .fdHelp,
+.fmDial .fdEmpty,
+.fmDial .fdStatus {
+  margin-top: 6px;
+  color: var(--fdSoft);
+  font-size: 14px;
+  line-height: 1.43;
+  overflow-wrap: anywhere;
+}
+.fmDial :is(.fdHelp, .fdStatus, .fdEmpty):empty {
+  display: none;
+}
+.fmDial .fdStatus {
+  text-align: right;
+  color: var(--fdMint);
+}
+.fmDial .fdRail {
+  margin: 15px 0 12px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: start;
+  gap: 14px;
+}
+.fmDial .fdRail button {
+  height: 48px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  border-radius: 15px;
+}
+.fmDial .fdTrack input[type='range'] {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to right, var(--fdAccent) var(--fdPct), #46454f var(--fdPct)) no-repeat
+    center / 100% 7px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.fmDial .fdTrack input[type='range']:focus-visible {
+  outline-offset: -2px;
+}
+.fmDial .fdTrack input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #ffe2ca;
+  border-radius: 50%;
+  background: #ff9a68;
+  box-shadow:
+    0 0 0 4px #ff915e20,
+    0 3px 6px #0007;
+}
+.fmDial .fdTrack input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #ffe2ca;
+  border-radius: 50%;
+  background: #ff9a68;
+  box-shadow:
+    0 0 0 4px #ff915e20,
+    0 3px 6px #0007;
+}
+.fmDial .fdEnds {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--fdSoft);
+}
+.fmDial .fdEntry {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.fmDial .fdEntry label {
+  margin-right: auto;
+  color: var(--fdSoft);
+  font-size: 14px;
+}
+.fmDial input[type='number'],
+.fmDial input[type='search'] {
+  height: 44px;
+  border: 1px solid #42424c;
+  background: #111116;
+  padding: 0 12px;
+  font-size: 16px;
+}
+.fmDial input[type='number'] {
+  width: 92px;
+  text-align: center;
+  font-weight: 560;
+  appearance: textfield;
+}
+.fmDial input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.fmDial .fdSet {
+  min-width: 74px;
+  color: #311809;
+  background: var(--fdAccent);
+  font-weight: 650;
+}
+.fmDial .fdSign {
+  width: 44px;
+  font-size: 18px;
+}
+.fmDial input[type='search'] {
+  width: 100%;
+  margin: 14px 0 0;
+}
+.fmDial input::placeholder {
+  color: #a9a8b4;
+}
+.fmDial .fdList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: clamp(108px, 24dvh, 205px);
+  margin: 10px -4px -4px;
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 4px;
+  scrollbar-width: thin;
+}
+.fmDial .fdList.fdNumbers {
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+}
+.fmDial .fdList button {
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #e6e4e9;
+}
+.fmDial .fdList .fdLabel {
+  font-size: 12px;
+  color: var(--fdSoft);
+  font-weight: 500;
+}
+.fmDial .fdList.fdNumbers button {
+  justify-content: center;
+  padding-inline: 3px;
+}
+.fmDial .fdList.fdNumbers .fdLabel {
+  font-size: 15px;
+  color: inherit;
+}
+.fmDial .fdList button[aria-pressed='true'] .fdLabel {
+  color: inherit;
+}
+.fmDial .fdSwitch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px var(--fdInset) 17px;
+  border-top: 1px solid var(--fdLine);
+  background: #141419;
+}
+.fmDial .fdSwitch button {
+  min-height: 54px;
+  display: block;
+  padding: 5px 4px;
+  line-height: 1.4;
+  font-size: 13px;
+  background: #202027;
+}
+.fmDial .fdSwitch .fdLabel,
+.fmDial .fdSwitch span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fmDial .fdSwitch .fdLabel {
+  font-size: 12px;
+  color: var(--fdSoft);
+  font-weight: 500;
+}
+.fmDial .fdSwitch button[aria-pressed='true'] .fdLabel {
+  color: inherit;
+}
+.fmDial button[aria-pressed='true'] {
+  color: #ffba9d;
+  border-color: #ff956d90;
+  background: #44302a;
+}
+@media (hover: hover) {
+  .fmDial button:enabled:hover {
+    background: #393942;
+    color: white;
+  }
+  .fmDial .fdSet:enabled:hover {
+    background: #ffc29f;
+    color: #311809;
+  }
+}
+@media (max-width: 380px), (max-height: 700px) {
+  dialog.fmDial {
+    --fdInset: 14px;
+  }
+  .fmDial .fdHead {
+    padding-block: 5px;
+  }
+  .fmDial .fdBody {
+    padding-block: 9px 12px;
+  }
+  .fmDial .fdHelp {
+    font-size: 13px;
+  }
+  .fmDial .fdRead {
+    min-height: 36px;
+  }
+  .fmDial .fdRail {
+    gap: 9px;
+    margin: 8px 0;
+  }
+  .fmDial .fdSwitch {
+    padding-block: 9px 12px;
+    gap: 4px;
+  }
+  .fmDial .fdSwitch button {
+    font-size: 12px;
+    min-height: 47px;
+  }
+  .fmDial .fdList button {
+    gap: 5px;
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .fmDial .fdList {
+    max-height: 108px;
+    margin-top: 6px;
+  }
+  .fmDial input[type='search'] {
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.fmDial[open] {
+    animation: fdAppear 0.2s cubic-bezier(0.17, 0.83, 0.4, 1) both;
+  }
+  .fmDial button {
+    transition:
+      background-color 0.14s,
+      border-color 0.14s,
+      color 0.14s,
+      transform 0.11s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.fmDial[open],
+  .fmDial button {
+    animation: none;
+    transition: none;
+  }
+}
+@keyframes fdAppear {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

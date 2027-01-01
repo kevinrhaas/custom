@@ -79,7 +79,7 @@ const content = `
     )
     .join('')}`
 
-export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
+export function createFace(root, { onDial, onButton, onKey, onFocus, onOpen } = {}) {
   const face = document.createElement('div')
   face.className = 'fm1Face'
   face.setAttribute('role', 'group')
@@ -106,6 +106,7 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
     dials: params = {},
     lit = [],
     active = [],
+    soundingNotes = new Map(),
     letters = [],
     notes = [],
     octave = 0,
@@ -141,7 +142,10 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
       updateAttr(el, 'aria-label', label)
       updateAttr(el, 'aria-valuetext', display)
       el.title =
-        label + ' · ' + display + '\nDrag up or down, scroll or use arrow keys. Shift for precision.'
+        label +
+        ' · ' +
+        display +
+        '\nTap or press Enter for large controls. Drag, scroll or use arrow keys. Shift for precision.'
       const fraction = Math.min(1, Math.max(0, (value - min) / (max - min || 1)))
       shell.style.setProperty('--turn', fraction * 286 - 143 + 'deg')
     }
@@ -168,6 +172,9 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
       )
       updateAttr(el, 'aria-pressed', sounding.has(i) || selected === i)
       el.classList.toggle('ff-selected', selected === i)
+      const names = soundingNotes.get(i)
+      if (names) updateAttr(el, 'data-sounding', names.join(' · '))
+      else if (el.hasAttribute('data-sounding')) el.removeAttribute('data-sounding')
     }
   }
 
@@ -231,6 +238,9 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
         holds.set(e.pointerId, {
           el,
           y: e.clientY,
+          x0: e.clientX,
+          y0: e.clientY,
+          moved: false,
           residue: 0,
           scale: Math.max(12, Math.min(200, d.max - d.min)) / 164,
         })
@@ -241,6 +251,8 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
       const h = holds.get(e.pointerId)
       if (!h) return
       if (dial) {
+        if (!h.moved && Math.hypot(e.clientX - h.x0, e.clientY - h.y0) < 4) return
+        h.moved = true
         const amount = h.residue + (h.y - e.clientY) * h.scale * (e.shiftKey ? 0.16 : 1)
         h.y = e.clientY
         h.residue = amount - Math.trunc(amount)
@@ -266,7 +278,13 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
         { passive: false },
       )
       listen(el, 'input', () => adjust(el, Number(el.value) - detail.get(el).value))
+      if (onOpen) el.setAttribute('aria-haspopup', 'dialog')
       listen(el, 'keydown', (e) => {
+        if (onOpen && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          if (!e.repeat) onOpen(dial)
+          return
+        }
         const d = detail.get(el)
         if (!d) return
         const keys = {
@@ -316,7 +334,22 @@ export function createFace(root, { onDial, onButton, onKey, onFocus } = {}) {
     { capture: true },
   )
   for (const event of ['pointerup', 'pointercancel'])
-    listen(window, event, (e) => release(e.pointerId), { capture: true })
+    listen(
+      window,
+      event,
+      (e) => {
+        const hold = holds.get(e.pointerId)
+        release(e.pointerId)
+        if (
+          event === 'pointerup' &&
+          hold?.el?.dataset.dial &&
+          !hold.moved &&
+          Math.hypot(e.clientX - hold.x0, e.clientY - hold.y0) < 5
+        )
+          onOpen?.(hold.el.dataset.dial)
+      },
+      { capture: true },
+    )
   listen(window, 'blur', releaseAll)
   listen(window, 'pagehide', releaseAll)
   listen(document, 'visibilitychange', () => {

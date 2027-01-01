@@ -1,11 +1,15 @@
+import { createControls } from './panel-controls.mjs'
+import { MidiKeys, monitor, padNotes, locateChange, keyboardOffsets } from './panel-monitor.mjs'
+import { selectFinish } from './panel-finish.mjs'
+import { songTransport } from './panel-player.mjs'
 import { $, text, icon, keys } from './ui.mjs?v=home1'
 import { scenes, colors, design, sysex } from './engine.mjs?v=orange1'
 import { download } from './files.mjs?v=orange1'
-import { createFace } from './panel-face.mjs'
+import { createFace } from './panel-face.mjs?v=follow1'
 import { paintLCD } from './panel-lcd.mjs'
 import { createSequencer } from './panel-seq.mjs'
 import { PanelSound } from './panel-sound.mjs'
-import { PanelLink } from './panel-link.mjs'
+import { PanelLink } from './panel-link.mjs?v=follow1'
 import { decodeVoice, encodeVoice, parseVoices, parameterPages } from './panel-voice.mjs'
 
 const letters = [..."AWSEDRFGYHUJKILO;P'Z[X]CVNB"]
@@ -56,6 +60,8 @@ const shell = `
  <div class="pDesk">
   <div class="pTools">
    <button id="pLabels">${icon('keyboard')} Key labels</button>
+   <button id="pDials">${icon('sliders')} Easy dials</button>
+   <button id="pFinish"></button>
    <button id="pHold">Sustain</button>
    <button id="pChord">Chords</button>
    <button id="pZoom">Enlarge</button>
@@ -63,6 +69,7 @@ const shell = `
    <button id="pPanic" title="Stop all notes and patterns (Esc)">${icon('stop')} Silence</button>
   </div>
   <div class="pStage"><div id="pCase"></div></div>
+  <div id="pNow"></div><div id="pHardware" hidden></div>
   <div class="pReadout"><span id="pRange"></span><strong id="pNotes"></strong><button id="pGuide">Playing guide &nbsp;?</button></div>
  </div>
  <section class="pInspector" aria-label="Panel controls">
@@ -126,7 +133,7 @@ export function createPanel(
   const active = new Map(),
     held = new Map(),
     latched = new Map(),
-    external = new Set()
+    external = new MidiKeys()
   const status = (s) => {
     if (!stopped) $('pStatus').textContent = s
   }
@@ -149,10 +156,116 @@ export function createPanel(
   })
   const face = createFace($('pCase'), {
     onDial: dial,
+    onOpen: (id) => {
+      if (!busy) large.open(id)
+    },
     onButton: button,
     onKey: (i, down, id, v) => key(i, down, 'ptr' + id, v),
     onFocus: focus,
   })
+  const large = createControls(root, {
+    adjust: dial,
+    selectPreset: (n) => dial('presets', n - (link.live ? link.slot + 1 : preset + 1)),
+    selectPage: (n) => turn(n - page),
+  })
+  $('pDials').onclick = () => large.open('presets')
+  selectFinish(root, { modal, close })
+  const transport = songTransport($('pNow'), {
+    on: noteOn,
+    off: noteOff,
+    notify: notice,
+    ready: () => !busy && !error && !stopped,
+    changed: schedule,
+    prepare: () => {
+      panic()
+      if (sequence()) setMode('home')
+      if (!link.live) sound.resume()
+    },
+  })
+  let lastInput,
+    issue = false,
+    mask = 63
+  function attach() {
+    if (hw.input === lastInput) return
+    lastInput?.removeEventListener('midimessage', incoming)
+    external.clear()
+    lastInput = hw.input
+    lastInput?.addEventListener('midimessage', incoming)
+  }
+  attach()
+  const stopMonitor = monitor(link, {
+    enabled: () => !busy && !stopped && !error && !document.hidden,
+    unavailable: (e) => {
+      if (!issue) notice(e.message)
+      issue = true
+      status('Waiting for FM-1 · edits paused')
+    },
+    changed: observePanel,
+  })
+  function observePanel({ voice, fx, delta, settings }) {
+    // V16 stores the sequencer preset independently of the selected Voice.
+    // Do not assume that a Program Change selected the audible pattern voice.
+    if (delta.settings.length) {
+      const offsets = keyboardOffsets(settings)
+      if (delta.settings.includes(3) && offsets.octave != null) {
+        perf.octave = offsets.octave
+        popup('Octave', perf.octave)
+      }
+      if (delta.settings.includes(4) && offsets.shift != null) {
+        perf.shift = offsets.shift
+        popup('Transpose', perf.shift)
+      }
+      if (delta.settings.includes(9) && settings[9] >= 1 && settings[9] <= 127) {
+        perf.velocity = settings[9]
+        popup('Velocity', perf.velocity)
+      }
+      if (delta.settings.includes(1) && mode === 'fx' && settings[1] < 6) {
+        const fxPage = settings[146 + settings[1] * 3]
+        if (fxPage < 6) {
+          page = fxPage
+          layout = ''
+        }
+      }
+      persistSoon()
+      schedule()
+    }
+    const changed = locateChange(delta)
+    if (issue) {
+      status('Following FM-1 · Temporary edits')
+      issue = false
+    }
+    if (!changed && voice.operatorEnable === mask) return
+    mask = voice.operatorEnable
+    song.voice = voice
+    song.fx = fx
+    if (changed) {
+      if (
+        changed.mode &&
+        !sequence() &&
+        !root.querySelector('dialog[open]') &&
+        !root.querySelector('.ff-dial .ff-down')
+      ) {
+        mode = changed.mode
+        page = changed.page
+        if (changed.op) op = changed.op
+        layout = ''
+      }
+      if (changed.id === 'presets') popup('Edit buffer', voice.name)
+      else if (changed.id === 'algorithm') popup('Algorithm', voice.algorithm)
+      else {
+        const target = parameterPages(changed.mode, voice, fx, changed.op || op)[changed.page].controls[
+          knobs.indexOf(changed.id)
+        ]
+        if (target) popup(target.name, target.format?.(target.get()) ?? target.get())
+      }
+      const el = root.querySelector('[data-dial="' + changed.id + '"]')?.parentElement
+      if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        el.animate([{ filter: 'drop-shadow(0 0 7px #b1ffe8)' }, { filter: 'none' }], { duration: 520 })
+    }
+    status(mask === 63 ? 'Following FM-1 · Temporary edits' : 'Operators muted · read only')
+    persistSoon()
+    schedule()
+  }
   function recordState() {
     const b = $('pWav')
     if (!b) return
@@ -209,7 +322,7 @@ export function createPanel(
   }
   function update(send = false) {
     if (!link.live) sound.update(song, perf.master)
-    else if (send && !error) link.queue(song)
+    else if (send && !error && !issue && mask === 63) link.queue(song)
     persistSoon()
     schedule()
   }
@@ -294,6 +407,7 @@ export function createPanel(
     schedule()
   }
   function panic() {
+    transport.stop()
     heldOct = null
     octUsed = true
     held.clear()
@@ -306,16 +420,12 @@ export function createPanel(
     schedule()
   }
   function incoming(e) {
-    if (!link.live) return
-    const [cmd, p, v] = e.data
-    if (cmd === 144 && v > 0) external.add(p)
-    else if (cmd === 128 || cmd === 144) external.delete(p)
-    else return
+    if (!hw.ready || !external.receive(e.data)) return
     schedule()
   }
   function setMode(next) {
     if (mode !== next) {
-      panic()
+      if (!transport.running || ['arp', 'seq'].includes(next)) panic()
       seq.setMode(next)
     }
     mode = next
@@ -340,7 +450,7 @@ export function createPanel(
     })
     const play = {
       name: 'Performance',
-      help: 'Play the pads or type the letters. Drag a knob up or down, or scroll over it. Hold Shift for fine changes.',
+      help: 'Play the pads or type the letters. Tap a dial for a larger slider and direct entry. Drag or scroll for small changes.',
       controls: [
         control(
           'velocity',
@@ -479,14 +589,29 @@ export function createPanel(
   }
   function dial(id, delta) {
     if (busy || !delta) return
+    if (link.live && (issue || mask !== 63) && !['select', 'master'].includes(id))
+      return notice('Check the FM-1 and enable all operators before editing.')
     if (id === 'select') return turn(delta)
     if (id === 'presets') {
       if (link.live)
         return transact(async () => {
+          const before = link.current.voice
+          const prev = link.slot
           const copy = await link.select(wrap(link.slot + delta, 128))
           Object.assign(song, copy)
           error = false
-          status('Read preset ' + num(link.slot + 1))
+          if (
+            prev !== link.slot &&
+            before.length === 155 &&
+            before.every((v, i) => link.current.voice[i] === v)
+          ) {
+            status('Voice number changed · same sound')
+            notice(
+              'The FM-1 still reports “' +
+                copy.voice.name +
+                '”. If the hardware is in SEQ, press HOME on the synth and choose Read FM-1.',
+            )
+          } else status('Read preset ' + num(link.slot + 1))
         })
       preset = wrap(preset + delta, bank.length)
       song.voice = decodeVoice(encodeVoice(bank[preset]))
@@ -552,6 +677,7 @@ export function createPanel(
     if (id === 'save') return saveDialog()
     if (!link.live) sound.resume()
     if (id === 'play') {
+      if (transport.running) return transport.stop()
       if (seq.state.playing) return seq.stop()
       if (!sequence()) setMode('seq')
       seq.play()
@@ -571,22 +697,41 @@ export function createPanel(
   }
   function paint() {
     recordState()
+    transport.update(song, link.live)
+    const hardwareLine = $('pHardware')
+    hardwareLine.hidden = !link.live
+    if (link.live) {
+      const settings = link.settings
+      const pattern = settings[114],
+        program = settings[118 + pattern]
+      const line =
+        'Voice 1 · ' +
+        num(link.slot + 1) +
+        '   /   Edit buffer · ' +
+        song.voice.name +
+        (pattern < 16 && program < 128
+          ? '   /   SEQ pattern ' + (pattern + 1) + ' · ' + num(program + 1)
+          : '')
+      if (hardwareLine.textContent !== line) hardwareLine.textContent = line
+    }
     const ps = pages(),
       p = ps[page],
       state = seq.state
-    const current = [...new Set([...active.values()].map((a) => a.pitch).concat([...external]))].sort(
+    const current = [...new Set([...active.values()].map((a) => a.pitch).concat(external.pitches))].sort(
       (a, b) => a - b,
     )
     const patch = link.live ? link.slot + 1 : preset + 1
     const fxIndex = fxGroups.findIndex((s) => String(s.fx) === String(song.fx))
     dials = {
-      master: { name: 'Master', value: perf.master, max: 100, display: perf.master + '%' },
+      master: { name: 'Master', value: perf.master, min: 0, max: 100, display: perf.master + '%' },
       presets: {
         name: 'Presets',
         value: patch,
         min: 1,
         max: link.live ? 128 : bank.length,
-        display: num(patch) + ' ' + song.voice.name,
+        display: link.live
+          ? 'Voice ' + num(patch) + ' · Buffer ' + song.voice.name
+          : num(patch) + ' ' + song.voice.name,
       },
       select: { name: 'Page', value: page, min: 0, max: Math.max(1, ps.length - 1), display: p.name },
       algorithm:
@@ -596,7 +741,8 @@ export function createPanel(
             ? {
                 name: 'Studio FX',
                 value: fxIndex + 1,
-                min: 0,
+                min: 1,
+                choices: fxGroups.map((g) => g.name),
                 max: fxGroups.length,
                 display: fxGroups[fxIndex]?.name || 'Custom',
                 help: 'Turn to load shared effects from Studio examples. Hardware FX banks stay unchanged.',
@@ -606,14 +752,22 @@ export function createPanel(
     p.controls.forEach((d, i) => {
       if (d) dials[knobs[i]] = { ...d, value: d.get(), display: String(d.format?.(d.get()) ?? d.get()) }
     })
+    large.refresh({
+      dials,
+      pages: ps.map((x) => x.name),
+      presets: link.live ? null : bank.map((x) => x.name),
+      live: link.live,
+      busy,
+    })
     const lit = [mode]
-    if (state.playing) lit.push('play')
+    if (state.playing || transport.running) lit.push('play')
     if (state.recording) lit.push('rec')
-    if (mode === 'edit') current.push(offset() + (perf.mono ? 20 : 22))
+    const mapped = padNotes(current, offset())
     face.refresh({
       dials,
       lit,
-      active: current.map((n) => n - offset()),
+      active: [...mapped.keys(), ...(mode === 'edit' ? [perf.mono ? 20 : 22] : [])],
+      soundingNotes: new Map([...mapped].map(([i, pitches]) => [i, pitches.map(note)])),
       letters,
       legends,
       notes: letters.map((_, i) => note(offset() + i)),
@@ -621,7 +775,6 @@ export function createPanel(
       labels: legends ? p.controls.map((d) => d?.name?.slice(0, 9)) : [],
       selected: mode === 'edit' ? selectors[op - 1] : null,
     })
-    if (mode === 'edit') current.pop()
     paintLCD(face.screen, {
       voice: song.voice,
       fx: song.fx,
@@ -814,7 +967,8 @@ export function createPanel(
     panic()
     try {
       await link.restore()
-      hw.input?.removeEventListener('midimessage', incoming)
+      issue = false
+      mask = 63
       error = false
       status('Browser approximation · USB idle')
       update()
@@ -824,6 +978,10 @@ export function createPanel(
     }
   }
   function lost() {
+    lastInput?.removeEventListener('midimessage', incoming)
+    lastInput = null
+    issue = false
+    mask = 63
     link.forget()
     panic()
     error = false
@@ -849,11 +1007,14 @@ export function createPanel(
         transact(async () => {
           status('Checking Voice 1…')
           const copy = await link.read()
-          hw.input.addEventListener('midimessage', incoming)
+          attach()
+          issue = false
+          mask = copy.voice.operatorEnable
+          if (!send) Object.assign(perf, keyboardOffsets(link.settings))
           if (send) await link.write(song)
           else Object.assign(song, copy)
           error = false
-          status('Verified on FM-1 · Temporary edits')
+          status('Verified on FM-1 · Following dials')
         }),
     )
   }
@@ -960,9 +1121,9 @@ export function createPanel(
     modal(
       'Play the orange FM-1',
       `<div class="pHelp"><h3>Start playing</h3><p>Click and slide across the pads or type the letters. G plays middle C at the default octave. Toggle Key labels for a clean panel. Use Sustain to hold notes and Esc to silence everything.</p>
-    <h3>Shape the sound</h3><p>Drag a knob vertically or scroll over it. Shift gives finer control. Use SELECT to change pages or tap SEL to jump. EDIT turns the marked upper pads into operator, pitch, global and mono/poly selectors. Use GLO for tuning and voice tools. In FX, ALGORITHM browses Studio effect sets.</p>
-    <h3>Make a loop</h3><p>Hold a chord in ARP or press SEQ and play the starter loop. Pick an empty pattern, press REC and enter notes. Press PLAY then REC for live overdubs. Use Compose to arrange your pattern on the timeline.</p>
-    <h3>What goes over USB</h3><p>Browser FM approximates six-operator synthesis, envelopes and effects. The arrangement plays one timbre here. Record USB captures the physical instrument as a stereo WAV. REC enters pattern notes. Live FM-1 sends notes, Voice 1 edits and shared FX to V16. For arrangements set up Voices 1–8 on channels 1–8. Listen through the device. MASTER scales note velocity on USB. Re-read after edits on the instrument.</p>
+    <h3>Shape the sound</h3><p>Tap a knob or choose Easy dials to use a slider, number field or preset list. You can still drag or scroll a knob. Shift gives finer control. Use SELECT to change pages or tap SEL to jump. EDIT turns the marked upper pads into operator, pitch, global and mono/poly selectors. Use GLO for tuning and voice tools. In FX, ALGORITHM browses Studio effect sets.</p>
+    <h3>Follow a song</h3><p>Play song uses the current voice for every part. In Library, listen to the full mix with its original timing. The 27 pads repeat by octave for notes outside the visible range. Choose All octaves in Library to see them separately. The labels show the actual pitches.</p><h3>Make a loop</h3><p>Hold a chord in ARP or press SEQ and play the starter loop. Pick an empty pattern, press REC and enter notes. Press PLAY then REC for live overdubs. Use Compose to arrange your pattern on the timeline.</p>
+    <h3>What goes over USB</h3><p>Browser FM approximates six-operator synthesis, envelopes and effects. The arrangement plays one timbre here. Record USB captures the physical instrument as a stereo WAV. REC enters pattern notes. Live FM-1 sends notes, Voice 1 edits and shared FX to V16. For arrangements set up Voices 1–8 on channels 1–8. Listen through the device. MASTER scales note velocity on USB. Key lights follow incoming USB notes on every channel. Live mode also follows changes to the selected voice, preset and shared effects. Some controls, including menu navigation and the physical volume knob, may leave no readable change.</p>
     <p>Studio supplies the keyboard helpers, envelope shortcuts, patterns and clock. Use the physical controls for FX group storage and order, voice routing, glide, display, Bluetooth and permanent saves. Leave USB connected until Browser FM is selected again.</p></div>`,
     )
   }
@@ -1063,6 +1224,7 @@ export function createPanel(
       e.metaKey ||
       e.altKey ||
       $('dialog').open ||
+      root.querySelector('dialog[open]') ||
       e.target.isContentEditable ||
       e.target.matches('textarea,select,input:not([type=range])')
     )
@@ -1110,6 +1272,7 @@ export function createPanel(
     lost,
     offline,
     connected() {
+      attach()
       const action = pending || 'live'
       pending = null
       hardware(action)
@@ -1118,6 +1281,10 @@ export function createPanel(
       await offline()
       persist()
       stopped = true
+      stopMonitor()
+      lastInput?.removeEventListener('midimessage', incoming)
+      large.destroy()
+      transport.destroy()
       ac.abort()
       face.destroy()
       seq.destroy()

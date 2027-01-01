@@ -8,6 +8,7 @@ Create an arrangement with eight tracks and play it through recorded FM-1 sample
 
 Open [Device](https://custom.polecat.live/fm1/#device) from Home or use the keyboard button on a song in Library. The panel starts in **Browser FM**. Click, drag across keys, tap with several fingers or type the letters on the pads. G plays middle C at the default pitch. Use **Enlarge** on a phone and scroll horizontally across the instrument. **Silence** or Escape stops the notes, sustain and patterns.
 
+- Tap **Easy dials** or click a knob for a large slider, step buttons, direct numeric entry and choices for the current page. In Live FM-1, browsing the 128 numbers leaves the hardware alone until you choose **Load**. Use **Color** to choose Orange, Black, Purple, Black-Green, Cool Gray or White-Blue. This browser remembers your choice across Device and Library.
 - Drag a dial vertically, use the wheel or focus it and press the arrow keys. Hold Shift for fine adjustments. SELECT changes pages. SEL opens the page picker. Panel assist has larger controls and tips for each setting.
 - In EDIT, use the marked upper pads for OP1–6, pitch, global and mono/poly. ALGORITHM changes the routing. In FX it browses Studio effect sets. GLO includes an arrangement mixer and voice tools.
 - ARP follows the held chord. In SEQ, press PLAY for a starter loop or choose an empty pattern and press REC to enter notes. Press PLAY before REC to overdub. Open the step editor for sustained notes, swing, ratchets and the eight-row arrangement.
@@ -15,9 +16,15 @@ Open [Device](https://custom.polecat.live/fm1/#device) from Home or use the keyb
 - In desktop Chrome or Edge, connect V16, select Voice 1 on channel 1 and leave the onboard sequencer stopped. **Read FM-1** starts from the instrument. **Send to FM-1** starts from Studio. Both enable live editing of the temporary voice and shared effects. Use **Record USB** for a stereo WAV of the actual instrument. Press **Finish WAV** to download it. **REC** captures pattern notes.
 - Switch back to **Browser FM** or choose **Restore & disconnect** and wait for confirmation before unplugging or closing the page. Abrupt USB removal and closing a browser can interrupt restoration. The web panel sends no flash writes, bank writes or firmware changes.
 
+### Following the instrument and the score
+
+**Device → Read FM-1** starts from the connected synth. Incoming MIDI notes on all channels light the keys without being sent back. When Live FM-1 is active, Studio periodically reads the selected voice and shared FX. The dials, display and matching parameter page follow changes that V16 reports. The reader waits for edits to finish and stops when you switch to Browser FM. It leaves the sequencer and any open dial editor on the page you chose. The physical MASTER position and menu navigation are not reliably available over MIDI. The selected voice and the current SEQ pattern have separate preset numbers. Press HOME on the synth to leave pattern editing if a preset change keeps the same edit buffer.
+
+**Library → Listen** shows the full mix with illuminated FM-1 keys. Recorded examples follow their corresponding score at the recording’s current time, including after seeking. Saved songs follow the sample player’s scheduled notes. These lights represent note presses, so a sound can continue to decay after a light goes out. Out-of-range notes repeat by octave on the 27 pads. **All octaves** shows different registers separately on a piano. **Device → Play song** auditions the score on just the current sound, including through the real FM-1 when live. The panel’s PLAY button still starts a pattern when a song is idle.
+
 Browser FM models six operators with up to 12 sounding notes. It approximates feedback, envelope timing and effects. The live instrument has 20 shared voices. Browser arrangements use the panel timbre. Live arrangements address the existing voices on channels 1–8. MASTER scales live note strength. ENV adjusts operator envelopes. FX ordering and group storage, voice routing, glide, device settings and permanent saves use the physical controls. The clock, keyboard helpers and pattern editor run in Studio.
 
-The panel is drawn with CSS and SVG using the [FM-1 manual](https://manualf.oss-cn-hongkong.aliyuncs.com/manual/MIDI-KEYBOARD/FM-1-manual.pdf) and [orange product reference](https://www.sincoaudio.com/images/productInfo/fm-1-orange-1.webp). The web app uses no remote product image.
+The panel is drawn with CSS and SVG using the [FM-1 manual](https://manualf.oss-cn-hongkong.aliyuncs.com/manual/MIDI-KEYBOARD/FM-1-manual.pdf) and [M-VAVE’s product finishes](https://www.m-vave.com/product?id=fm-1) and [orange product reference](https://www.sincoaudio.com/images/productInfo/fm-1-orange-1.webp). The web app uses no remote product image.
 
 ## Home and cloud sync
 

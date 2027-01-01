@@ -1,0 +1,216 @@
+/* FM-1 finishes, matched to the manufacturer's front and side views.
+   https://www.m-vave.com/product?id=fm-1
+   Light print on the slate and blue pads keeps their small legends readable. */
+.fm1Face[data-color='black'],
+.fm1Face[data-color='black-green'] {
+  --ff-case: #3e3d40;
+  --ff-side: #242325;
+  --ff-print: #faf9f7;
+  --ff-cap: #29292b;
+  --ff-ink: #faf9f7;
+  --ff-shortcut: #e6e6e8;
+  --ff-slot: #e6e5e1;
+}
+.fm1Face[data-color='black-green'] {
+  --ff-cap: #72d1c1;
+  --ff-ink: #102d31;
+  --ff-shortcut: #103e42;
+  --ff-letter: #ddfff9;
+  --ff-slot: #335154;
+  --ff-key-focus: #092b2e;
+}
+.fm1Face[data-color='purple'] {
+  --ff-case: #d88ec2;
+  --ff-side: #ae649d;
+  --ff-print: #432344;
+  --ff-logo: #fff8fe;
+  --ff-cap: #a57ac2;
+  --ff-ink: #210f2a;
+  --ff-shortcut: #361b49;
+  --ff-letter: #fff2ff;
+  --ff-slot: #3c264c;
+  --ff-focus: #301040;
+  --ff-key-focus: #240d37;
+}
+.fm1Face[data-color='cool-gray'] {
+  --ff-case: #e0d7ce;
+  --ff-side: #b1a69c;
+  --ff-print: #302924;
+  --ff-cap: #404247;
+  --ff-ink: #fffaf2;
+  --ff-shortcut: #f4ede2;
+  --ff-slot: #191b1d;
+  --ff-focus: #13455a;
+}
+.fm1Face[data-color='white-blue'] {
+  --ff-case: #f0ede6;
+  --ff-side: #c6bfb7;
+  --ff-print: #07466a;
+  --ff-cap: #486482;
+  --ff-ink: #fafbff;
+  --ff-shortcut: #e3f0fb;
+  --ff-slot: #202933;
+  --ff-focus: #0c3752;
+}
+
+/* Color the molded edges separately from the silicone and the black hardware. */
+.fm1Face[data-color]:not([data-color='orange']) {
+  --ff-shell-shadow: color-mix(in srgb, var(--ff-case), black 60%);
+  --ff-contact: color-mix(in srgb, var(--ff-cap), black 68%);
+  --ff-lip: color-mix(in srgb, var(--ff-cap), black 28%);
+  --ff-light: color-mix(in srgb, var(--ff-cap), white 10%);
+  --ff-bloom: #8fffee;
+  --ff-dark: #191a1d;
+  background:
+    radial-gradient(ellipse at 39% 5%, #ffffff0e, transparent 65%),
+    linear-gradient(115deg, #0000000c, transparent 28%, #0000000d 83%, transparent), var(--ff-case);
+  box-shadow:
+    inset 0 1px 2px #ffffff59,
+    inset 0 -2px 2px #00000024,
+    0 4px 0 var(--ff-side),
+    0 8px 7px #00000061,
+    0 18px 32px #03050954;
+}
+.fm1Face[data-color]:not([data-color='orange'])::before {
+  box-shadow:
+    inset 0.25cqw 0.67cqw 0.15cqw #ffffff27,
+    inset -0.24cqw -0.32cqw 0.24cqw #00000012;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-bezel {
+  box-shadow:
+    0 -0.14cqw 0.09cqw 0.05cqw var(--ff-shell-shadow),
+    0 0.16cqw 0.14cqw #ffffff53,
+    inset 0 0.17cqw 0.21cqw #54505442;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-brand {
+  color: var(--ff-logo, var(--ff-print));
+  filter: drop-shadow(0 0.1cqw 0.07cqw #00000033);
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-caption {
+  color: var(--ff-print);
+  text-shadow: 0 0.09cqw 0.11cqw #00000018;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-knob {
+  box-shadow:
+    0 0.1cqw 0.22cqw #000a,
+    0.38cqw 0.72cqw 0.5cqw #16111d52,
+    1.6cqw 2.4cqw 1cqw #21132735,
+    -0.1cqw -0.09cqw 0.21cqw #ffffff45;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-knob i::after {
+  background: #f7f9fc;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-well {
+  background: linear-gradient(165deg, #ffffff03, #00000013 80%), var(--ff-cap);
+  box-shadow:
+    0 0.14cqw 0.13cqw #ffffff44,
+    0 -0.1cqw 0.1cqw var(--ff-shell-shadow),
+    inset 0 0 0.14cqw 0.1cqw var(--ff-contact),
+    inset 0 0.3cqw 0.65cqw #0004,
+    inset 0 -0.52cqw 0.42cqw #ffffff0c;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-pin {
+  background: #101013;
+  box-shadow:
+    inset 0.1cqw 0.18cqw 0.16cqw black,
+    0 0.1cqw 0.08cqw #ffffff38;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-pad > span {
+  color: var(--ff-ink);
+  text-shadow: none;
+  background: linear-gradient(144deg, var(--ff-light), var(--ff-cap) 55%);
+  box-shadow:
+    inset 0.15cqw 0.26cqw 0.34cqw #ffffff22,
+    inset -0.08cqw -0.22cqw 0.26cqw #00000023,
+    0 0.34cqw 0.08cqw var(--ff-lip),
+    0.38cqw 0.77cqw 0.5cqw color-mix(in srgb, var(--ff-contact) 60%, transparent),
+    -0.34cqw 0.55cqw 0.62cqw color-mix(in srgb, var(--ff-contact) 52%, transparent),
+    -0.16cqw -0.36cqw 0.34cqw #ffffff1f;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-pad.ff-down > span {
+  box-shadow:
+    inset 0.1cqw 0.22cqw 0.35cqw #0003,
+    0 0.22cqw 0.42cqw var(--ff-contact);
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-note i {
+  background: var(--ff-slot);
+  box-shadow:
+    inset 0.1cqw 0.16cqw 0.15cqw #0005,
+    0 0.13cqw 0.13cqw #ffffff2a;
+}
+.fm1Face[data-color]:not([data-color='orange']).ff-letters .ff-note kbd:not(:empty) {
+  background: var(--ff-shortcut);
+  color: var(--ff-letter, var(--ff-dark));
+  box-shadow: 0 0.14cqw 0.19cqw #0005;
+}
+#workspace .fm1Face[data-color]:not([data-color='orange']).ff-letters .ff-note:has(b:empty) small {
+  color: var(--ff-ink);
+  text-shadow: none;
+}
+
+/* The bright key slit and the short line under a switch indicate active controls. */
+.fm1Face[data-color]:not([data-color='orange']) .ff-note:is([aria-pressed='true'], .ff-down) i {
+  background: #e8fffc;
+  box-shadow:
+    0 0 0.08cqw max(1px, 0.11cqw) #12625e,
+    0 0 0.39cqw 0.15cqw var(--ff-bloom),
+    0 0 0.85cqw 0.33cqw #4fefd69c;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-note.ff-selected b {
+  color: var(--ff-ink);
+  text-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 0.16cqw;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-switch[aria-pressed='true'] > span {
+  color: #e4fff9;
+  text-shadow: 0 0 0.42cqw #3effdb;
+  background: linear-gradient(160deg, #224b4d, #1d3035);
+}
+.fm1Face[data-color]:not([data-color='orange'])
+  .ff-switch[data-switch='rec'][aria-pressed='true']
+  > span {
+  --ff-bloom: #ff867e;
+  background: linear-gradient(155deg, #953e41, #642427);
+  color: #fff7ef;
+  text-shadow: 0 0 0.4cqw #ff8364;
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-switch[aria-pressed='true'] > span::after {
+  content: '';
+  position: absolute;
+  width: 36%;
+  height: max(1px, 0.15cqw);
+  bottom: 6%;
+  border-radius: 1cqw;
+  background: var(--ff-bloom);
+  box-shadow: 0 0 0.36cqw var(--ff-bloom);
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-switch[data-oct] > span {
+  animation-name: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fm1Face[data-color]:not([data-color='orange'])
+    .ff-switch:is([data-oct='1'], [data-oct='2'])
+    > span::after {
+    animation: ffIndicator 1.4s ease-in-out infinite alternate;
+  }
+  .fm1Face[data-color]:not([data-color='orange']) .ff-switch[data-oct='2'] > span::after {
+    animation-duration: 0.48s;
+  }
+  @keyframes ffIndicator {
+    to {
+      opacity: 0.15;
+    }
+  }
+}
+@media (hover: hover) {
+  .fm1Face[data-color]:not([data-color='orange']) .ff-pad:hover > span {
+    filter: brightness(1.04);
+  }
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-pad:focus-visible > span {
+  outline-color: var(--ff-key-focus, var(--ff-bloom));
+}
+.fm1Face[data-color]:not([data-color='orange']) .ff-dial:has(input:focus-visible) .ff-knob {
+  outline-color: var(--ff-focus, var(--ff-bloom));
+}

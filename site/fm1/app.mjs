@@ -1,4 +1,5 @@
-import { createPanel } from './panel.mjs'
+import { libraryKeys } from './panel-library.mjs'
+import { createPanel } from './panel.mjs?v=follow1'
 import { assignEdit, songRef, addFromLibrary } from './projects.mjs?v=orange1'
 import * as cloud from './sync.mjs?v=walk1'
 import { homePage, cloudPanel } from './home.mjs?v=orange1'
@@ -1360,7 +1361,11 @@ async function recordingWav(id) {
   }
   download(scenes[id].name + ' - original recording.wav', wav([data], b.sampleRate))
 }
+let libraryDisplay
 function stopReview() {
+  libraryDisplay?.destroy()
+  libraryDisplay = null
+  review.ontimeupdate = null
   review.pause()
   if (review.src.startsWith('blob:')) {
     URL.revokeObjectURL(review.src)
@@ -1503,6 +1508,10 @@ function cards() {
     }
     review.ontimeupdate()
   }
+  if (libraryDisplay && auditionId) {
+    if (reviewPlayer) $('reviewSource').insertAdjacentHTML('beforeend', '<span id="sampleTime"></span>')
+    libraryDisplay.mount($('reviewSource'))
+  }
   if ($('stopReview'))
     $('stopReview').onclick = () => {
       stopReview()
@@ -1566,6 +1575,7 @@ function cards() {
             }
             await reviewPlayer.start(s, 2, false)
           }
+          libraryDisplay = libraryKeys(s, review, reviewPlayer)
           review.dataset.title = s.name
           auditionId = id
         }

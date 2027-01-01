@@ -28,6 +28,7 @@ export class PanelLink {
       fx = controls(await this.hw.read('fx'))
     const voice = decodeVoice(raw)
     if (raw[155] !== 63) throw Error('Enable all six operators on the synth before editing.')
+    this.settings = settings
     this.slot = settings[2]
     this.start ??= { settings, fx, raw, slot: this.slot }
     this.current = { voice: encodeVoice(voice), fx }
@@ -46,6 +47,8 @@ export class PanelLink {
   async write({ voice, fx }) {
     const hw = this.hw
     const bytes = encodeVoice(voice)
+    if (voice.operatorEnable != null && voice.operatorEnable !== 63)
+      throw Error('Enable all operators on the FM-1 before sending edits.')
     if (!this.live) throw Error('Connect the FM-1 first.')
     await this.check(this.slot)
     if (bytes.some((x, i) => x !== this.current.voice[i])) {
@@ -70,7 +73,45 @@ export class PanelLink {
         throw Error('FX readback differs. Check the effect channel and read the FM-1 again.')
     }
   }
+  // A SysEx reply carries no request ID. Never overlap reads, never apply a
+  // pre-edit reply after a dial moved, and never enqueue writes from a read.
+  observe() {
+    const serial = this.serial
+    const current = () => this.live && !this.pending && this.serial === serial
+    const work = this.tail.then(async () => {
+      if (!current()) return
+      const settings = await this.check()
+      if (!current()) return
+      const raw = await this.hw.read('voice')
+      if (!current()) return
+      const fx = controls(await this.hw.read('fx'))
+      if (!current()) return
+      const slot = settings[2]
+      const slotChanged = slot !== this.slot
+      const diff = (a, b) => a.flatMap((v, i) => (v === b[i] ? [] : [i]))
+      const voice = decodeVoice(raw)
+      const bytes = encodeVoice(voice)
+      const delta = {
+        slotChanged,
+        settings: diff(settings, this.settings),
+        voice: diff(bytes, this.current.voice),
+        fx: diff(fx, this.current.fx),
+      }
+      if (slotChanged || delta.voice.length) {
+        const confirm = await this.check()
+        if (!current() || slot !== confirm[2]) return
+      }
+      this.settings = settings
+      this.slot = slot
+      this.current = { voice: bytes, fx }
+      return { voice, fx, settings, delta }
+    })
+    this.tail = work.catch(() => {})
+    return work
+  }
+  pending = false
   queue(song) {
+    this.pending = true
     clearTimeout(this.timer)
     const request = ++this.serial
     this.changed('Sending edits…')
@@ -83,17 +124,23 @@ export class PanelLink {
           if (request === this.serial) this.changed('Verified on FM-1')
         })
         .catch(this.fail)
+        .finally(() => {
+          if (request === this.serial) this.pending = false
+        })
     }, 145)
   }
   serial = 0
   async drain() {
     clearTimeout(this.timer)
     ++this.serial
+    this.pending = false
     await this.tail
   }
   forget() {
+    ++this.serial
+    this.pending = false
     clearTimeout(this.timer)
-    this.start = this.current = null
+    this.settings = this.start = this.current = null
     this.slots.clear()
     this.fxTouched = this.moved = false
   }

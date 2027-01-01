@@ -1,0 +1,446 @@
+.pTools #pDials {
+  color: #ffc7a9;
+  border-color: #815849;
+  background: #30241f;
+}
+.ffSwatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #ffffff54;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #0002;
+}
+.ffColors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ffColors button {
+  min-height: 98px;
+  display: flex;
+  flex-direction: column;
+  background: #222329;
+  border: 1px solid #3c3d46;
+  white-space: normal;
+}
+.ffColors button[aria-pressed='true'] {
+  border-color: var(--orange);
+  color: #ffbfa0;
+  background: #362923;
+}
+.ffColors .ffSwatch {
+  width: 42px;
+  height: 42px;
+  box-shadow:
+    0 4px 9px #0005,
+    inset 0 3px 2px #ffffff21,
+    inset 0 -4px 2px #0003;
+}
+#machine .pTools {
+  gap: 5px;
+}
+#machine .pTools button {
+  padding: 7px;
+  gap: 5px;
+}
+#machine #pNow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #1b1b21;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.pSongPlay {
+  color: var(--lit);
+  background: #1c3531;
+  font-size: 13px;
+}
+.pSongPlay[aria-pressed='true'] {
+  color: #ffbe9a;
+}
+.pSongName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  font-weight: 550;
+}
+.pSongRoute {
+  margin-left: auto;
+  color: #c1c1cd;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.pSongTime {
+  color: var(--lit);
+  font-variant-numeric: tabular-nums;
+}
+.pSongTime:empty {
+  display: none;
+}
+#machine .pReadout {
+  margin-top: 6px;
+}
+#reviewSource:has(.followBar) {
+  gap: 9px 12px;
+  border: 1px solid #37363d;
+  box-shadow: 0 10px 24px #0003;
+  backdrop-filter: blur(16px);
+  max-height: 75svh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.followBar {
+  flex-basis: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(310px, 544px) minmax(180px, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  border-top: 1px solid #ffffff14;
+  padding: 12px 0 5px;
+}
+.followKeys {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1024/284;
+  overflow: hidden;
+  border-radius: 2.8% / 10%;
+  box-shadow: 0 4px 8px #0006;
+  pointer-events: none;
+}
+.followKeys .fm1Face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-54%);
+  border-radius: 0 0 4% 4% / 6%;
+}
+.followKeys .ff-dial,
+.followKeys .ff-switch,
+.followKeys .ff-pin,
+.followKeys .ff-brand,
+.followKeys .ff-note b,
+.followKeys .ff-knob {
+  display: none;
+}
+.followKeys .ff-note > span {
+  gap: 0.15cqw;
+}
+.followKeys .fm1Face.ff-letters .ff-note kbd:not(:empty) {
+  font:
+    600 1.98cqw/1 ui-monospace,
+    Menlo,
+    monospace;
+  padding: 0.25cqw;
+  margin-top: 0.25cqw;
+  background: none;
+  color: var(--ff-ink, #1c1112);
+  box-shadow: none;
+  letter-spacing: -0.12cqw;
+}
+.followKeys .fm1Face.ff-letters .ff-note i {
+  height: 33%;
+}
+.followKeys .fm1Face.ff-letters .ff-note kbd {
+  min-width: 0;
+}
+.followInfo {
+  min-width: 0;
+  padding: 0 8px;
+}
+.followInfo span {
+  font-size: 12px;
+  color: #b3b3c0;
+}
+.followHead,
+.followHead b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #eeedf4;
+}
+.followHead {
+  justify-content: space-between;
+}
+.followHead button {
+  border: 1px solid var(--line);
+  background: #25252c;
+  font-size: 12px;
+}
+.followNames {
+  font:
+    500 clamp(16px, 2vw, 23px)/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  min-height: 1.45em;
+  margin: 7px 0;
+  color: #a9fbe4;
+  word-spacing: 0.2em;
+  overflow-wrap: anywhere;
+}
+.followBig {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.followBig .followKeys {
+  max-width: 890px;
+  margin: auto;
+}
+.followBig .followInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.followBig .followInfo span {
+  display: none;
+}
+.followBig .followNames {
+  margin: 0;
+}
+#workspace .fm1Face[data-color] .ff-note[data-sounding] > span {
+  background: linear-gradient(145deg, #ecfff7, #7ce6ce 80%);
+  color: #083f35;
+  text-shadow: none;
+  box-shadow:
+    0 0 0.8cqw #a5ffebd1,
+    0 0 0 0.15cqw #d6fff3,
+    0 0.2cqw 0.21cqw #243a36;
+  transform: translateY(0.28cqw);
+}
+#workspace .fm1Face[data-color] .ff-note[data-sounding] > span i {
+  background: #0d6a58;
+  box-shadow: none;
+}
+#workspace .fm1Face[data-color] .ff-note[data-sounding] kbd:not(:empty) {
+  color: #0d443a;
+  background: transparent;
+  box-shadow: none;
+}
+#workspace .fm1Face[data-color] .ff-note[data-sounding]:has(b:empty) small {
+  color: #163e37;
+  text-shadow: none;
+}
+#workspace .fm1Face[data-color] .ff-note[data-sounding] b {
+  color: #163e37;
+}
+@media (max-width: 860px) {
+  .followBar {
+    grid-template-columns: minmax(260px, 1.5fr) minmax(160px, 1fr);
+    gap: 12px;
+  }
+  .followInfo {
+    padding: 0;
+  }
+  .followBig {
+    grid-template-columns: 1fr;
+  }
+  #reviewSource:has(.followBar) {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  #machine .pTools {
+    justify-content: start;
+    gap: 5px;
+  }
+  #machine .pTools button {
+    min-height: 34px;
+    padding-inline: 8px;
+  }
+  #machine .pTools #pPanic {
+    margin-left: auto;
+  }
+  .pSongRoute {
+    font-size: 10px;
+    max-width: 92px;
+    text-align: right;
+    white-space: normal;
+  }
+  #machine .pReadout strong {
+    font-size: 11px;
+  }
+  #reviewSource:has(.followBar) {
+    padding: 7px 10px;
+  }
+  #reviewSource:has(.followBar) #scrubReview {
+    flex-basis: 36%;
+  }
+  .followBar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px 0 0;
+  }
+  .followInfo,
+  .followBig .followInfo {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+  }
+  .followNames {
+    font-size: 14px;
+    margin: 0;
+    text-align: center;
+  }
+  .followInfo span,
+  .followHead {
+    display: none;
+  }
+  #workspace .followKeys .fm1Face .ff-note kbd:not(:empty) {
+    font-size: 2.32cqw;
+    background: none;
+    color: var(--ff-ink, #211518);
+  }
+  #workspace .followKeys .fm1Face .ff-note[data-sounding] kbd:not(:empty) {
+    color: #0d443a;
+  }
+  .ffColors {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-height: 550px) {
+  #reviewSource:has(.followBar) {
+    position: relative;
+    top: auto;
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm1Face .ff-knob i {
+    transition: none;
+  }
+}
+
+.followPiano {
+  display: none;
+  position: relative;
+  height: clamp(72px, 9vw, 118px);
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #111;
+}
+.followPiano i {
+  position: absolute;
+  top: 0;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 6px;
+  font:
+    10px ui-monospace,
+    monospace;
+  color: #3a4149;
+}
+.followPiano .natural {
+  height: 100%;
+  border-right: 1px solid #1a1929;
+  background: linear-gradient(#aaadbb, #f3f2ec);
+  border-radius: 0 0 3px 3px;
+  box-shadow: inset 0 -4px #0002;
+}
+.followPiano .accidental {
+  height: 62%;
+  z-index: 1;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(#101012, #33313c);
+  box-shadow:
+    0 3px 3px #0008,
+    inset 0 -4px #0007;
+}
+.followPiano .on {
+  background: #7fe7c8;
+  box-shadow:
+    inset 0 -5px #2457454d,
+    0 0 8px #67f2d2;
+}
+.followPiano .accidental.on {
+  background: #ffab80;
+}
+.followBar.allOctaves {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.allOctaves .followPiano {
+  display: block;
+}
+.allOctaves :is(.followKeys, .followZoom, .followInfo span) {
+  display: none;
+}
+.allOctaves .followInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.allOctaves .followNames {
+  margin: 0;
+  font-size: 16px;
+}
+.followHead b {
+  margin-right: auto;
+}
+#workspace .followKeys .fm1Face[data-color] .ff-note:not([data-sounding]) kbd:not(:empty) {
+  color: var(--ff-ink, #241818);
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 660px) {
+  #machine .pTools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #machine .pTools #pPanic {
+    margin: 0;
+  }
+  #machine .pTools:has(#pWav[hidden]) #pPanic {
+    grid-column: span 2;
+  }
+  .followHead {
+    display: flex;
+    flex: none;
+  }
+  .followHead b,
+  .followZoom {
+    display: none;
+  }
+  .followHead button {
+    font-size: 11px;
+  }
+  .followInfo,
+  .allOctaves .followInfo {
+    justify-content: space-between;
+  }
+  .followPiano i {
+    font-size: 8px;
+  }
+  .followBar .followNames {
+    font-size: 13px;
+  }
+}
+@media (max-width: 368px) {
+  #machine .pTools button {
+    padding-inline: 1px;
+    font-size: 11px;
+  }
+  .pTools .ffSwatch {
+    width: 10px;
+    height: 10px;
+  }
+}
+#pHardware {
+  color: #b9dcd0;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.followPiano i {
+  white-space: nowrap;
+}
