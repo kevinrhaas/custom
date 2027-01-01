@@ -1,11 +1,12 @@
-import { assignEdit, songRef, addFromLibrary } from './projects.mjs?v=walk1'
+import { createPanel } from './panel.mjs'
+import { assignEdit, songRef, addFromLibrary } from './projects.mjs?v=orange1'
 import * as cloud from './sync.mjs?v=walk1'
-import { homePage, cloudPanel } from './home.mjs?v=walk1'
+import { homePage, cloudPanel } from './home.mjs?v=orange1'
 import { sketch } from './patterns.mjs?v=canvas1'
-import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=canvas1'
-import { Hardware, delay, programFor } from './hardware.mjs?v=canvas1'
+import { scenes, colors, design, sysex, modes, routes } from './engine.mjs?v=orange1'
+import { Hardware, delay, programFor } from './hardware.mjs?v=orange1'
 import { Player } from './player.mjs?v=walk1'
-import { wav, midi, download, USB, score, portableMidi } from './files.mjs?v=projects1'
+import { wav, midi, download, USB, score, portableMidi } from './files.mjs?v=orange1'
 import {
   $,
   keys,
@@ -23,7 +24,7 @@ import {
 import { Samples, timbres, voiceIndex, renderMix } from './sample.mjs?v=canvas1'
 import { fresh, board, notes, rowsFrom, meter } from './clips.mjs?v=canvas1'
 import { canvasEditor } from './canvas.mjs?v=walk1'
-import { chicago } from './chicago.mjs?v=walk1'
+import { chicago } from './chicago.mjs?v=orange1'
 import { openCamera } from './camera.mjs?v=walk1'
 icons()
 const hw = new Hardware(),
@@ -34,6 +35,7 @@ const dialog = $('dialog'),
   body = $('content'),
   workspace = $('workspace')
 const draftKey = cloud.scoped('fm1.desk.2')
+let panelSession
 let cameraSession, projectSession, assignment
 let scene = fresh(scenes[2]),
   route = 1,
@@ -127,6 +129,7 @@ function persist() {
   }
 }
 function state() {
+  panelSession?.recordState()
   $('play').innerHTML = icon(playing ? 'pause' : 'play')
   $('play').disabled = busy
   $('liveMode').classList.toggle('on', live)
@@ -413,9 +416,10 @@ player.onerror = (e) => {
   playing = ''
   state()
   error(e)
-  if (live) hw.restore().catch(error)
+  if (!panelSession && live) hw.restore().catch(error)
 }
 hw.onlost = () => {
+  panelSession?.lost()
   if (live && page === 'camera') cameraSession?.lost()
   if (live) {
     player.halt(false)
@@ -429,15 +433,17 @@ hw.onlost = () => {
 usb.onlost = () => {
   clearTimeout(recordTimer)
   state()
+  panelSession?.recordState()
   notice('FM-1 Audio disconnected.')
 }
 window.addEventListener('pagehide', () => {
   player.halt(false)
   stopHear()
-  if (live) hw.restore().catch(() => {})
+  if (panelSession) panelSession.offline().catch(() => {})
+  else if (live) hw.restore().catch(() => {})
 })
 window.addEventListener('beforeunload', (e) => {
-  if (usb.recording || player.running || hw.changed.size) {
+  if (usb.recording || player.running || hw.changed.size || panelSession?.live) {
     e.preventDefault()
     e.returnValue = true
   }
@@ -446,6 +452,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && player.running) keepAwake()
 })
 window.onkeydown = (e) => {
+  if (page === 'device') return
   if (dialog.open || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return
   if (e.key === 'Escape') {
     if (page !== 'studio') return $('studio').click()
@@ -522,7 +529,7 @@ async function guard(f) {
   try {
     await f()
   } catch (e) {
-    if (live && !playing && hw.ready && hw.changed.size) {
+    if (!panelSession && live && !playing && hw.ready && hw.changed.size) {
       try {
         await hw.restore()
       } catch {
@@ -925,11 +932,13 @@ function disconnect() {
       try {
         if (hw.ready) {
           await stop(false)
-          await hw.restore()
+          if (panelSession) await panelSession.offline()
+          else await hw.restore()
           hw.port.onstatechange = null
           await Promise.all([hw.input.close(), hw.port.close()])
           hw.ready = false
           hw.port = hw.input = null
+          panelSession?.lost()
         } else if (usb.recording) await finishRecording()
         if (usb.ready) usb.disconnect()
         live = loop = false
@@ -965,15 +974,16 @@ function device() {
         ? '<div class="dialogActions"><button id="backup" class="outline">Download snapshot</button><button id="unlink" class="outline">Restore & disconnect</button></div>'
         : '') +
       '<h3>Performance setup</h3><p>In PRESETS, select Voice 1 on channel 1. In GLOBE, enable one Voice per numbered channel. Turn off Omni and leave the hardware sequencer stopped. Use 3 parts for the recorded setup or 8 for independent instruments.</p>' +
-      '<p>Live FM design changes the selected edit buffer. Avoid SAVE on the synth. Press Stop to restore the original buffer and shared effects. Program changes on other channels are temporary selections and may need to be reselected manually.</p>' +
+      '<p>Live FM design changes the selected edit buffer. Avoid SAVE on the synth. In Compose, press Stop to restore the original buffer and shared effects. In Device, return to Browser FM before unplugging. Program changes on other channels are temporary selections and may need to be reselected manually.</p>' +
       '<button class="outline" id="setup">Routing and standalone guide</button>',
   )
   $('link').disabled = !navigator.requestMIDIAccess
   $('link').onclick = () =>
     guard(async () => {
       if (!hw.ready) await hw.connect()
-      await setMode(true)
+      if (page !== 'device') await setMode(true)
       close()
+      if (panelSession) return panelSession.connected()
       if (page === 'home') renderHome()
       notice('FM-1_016 verified · Ready for live playback')
     })
@@ -1515,7 +1525,7 @@ function cards() {
       (s) => `<article class="songcard">
  <div class="sleeve">${art(s.id)}<button class="star" aria-label="Favorite ${text(s.name)}" aria-pressed="${stars.includes(key(s))}">${icon('star')}</button><button class="listen" aria-label="Listen to ${text(s.name)}">${icon(auditionId === key(s) ? 'stop' : 'play')}</button></div>
  <div class="cardinfo"><small>${s.savedAt ? (s.fromPhone ? 'iPhone · ' : s.camera ? 'Camera · ' : 'Song · ') + new Date(s.savedAt).toLocaleDateString() : 'Example · Recording'}</small><h2>${text(s.name)}</h2><p>${keys[s.key]} · ${s.bpm} BPM · ${s.bars ? s.bars + ' bars' : time(s.duration || 60)}</p>
- <div class="actions"><button class="open outline">${s.savedAt ? 'Open' : 'Edit copy'}</button><button class="addToProject" aria-label="Add to score" title="Add to score">${icon('city')}</button>${s.savedAt ? '<button title="Duplicate" aria-label="Duplicate" class="dup">' + icon('copy') + '</button><button title="Delete" aria-label="Delete" class="del">' + icon('trash') + '</button>' : '<button class="originalWav" title="Download original recording as WAV" aria-label="Download original recording as WAV">' + icon('download') + ' WAV</button>'}</div></div></article>`,
+ <div class="actions"><button class="open outline">${s.savedAt ? 'Open' : 'Edit copy'}</button><button class="toDevice" aria-label="Open voice on FM-1 panel" title="Open voice on FM-1 panel">${icon('keyboard')}</button><button class="addToProject" aria-label="Add to score" title="Add to score">${icon('city')}</button>${s.savedAt ? '<button title="Duplicate" aria-label="Duplicate" class="dup">' + icon('copy') + '</button><button title="Delete" aria-label="Delete" class="del">' + icon('trash') + '</button>' : '<button class="originalWav" title="Download original recording as WAV" aria-label="Download original recording as WAV">' + icon('download') + ' WAV</button>'}</div></div></article>`,
     )
     .join('')
   for (const [i, el] of [...$('shelf').children].entries()) {
@@ -1526,6 +1536,7 @@ function cards() {
         archive()
         await choose(s)
       })
+    el.querySelector('.toDevice').onclick = () => navigate('device', s)
     el.querySelector('.addToProject').onclick = () => addFromLibrary(s, { modal, notice, close })
     el.querySelector('.star').onclick = () => {
       localStorage.setItem(
@@ -1603,16 +1614,48 @@ review.onended = () => {
     cards()
   }
 }
-function navigate(id) {
+function navigate(id, source) {
   return guard(async () => {
     if (id === page) return
     if (usb.recording) return notice('Finish the USB take first.')
     if ($('beatRail') && !$('beatRail').hidden) return notice('Finish or cancel your camera take first.')
+    if (panelSession) {
+      await panelSession.destroy()
+      panelSession = null
+    }
     if (page === 'studio') await stop()
     stopHear()
     leave()
     if (id === 'studio') {
       state()
+      return
+    }
+    if (id === 'device') {
+      showPage(id, 'Play the FM-1', '', '<div id="machine"></div>')
+      panelSession = createPanel($('machine'), {
+        source, scene, hw, connect: device, modal, close, notice, list, usb,
+        capture: (name) => guard(async () => {
+          if (usb.recording) return finishRecording(name)
+          if (!panelSession?.live) return notice('Choose Live FM-1 before recording over USB.')
+          if (!usb.ready) await usb.connect()
+          await usb.ctx.resume()
+          if (!panelSession?.live) return
+          usb.start()
+          recordTimer = setTimeout(() => {
+            if (usb.recording) guard(() => finishRecording(name))
+          }, 600000)
+          notice('Recording the FM-1 in stereo. Finish WAV saves the take. Limit 10 minutes.')
+        }),
+        draftKey: cloud.scoped('fm1.panel.1'),
+        signedIn: !!cloud.account,
+        save: (song, name) => storeCopy(song, name),
+        compose: (song) => guard(async () => {
+          archive()
+          await panelSession.destroy()
+          panelSession = null
+          await choose(song)
+        }),
+      })
       return
     }
     if (id === 'home') return home()
@@ -1677,13 +1720,13 @@ function navigate(id) {
     )
   })
 }
-for (const id of ['home', 'studio', 'saved', 'chicago', 'camera']) $(id).onclick = () => navigate(id)
+for (const id of ['home', 'studio', 'device', 'saved', 'chicago', 'camera']) $(id).onclick = () => navigate(id)
 
-async function finishRecording() {
+async function finishRecording(name = panelSession?.name || scene.name) {
   clearTimeout(recordTimer)
   const chunks = await usb.stop()
   if (chunks.some((a) => a.some((v) => Math.abs(v) > 0.00002))) {
-    download(scene.name + ' - FM1 USB.wav', wav(chunks, usb.ctx.sampleRate))
+    download(name + ' - FM1 USB.wav', wav(chunks, usb.ctx.sampleRate))
     notice('USB recording finished.')
   } else notice('No signal from FM-1 Audio. Check the instrument level and USB connection.')
   state()
@@ -2008,4 +2051,4 @@ const start = location.hash === '#projects' ? 'chicago' : location.hash.slice(1)
 if (start === 'hooks') {
   $('myHooks').click()
   $('palette').classList.add('expanded')
-} else if (start !== 'studio') navigate(['chicago', 'camera', 'saved'].includes(start) ? start : 'home')
+} else if (start !== 'studio') navigate(['chicago', 'device', 'camera', 'saved'].includes(start) ? start : 'home')

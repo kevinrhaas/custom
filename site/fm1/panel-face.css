@@ -1,0 +1,326 @@
+/* All lengths scale with the face width, including cap bevels and key travel. */
+.fm1Face {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1024/618;
+  position: relative;
+  isolation: isolate;
+  border-radius: 6% / 10%;
+  color: #fff7ef;
+  background:
+    radial-gradient(ellipse at 56% -15%, #f691522e, transparent 65%),
+    linear-gradient(120deg, #bd512e, #dc6b3d 27%, #c65631 75%, #d16538);
+  box-shadow:
+    inset 0 1px 2px #ffd3ac9c,
+    inset 0 -2px 2px #6925105e,
+    0 4px 0 #84341e,
+    0 8px 7px #08020261,
+    0 18px 32px #0905034f;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.fm1Face:before,
+.fm1Face:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.fm1Face:before {
+  box-shadow:
+    inset 0.25cqw 0.67cqw 0.15cqw #ffae7059,
+    inset -0.24cqw -0.32cqw 0.24cqw #8e322626;
+}
+.fm1Face:after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.57' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+.fm1Face > * {
+  position: absolute;
+  box-sizing: border-box;
+}
+.fm1Face .ff-bezel {
+  border-radius: 14%;
+  background: linear-gradient(115deg, #161417, #09090c 54%, #15141a);
+  box-shadow:
+    0 -0.14cqw 0.09cqw 0.05cqw #702918,
+    0 0.16cqw 0.14cqw #ffad72,
+    inset 0 0.17cqw 0.21cqw #54505442;
+}
+.fm1Face .fm1LCD {
+  overflow: hidden;
+  background: #283a41;
+  box-shadow:
+    0 0 0.1cqw 0.2cqw #060608,
+    0 0.24cqw 0.1cqw #64637341;
+  border-radius: 0.12cqw;
+}
+.fm1Face .ff-brand {
+  color: #fff3e8;
+  filter: drop-shadow(0 0.11cqw 0.045cqw #863621);
+}
+.fm1Face .ff-well {
+  border-radius: 4.2% / 17%;
+  background: linear-gradient(170deg, #af5d49, #994637 80%);
+  box-shadow:
+    0 0.14cqw 0.13cqw #f39d68,
+    0 -0.1cqw 0.1cqw #702211,
+    inset 0 0 0.14cqw 0.1cqw #4b170e,
+    inset 0 0.3cqw 0.65cqw #44130970,
+    inset 0 -0.52cqw 0.42cqw #c5715652;
+}
+.fm1Face .ff-oct {
+  border-radius: 6% / 16%;
+}
+.fm1Face .ff-bank {
+  border-radius: 4.5% / 12%;
+}
+.fm1Face .ff-pin {
+  border-radius: 50%;
+  background: #1f0b0a;
+  box-shadow:
+    inset 0.1cqw 0.18cqw 0.16cqw #0a0404,
+    0 0.1cqw 0.08cqw #ed9970;
+}
+.fm1Face .ff-caption {
+  position: absolute;
+  width: 165%;
+  left: -32.5%;
+  bottom: 108%;
+  text-align: center;
+  font:
+    500 1.46cqw/1.1 ui-monospace,
+    'SFMono-Regular',
+    Menlo,
+    monospace;
+  color: #fff9ec;
+  text-shadow: 0 0.1cqw 0.14cqw #6d2d17;
+  text-transform: uppercase;
+  letter-spacing: -0.018cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fm1Face .ff-knob {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 41% 42%, #37363a 28%, #0c0b0c 58%, #2c2425 64%, #130e0e 69%);
+  box-shadow:
+    0 0.1cqw 0.22cqw #35140f,
+    0.38cqw 0.72cqw 0.5cqw #5e1d1064,
+    1.6cqw 2.4cqw 1cqw #6924155c,
+    -0.1cqw -0.09cqw 0.21cqw #ffb27885;
+  transition: filter 120ms;
+}
+.fm1Face .ff-knob i {
+  position: absolute;
+  inset: 2% 5% 8% 2%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#141213 0deg, #3d3738 6deg, #0a0a0b 11deg, #140e0f 18deg);
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 105ms ease-out;
+}
+.fm1Face .ff-knob:after,
+.fm1Face .ff-knob i:after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.fm1Face .ff-knob:after {
+  inset: 10% 16% 18% 10%;
+  background: linear-gradient(155deg, #3c3b3d, #171719 71%);
+  box-shadow:
+    inset 0.06cqw 0.13cqw 0.13cqw #ffffff38,
+    inset -0.09cqw -0.2cqw 0.14cqw #070608c9,
+    0.09cqw 0.18cqw 0.3cqw #0008;
+}
+.fm1Face .ff-knob i:after {
+  background: #fce7cd;
+  inset: 1% 45% 88%;
+}
+.fm1Face .ff-dial:has([data-dial='master']) .ff-knob i {
+  background: #1f1a1a;
+}
+.fm1Face .ff-dial:has([data-dial='master']) .ff-knob i:after {
+  inset: 1% 43% 79%;
+  box-shadow: 0 0 0.16cqw white;
+}
+.fm1Face .ff-dial input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.fm1Face .ff-dial:has(:is(:hover, :focus-visible)) .ff-knob {
+  filter: brightness(1.32);
+}
+.fm1Face .ff-dial:has(input.ff-down) .ff-knob i {
+  transition: none;
+}
+.fm1Face .ff-dial:has(input:disabled) {
+  opacity: 0.67;
+}
+.fm1Face button.ff-pad,
+.fm1Face button.ff-pad:enabled:hover {
+  background: none;
+  color: #211414;
+  border: none;
+  padding: 0;
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+  display: block;
+  margin: 0;
+  font:
+    800 1.26cqw/1.03 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-shadow: 0 0.08cqw 0.12cqw #ffc7a536;
+}
+.fm1Face .ff-pad > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  inset: 6% 6% 10%;
+  background: linear-gradient(149deg, #c0745c, #a95645 66%, #a95642);
+  border-radius: 12%;
+  box-shadow:
+    inset 0.15cqw 0.26cqw 0.34cqw #ffbc902f,
+    inset -0.08cqw -0.22cqw 0.26cqw #601e1669,
+    0 0.34cqw 0.08cqw #7e3326,
+    0.38cqw 0.77cqw 0.5cqw #43130ea8,
+    -0.34cqw 0.55cqw 0.62cqw #53181491,
+    -0.16cqw -0.36cqw 0.34cqw #ffc2963d;
+  transition:
+    transform 85ms,
+    box-shadow 85ms,
+    filter 120ms;
+  pointer-events: none;
+}
+.fm1Face .ff-switch b {
+  font-weight: inherit;
+  border-bottom: 0.13cqw solid currentColor;
+  padding-bottom: 0.12cqw;
+  margin-bottom: 0.12cqw;
+}
+.fm1Face .ff-switch[aria-pressed='true'] > span {
+  color: #d1fffa;
+  text-shadow:
+    0 0 0.44cqw #6ffffa,
+    0 0.08cqw 0.16cqw #190f0a;
+}
+.fm1Face .ff-switch[data-switch='rec'][aria-pressed='true'] > span {
+  color: #ffede3;
+  text-shadow: 0 0 0.5cqw #ff4d24;
+}
+.fm1Face .ff-switch[data-oct='1'] > span,
+.fm1Face .ff-switch[data-oct='2'] > span {
+  animation: ffOct 1.4s ease-in-out infinite alternate;
+}
+.fm1Face .ff-switch[data-oct='2'] > span {
+  animation-duration: 0.48s;
+}
+@keyframes ffOct {
+  to {
+    color: #362421;
+    text-shadow: none;
+  }
+}
+.fm1Face .ff-note > span {
+  inset: 1% 7% 6%;
+  border-radius: 50% / 26%;
+  background: linear-gradient(116deg, #b96c54, #a85544 55%, #aa5a47);
+}
+.fm1Face .ff-note i {
+  width: 14%;
+  height: 57%;
+  background: linear-gradient(#292328, #393335);
+  border-radius: 0.42cqw;
+  box-shadow:
+    inset 0.1cqw 0.16cqw 0.15cqw #160c0c9c,
+    0 0.13cqw 0.13cqw #ee93736b;
+}
+.fm1Face .ff-note b {
+  font-size: 1.08cqw;
+  font-weight: 800;
+  margin-top: 0.65cqw;
+}
+.fm1Face .ff-note b:empty,
+.fm1Face .ff-note kbd,
+.fm1Face .ff-note small {
+  display: none;
+}
+.fm1Face .ff-note:has(b:not(:empty)) i {
+  height: 32%;
+}
+.fm1Face.ff-letters .ff-note kbd:not(:empty) {
+  display: block;
+  order: -1;
+  padding: 0.15cqw 0.47cqw;
+  min-width: 1.96cqw;
+  color: #2d1513;
+  background: #ffe3bf;
+  border-radius: 0.4cqw;
+  box-shadow: 0 0.14cqw 0.19cqw #55271bbe;
+  font:
+    700 1.45cqw/1.2 ui-monospace,
+    Menlo,
+    monospace;
+  margin-bottom: 0.56cqw;
+}
+.fm1Face.ff-letters .ff-note i {
+  height: 24%;
+}
+.fm1Face.ff-letters .ff-note:has(b:empty) small {
+  display: block;
+  margin-top: 0.46cqw;
+  font:
+    700 1.19cqw/1.15 Arial,
+    sans-serif;
+}
+.fm1Face .ff-note:is([aria-pressed='true'], .ff-down) i {
+  background: #b7fff3;
+  box-shadow:
+    0 0 0.35cqw #7feade,
+    0 0 0.8cqw #64ede5,
+    inset 0 0 0.18cqw white;
+}
+.fm1Face .ff-note.ff-selected b {
+  color: #d0fff6;
+  text-shadow: 0 0 0.6cqw #53c9c0;
+}
+@media (hover: hover) {
+  .fm1Face .ff-pad:hover > span {
+    filter: brightness(1.12);
+  }
+}
+.fm1Face .ff-pad.ff-down > span {
+  transform: translateY(0.33cqw) scale(0.98);
+  box-shadow:
+    inset 0.1cqw 0.22cqw 0.35cqw #7e352885,
+    0 0.22cqw 0.42cqw #501914;
+}
+.fm1Face .ff-pad:focus-visible > span,
+.fm1Face .ff-dial:has(input:focus-visible) .ff-knob {
+  outline: max(2px, 0.22cqw) solid #bffff4;
+  outline-offset: 0.15cqw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm1Face .ff-pad > span,
+  .fm1Face .ff-knob,
+  .fm1Face .ff-knob i {
+    transition: none;
+    animation: none !important;
+  }
+}

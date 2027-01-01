@@ -1,7 +1,9 @@
 // Portable project files contain score data only. Built-in music and FX use
 // catalog IDs. Private songs are embedded once, even across several sections.
-import { chicagoYears, scenes, sysex } from './engine.mjs?v=canvas1'
+import { chicagoYears, scenes } from './engine.mjs?v=canvas1'
 import { places } from './map-plan.mjs'
+import { validatedSequence } from './panel-seq.mjs'
+import { encodeVoice } from './panel-voice.mjs'
 
 const format = 'fm1-score-project'
 export const maxArchiveBytes = 8_000_000
@@ -40,15 +42,16 @@ function song(s) {
   for (const k of ['density', 'complexity', 'variation', 'intensity']) check(within(s[k], 0, 100))
   check(list(s.fx, 24) && s.fx.every((n) => int(n, 0, 127)) && list(s.tracks, 8))
   const v = s.voice
-  check(
-    str(v.name) &&
-      list(v.ops, 6) &&
-      v.ops.every((op) => list(op, 21)) &&
-      int(v.algorithm, 1, 32) &&
-      int(v.feedback, 0, 7),
-  )
-  sysex(v)
-  result.voice = pick(v, 'name ops algorithm feedback')
+  check(v && str(v.name))
+  encodeVoice(v) // The same per-field validation as a voice exported to the instrument.
+  result.voice = pick(v, 'name nameBytes ops algorithm feedback pitch lfo oscSync transpose operatorEnable')
+  if (s.panelSeq != null) result.panelSeq = validatedSequence(s.panelSeq)
+  if (s.performance != null) {
+    const p = s.performance
+    check(int(p.octave, -3, 3) && int(p.shift, -12, 12) && int(p.velocity, 1, 127))
+    check(int(p.chord, 0, 5) && int(p.mono, 0, 1) && int(p.master, 0, 100))
+    result.performance = pick(p, 'octave shift velocity chord mono master')
+  }
   result.tracks = s.tracks.map((t) => {
     check(
       str(t.role) &&

@@ -1,3 +1,4 @@
+import { encodeVoice } from './panel-voice.mjs'
 import {barOf} from './clips.mjs?v=canvas1'
 // Voice pairs, listed in wire order (6→5, 4→3, 2→1) for algorithm 5.
 // Name, attack rate, release rate, sustain, modulation level, ratios, detune, upper partial, feedback
@@ -57,37 +58,7 @@ export function design(index) {
   return { name, ops, feedback, algorithm: 5 }
 }
 export function sysex(v) {
-  const a = [
-    ...v.ops.flat(),
-    85,
-    63,
-    63,
-    63,
-    50,
-    50,
-    50,
-    50,
-    v.algorithm - 1,
-    v.feedback,
-    0,
-    24,
-    36,
-    2,
-    0,
-    0,
-    4,
-    1,
-    24,
-    ...Array.from(
-      v.name
-        .replace(/[^ -~]/g, ' ')
-        .slice(0, 10)
-        .padEnd(10),
-      (l) => l.charCodeAt(0),
-    ),
-  ]
-  if (a.length !== 155 || a.some((x) => !Number.isInteger(x) || x < 0 || x > 127))
-    throw Error('Invalid voice')
+  const a = encodeVoice(v)
   return [240, 67, 0, 0, 1, 27, ...a, -a.reduce((s, x) => s + x, 0) & 127, 247]
 }
 // title, tonic, mode, bpm, scale-degree roots, melody contour, harmonic rhythm,

@@ -1,4 +1,4 @@
-import { backup, recover, maxArchiveBytes } from './project-archive.mjs'
+import { backup, recover, maxArchiveBytes } from './project-archive.mjs?v=orange1'
 import { mapRoom } from './map-room.mjs'
 import { $, icon, text, options, time } from './ui.mjs?v=home1'
 import { scenes, chicagoYears } from './engine.mjs?v=canvas1'

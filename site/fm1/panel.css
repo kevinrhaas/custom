@@ -1,0 +1,574 @@
+#workspace.device {
+  max-width: 1520px;
+  margin: auto;
+  padding: clamp(14px, 2.2vw, 38px) clamp(16px, 3vw, 48px) 70px;
+}
+.device .workTitle {
+  display: none;
+}
+#machine {
+  --edge: #313139;
+  --lit: #9cebd4;
+  --base: #19191f;
+  --paper: #efeef2;
+}
+.pTop,
+.pTools,
+.pReadout,
+.pRow,
+.pActions,
+.pBottom,
+.pRoute > div,
+#pModes,
+#pDetail,
+.pChoices {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pTop {
+  margin-bottom: 22px;
+  gap: 24px;
+}
+.pTitle {
+  min-width: 0;
+  flex: 1;
+}
+.pTitle h1 {
+  font-size: clamp(24px, 2.45vw, 39px);
+  font-weight: 580;
+  line-height: 1.13;
+  letter-spacing: -0.038em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pEyebrow {
+  display: block;
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+.pRoute > div,
+.pTools,
+.pInspector {
+  background: var(--base);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 4px;
+}
+.pRoute > div {
+  gap: 2px;
+}
+#machine button[aria-pressed='true']:not(.ff-pad),
+.pChoices button[aria-pressed='true'] {
+  background: #44302a;
+  color: #ffb393;
+}
+#machine #pLive[aria-pressed='true'],
+#machine #pHold[aria-pressed='true'] {
+  background: #1c3832;
+  color: var(--lit);
+}
+#workspace #pStatus {
+  font-size: 12px;
+  text-align: center;
+  display: block;
+  margin-top: 4px;
+  color: #bfbcca;
+}
+.pBench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 24vw, 345px);
+  gap: clamp(18px, 2.6vw, 42px);
+  align-items: start;
+}
+.pDesk {
+  min-width: 0;
+}
+.pTools {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.pTools button,
+.pReadout button,
+.pBottom button,
+#pDetail button,
+.pInspector #pHints,
+#pModes button {
+  font-size: 13px;
+  min-height: 34px;
+}
+#pPanic {
+  margin-left: auto;
+}
+.pStage {
+  padding: 18px 4px 26px;
+}
+#pCase {
+  max-width: 1100px;
+  margin: auto;
+}
+.fm1Face .fm1LCD svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pReadout {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--quiet);
+  padding-left: 6px;
+}
+.pReadout strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c7c7d3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#pRange {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pInspector {
+  padding: 15px 17px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: inset 0 1px #ffffff04;
+}
+.pRow,
+.pBottom {
+  justify-content: space-between;
+}
+.pInspector .pEyebrow {
+  margin: 0;
+}
+.pPages {
+  background: #101014;
+  border-radius: 9px;
+  gap: 0;
+}
+.pPages button {
+  font-size: 19px;
+  line-height: 1.25;
+  min-width: 36px;
+}
+.pPages #pPage {
+  font-size: 14px;
+  color: var(--paper);
+  white-space: normal;
+  padding: 7px 0;
+  flex: 1;
+}
+#pModes,
+#pDetail {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(4, 1fr);
+}
+#pModes button,
+#pDetail button,
+.pChoices button,
+.pBottom button,
+.pTools button {
+  background: #212127;
+  border: 1px solid #ffffff08;
+}
+#pModes button,
+#pDetail button {
+  padding: 5px;
+}
+#pDetail:empty {
+  display: none;
+}
+#pDetail:has(#pSteps) {
+  grid-template-columns: 1fr;
+}
+#pDetail:has(#pInit) {
+  grid-template-columns: repeat(3, 1fr);
+}
+#pControls {
+  display: grid;
+  gap: 10px;
+}
+.pParam label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dddce3;
+  font-size: 14px;
+}
+.pParam label span {
+  color: #aaa8b6;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.pParam output {
+  margin-left: auto;
+  color: var(--lit);
+  font:
+    13px ui-monospace,
+    Menlo,
+    monospace;
+}
+.pParam input[type='range'] {
+  display: block;
+  margin: 5px 0 0;
+  width: 100%;
+  height: 18px;
+  cursor: ew-resize;
+}
+#pAssist {
+  position: relative;
+  background: #232329;
+  border-radius: 10px;
+  padding: 14px;
+}
+#pAssist b {
+  color: var(--paper);
+  font-size: 14px;
+}
+#workspace #pTip {
+  font-size: 13px;
+  color: #bfbec9;
+  line-height: 1.45;
+  margin: 5px 0 0;
+}
+#pDismiss {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+#pDismiss svg {
+  width: 15px;
+  height: 15px;
+}
+.pBottom {
+  margin-top: auto;
+  border-top: 1px solid var(--edge);
+  padding-top: 13px;
+}
+.pBottom button {
+  flex: 1;
+}
+#pCompose {
+  color: #ffb696;
+}
+#pMusic:not(:empty) {
+  margin-top: 22px;
+}
+.pField {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  margin: 18px 0;
+}
+.pField input,
+.pSearch,
+.pField select,
+#pVoiceName {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #111116;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#pRenameOK {
+  margin-top: 10px;
+}
+.pChoices {
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.pChoices button {
+  min-height: 40px;
+  padding: 8px 13px;
+}
+#pCatalog {
+  max-height: 41vh;
+  overflow: auto;
+  margin: 12px 0;
+}
+#pCatalog button {
+  width: 100%;
+  justify-content: space-between;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+}
+#pCatalog span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#pCatalog small {
+  display: block;
+  font-weight: 400;
+  color: var(--quiet);
+  margin-top: 4px;
+}
+#pCatalog b {
+  margin-left: auto;
+  color: var(--orange);
+  font-weight: 500;
+}
+#pCatalog svg {
+  flex: none;
+}
+#machine.zoom .pBench {
+  grid-template-columns: 1fr;
+}
+#machine.zoom .pStage {
+  overflow-x: auto;
+}
+#machine.zoom #pCase {
+  min-width: 750px;
+}
+#machine.zoom #pControls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 26px;
+}
+#workspace .songcard .actions {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+#workspace .songcard .actions button {
+  padding-inline: 7px;
+}
+@media (min-width: 1191px) and (max-width: 1410px) {
+  header nav {
+    gap: 3px;
+  }
+  header nav button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 1040px) {
+  .pTop {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pBench {
+    grid-template-columns: 1fr;
+  }
+  #pControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 26px;
+  }
+  .pInspector {
+    position: relative;
+  }
+  #pModes {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .pStage {
+    padding-bottom: 20px;
+  }
+  #pModes button {
+    min-width: 0;
+  }
+}
+@media (max-width: 890px) {
+  .pTop .pActions {
+    width: 100%;
+  }
+  .pActions button {
+    flex: 1;
+  }
+  .pTop {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 660px) {
+  #workspace.device {
+    padding: 15px 10px 42px;
+  }
+  .pTop {
+    gap: 12px;
+  }
+  .pRoute > div button,
+  .pActions button,
+  .pTools button,
+  .pReadout button {
+    padding: 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pTools {
+    justify-content: space-between;
+  }
+  #pPanic {
+    margin-left: 0;
+  }
+  .pTools button svg,
+  .pRoute button svg {
+    display: none;
+  }
+  .pTitle h1 {
+    font-size: 21px;
+  }
+  .pEyebrow {
+    font-size: 10px;
+  }
+  #workspace #pStatus {
+    font-size: 10px;
+  }
+  .pStage {
+    padding: 14px 2px 12px;
+  }
+  .pBench {
+    gap: 12px;
+  }
+  .pReadout,
+  .pReadout strong {
+    font-size: 11px;
+  }
+  .pInspector {
+    padding: 10px 12px;
+  }
+  #pModes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #pControls,
+  #machine.zoom #pControls {
+    gap: 10px 14px;
+  }
+  .pParam label {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pParam output {
+    font-size: 11px;
+  }
+  .pParam label span {
+    display: none;
+  }
+  header nav button {
+    font-size: clamp(10px, 2.95vw, 13px);
+    padding-inline: 1px;
+  }
+}
+@media (max-width: 370px) {
+  .pTools button {
+    font-size: 11px;
+    padding: 6px 4px;
+  }
+  .pActions button svg {
+    display: none;
+  }
+  .pTitle {
+    min-width: 97px;
+  }
+  .pRoute > div button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#machine) dialog[open],
+  #pMusic:not(:empty) {
+    animation: pOpen 0.2s ease-out;
+  }
+  @keyframes pOpen {
+    from {
+      opacity: 0.2;
+      transform: translateY(7px) scale(0.99);
+    }
+  }
+}
+
+#workspace .fm1Face.ff-letters .ff-note:has(b:empty) small {
+  font:
+    700 1.28cqw/1.1 Arial,
+    sans-serif;
+  color: #ffead7;
+  margin-top: 0.46cqw;
+  text-shadow: 0 0.12cqw 0.16cqw #662d21;
+}
+#shelf .cardinfo .actions .open {
+  min-width: max-content;
+}
+#shelf.rowsView .cardinfo h2 {
+  max-width: 100%;
+}
+@media (min-width: 671px) {
+  #shelf:not(.rowsView) {
+    grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  }
+}
+@media (max-width: 358px) {
+  #shelves .switch {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+}
+#workspace .sqSteps small {
+  font-size: 11px;
+  line-height: 12px;
+  margin: 0;
+  color: inherit;
+}
+#workspace .sqSteps button {
+  transition: none;
+}
+#workspace .sqSteps button:not(.sqNow, .sqHas) {
+  color: #b7b7c4;
+}
+#machine #pAssist[hidden] {
+  display: none;
+}
+#pZoom[aria-pressed='true'] {
+  position: relative;
+}
+#machine .pDesk .pTools button:hover,
+#machine #pModes button:hover,
+#machine .pBottom button:hover {
+  border-color: #8d7870;
+}
+@media (max-width: 660px) {
+  #machine:not(.zoom) .ff-note:has(b:empty) small {
+    font-size: 1.65cqw;
+  }
+  #machine:not(.zoom) .ff-note kbd:not(:empty) {
+    font-size: 2cqw;
+  }
+}
+#machine #pWav {
+  color: var(--lit);
+}
+#machine #pWav[data-taking='true'] {
+  color: #ffd8d8;
+  background: #642d34;
+}
+#machine #pWav svg {
+  width: 14px;
+  height: 14px;
+}
+#machine #pWav[hidden] {
+  display: none;
+}
+#machine #pZoom[aria-pressed='true'] {
+  color: var(--orange);
+}
+#machine .pStage {
+  scrollbar-color: #776258 transparent;
+}
+body:has(#machine) dialog[open] {
+  animation-name: pAssistDialog;
+}
+@keyframes pAssistDialog {
+  from {
+    transform: translateY(8px) scale(0.97);
+  }
+}

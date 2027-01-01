@@ -2,7 +2,7 @@ import { stopWalk } from './map-room.mjs'
 import { scoped } from './sync.mjs?v=walk1'
 import { $, icon, text, options, time } from './ui.mjs?v=canvas1'
 import { chicagoYears } from './engine.mjs?v=canvas1'
-import { builder } from './projects.mjs?v=walk1'
+import { builder } from './projects.mjs?v=orange1'
 import { renderMix } from './sample.mjs?v=canvas1'
 import { download, wav, score as events } from './files.mjs?v=canvas1'
 let sectionPlaying,

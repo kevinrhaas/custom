@@ -1,0 +1,203 @@
+.sqBox {
+  --seq-mint: var(--mint, #7cdfcc);
+  --seq-peach: var(--orange, #ff9a71);
+  container-type: inline-size;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.sqBox :is(.sqHead, .sqEdit, .sqSwitch, .sqMotions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sqBox :is(.sqHead, .sqEdit, .sqMotions) {
+  margin: 14px 0;
+}
+.sqBox .sqHead {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.sqBox button {
+  border-radius: 9px;
+  border: 1px solid #35363f;
+  background: #212228;
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.sqBox button[aria-pressed='true'] {
+  color: var(--seq-mint);
+  background: #1e3936;
+  border-color: #467971;
+}
+.sqBox .sqEdit {
+  align-items: flex-end;
+}
+.sqEdit label {
+  flex: 1 0 72px;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.sqBox .sqEdit :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  border: 1px solid #32323d;
+  background-color: #1a1b20;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 6px 8px;
+}
+.sqBox .sqEdit select {
+  appearance: auto;
+  background-image: none;
+}
+.sqHead strong,
+.sqDetail strong {
+  align-self: center;
+  font-size: 14px;
+}
+.sqDetail strong {
+  align-self: flex-end;
+  line-height: 39px;
+  color: var(--seq-peach);
+  padding-right: 8px;
+}
+.sqRead {
+  color: var(--seq-mint);
+  flex: 1 0 118px;
+  font-size: 13px;
+  margin: 0 5px;
+}
+.sqRead.sqRecording {
+  color: #ff977f;
+}
+.sqBox .sqTip {
+  color: var(--quiet);
+  line-height: 1.55;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.sqSteps,
+.sqMatrix {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+.sqBox .sqSteps button {
+  padding: 7px 0;
+  gap: 4px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-color: #2d2e39;
+  background: #1c1d24;
+  color: var(--sub);
+  position: relative;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+.sqSteps button:nth-child(4n + 1) i {
+  color: var(--ink);
+}
+.sqSteps i,
+.sqSteps small {
+  font-size: 11px;
+  line-height: 12px;
+}
+.sqSteps b {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+}
+.sqSteps small {
+  min-height: 12px;
+}
+.sqBox .sqSteps button.sqHas {
+  background: #253836;
+  color: var(--seq-mint);
+  border-color: #34544e;
+}
+.sqSteps button[aria-pressed='true'],
+.sqMatrix button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--seq-peach);
+}
+.sqBox :is(.sqSteps, .sqMatrix) button.sqNow {
+  background: var(--seq-mint);
+  color: #142521;
+}
+.sqBox .sqSteps button.sqNow i {
+  color: inherit;
+}
+.sqMatrix {
+  align-items: center;
+  grid-template-columns: 24px repeat(8, minmax(0, 1fr));
+  font-size: 12px;
+  text-align: center;
+  color: var(--quiet);
+  margin-top: 12px;
+}
+.sqBox .sqMatrix button {
+  font-size: 13px;
+  padding: 3px 0;
+  min-height: 34px;
+  border-radius: 7px;
+}
+.sqMatrix .sqDim {
+  opacity: 0.5;
+}
+.sqMotions button {
+  flex: 1 0 auto;
+}
+@container (max-width:770px) {
+  .sqSteps {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .sqDetail strong {
+    width: 100%;
+    line-height: 22px;
+  }
+}
+@container (max-width:470px) {
+  .sqRead {
+    order: 3;
+    flex-basis: 100%;
+    margin: 4px 0;
+  }
+  .sqSteps,
+  .sqMatrix {
+    gap: 4px;
+  }
+  .sqBox .sqHead button {
+    padding: 6px 9px;
+  }
+  .sqBox .sqMotions button {
+    min-height: 42px;
+  }
+  .sqSteps b {
+    font-size: 12px;
+  }
+  .sqBox .sqMatrix button {
+    min-height: 38px;
+  }
+  .sqBox .sqEdit label {
+    flex-basis: 78px;
+  }
+}
+@container (max-width:328px) {
+  .sqSteps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sqBox button {
+    transition: none;
+  }
+}

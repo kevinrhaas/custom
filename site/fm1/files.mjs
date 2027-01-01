@@ -1,5 +1,5 @@
-import { allocate, routes, sysex } from './engine.mjs?v=canvas1'
-import { programFor } from './hardware.mjs?v=canvas1'
+import { allocate, routes, sysex } from './engine.mjs?v=orange1'
+import { programFor } from './hardware.mjs?v=orange1'
 export function download(name, content, type = 'application/octet-stream') {
   const blob = content instanceof Blob ? content : new Blob([content], { type })
   const a = document.createElement('a')

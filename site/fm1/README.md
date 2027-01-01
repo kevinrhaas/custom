@@ -4,6 +4,21 @@
 
 Create an arrangement with eight tracks and play it through recorded FM-1 samples in the browser or send it by USB to an M-VAVE FM-1 running official V16. The source selector in Compose tells you which one you are hearing.
 
+## Play the orange FM-1
+
+Open [Device](https://custom.polecat.live/fm1/#device) from Home or use the keyboard button on a song in Library. The panel starts in **Browser FM**. Click, drag across keys, tap with several fingers or type the letters on the pads. G plays middle C at the default pitch. Use **Enlarge** on a phone and scroll horizontally across the instrument. **Silence** or Escape stops the notes, sustain and patterns.
+
+- Drag a dial vertically, use the wheel or focus it and press the arrow keys. Hold Shift for fine adjustments. SELECT changes pages. SEL opens the page picker. Panel assist has larger controls and tips for each setting.
+- In EDIT, use the marked upper pads for OP1–6, pitch, global and mono/poly. ALGORITHM changes the routing. In FX it browses Studio effect sets. GLO includes an arrangement mixer and voice tools.
+- ARP follows the held chord. In SEQ, press PLAY for a starter loop or choose an empty pattern and press REC to enter notes. Press PLAY before REC to overdub. Open the step editor for sustained notes, swing, ratchets and the eight-row arrangement.
+- **Save** makes a library copy with all 16 patterns, performance controls, voice and effects. Choose which score opens in Compose. **Load** accepts library sounds, one DX7 voice or a 32-voice SysEx bank. **Compose** opens the current pattern or arrangement in SEQ, or the loaded score in other modes.
+- In desktop Chrome or Edge, connect V16, select Voice 1 on channel 1 and leave the onboard sequencer stopped. **Read FM-1** starts from the instrument. **Send to FM-1** starts from Studio. Both enable live editing of the temporary voice and shared effects. Use **Record USB** for a stereo WAV of the actual instrument. Press **Finish WAV** to download it. **REC** captures pattern notes.
+- Switch back to **Browser FM** or choose **Restore & disconnect** and wait for confirmation before unplugging or closing the page. Abrupt USB removal and closing a browser can interrupt restoration. The web panel sends no flash writes, bank writes or firmware changes.
+
+Browser FM models six operators with up to 12 sounding notes. It approximates feedback, envelope timing and effects. The live instrument has 20 shared voices. Browser arrangements use the panel timbre. Live arrangements address the existing voices on channels 1–8. MASTER scales live note strength. ENV adjusts operator envelopes. FX ordering and group storage, voice routing, glide, device settings and permanent saves use the physical controls. The clock, keyboard helpers and pattern editor run in Studio.
+
+The panel is drawn with CSS and SVG using the [FM-1 manual](https://manualf.oss-cn-hongkong.aliyuncs.com/manual/MIDI-KEYBOARD/FM-1-manual.pdf) and [orange product reference](https://www.sincoaudio.com/images/productInfo/fm-1-orange-1.webp). The web app uses no remote product image.
+
 ## Home and cloud sync
 
 **Home** opens the current device’s draft, recent songs, saved hooks, Camera, score projects and hardware setup. Choose **Set up cloud sync** and sign in with Google. Use the same account in other browsers, including Safari on your phone. If you have existing device items, open **Cloud sync** and choose **Move device items** on each device that has local work. This moves the saved songs, hooks and score projects into the signed-in library after the server accepts them.
@@ -49,7 +64,7 @@ Volume shapes note velocity. Mute and solo affect scheduled notes. Meters show n
 - **64-step chart** gives a quantized, 16-beat excerpt for manual pattern entry. Stock V16 supports 16 patterns of up to 64 steps and an eight-row, eight-column arrangement. These charts are readable instructions. They are not device project files.
 - **Receive bank backup** listens for a panel-initiated 32-voice DX7 Bank Export. Repeat for each bank. **Download snapshot** keeps the selected edit buffer, readable settings and live effects. Neither captures a full device image.
 
-The studio sends no flash store, bank write, firmware, reset or sequencer programming command. The selected voice changes in RAM and may appear as an unsaved edit until restored. Stop restores the captured voice and global effects. Do not press SAVE, change selected Voice, or power down while editing. Other channels may require manual program reselection. Avoid using another MIDI editor at the same time.
+The studio sends no flash store, bank write, firmware, reset or sequencer programming command. The selected voice changes in RAM and may appear as an unsaved edit until restored. Stop in Compose or Browser FM in Device restores the captured voice and global effects. Do not press SAVE, change selected Voice, or power down while editing. Other channels may require manual program reselection. Avoid using another MIDI editor at the same time.
 
 All complete generative arrangements require the browser. A manually stored patch or pattern can play independently. No empty slot can be guaranteed remotely, so the studio leaves that choice and any on-device save to the owner. No power-cycle persistence is claimed.
 

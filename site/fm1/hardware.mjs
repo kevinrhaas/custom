@@ -1,4 +1,4 @@
-import { sysex, routes } from './engine.mjs?v=canvas1'
+import { sysex, routes } from './engine.mjs?v=orange1'
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const identity = [240, 0, 50, 69, 0, 0, 0, 64, 127, 247]
 function bits(arr, width, out) {
@@ -128,9 +128,11 @@ export class Hardware {
       await delay(9)
     }
   }
-  async patch(v) {
+  async patch(v, expectedSlot) {
     const settings = await this.read('settings')
     const slot = settings[2]
+    if (expectedSlot !== undefined && (slot !== expectedSlot || settings[5] !== 1))
+      throw Error('FM-1 selection changed. Read the voice again.')
     if (!this.backups.has(slot)) this.backups.set(slot, await this.read('voice'))
     const msg = sysex(v)
     if (this.backups.get(slot)[155] !== 63)

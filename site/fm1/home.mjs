@@ -211,7 +211,7 @@ export function homePage({ scene, dirty, hasDraft, hw, open, library, hook, pane
         <div class="previewDetail">${icon('phones')} FM-1 samples <span class="previewTime"></span></div>
       </div>
     </div>
-    <div class="quickStart">${card('createSong', 'plus', 'New song', 'Start blank or generate a piece')}${card('cameraSong', 'camera', 'Camera composer', 'Turn movement into a melody')}${card('citySong', 'city', 'Score projects', 'Arrange music for Chicago 4D and more')}</div>
+    <div class="quickStart">${card('createSong', 'plus', 'New song', 'Start blank or generate a piece')}${card('panelLaunch', 'keyboard', 'Play the FM-1', 'Explore the orange keyboard')}${card('cameraSong', 'camera', 'Camera composer', 'Turn movement into a melody')}${card('citySong', 'city', 'Score projects', 'Arrange music for Chicago 4D and more')}</div>
   </div>
   <div id="listenStatus" role="status"></div>
   ${local ? `<button class="moveLocal" id="importLocal">${icon('cloud')} Add ${local} local item${local === 1 ? '' : 's'} to this account ${icon('arrow')}</button>` : ''}
@@ -245,6 +245,7 @@ export function homePage({ scene, dirty, hasDraft, hw, open, library, hook, pane
   bind($('homePlay'), resume)
   $('resume').onclick = () => (resume === scene ? $('studio').click() : open(resume))
   $('createSong').onclick = () => $('new').click()
+  $('panelLaunch').onclick = () => $('device').click()
   $('cameraSong').onclick = () => $('camera').click()
   $('citySong').onclick = () => $('chicago').click()
   $('allSongs').onclick = () => library('mine')
